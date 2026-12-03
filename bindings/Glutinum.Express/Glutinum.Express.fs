@@ -36,21 +36,18 @@ module Express =
         /// <summary>
         /// This is a built-in middleware function in Express. It parses incoming requests with JSON payloads and is based on body-parser.
         /// </summary>
-        [<ImportDefault("express")>]
-        [<Emit("$0.json")>]
-        static member inline json: (BodyParser.bodyParser_.OptionsJson option -> Connect.createServer_.NextHandleFunction) = nativeOnly
+        [<ImportDefault("express"); Emit("$0.json($1...)")>]
+        static member json (?options: BodyParser.bodyParser_.OptionsJson) : Connect.createServer_.NextHandleFunction = nativeOnly
         /// <summary>
         /// This is a built-in middleware function in Express. It parses incoming requests with Buffer payloads and is based on body-parser.
         /// </summary>
-        [<ImportDefault("express")>]
-        [<Emit("$0.raw")>]
-        static member inline raw: (BodyParser.bodyParser_.Options option -> Connect.createServer_.NextHandleFunction) = nativeOnly
+        [<ImportDefault("express"); Emit("$0.raw($1...)")>]
+        static member raw (?options: BodyParser.bodyParser_.Options) : Connect.createServer_.NextHandleFunction = nativeOnly
         /// <summary>
         /// This is a built-in middleware function in Express. It parses incoming requests with text payloads and is based on body-parser.
         /// </summary>
-        [<ImportDefault("express")>]
-        [<Emit("$0.text")>]
-        static member inline text: (BodyParser.bodyParser_.OptionsText option -> Connect.createServer_.NextHandleFunction) = nativeOnly
+        [<ImportDefault("express"); Emit("$0.text($1...)")>]
+        static member text (?options: BodyParser.bodyParser_.OptionsText) : Connect.createServer_.NextHandleFunction = nativeOnly
         /// <summary>
         /// These are the exposed prototypes.
         /// </summary>
@@ -72,9 +69,8 @@ module Express =
         /// <summary>
         /// This is a built-in middleware function in Express. It parses incoming requests with urlencoded payloads and is based on body-parser.
         /// </summary>
-        [<ImportDefault("express")>]
-        [<Emit("$0.urlencoded")>]
-        static member inline urlencoded: (BodyParser.bodyParser_.OptionsUrlencoded option -> Connect.createServer_.NextHandleFunction) = nativeOnly
+        [<ImportDefault("express"); Emit("$0.urlencoded($1...)")>]
+        static member urlencoded (?options: BodyParser.bodyParser_.OptionsUrlencoded) : Connect.createServer_.NextHandleFunction = nativeOnly
         [<ImportDefault("express"); Emit("$0.Router($1...)")>]
         static member Router (?options: Express.e_.RouterOptions) : ExpressServeStaticCore.Router = nativeOnly
 
@@ -86,18 +82,18 @@ module Express =
             /// <summary>
             /// This is a built-in middleware function in Express. It parses incoming requests with JSON payloads and is based on body-parser.
             /// </summary>
-            [<Emit("$0.json")>]
-            abstract member json: (BodyParser.bodyParser_.OptionsJson option -> Connect.createServer_.NextHandleFunction)
+            [<Emit("$0.json($1...)")>]
+            abstract member json: ?options: BodyParser.bodyParser_.OptionsJson -> Connect.createServer_.NextHandleFunction
             /// <summary>
             /// This is a built-in middleware function in Express. It parses incoming requests with Buffer payloads and is based on body-parser.
             /// </summary>
-            [<Emit("$0.raw")>]
-            abstract member raw: (BodyParser.bodyParser_.Options option -> Connect.createServer_.NextHandleFunction)
+            [<Emit("$0.raw($1...)")>]
+            abstract member raw: ?options: BodyParser.bodyParser_.Options -> Connect.createServer_.NextHandleFunction
             /// <summary>
             /// This is a built-in middleware function in Express. It parses incoming requests with text payloads and is based on body-parser.
             /// </summary>
-            [<Emit("$0.text")>]
-            abstract member text: (BodyParser.bodyParser_.OptionsText option -> Connect.createServer_.NextHandleFunction)
+            [<Emit("$0.text($1...)")>]
+            abstract member text: ?options: BodyParser.bodyParser_.OptionsText -> Connect.createServer_.NextHandleFunction
             /// <summary>
             /// These are the exposed prototypes.
             /// </summary>
@@ -115,8 +111,8 @@ module Express =
             /// <summary>
             /// This is a built-in middleware function in Express. It parses incoming requests with urlencoded payloads and is based on body-parser.
             /// </summary>
-            [<Emit("$0.urlencoded")>]
-            abstract member urlencoded: (BodyParser.bodyParser_.OptionsUrlencoded option -> Connect.createServer_.NextHandleFunction)
+            [<Emit("$0.urlencoded($1...)")>]
+            abstract member urlencoded: ?options: BodyParser.bodyParser_.OptionsUrlencoded -> Connect.createServer_.NextHandleFunction
             [<Emit("$0.Router($1...)")>]
             abstract member Router: ?options: Express.e_.RouterOptions -> ExpressServeStaticCore.Router
 
@@ -1028,6 +1024,8 @@ module ExpressServeStaticCore =
     type Dictionary<'T> =
         [<EmitIndexer>]
         abstract member Item: key: string -> 'T with get, set
+        [<Emit("Object.fromEntries($0)")>]
+        static member Create (entries: seq<string * 'T>) : Dictionary<'T> = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3809,6 +3807,8 @@ module HttpErrors =
             type headers =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> string with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * string>) : headers = nativeOnly
 
         module UnknownError =
 
@@ -3819,6 +3819,8 @@ module HttpErrors =
                 type Case3 =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> obj with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * obj>) : Case3 = nativeOnly
 
     type HttpError<'N> =
         createHttpError_.HttpError<'N>
@@ -4104,6 +4106,8 @@ module Qs =
         type ParsedQs =
             [<EmitIndexer>]
             abstract member Item: key: string -> U3<string, Qs.QueryString_.ParsedQs, ResizeArray<U2<string, Qs.QueryString_.ParsedQs>>> option with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * U3<string, Qs.QueryString_.ParsedQs, ResizeArray<U2<string, Qs.QueryString_.ParsedQs>>>>) : ParsedQs = nativeOnly
 
         type IStringifyOptions =
             IStringifyOptions<obj>
@@ -4256,6 +4260,8 @@ module Qs =
             type parse =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> obj with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * obj>) : parse = nativeOnly
 
             module parse =
 

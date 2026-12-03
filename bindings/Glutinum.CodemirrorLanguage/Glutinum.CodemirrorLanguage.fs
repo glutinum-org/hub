@@ -208,7 +208,7 @@ module CodemirrorLanguage =
         /// indentation.
         /// </summary>
         [<Import("flatIndent", "@codemirror/language")>]
-        static member inline flatIndent: (CodemirrorLanguage.TreeIndentContext -> float) = nativeOnly
+        static member flatIndent (context: CodemirrorLanguage.TreeIndentContext) : float = nativeOnly
         /// <summary>
         /// Creates an indentation strategy that, by default, indents
         /// continued lines one unit more than the node's base indentation.
@@ -547,8 +547,7 @@ module CodemirrorLanguage =
         /// <summary>
         /// Define a language from a parser.
         /// </summary>
-        [<Emit("""import { LRLanguage } from "@codemirror/language";
-LRLanguage.define($0)""")>]
+        [<Emit("import { LRLanguage } from \"@codemirror/language\";\nLRLanguage.define($0)")>]
         static member inline define (spec: LRLanguage.define__.spec): CodemirrorLanguage.LRLanguage = nativeOnly
         /// <summary>
         /// Create a new instance of this language with a reconfigured
@@ -634,15 +633,13 @@ LRLanguage.define($0)""")>]
         /// When <c>until</c> is given, a reparse will be scheduled when that
         /// promise resolves.
         /// </summary>
-        [<Emit("""import { ParseContext } from "@codemirror/language";
-ParseContext.getSkippingParser($0)""")>]
+        [<Emit("import { ParseContext } from \"@codemirror/language\";\nParseContext.getSkippingParser($0)")>]
         static member inline getSkippingParser (?until: JS.Promise<obj>): Glutinum.LezerCommon.Parser = nativeOnly
         /// <summary>
         /// Get the context for the current parse, or <c>null</c> if no editor
         /// parse is in progress.
         /// </summary>
-        [<Emit("""import { ParseContext } from "@codemirror/language";
-ParseContext.get()""")>]
+        [<Emit("import { ParseContext } from \"@codemirror/language\";\nParseContext.get()")>]
         static member inline get () : CodemirrorLanguage.ParseContext option = nativeOnly
 
     /// <summary>
@@ -714,8 +711,7 @@ ParseContext.get()""")>]
         /// <summary>
         /// Create a language description.
         /// </summary>
-        [<Emit("""import { LanguageDescription } from "@codemirror/language";
-LanguageDescription.of($0)""")>]
+        [<Emit("import { LanguageDescription } from \"@codemirror/language\";\nLanguageDescription.of($0)")>]
         static member inline ``of`` (spec: LanguageDescription.of__.spec): CodemirrorLanguage.LanguageDescription = nativeOnly
         /// <summary>
         /// Look for a language in the given array of descriptions that
@@ -724,8 +720,7 @@ LanguageDescription.of($0)""")>]
         /// and then [extensions](https://codemirror.net/6/docs/ref/#language.LanguageDescription.extensions),
         /// and return the first language that matches.
         /// </summary>
-        [<Emit("""import { LanguageDescription } from "@codemirror/language";
-LanguageDescription.matchFilename($0, $1)""")>]
+        [<Emit("import { LanguageDescription } from \"@codemirror/language\";\nLanguageDescription.matchFilename($0, $1)")>]
         static member inline matchFilename (descs: ResizeArray<CodemirrorLanguage.LanguageDescription>, filename: string): CodemirrorLanguage.LanguageDescription option = nativeOnly
         /// <summary>
         /// Look for a language whose name or alias matches the the given
@@ -734,8 +729,7 @@ LanguageDescription.matchFilename($0, $1)""")>]
         /// or alias occurs in the string (for names shorter than three
         /// characters, only when surrounded by non-word characters).
         /// </summary>
-        [<Emit("""import { LanguageDescription } from "@codemirror/language";
-LanguageDescription.matchLanguageName($0, $1, $2)""")>]
+        [<Emit("import { LanguageDescription } from \"@codemirror/language\";\nLanguageDescription.matchLanguageName($0, $1, $2)")>]
         static member inline matchLanguageName (descs: ResizeArray<CodemirrorLanguage.LanguageDescription>, name: string, ?fuzzy: bool): CodemirrorLanguage.LanguageDescription option = nativeOnly
 
     /// <summary>
@@ -877,6 +871,8 @@ LanguageDescription.matchLanguageName($0, $1, $2)""")>]
     type Handlers =
         [<EmitIndexer>]
         abstract member Item: event: string -> Handlers.Item with get, set
+        [<Emit("Object.fromEntries($0)")>]
+        static member Create (entries: seq<string * Handlers.Item>) : Handlers = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -957,8 +953,7 @@ LanguageDescription.matchLanguageName($0, $1, $2)""")>]
         /// down in the list will have a higher CSS precedence than styles
         /// defined earlier.
         /// </summary>
-        [<Emit("""import { HighlightStyle } from "@codemirror/language";
-HighlightStyle.define($0, $1)""")>]
+        [<Emit("import { HighlightStyle } from \"@codemirror/language\";\nHighlightStyle.define($0, $1)")>]
         static member inline define (specs: ResizeArray<CodemirrorLanguage.TagStyle>, ?options: HighlightStyle.define__.options): CodemirrorLanguage.HighlightStyle = nativeOnly
 
     /// <summary>
@@ -1069,8 +1064,7 @@ HighlightStyle.define($0, $1)""")>]
         /// <summary>
         /// Define a stream language.
         /// </summary>
-        [<Emit("""import { StreamLanguage } from "@codemirror/language";
-StreamLanguage.define($0)""")>]
+        [<Emit("import { StreamLanguage } from \"@codemirror/language\";\nStreamLanguage.define($0)")>]
         static member inline define (spec: CodemirrorLanguage.StreamParser<'State>): CodemirrorLanguage.StreamLanguage<'State> = nativeOnly
         /// <summary>
         /// Indicates whether this language allows nested languages. The
@@ -1094,6 +1088,8 @@ StreamLanguage.define($0)""")>]
         type facet =
             [<EmitIndexer>]
             abstract member Item: name: string -> obj with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * obj>) : facet = nativeOnly
 
     module Language =
 
@@ -1102,6 +1098,8 @@ StreamLanguage.define($0)""")>]
         type data =
             [<EmitIndexer>]
             abstract member Item: name: string -> obj with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * obj>) : data = nativeOnly
 
         module isActiveAt =
 
@@ -1153,6 +1151,8 @@ StreamLanguage.define($0)""")>]
                 type languageData =
                     [<EmitIndexer>]
                     abstract member Item: name: string -> obj with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * obj>) : languageData = nativeOnly
 
     module ParseContext =
 
@@ -1342,6 +1342,8 @@ StreamLanguage.define($0)""")>]
         type tokenTable =
             [<EmitIndexer>]
             abstract member Item: name: string -> U2<Glutinum.LezerHighlight.Tag, ResizeArray<Glutinum.LezerHighlight.Tag>> with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * U2<Glutinum.LezerHighlight.Tag, ResizeArray<Glutinum.LezerHighlight.Tag>>>) : tokenTable = nativeOnly
 
     module Exports =
 
@@ -1350,6 +1352,8 @@ StreamLanguage.define($0)""")>]
         type defineLanguageFacet__ =
             [<EmitIndexer>]
             abstract member Item: name: string -> obj with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * obj>) : defineLanguageFacet__ = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -1374,6 +1378,8 @@ StreamLanguage.define($0)""")>]
             type Type =
                 [<EmitIndexer>]
                 abstract member Item: name: string -> obj with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * obj>) : Type = nativeOnly
 
             module Type =
 
@@ -1382,6 +1388,8 @@ StreamLanguage.define($0)""")>]
                 type Item =
                     [<EmitIndexer>]
                     abstract member Item: name: string -> obj with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * obj>) : Item = nativeOnly
 
         module defineLanguageFacet__ =
 
@@ -1390,12 +1398,16 @@ StreamLanguage.define($0)""")>]
             type baseData =
                 [<EmitIndexer>]
                 abstract member Item: name: string -> obj with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * obj>) : baseData = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Item =
                 [<EmitIndexer>]
                 abstract member Item: name: string -> obj with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * obj>) : Item = nativeOnly
 
         module indentService__ =
 
@@ -1513,6 +1525,8 @@ StreamLanguage.define($0)""")>]
             type data =
                 [<EmitIndexer>]
                 abstract member Item: name: string -> obj with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * obj>) : data = nativeOnly
 
         module IndentContext =
 
@@ -1757,6 +1771,8 @@ module CodemirrorStreamparser =
         type languageData =
             [<EmitIndexer>]
             abstract member Item: name: string -> obj with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * obj>) : languageData = nativeOnly
 
         module indent =
 
@@ -2056,8 +2072,7 @@ module LezerLr =
         /// Used by the output of the parser generator. Not available to
         /// user code.
         /// </summary>
-        [<Emit("""import { LRParser } from "@lezer/lr";
-LRParser.deserialize($0)""")>]
+        [<Emit("import { LRParser } from \"@lezer/lr\";\nLRParser.deserialize($0)")>]
         static member inline deserialize (spec: obj): LezerLr.LRParser = nativeOnly
 
     module ParserConfig =
@@ -2148,7 +2163,7 @@ LRParser.deserialize($0)""")>]
                 /// </summary>
                 abstract member strict: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (start: 'T, ?shift: Exports.ContextTracker.spec.shift, ?reduce: Exports.ContextTracker.spec.reduce, ?reuse: Exports.ContextTracker.spec.reuse, ?hash: ('T -> float), ?strict: bool) : spec<'T> = nativeOnly
+                static member Create (start: 'T, ?shift: Exports.ContextTracker.spec.shift_1<'T>, ?reduce: Exports.ContextTracker.spec.reduce_1<'T>, ?reuse: Exports.ContextTracker.spec.reuse_1<'T>, ?hash: ('T -> float), ?strict: bool) : spec<'T> = nativeOnly
 
             module spec =
 
@@ -2160,3 +2175,12 @@ LRParser.deserialize($0)""")>]
 
                 type reuse =
                     delegate of context: obj * node: Glutinum.LezerCommon.Tree * stack: LezerLr.Stack * input: LezerLr.InputStream -> obj
+
+                type shift_1<'T> =
+                    delegate of context: 'T * term: float * stack: LezerLr.Stack * input: LezerLr.InputStream -> 'T
+
+                type reduce_1<'T> =
+                    delegate of context: 'T * term: float * stack: LezerLr.Stack * input: LezerLr.InputStream -> 'T
+
+                type reuse_1<'T> =
+                    delegate of context: 'T * node: Glutinum.LezerCommon.Tree * stack: LezerLr.Stack * input: LezerLr.InputStream -> 'T

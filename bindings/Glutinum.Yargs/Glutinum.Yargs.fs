@@ -57,6 +57,12 @@ module Yargs =
     type AsyncCompletionFunction =
         Yargs.index.yargs_.AsyncCompletionFunction
 
+    type BuilderArguments<'T, 'R> =
+        Yargs.index.yargs_.BuilderArguments<'T, 'R>
+
+    type BuilderArguments<'T> =
+        BuilderArguments<'T, obj>
+
     type BuilderCallback<'T, 'R> =
         Yargs.index.yargs_.BuilderCallback<'T, 'R>
 
@@ -158,14 +164,15 @@ module Yargs =
             [<RequireQualifiedAccess>]
             [<Erase>]
             type BuilderCallback<'T, 'R> =
-                | Case1 of (Yargs.index.yargs_.Argv<'T> -> unit)
+                | Case1 of (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'R>>)
                 | Case2 of (Yargs.index.yargs_.Argv<'T> -> Yargs.index.yargs_.Argv<'R>)
+                | Case3 of (Yargs.index.yargs_.Argv<'T> -> unit)
 
                 [<Emit("$0")>]
-                static member op_Implicit(value: (Yargs.index.yargs_.Argv<'T> -> unit)) : BuilderCallback<'T, 'R> = nativeOnly
+                static member op_Implicit(value: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'R>>)) : BuilderCallback<'T, 'R> = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_ErasedCast(value: (Yargs.index.yargs_.Argv<'T> -> unit)) : BuilderCallback<'T, 'R> = nativeOnly
+                static member op_ErasedCast(value: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'R>>)) : BuilderCallback<'T, 'R> = nativeOnly
 
                 [<Emit("$0")>]
                 static member op_Implicit(value: (Yargs.index.yargs_.Argv<'T> -> Yargs.index.yargs_.Argv<'R>)) : BuilderCallback<'T, 'R> = nativeOnly
@@ -173,13 +180,23 @@ module Yargs =
                 [<Emit("$0")>]
                 static member op_ErasedCast(value: (Yargs.index.yargs_.Argv<'T> -> Yargs.index.yargs_.Argv<'R>)) : BuilderCallback<'T, 'R> = nativeOnly
 
+                [<Emit("$0")>]
+                static member op_Implicit(value: (Yargs.index.yargs_.Argv<'T> -> unit)) : BuilderCallback<'T, 'R> = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: (Yargs.index.yargs_.Argv<'T> -> unit)) : BuilderCallback<'T, 'R> = nativeOnly
+
                 /// Unchecked, the value as <c>Case1</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase1: (Yargs.index.yargs_.Argv<'T> -> unit) = nativeOnly
+                member _.AsCase1: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'R>>) = nativeOnly
 
                 /// Unchecked, the value as <c>Case2</c> whatever case it holds
                 [<Emit("$0")>]
                 member _.AsCase2: (Yargs.index.yargs_.Argv<'T> -> Yargs.index.yargs_.Argv<'R>) = nativeOnly
+
+                /// Unchecked, the value as <c>Case3</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase3: (Yargs.index.yargs_.Argv<'T> -> unit) = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -488,7 +505,7 @@ module Yargs =
                 /// <param name="handler">
                 /// Function, which will be executed with the parsed <c>argv</c> object.
                 /// </param>
-                abstract member command<'U>: command: string * description: string * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'U> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'U>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                abstract member command<'U>: command: string * description: string * builder: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'U>>) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'U> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'U>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
@@ -528,6 +545,26 @@ module Yargs =
                 /// <param name="handler">
                 /// Function, which will be executed with the parsed <c>argv</c> object.
                 /// </param>
+                abstract member command<'U>: command: string * description: string * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'U> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'U>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                /// <summary>
+                /// Define the commands exposed by your application.
+                /// </summary>
+                /// <param name="command">
+                /// Should be a string representing the command or an array of strings representing the command and its aliases.
+                /// </param>
+                /// <param name="description">
+                /// Use to provide a description for each command your application accepts (the values stored in <c>argv._</c>).
+                /// Set <c>description</c> to false to create a hidden command. Hidden commands don't show up in the help output and aren't available for completion.
+                /// </param>
+                /// <param name="builder">
+                /// Object to give hints about the options that your command accepts.
+                /// Can also be a function. This function is executed with a yargs instance, and can be used to provide advanced command specific help.
+                ///
+                /// Note that when <c>void</c> is returned, the handler <c>argv</c> object type will not include command-specific arguments.
+                /// </param>
+                /// <param name="handler">
+                /// Function, which will be executed with the parsed <c>argv</c> object.
+                /// </param>
                 abstract member command: command: ResizeArray<string> * description: string -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Define the commands exposed by your application.
@@ -548,7 +585,7 @@ module Yargs =
                 /// <param name="handler">
                 /// Function, which will be executed with the parsed <c>argv</c> object.
                 /// </param>
-                abstract member command<'U>: command: ResizeArray<string> * description: string * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'U> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'U>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                abstract member command<'U>: command: ResizeArray<string> * description: string * builder: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'U>>) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'U> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'U>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
@@ -588,7 +625,27 @@ module Yargs =
                 /// <param name="handler">
                 /// Function, which will be executed with the parsed <c>argv</c> object.
                 /// </param>
-                abstract member command: command: string * description: string * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                abstract member command<'U>: command: ResizeArray<string> * description: string * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'U> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'U>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                /// <summary>
+                /// Define the commands exposed by your application.
+                /// </summary>
+                /// <param name="command">
+                /// Should be a string representing the command or an array of strings representing the command and its aliases.
+                /// </param>
+                /// <param name="description">
+                /// Use to provide a description for each command your application accepts (the values stored in <c>argv._</c>).
+                /// Set <c>description</c> to false to create a hidden command. Hidden commands don't show up in the help output and aren't available for completion.
+                /// </param>
+                /// <param name="builder">
+                /// Object to give hints about the options that your command accepts.
+                /// Can also be a function. This function is executed with a yargs instance, and can be used to provide advanced command specific help.
+                ///
+                /// Note that when <c>void</c> is returned, the handler <c>argv</c> object type will not include command-specific arguments.
+                /// </param>
+                /// <param name="handler">
+                /// Function, which will be executed with the parsed <c>argv</c> object.
+                /// </param>
+                abstract member command: command: string * description: string * builder: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'T>>) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
@@ -628,7 +685,27 @@ module Yargs =
                 /// <param name="handler">
                 /// Function, which will be executed with the parsed <c>argv</c> object.
                 /// </param>
-                abstract member command: command: ResizeArray<string> * description: string * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                abstract member command: command: string * description: string * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                /// <summary>
+                /// Define the commands exposed by your application.
+                /// </summary>
+                /// <param name="command">
+                /// Should be a string representing the command or an array of strings representing the command and its aliases.
+                /// </param>
+                /// <param name="description">
+                /// Use to provide a description for each command your application accepts (the values stored in <c>argv._</c>).
+                /// Set <c>description</c> to false to create a hidden command. Hidden commands don't show up in the help output and aren't available for completion.
+                /// </param>
+                /// <param name="builder">
+                /// Object to give hints about the options that your command accepts.
+                /// Can also be a function. This function is executed with a yargs instance, and can be used to provide advanced command specific help.
+                ///
+                /// Note that when <c>void</c> is returned, the handler <c>argv</c> object type will not include command-specific arguments.
+                /// </param>
+                /// <param name="handler">
+                /// Function, which will be executed with the parsed <c>argv</c> object.
+                /// </param>
+                abstract member command: command: ResizeArray<string> * description: string * builder: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'T>>) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
@@ -652,6 +729,26 @@ module Yargs =
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
+                /// <param name="command">
+                /// Should be a string representing the command or an array of strings representing the command and its aliases.
+                /// </param>
+                /// <param name="description">
+                /// Use to provide a description for each command your application accepts (the values stored in <c>argv._</c>).
+                /// Set <c>description</c> to false to create a hidden command. Hidden commands don't show up in the help output and aren't available for completion.
+                /// </param>
+                /// <param name="builder">
+                /// Object to give hints about the options that your command accepts.
+                /// Can also be a function. This function is executed with a yargs instance, and can be used to provide advanced command specific help.
+                ///
+                /// Note that when <c>void</c> is returned, the handler <c>argv</c> object type will not include command-specific arguments.
+                /// </param>
+                /// <param name="handler">
+                /// Function, which will be executed with the parsed <c>argv</c> object.
+                /// </param>
+                abstract member command: command: ResizeArray<string> * description: string * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                /// <summary>
+                /// Define the commands exposed by your application.
+                /// </summary>
                 abstract member command<'O>: command: string * description: string * ?builder: 'O * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<Yargs.index.yargs_.InferredOptionTypes<'O>> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'O>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Define the commands exposed by your application.
@@ -672,7 +769,7 @@ module Yargs =
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
-                abstract member command<'U>: command: string * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'U> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'U>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                abstract member command<'U>: command: string * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'U>>) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'U> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'U>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
@@ -680,11 +777,15 @@ module Yargs =
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
+                abstract member command<'U>: command: string * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'U> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'U>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                /// <summary>
+                /// Define the commands exposed by your application.
+                /// </summary>
                 abstract member command: command: ResizeArray<string> * showInHelp: bool -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
-                abstract member command<'U>: command: ResizeArray<string> * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'U> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'U>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                abstract member command<'U>: command: ResizeArray<string> * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'U>>) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'U> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'U>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
@@ -692,7 +793,11 @@ module Yargs =
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
-                abstract member command: command: string * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                abstract member command<'U>: command: ResizeArray<string> * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'U> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'U>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                /// <summary>
+                /// Define the commands exposed by your application.
+                /// </summary>
+                abstract member command: command: string * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'T>>) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
@@ -700,11 +805,19 @@ module Yargs =
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
-                abstract member command: command: ResizeArray<string> * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                abstract member command: command: string * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                /// <summary>
+                /// Define the commands exposed by your application.
+                /// </summary>
+                abstract member command: command: ResizeArray<string> * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'T>>) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
                 abstract member command: command: ResizeArray<string> * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> Yargs.index.yargs_.Argv<'T>) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
+                /// <summary>
+                /// Define the commands exposed by your application.
+                /// </summary>
+                abstract member command: command: ResizeArray<string> * showInHelp: bool * builder: (Yargs.index.yargs_.Argv<'T> -> unit) * ?handler: (Yargs.index.yargs_.ArgumentsCamelCase<'T> -> U2<unit, JS.Promise<unit>>) * ?middlewares: ResizeArray<Yargs.index.yargs_.MiddlewareFunction<'T>> * ?deprecated: U2<bool, string> -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Define the commands exposed by your application.
                 /// </summary>
@@ -1645,6 +1758,9 @@ module Yargs =
                 [<EmitIndexer>]
                 abstract member Item: argName: string -> obj with get, set
 
+            /// <summary>
+            /// Arguments type, with camelcased keys
+            /// </summary>
             [<AllowNullLiteral>]
             [<Interface>]
             type ArgumentsCamelCase<'T> =
@@ -1887,15 +2003,21 @@ module Yargs =
             type CamelCaseKey<'K> =
                 interface end
 
+            /// <summary>
+            /// Remove keys K in T
+            /// </summary>
             [<AllowNullLiteral>]
             [<Interface>]
             type Omit<'T, 'K> =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> obj with get, set
 
+            /// <summary>
+            /// Remove undefined as a possible value for keys K in T
+            /// </summary>
             [<AllowNullLiteral>]
             [<Interface>]
-            type Defined<'T, 'K when 'K :> obj> =
+            type Defined<'T, 'K> =
                 interface end
 
             [<RequireQualifiedAccess>]
@@ -2043,7 +2165,7 @@ module Yargs =
             type CommandBuilder<'T, 'U> =
                 | Case1 of Yargs.index.yargs_.CommandBuilder.Cases.Case1
                 | Case2 of (Yargs.index.yargs_.Argv<'T> -> Yargs.index.yargs_.Argv<'U>)
-                | Case3 of (Yargs.index.yargs_.Argv<'T> -> unit)
+                | Case3 of (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'U>>)
 
                 [<Emit("$0")>]
                 static member op_Implicit(value: Yargs.index.yargs_.CommandBuilder.Cases.Case1) : CommandBuilder<'T, 'U> = nativeOnly
@@ -2058,10 +2180,10 @@ module Yargs =
                 static member op_ErasedCast(value: (Yargs.index.yargs_.Argv<'T> -> Yargs.index.yargs_.Argv<'U>)) : CommandBuilder<'T, 'U> = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_Implicit(value: (Yargs.index.yargs_.Argv<'T> -> unit)) : CommandBuilder<'T, 'U> = nativeOnly
+                static member op_Implicit(value: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'U>>)) : CommandBuilder<'T, 'U> = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_ErasedCast(value: (Yargs.index.yargs_.Argv<'T> -> unit)) : CommandBuilder<'T, 'U> = nativeOnly
+                static member op_ErasedCast(value: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'U>>)) : CommandBuilder<'T, 'U> = nativeOnly
 
                 /// Unchecked, the value as <c>Case1</c> whatever case it holds
                 [<Emit("$0")>]
@@ -2073,7 +2195,7 @@ module Yargs =
 
                 /// Unchecked, the value as <c>Case3</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase3: (Yargs.index.yargs_.Argv<'T> -> unit) = nativeOnly
+                member _.AsCase3: (Yargs.index.yargs_.Argv<'T> -> PromiseLike<Yargs.index.yargs_.Argv<'U>>) = nativeOnly
 
             type SyncCompletionFunction =
                 delegate of current: string * argv: obj -> ResizeArray<string>
@@ -2123,9 +2245,6 @@ module Yargs =
             type CamelCase =
                 CamelCase<string>
 
-            type CamelCaseKey =
-                CamelCaseKey<obj>
-
             type InferredOptionType =
                 InferredOptionType<U2<Yargs.index.yargs_.Options, Yargs.index.yargs_.PositionalOptions>>
 
@@ -2171,6 +2290,8 @@ module Yargs =
                     type aliases =
                         [<EmitIndexer>]
                         abstract member Item: shortName: string -> U2<string, ResizeArray<string>> with get, set
+                        [<Emit("Object.fromEntries($0)")>]
+                        static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : aliases = nativeOnly
 
                 module check =
 
@@ -2184,6 +2305,8 @@ module Yargs =
                         type aliases =
                             [<EmitIndexer>]
                             abstract member Item: alias: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : aliases = nativeOnly
 
                 module conflicts =
 
@@ -2192,6 +2315,8 @@ module Yargs =
                     type conflicts =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
+                        [<Emit("Object.fromEntries($0)")>]
+                        static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : conflicts = nativeOnly
 
                 module describe =
 
@@ -2200,6 +2325,8 @@ module Yargs =
                     type descriptions =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> string with get, set
+                        [<Emit("Object.fromEntries($0)")>]
+                        static member Create (entries: seq<string * string>) : descriptions = nativeOnly
 
                 module fail =
 
@@ -2218,6 +2345,8 @@ module Yargs =
                     type implies =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
+                        [<Emit("Object.fromEntries($0)")>]
+                        static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : implies = nativeOnly
 
                 module nargs =
 
@@ -2226,6 +2355,8 @@ module Yargs =
                     type nargs =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> float with get, set
+                        [<Emit("Object.fromEntries($0)")>]
+                        static member Create (entries: seq<string * float>) : nargs = nativeOnly
 
                 module parserConfiguration =
 
@@ -2335,6 +2466,8 @@ module Yargs =
                     type obj =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> string with get, set
+                        [<Emit("Object.fromEntries($0)")>]
+                        static member Create (entries: seq<string * string>) : obj = nativeOnly
 
                 module updateStrings =
 
@@ -2343,6 +2476,8 @@ module Yargs =
                     type obj =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> string with get, set
+                        [<Emit("Object.fromEntries($0)")>]
+                        static member Create (entries: seq<string * string>) : obj = nativeOnly
 
             module RequireDirectoryOptions =
 
@@ -2369,6 +2504,8 @@ module Yargs =
                         type Case3 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : Case3 = nativeOnly
 
                 module implies =
 
@@ -2379,6 +2516,8 @@ module Yargs =
                         type Case3 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : Case3 = nativeOnly
 
             module PositionalOptions =
 
@@ -2391,6 +2530,8 @@ module Yargs =
                         type Case3 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : Case3 = nativeOnly
 
                 module implies =
 
@@ -2401,6 +2542,8 @@ module Yargs =
                         type Case3 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : Case3 = nativeOnly
 
             module CommandBuilder =
 
@@ -2411,6 +2554,8 @@ module Yargs =
                     type Case1 =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> Yargs.index.yargs_.Options with get, set
+                        [<Emit("Object.fromEntries($0)")>]
+                        static member Create (entries: seq<string * Yargs.index.yargs_.Options>) : Case1 = nativeOnly
 
     module yargs =
 
@@ -2644,12 +2789,16 @@ module YargsParser =
             type aliases =
                 [<EmitIndexer>]
                 abstract member Item: alias: string -> ResizeArray<string> with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * ResizeArray<string>>) : aliases = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
             type newAliases =
                 [<EmitIndexer>]
                 abstract member Item: alias: string -> bool with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * bool>) : newAliases = nativeOnly
 
         module Options =
 
@@ -2658,6 +2807,8 @@ module YargsParser =
             type alias =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : alias = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -2740,18 +2891,24 @@ module YargsParser =
             type coerce =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> (obj -> unit) with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * (obj -> unit)>) : coerce = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
             type ``default`` =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> obj with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * obj>) : ``default`` = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
             type narg =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> float with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * float>) : narg = nativeOnly
 
             module array =
 
@@ -2775,6 +2932,8 @@ module YargsParser =
                     type Case3 =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> bool with get, set
+                        [<Emit("Object.fromEntries($0)")>]
+                        static member Create (entries: seq<string * bool>) : Case3 = nativeOnly
 
     type Arguments =
         yargsParser_.Arguments

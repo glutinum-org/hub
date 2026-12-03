@@ -122,22 +122,22 @@ module CodemirrorCommands =
         /// The amount of undoable change events available in a given state.
         /// </summary>
         [<Import("undoDepth", "@codemirror/commands")>]
-        static member inline undoDepth: (Glutinum.CodemirrorState.EditorState -> float) = nativeOnly
+        static member undoDepth (state: Glutinum.CodemirrorState.EditorState) : float = nativeOnly
         /// <summary>
         /// The amount of redoable change events available in a given state.
         /// </summary>
         [<Import("redoDepth", "@codemirror/commands")>]
-        static member inline redoDepth: (Glutinum.CodemirrorState.EditorState -> float) = nativeOnly
+        static member redoDepth (state: Glutinum.CodemirrorState.EditorState) : float = nativeOnly
         /// <summary>
         /// Test whether there is an undoable selection available.
         /// </summary>
         [<Import("canUndoSelection", "@codemirror/commands")>]
-        static member inline canUndoSelection: (Glutinum.CodemirrorState.EditorState -> bool) = nativeOnly
+        static member canUndoSelection (state: Glutinum.CodemirrorState.EditorState) : bool = nativeOnly
         /// <summary>
         /// Test whether there is a redoable selection available.
         /// </summary>
         [<Import("canRedoSelection", "@codemirror/commands")>]
-        static member inline canRedoSelection: (Glutinum.CodemirrorState.EditorState -> bool) = nativeOnly
+        static member canRedoSelection (state: Glutinum.CodemirrorState.EditorState) : bool = nativeOnly
         /// <summary>
         /// Default key bindings for the undo history.
         ///

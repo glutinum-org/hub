@@ -224,8 +224,7 @@ module LezerHighlight =
         /// this tag will try to fall back to the parent tag (or grandparent
         /// tag, etc).
         /// </summary>
-        [<Emit("""import { Tag } from "@lezer/highlight";
-Tag.define($0, $1)""")>]
+        [<Emit("import { Tag } from \"@lezer/highlight\";\nTag.define($0, $1)")>]
         static member inline define (?name: string, ?parent: LezerHighlight.Tag): LezerHighlight.Tag = nativeOnly
         /// <summary>
         /// Define a new tag. If <c>parent</c> is given, the tag is treated as a
@@ -234,8 +233,7 @@ Tag.define($0, $1)""")>]
         /// this tag will try to fall back to the parent tag (or grandparent
         /// tag, etc).
         /// </summary>
-        [<Emit("""import { Tag } from "@lezer/highlight";
-Tag.define()""")>]
+        [<Emit("import { Tag } from \"@lezer/highlight\";\nTag.define()")>]
         static member inline define () : LezerHighlight.Tag = nativeOnly
         /// <summary>
         /// Define a new tag. If <c>parent</c> is given, the tag is treated as a
@@ -244,8 +242,7 @@ Tag.define()""")>]
         /// this tag will try to fall back to the parent tag (or grandparent
         /// tag, etc).
         /// </summary>
-        [<Emit("""import { Tag } from "@lezer/highlight";
-Tag.define($0)""")>]
+        [<Emit("import { Tag } from \"@lezer/highlight\";\nTag.define($0)")>]
         static member inline define (parent: LezerHighlight.Tag): LezerHighlight.Tag = nativeOnly
         /// <summary>
         /// Define a tag _modifier_, which is a function that, given a tag,
@@ -259,8 +256,7 @@ Tag.define($0)""")>]
         /// example <c>m1(m2(m3(t1)))</c> is a subtype of <c>m1(m2(t1))</c>,
         /// <c>m1(m3(t1)</c>, and so on.
         /// </summary>
-        [<Emit("""import { Tag } from "@lezer/highlight";
-Tag.defineModifier($0)""")>]
+        [<Emit("import { Tag } from \"@lezer/highlight\";\nTag.defineModifier($0)")>]
         static member inline defineModifier (?name: string): (LezerHighlight.Tag -> LezerHighlight.Tag) = nativeOnly
 
     /// <summary>
@@ -304,6 +300,8 @@ Tag.defineModifier($0)""")>]
             type spec =
                 [<EmitIndexer>]
                 abstract member Item: selector: string -> U2<LezerHighlight.Tag, ResizeArray<LezerHighlight.Tag>> with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * U2<LezerHighlight.Tag, ResizeArray<LezerHighlight.Tag>>>) : spec = nativeOnly
 
         module tagHighlighter__ =
 

@@ -24229,6 +24229,19 @@ module DateFns =
     type FormatDistanceTokenFn =
         delegate of count: float * ?options: DateFns.FormatDistanceFnOptions -> string
 
+    /// <summary>
+    /// The tokens map to string templates used in the format distance function.
+    /// It looks like this:
+    ///
+    ///   const formatDistanceLocale: FormatDistanceLocale<FormatDistanceTokenValue> = {
+    ///     lessThanXSeconds: 'តិចជាង {{count}} វិនាទី',
+    ///     xSeconds: '{{count}} វិនាទី',
+    ///     // ...
+    ///   }
+    /// </summary>
+    /// <typeparam name="Template">
+    /// The property value type.
+    /// </typeparam>
     [<AllowNullLiteral>]
     [<Interface>]
     type FormatDistanceLocale<'Template> =
@@ -25713,7 +25726,7 @@ module DateFns =
     /// </typeparam>
     [<AllowNullLiteral>]
     [<Interface>]
-    type LocalizedOptions<'LocaleFields when 'LocaleFields :> obj> =
+    type LocalizedOptions<'LocaleFields> =
         /// <summary>
         /// The locale to use in the function.
         /// </summary>
@@ -34984,6 +34997,8 @@ module DateFns =
                 type Type =
                     [<EmitIndexer>]
                     abstract member Item: token: string -> DateFns._lib.format.formatters.Formatter with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * DateFns._lib.format.formatters.Formatter>) : Type = nativeOnly
 
             module longFormatters__ =
 
@@ -58546,6 +58561,8 @@ module DateFns =
             type Type =
                 [<EmitIndexer>]
                 abstract member Item: token: string -> DateFns._lib.format.formatters.Formatter with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * DateFns._lib.format.formatters.Formatter>) : Type = nativeOnly
 
         module lightFormatters__ =
 

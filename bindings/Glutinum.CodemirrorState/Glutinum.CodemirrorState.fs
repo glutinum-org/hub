@@ -36,7 +36,7 @@ module CodemirrorState =
         /// provide combine functions per field to do something else.
         /// </summary>
         [<Import("combineConfig", "@codemirror/state")>]
-        static member combineConfig (configs: ResizeArray<Exports.combineConfig__.configs.Item>, defaults: Exports.combineConfig__.defaults, ?combine: Exports.combineConfig__.combine) : obj = nativeOnly
+        static member combineConfig<'Config> (configs: ResizeArray<Exports.combineConfig__.configs.Item>, defaults: Exports.combineConfig__.defaults, ?combine: Exports.combineConfig__.combine) : 'Config = nativeOnly
         /// <summary>
         /// Returns a next grapheme cluster break _after_ (not equal to)
         /// <c>pos</c>, if <c>forward</c> is true, or before otherwise. Returns <c>pos</c>
@@ -131,6 +131,7 @@ module CodemirrorState =
     [<AllowNullLiteral>]
     [<Interface>]
     type TextIterator =
+        inherit Iterator<string>
         inherit Iterable<string>
         /// <summary>
         /// Retrieve the next string. Optionally skip a given number of
@@ -234,14 +235,12 @@ module CodemirrorState =
         /// <summary>
         /// Create a <c>Text</c> instance for the given array of lines.
         /// </summary>
-        [<Emit("""import { Text } from "@codemirror/state";
-Text.of($0)""")>]
+        [<Emit("import { Text } from \"@codemirror/state\";\nText.of($0)")>]
         static member inline ``of`` (text: ResizeArray<string>): CodemirrorState.Text = nativeOnly
         /// <summary>
         /// The empty document.
         /// </summary>
-        [<Emit("""import { Text } from "@codemirror/state";
-Text.empty{{=$0}}""")>]
+        [<Emit("import { Text } from \"@codemirror/state\";\nText.empty{{=$0}}")>]
         static member inline empty
             with get () : CodemirrorState.Text =
                 nativeOnly
@@ -370,8 +369,7 @@ Text.empty{{=$0}}""")>]
         /// Create a change desc from its JSON representation (as produced
         /// by [<c>toJSON</c>](https://codemirror.net/6/docs/ref/#state.ChangeDesc.toJSON).
         /// </summary>
-        [<Emit("""import { ChangeDesc } from "@codemirror/state";
-ChangeDesc.fromJSON($0)""")>]
+        [<Emit("import { ChangeDesc } from \"@codemirror/state\";\nChangeDesc.fromJSON($0)")>]
         static member inline fromJSON (json: obj): CodemirrorState.ChangeDesc = nativeOnly
 
     [<RequireQualifiedAccess>]
@@ -484,35 +482,30 @@ ChangeDesc.fromJSON($0)""")>]
         /// Create a change set for the given changes, for a document of the
         /// given length, using <c>lineSep</c> as line separator.
         /// </summary>
-        [<Emit("""import { ChangeSet } from "@codemirror/state";
-ChangeSet.of($0, $1, $2)""")>]
+        [<Emit("import { ChangeSet } from \"@codemirror/state\";\nChangeSet.of($0, $1, $2)")>]
         static member inline ``of`` (changes: ChangeSpec.Cases.Case1, length: float, ?lineSep: string): CodemirrorState.ChangeSet = nativeOnly
         /// <summary>
         /// Create a change set for the given changes, for a document of the
         /// given length, using <c>lineSep</c> as line separator.
         /// </summary>
-        [<Emit("""import { ChangeSet } from "@codemirror/state";
-ChangeSet.of($0, $1, $2)""")>]
+        [<Emit("import { ChangeSet } from \"@codemirror/state\";\nChangeSet.of($0, $1, $2)")>]
         static member inline ``of`` (changes: CodemirrorState.ChangeSet, length: float, ?lineSep: string): CodemirrorState.ChangeSet = nativeOnly
         /// <summary>
         /// Create a change set for the given changes, for a document of the
         /// given length, using <c>lineSep</c> as line separator.
         /// </summary>
-        [<Emit("""import { ChangeSet } from "@codemirror/state";
-ChangeSet.of($0, $1, $2)""")>]
+        [<Emit("import { ChangeSet } from \"@codemirror/state\";\nChangeSet.of($0, $1, $2)")>]
         static member inline ``of`` (changes: ResizeArray<CodemirrorState.ChangeSpec>, length: float, ?lineSep: string): CodemirrorState.ChangeSet = nativeOnly
         /// <summary>
         /// Create an empty changeset of the given length.
         /// </summary>
-        [<Emit("""import { ChangeSet } from "@codemirror/state";
-ChangeSet.empty($0)""")>]
+        [<Emit("import { ChangeSet } from \"@codemirror/state\";\nChangeSet.empty($0)")>]
         static member inline empty (length: float): CodemirrorState.ChangeSet = nativeOnly
         /// <summary>
         /// Create a changeset from its JSON representation (as produced by
         /// [<c>toJSON</c>](https://codemirror.net/6/docs/ref/#state.ChangeSet.toJSON).
         /// </summary>
-        [<Emit("""import { ChangeSet } from "@codemirror/state";
-ChangeSet.fromJSON($0)""")>]
+        [<Emit("import { ChangeSet } from \"@codemirror/state\";\nChangeSet.fromJSON($0)")>]
         static member inline fromJSON (json: obj): CodemirrorState.ChangeSet = nativeOnly
 
     /// <summary>
@@ -595,8 +588,7 @@ ChangeSet.fromJSON($0)""")>]
         /// Convert a JSON representation of a range to a <c>SelectionRange</c>
         /// instance.
         /// </summary>
-        [<Emit("""import { SelectionRange } from "@codemirror/state";
-SelectionRange.fromJSON($0)""")>]
+        [<Emit("import { SelectionRange } from \"@codemirror/state\";\nSelectionRange.fromJSON($0)")>]
         static member inline fromJSON (json: obj): CodemirrorState.SelectionRange = nativeOnly
 
     /// <summary>
@@ -656,41 +648,35 @@ SelectionRange.fromJSON($0)""")>]
         /// <summary>
         /// Create a selection from a JSON representation.
         /// </summary>
-        [<Emit("""import { EditorSelection } from "@codemirror/state";
-EditorSelection.fromJSON($0)""")>]
+        [<Emit("import { EditorSelection } from \"@codemirror/state\";\nEditorSelection.fromJSON($0)")>]
         static member inline fromJSON (json: obj): CodemirrorState.EditorSelection = nativeOnly
         /// <summary>
         /// Create a selection holding a single range.
         /// </summary>
-        [<Emit("""import { EditorSelection } from "@codemirror/state";
-EditorSelection.single($0, $1)""")>]
+        [<Emit("import { EditorSelection } from \"@codemirror/state\";\nEditorSelection.single($0, $1)")>]
         static member inline single (anchor: float, ?head: float): CodemirrorState.EditorSelection = nativeOnly
         /// <summary>
         /// Sort and merge the given set of ranges, creating a valid
         /// selection.
         /// </summary>
-        [<Emit("""import { EditorSelection } from "@codemirror/state";
-EditorSelection.create($0, $1)""")>]
+        [<Emit("import { EditorSelection } from \"@codemirror/state\";\nEditorSelection.create($0, $1)")>]
         static member inline create (ranges: ResizeArray<CodemirrorState.SelectionRange>, ?mainIndex: float): CodemirrorState.EditorSelection = nativeOnly
         /// <summary>
         /// Create a cursor selection range at the given position. You can
         /// safely ignore the optional arguments in most situations.
         /// </summary>
-        [<Emit("""import { EditorSelection } from "@codemirror/state";
-EditorSelection.cursor($0, $1, $2, $3)""")>]
+        [<Emit("import { EditorSelection } from \"@codemirror/state\";\nEditorSelection.cursor($0, $1, $2, $3)")>]
         static member inline cursor (pos: float, ?assoc: float, ?bidiLevel: float, ?goalColumn: float): CodemirrorState.SelectionRange = nativeOnly
         /// <summary>
         /// Create a selection range.
         /// </summary>
-        [<Emit("""import { EditorSelection } from "@codemirror/state";
-EditorSelection.range($0, $1, $2, $3, $4)""")>]
+        [<Emit("import { EditorSelection } from \"@codemirror/state\";\nEditorSelection.range($0, $1, $2, $3, $4)")>]
         static member inline range (anchor: float, head: float, ?goalColumn: float, ?bidiLevel: float, ?assoc: float): CodemirrorState.SelectionRange = nativeOnly
         /// <summary>
         /// Create an [undirectional](https://codemirror.net/6/docs/ref/#state.SelectionRange.undirectional)
         /// selection range.
         /// </summary>
-        [<Emit("""import { EditorSelection } from "@codemirror/state";
-EditorSelection.undirectionalRange($0, $1)""")>]
+        [<Emit("import { EditorSelection } from \"@codemirror/state\";\nEditorSelection.undirectionalRange($0, $1)")>]
         static member inline undirectionalRange (from: float, ``to``: float): CodemirrorState.SelectionRange = nativeOnly
 
     [<AllowNullLiteral>]
@@ -762,8 +748,7 @@ EditorSelection.undirectionalRange($0, $1)""")>]
         /// <summary>
         /// Define a new facet.
         /// </summary>
-        [<Emit("""import { Facet } from "@codemirror/state";
-Facet.define($0)""")>]
+        [<Emit("import { Facet } from \"@codemirror/state\";\nFacet.define($0)")>]
         static member inline define (?config: CodemirrorState.FacetConfig<'Input, 'Output>): CodemirrorState.Facet<'Input, 'Output> = nativeOnly
         /// <summary>
         /// Returns an extension that adds the given value to this facet.
@@ -808,6 +793,12 @@ Facet.define($0)""")>]
     type Facet<'Input> =
         Facet<'Input, ReadonlyArray<'Input>>
 
+    /// <summary>
+    /// A facet reader can be used to fetch the value of a facet, through
+    /// [<c>EditorState.facet</c>](https://codemirror.net/6/docs/ref/#state.EditorState.facet) or as a dependency
+    /// in [<c>Facet.compute</c>](https://codemirror.net/6/docs/ref/#state.Facet.compute), but not to define new
+    /// values for the facet.
+    /// </summary>
     [<AllowNullLiteral>]
     [<Interface>]
     type FacetReader<'Output> =
@@ -901,8 +892,7 @@ Facet.define($0)""")>]
         /// <summary>
         /// Define a state field.
         /// </summary>
-        [<Emit("""import { StateField } from "@codemirror/state";
-StateField.define($0)""")>]
+        [<Emit("import { StateField } from \"@codemirror/state\";\nStateField.define($0)")>]
         static member inline define (config: CodemirrorState.StateFieldSpec<'Value>): CodemirrorState.StateField<'Value> = nativeOnly
         /// <summary>
         /// Returns an extension that enables this field and overrides the
@@ -1004,8 +994,7 @@ StateField.define($0)""")>]
         /// <summary>
         /// Define a new type of annotation.
         /// </summary>
-        [<Emit("""import { Annotation } from "@codemirror/state";
-Annotation.define()""")>]
+        [<Emit("import { Annotation } from \"@codemirror/state\";\nAnnotation.define()")>]
         static member inline define () : CodemirrorState.AnnotationType<'T> = nativeOnly
 
     /// <summary>
@@ -1080,8 +1069,7 @@ Annotation.define()""")>]
         /// [mapping](https://codemirror.net/6/docs/ref/#state.StateEffect.map) to indicate that an effect is
         /// removed.
         /// </summary>
-        [<Emit("""import { StateEffect } from "@codemirror/state";
-StateEffect.define($0)""")>]
+        [<Emit("import { StateEffect } from \"@codemirror/state\";\nStateEffect.define($0)")>]
         static member inline define (?spec: CodemirrorState.StateEffectSpec<'Value>): CodemirrorState.StateEffectType<'Value> = nativeOnly
         /// <summary>
         /// Define a new effect type. The type parameter indicates the type
@@ -1090,8 +1078,7 @@ StateEffect.define($0)""")>]
         /// [mapping](https://codemirror.net/6/docs/ref/#state.StateEffect.map) to indicate that an effect is
         /// removed.
         /// </summary>
-        [<Emit("""import { StateEffect } from "@codemirror/state";
-StateEffect.define()""")>]
+        [<Emit("import { StateEffect } from \"@codemirror/state\";\nStateEffect.define()")>]
         static member inline define () : CodemirrorState.StateEffectType<'Value> = nativeOnly
         /// <summary>
         /// Define a new effect type. The type parameter indicates the type
@@ -1100,14 +1087,12 @@ StateEffect.define()""")>]
         /// [mapping](https://codemirror.net/6/docs/ref/#state.StateEffect.map) to indicate that an effect is
         /// removed.
         /// </summary>
-        [<Emit("""import { StateEffect } from "@codemirror/state";
-StateEffect.define($0)""")>]
+        [<Emit("import { StateEffect } from \"@codemirror/state\";\nStateEffect.define($0)")>]
         static member inline define (spec: CodemirrorState.StateEffectSpec<obj>): CodemirrorState.StateEffectType<obj> = nativeOnly
         /// <summary>
         /// Map an array of effects through a change set.
         /// </summary>
-        [<Emit("""import { StateEffect } from "@codemirror/state";
-StateEffect.mapEffects($0, $1)""")>]
+        [<Emit("import { StateEffect } from \"@codemirror/state\";\nStateEffect.mapEffects($0, $1)")>]
         static member inline mapEffects (effects: ResizeArray<CodemirrorState.StateEffect<obj>>, mapping: CodemirrorState.ChangeDesc): ReadonlyArray<CodemirrorState.StateEffect<obj>> = nativeOnly
         /// <summary>
         /// This effect can be used to reconfigure the root extensions of
@@ -1116,8 +1101,7 @@ StateEffect.mapEffects($0, $1)""")>]
         /// the content of [reconfigured](https://codemirror.net/6/docs/ref/#state.Compartment.reconfigure)
         /// compartments.
         /// </summary>
-        [<Emit("""import { StateEffect } from "@codemirror/state";
-StateEffect.reconfigure{{=$0}}""")>]
+        [<Emit("import { StateEffect } from \"@codemirror/state\";\nStateEffect.reconfigure{{=$0}}")>]
         static member inline reconfigure
             with get () : CodemirrorState.StateEffectType<CodemirrorState.Extension> =
                 nativeOnly
@@ -1126,8 +1110,7 @@ StateEffect.reconfigure{{=$0}}""")>]
         /// <summary>
         /// Append extensions to the top-level configuration of the editor.
         /// </summary>
-        [<Emit("""import { StateEffect } from "@codemirror/state";
-StateEffect.appendConfig{{=$0}}""")>]
+        [<Emit("import { StateEffect } from \"@codemirror/state\";\nStateEffect.appendConfig{{=$0}}")>]
         static member inline appendConfig
             with get () : CodemirrorState.StateEffectType<CodemirrorState.Extension> =
                 nativeOnly
@@ -1277,8 +1260,7 @@ StateEffect.appendConfig{{=$0}}""")>]
         /// Annotation used to store transaction timestamps. Automatically
         /// added to every transaction, holding <c>Date.now()</c>.
         /// </summary>
-        [<Emit("""import { Transaction } from "@codemirror/state";
-Transaction.time{{=$0}}""")>]
+        [<Emit("import { Transaction } from \"@codemirror/state\";\nTransaction.time{{=$0}}")>]
         static member inline time
             with get () : CodemirrorState.AnnotationType<float> =
                 nativeOnly
@@ -1310,8 +1292,7 @@ Transaction.time{{=$0}}""")>]
         /// Use [<c>isUserEvent</c>](https://codemirror.net/6/docs/ref/#state.Transaction.isUserEvent) to check
         /// whether the annotation matches a given event.
         /// </summary>
-        [<Emit("""import { Transaction } from "@codemirror/state";
-Transaction.userEvent{{=$0}}""")>]
+        [<Emit("import { Transaction } from \"@codemirror/state\";\nTransaction.userEvent{{=$0}}")>]
         static member inline userEvent
             with get () : CodemirrorState.AnnotationType<string> =
                 nativeOnly
@@ -1321,8 +1302,7 @@ Transaction.userEvent{{=$0}}""")>]
         /// Annotation indicating whether a transaction should be added to
         /// the undo history or not.
         /// </summary>
-        [<Emit("""import { Transaction } from "@codemirror/state";
-Transaction.addToHistory{{=$0}}""")>]
+        [<Emit("import { Transaction } from \"@codemirror/state\";\nTransaction.addToHistory{{=$0}}")>]
         static member inline addToHistory
             with get () : CodemirrorState.AnnotationType<bool> =
                 nativeOnly
@@ -1334,8 +1314,7 @@ Transaction.addToHistory{{=$0}}""")>]
         /// is used, for example, to tag other people's changes in
         /// collaborative editing.
         /// </summary>
-        [<Emit("""import { Transaction } from "@codemirror/state";
-Transaction.remote{{=$0}}""")>]
+        [<Emit("import { Transaction } from \"@codemirror/state\";\nTransaction.remote{{=$0}}")>]
         static member inline remote
             with get () : CodemirrorState.AnnotationType<bool> =
                 nativeOnly
@@ -1498,16 +1477,14 @@ Transaction.remote{{=$0}}""")>]
         /// to [<c>toJSON</c>](https://codemirror.net/6/docs/ref/#state.EditorState.toJSON) when serializing as
         /// third argument.
         /// </summary>
-        [<Emit("""import { EditorState } from "@codemirror/state";
-EditorState.fromJSON($0, $1, $2)""")>]
+        [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.fromJSON($0, $1, $2)")>]
         static member inline fromJSON (json: obj, ?config: CodemirrorState.EditorStateConfig, ?fields: EditorState.fromJSON__.fields): CodemirrorState.EditorState = nativeOnly
         /// <summary>
         /// Create a new state. You'll usually only need this when
         /// initializing an editor—updated states are created by applying
         /// transactions.
         /// </summary>
-        [<Emit("""import { EditorState } from "@codemirror/state";
-EditorState.create($0)""")>]
+        [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.create($0)")>]
         static member inline create (?config: CodemirrorState.EditorStateConfig): CodemirrorState.EditorState = nativeOnly
         /// <summary>
         /// A facet that, when enabled, causes the editor to allow multiple
@@ -1517,8 +1494,7 @@ EditorState.create($0)""")>]
         /// [<c>drawSelection</c>](https://codemirror.net/6/docs/ref/#view.drawSelection) can be used to make
         /// secondary selections visible to the user.
         /// </summary>
-        [<Emit("""import { EditorState } from "@codemirror/state";
-EditorState.allowMultipleSelections{{=$0}}""")>]
+        [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.allowMultipleSelections{{=$0}}")>]
         static member inline allowMultipleSelections
             with get () : CodemirrorState.Facet<bool, bool> =
                 nativeOnly
@@ -1529,13 +1505,17 @@ EditorState.allowMultipleSelections{{=$0}}""")>]
         /// (highest-precedence) value of the facet is used. If no value is
         /// given, this defaults to 4.
         /// </summary>
-        [<Emit("""import { EditorState } from "@codemirror/state";
-EditorState.tabSize{{=$0}}""")>]
-        static member inline tabSize
+        [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.tabSize{{=$0}}")>]
+        static member inline tabSize_
             with get () : CodemirrorState.Facet<float, float> =
                 nativeOnly
             and set (value: CodemirrorState.Facet<float, float>) =
                 nativeOnly
+        /// <summary>
+        /// The size (in columns) of a tab in the document, determined by
+        /// the [<c>tabSize</c>](https://codemirror.net/6/docs/ref/#state.EditorState^tabSize) facet.
+        /// </summary>
+        abstract member tabSize: float with get
         /// <summary>
         /// The line separator to use. By default, any of <c>"\n"</c>, <c>"\r\n"</c>
         /// and <c>"\r"</c> is treated as a separator when splitting lines, and
@@ -1545,8 +1525,7 @@ EditorState.tabSize{{=$0}}""")>]
         /// will be used, allowing you to round-trip documents through the
         /// editor without normalizing line separators.
         /// </summary>
-        [<Emit("""import { EditorState } from "@codemirror/state";
-EditorState.lineSeparator{{=$0}}""")>]
+        [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.lineSeparator{{=$0}}")>]
         static member inline lineSeparator
             with get () : CodemirrorState.Facet<string, string option> =
                 nativeOnly
@@ -1570,21 +1549,24 @@ EditorState.lineSeparator{{=$0}}""")>]
         /// controls whether the editor's DOM is set to be editable (and
         /// thus focusable).
         /// </summary>
-        [<Emit("""import { EditorState } from "@codemirror/state";
-EditorState.readOnly{{=$0}}""")>]
-        static member inline readOnly
+        [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.readOnly{{=$0}}")>]
+        static member inline readOnly_
             with get () : CodemirrorState.Facet<bool, bool> =
                 nativeOnly
             and set (value: CodemirrorState.Facet<bool, bool>) =
                 nativeOnly
+        /// <summary>
+        /// Returns true when the editor is
+        /// [configured](https://codemirror.net/6/docs/ref/#state.EditorState^readOnly) to be read-only.
+        /// </summary>
+        abstract member readOnly: bool with get
         /// <summary>
         /// Registers translation phrases. The
         /// [<c>phrase</c>](https://codemirror.net/6/docs/ref/#state.EditorState.phrase) method will look through
         /// all objects registered with this facet to find translations for
         /// its argument.
         /// </summary>
-        [<Emit("""import { EditorState } from "@codemirror/state";
-EditorState.phrases{{=$0}}""")>]
+        [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.phrases{{=$0}}")>]
         static member inline phrases
             with get () : CodemirrorState.Facet<EditorState.phrases__, ReadonlyArray<EditorState.phrases__.Item>> =
                 nativeOnly
@@ -1605,8 +1587,7 @@ EditorState.phrases{{=$0}}""")>]
         /// A facet used to register [language
         /// data](https://codemirror.net/6/docs/ref/#state.EditorState.languageDataAt) providers.
         /// </summary>
-        [<Emit("""import { EditorState } from "@codemirror/state";
-EditorState.languageData{{=$0}}""")>]
+        [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.languageData{{=$0}}")>]
         static member inline languageData
             with get () : CodemirrorState.Facet<EditorState.languageData__, ReadonlyArray<EditorState.languageData__.Item>> =
                 nativeOnly
@@ -1662,8 +1643,7 @@ EditorState.languageData{{=$0}}""")>]
         /// range. So for example <c>[10, 20, 100, 110]</c> suppresses changes
         /// between 10 and 20, and between 100 and 110.
         /// </summary>
-        [<Emit("""import { EditorState } from "@codemirror/state";
-EditorState.changeFilter{{=$0}}""")>]
+        [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.changeFilter{{=$0}}")>]
         static member inline changeFilter
             with get () : CodemirrorState.Facet<(CodemirrorState.Transaction -> U2<bool, ResizeArray<float>>), ReadonlyArray<(CodemirrorState.Transaction -> U2<bool, ResizeArray<float>>)>> =
                 nativeOnly
@@ -1688,8 +1668,7 @@ EditorState.changeFilter{{=$0}}""")>]
         /// modifying transaction is likely to break something or degrade
         /// the user experience.)
         /// </summary>
-        [<Emit("""import { EditorState } from "@codemirror/state";
-EditorState.transactionFilter{{=$0}}""")>]
+        [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.transactionFilter{{=$0}}")>]
         static member inline transactionFilter
             with get () : CodemirrorState.Facet<(CodemirrorState.Transaction -> U2<CodemirrorState.TransactionSpec, ResizeArray<CodemirrorState.TransactionSpec>>), ReadonlyArray<(CodemirrorState.Transaction -> U2<CodemirrorState.TransactionSpec, ResizeArray<CodemirrorState.TransactionSpec>>)>> =
                 nativeOnly
@@ -1708,8 +1687,7 @@ EditorState.transactionFilter{{=$0}}""")>]
         ///
         /// Extenders run _after_ filters, when both are present.
         /// </summary>
-        [<Emit("""import { EditorState } from "@codemirror/state";
-EditorState.transactionExtender{{=$0}}""")>]
+        [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.transactionExtender{{=$0}}")>]
         static member inline transactionExtender
             with get () : CodemirrorState.Facet<(CodemirrorState.Transaction -> EditorState.transactionExtender__ option), ReadonlyArray<(CodemirrorState.Transaction -> EditorState.transactionExtender__.Item option)>> =
                 nativeOnly
@@ -1873,6 +1851,8 @@ EditorState.transactionExtender{{=$0}}""")>]
         /// of sets being iterated over.
         /// </summary>
         abstract member rank: float with get, set
+        [<ParamObject; Emit("$0")>]
+        static member Create (next: (unit -> unit), goto: (float -> unit), from: float, ``to``: float, rank: float, ?value: 'T) : RangeCursor<'T> = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -1951,22 +1931,19 @@ EditorState.transactionExtender{{=$0}}""")>]
         /// Iterate over the ranges in a collection of sets, in order,
         /// starting from <c>from</c>.
         /// </summary>
-        [<Emit("""import { RangeSet } from "@codemirror/state";
-RangeSet.iter($0, $1)""")>]
-        static member inline iter (sets: ResizeArray<CodemirrorState.RangeSet<'T>>, ?from: float): CodemirrorState.RangeCursor<'T> = nativeOnly
+        [<Emit("import { RangeSet } from \"@codemirror/state\";\nRangeSet.iter($0, $1)")>]
+        static member inline iter_ (sets: ResizeArray<CodemirrorState.RangeSet<'T>>, ?from: float): CodemirrorState.RangeCursor<'T> = nativeOnly
         /// <summary>
         /// Iterate over two groups of sets, calling methods on <c>comparator</c>
         /// to notify it of possible differences.
         /// </summary>
-        [<Emit("""import { RangeSet } from "@codemirror/state";
-RangeSet.compare($0, $1, $2, $3, $4)""")>]
+        [<Emit("import { RangeSet } from \"@codemirror/state\";\nRangeSet.compare($0, $1, $2, $3, $4)")>]
         static member inline compare (oldSets: ResizeArray<CodemirrorState.RangeSet<'T>>, newSets: ResizeArray<CodemirrorState.RangeSet<'T>>, textDiff: CodemirrorState.ChangeDesc, comparator: CodemirrorState.RangeComparator<'T>, ?minPointSize: float): unit = nativeOnly
         /// <summary>
         /// Compare the contents of two groups of range sets, returning true
         /// if they are equivalent in the given range.
         /// </summary>
-        [<Emit("""import { RangeSet } from "@codemirror/state";
-RangeSet.eq($0, $1, $2, $3)""")>]
+        [<Emit("import { RangeSet } from \"@codemirror/state\";\nRangeSet.eq($0, $1, $2, $3)")>]
         static member inline eq (oldSets: ResizeArray<CodemirrorState.RangeSet<'T>>, newSets: ResizeArray<CodemirrorState.RangeSet<'T>>, ?from: float, ?``to``: float): bool = nativeOnly
         /// <summary>
         /// Iterate over a group of range sets at the same time, notifying
@@ -1975,8 +1952,7 @@ RangeSet.eq($0, $1, $2, $3)""")>]
         /// [<c>SpanIterator.span</c>](https://codemirror.net/6/docs/ref/#state.SpanIterator.span)) at the end
         /// of the iteration.
         /// </summary>
-        [<Emit("""import { RangeSet } from "@codemirror/state";
-RangeSet.spans($0, $1, $2, $3, $4)""")>]
+        [<Emit("import { RangeSet } from \"@codemirror/state\";\nRangeSet.spans($0, $1, $2, $3, $4)")>]
         static member inline spans (sets: ResizeArray<CodemirrorState.RangeSet<'T>>, from: float, ``to``: float, iterator: CodemirrorState.SpanIterator<'T>, ?minPointSize: float): float = nativeOnly
         /// <summary>
         /// Create a range set for the given range or array of ranges. By
@@ -1985,8 +1961,7 @@ RangeSet.spans($0, $1, $2, $3, $4)""")>]
         /// <c>value.startSide</c>). You can pass <c>true</c> as second argument to
         /// cause the method to sort them.
         /// </summary>
-        [<Emit("""import { RangeSet } from "@codemirror/state";
-RangeSet.of($0, $1)""")>]
+        [<Emit("import { RangeSet } from \"@codemirror/state\";\nRangeSet.of($0, $1)")>]
         static member inline ``of`` (ranges: ResizeArray<CodemirrorState.Range<'T>>, ?sort: bool): CodemirrorState.RangeSet<'T> = nativeOnly
         /// <summary>
         /// Create a range set for the given range or array of ranges. By
@@ -1995,20 +1970,17 @@ RangeSet.of($0, $1)""")>]
         /// <c>value.startSide</c>). You can pass <c>true</c> as second argument to
         /// cause the method to sort them.
         /// </summary>
-        [<Emit("""import { RangeSet } from "@codemirror/state";
-RangeSet.of($0, $1)""")>]
+        [<Emit("import { RangeSet } from \"@codemirror/state\";\nRangeSet.of($0, $1)")>]
         static member inline ``of`` (ranges: CodemirrorState.Range<'T>, ?sort: bool): CodemirrorState.RangeSet<'T> = nativeOnly
         /// <summary>
         /// Join an array of range sets into a single set.
         /// </summary>
-        [<Emit("""import { RangeSet } from "@codemirror/state";
-RangeSet.join($0)""")>]
+        [<Emit("import { RangeSet } from \"@codemirror/state\";\nRangeSet.join($0)")>]
         static member inline join (sets: ResizeArray<CodemirrorState.RangeSet<'T>>): CodemirrorState.RangeSet<'T> = nativeOnly
         /// <summary>
         /// The empty set of ranges.
         /// </summary>
-        [<Emit("""import { RangeSet } from "@codemirror/state";
-RangeSet.empty{{=$0}}""")>]
+        [<Emit("import { RangeSet } from \"@codemirror/state\";\nRangeSet.empty{{=$0}}")>]
         static member inline empty
             with get () : CodemirrorState.RangeSet<obj> =
                 nativeOnly
@@ -2182,6 +2154,8 @@ RangeSet.empty{{=$0}}""")>]
         type phrases__ =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : phrases__ = nativeOnly
 
         type languageData__ =
             delegate of state: CodemirrorState.EditorState * pos: float * side: EditorState.languageData__.side -> ResizeArray<EditorState.languageData__.ReturnType.Item>
@@ -2259,6 +2233,8 @@ RangeSet.empty{{=$0}}""")>]
             type fields =
                 [<EmitIndexer>]
                 abstract member Item: prop: string -> CodemirrorState.StateField<obj> with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * CodemirrorState.StateField<obj>>) : fields = nativeOnly
 
         module fromJSON__ =
 
@@ -2267,6 +2243,8 @@ RangeSet.empty{{=$0}}""")>]
             type fields =
                 [<EmitIndexer>]
                 abstract member Item: prop: string -> CodemirrorState.StateField<obj> with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * CodemirrorState.StateField<obj>>) : fields = nativeOnly
 
         module phrases__ =
 
@@ -2275,6 +2253,8 @@ RangeSet.empty{{=$0}}""")>]
             type Item =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> string with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * string>) : Item = nativeOnly
 
         module languageData__ =
 
@@ -2294,6 +2274,8 @@ RangeSet.empty{{=$0}}""")>]
                 type Item =
                     [<EmitIndexer>]
                     abstract member Item: name: string -> obj with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * obj>) : Item = nativeOnly
 
             module Item =
 
@@ -2310,6 +2292,8 @@ RangeSet.empty{{=$0}}""")>]
                     type Item =
                         [<EmitIndexer>]
                         abstract member Item: name: string -> obj with get, set
+                        [<Emit("Object.fromEntries($0)")>]
+                        static member Create (entries: seq<string * obj>) : Item = nativeOnly
 
         module languageDataAt =
 

@@ -316,13 +316,17 @@ module Leaflet =
         [<Import("marker", "leaflet")>]
         static member marker (latlng: Leaflet.LatLngTuple, ?options: Leaflet.MarkerOptions) : Leaflet.Marker<obj> = nativeOnly
         [<Import("extend", "leaflet")>]
-        static member inline extend: Exports.extend__.Type = nativeOnly
+        static member extend<'D, 'S1> (dest: 'D, ?src: 'S1) : obj = nativeOnly
+        [<Import("extend", "leaflet")>]
+        static member extend<'D, 'S1, 'S2> (dest: 'D, src1: 'S1, src2: 'S2) : obj = nativeOnly
+        [<Import("extend", "leaflet")>]
+        static member extend<'D, 'S1, 'S2, 'S3> (dest: 'D, src1: 'S1, src2: 'S2, src3: 'S3) : obj = nativeOnly
         [<Import("bind", "leaflet")>]
-        static member inline bind: Exports.bind__.Type = nativeOnly
+        static member bind (fn: System.Delegate, [<ParamArray>] obj: obj []) : (unit -> unit) = nativeOnly
         [<Import("stamp", "leaflet")>]
-        static member inline stamp: (obj -> float) = nativeOnly
+        static member stamp (obj: obj) : float = nativeOnly
         [<Import("setOptions", "leaflet")>]
-        static member inline setOptions: Exports.setOptions__.Type = nativeOnly
+        static member setOptions (obj: obj, options: obj) : obj = nativeOnly
         [<Import("noConflict", "leaflet")>]
         static member noConflict () : obj = nativeOnly
         [<Import("Class", "leaflet"); EmitConstructor>]
@@ -582,23 +586,17 @@ module Leaflet =
     [<Interface>]
     [<Import("Class", "leaflet")>]
     type Class =
-        [<Emit("""import { Class } from "leaflet";
-Class.extend($0)""")>]
+        [<Emit("import { Class } from \"leaflet\";\nClass.extend($0)")>]
         static member inline extend (props: obj): obj = nativeOnly
-        [<Emit("""import { Class } from "leaflet";
-Class.include($0)""")>]
+        [<Emit("import { Class } from \"leaflet\";\nClass.include($0)")>]
         static member inline ``include`` (props: obj): obj = nativeOnly
-        [<Emit("""import { Class } from "leaflet";
-Class.mergeOptions($0)""")>]
+        [<Emit("import { Class } from \"leaflet\";\nClass.mergeOptions($0)")>]
         static member inline mergeOptions (props: obj): obj = nativeOnly
-        [<Emit("""import { Class } from "leaflet";
-Class.addInitHook($0)""")>]
+        [<Emit("import { Class } from \"leaflet\";\nClass.addInitHook($0)")>]
         static member inline addInitHook (initHookFn: (unit -> unit)): obj = nativeOnly
-        [<Emit("""import { Class } from "leaflet";
-Class.addInitHook($0, $1)""")>]
+        [<Emit("import { Class } from \"leaflet\";\nClass.addInitHook($0, $1)")>]
         static member inline addInitHook (methodName: string, [<ParamArray>] args: obj []): obj = nativeOnly
-        [<Emit("""import { Class } from "leaflet";
-Class.callInitHooks()""")>]
+        [<Emit("import { Class } from \"leaflet\";\nClass.callInitHooks()")>]
         static member inline callInitHooks () : unit = nativeOnly
 
     [<AllowNullLiteral>]
@@ -771,6 +769,8 @@ Class.callInitHooks()""")>]
         abstract member wrapLng: float * float option with get, set
         abstract member wrapLat: float * float option with get, set
         abstract member infinite: bool with get, set
+        [<ParamObject; Emit("$0")>]
+        static member Create (latLngToPoint: CRS.latLngToPoint, pointToLatLng: CRS.pointToLatLng, project: (U2<Leaflet.LatLng, Leaflet.LatLngLiteral> -> Leaflet.Point), unproject: (Leaflet.PointExpression -> Leaflet.LatLng), scale: (float -> float), zoom: (float -> float), getProjectedBounds: (float -> Leaflet.Bounds), distance: CRS.distance, wrapLatLng: (U2<Leaflet.LatLng, Leaflet.LatLngLiteral> -> Leaflet.LatLng), infinite: bool, ?code: string, ?wrapLng: (float * float), ?wrapLat: (float * float)) : CRS = nativeOnly
 
     module CRS_ =
 
@@ -798,6 +798,8 @@ Class.callInitHooks()""")>]
         abstract member unproject: point: Leaflet.Point -> Leaflet.LatLng
         abstract member unproject: point: Leaflet.PointTuple -> Leaflet.LatLng
         abstract member bounds: Leaflet.Bounds with get, set
+        [<ParamObject; Emit("$0")>]
+        static member Create (project: (U2<Leaflet.LatLng, Leaflet.LatLngLiteral> -> Leaflet.Point), unproject: (Leaflet.PointExpression -> Leaflet.LatLng), bounds: Leaflet.Bounds) : Projection = nativeOnly
 
     module Projection_ =
 
@@ -3250,6 +3252,8 @@ Class.callInitHooks()""")>]
     type InternalTiles =
         [<EmitIndexer>]
         abstract member Item: key: string -> InternalTiles.Item with get, set
+        [<Emit("Object.fromEntries($0)")>]
+        static member Create (entries: seq<string * InternalTiles.Item>) : InternalTiles = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3332,23 +3336,7 @@ Class.callInitHooks()""")>]
         abstract member crs: Leaflet.CRS option with get, set
         abstract member uppercase: bool option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: WMSOptions.crossOrigin, ?referrerPolicy: WMSOptions.referrerPolicy, ?layers: string, ?styles: string, ?format: string, ?transparent: bool, ?version: string, ?crs: Leaflet.CRS, ?uppercase: bool) : WMSOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (subdomains: string, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: WMSOptions.crossOrigin, ?referrerPolicy: WMSOptions.referrerPolicy, ?layers: string, ?styles: string, ?format: string, ?transparent: bool, ?version: string, ?crs: Leaflet.CRS, ?uppercase: bool) : WMSOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (subdomains: ResizeArray<string>, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: WMSOptions.crossOrigin, ?referrerPolicy: WMSOptions.referrerPolicy, ?layers: string, ?styles: string, ?format: string, ?transparent: bool, ?version: string, ?crs: Leaflet.CRS, ?uppercase: bool) : WMSOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (tileSize: float, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: WMSOptions.crossOrigin, ?referrerPolicy: WMSOptions.referrerPolicy, ?layers: string, ?styles: string, ?format: string, ?transparent: bool, ?version: string, ?crs: Leaflet.CRS, ?uppercase: bool) : WMSOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (tileSize: float, subdomains: string, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: WMSOptions.crossOrigin, ?referrerPolicy: WMSOptions.referrerPolicy, ?layers: string, ?styles: string, ?format: string, ?transparent: bool, ?version: string, ?crs: Leaflet.CRS, ?uppercase: bool) : WMSOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (tileSize: float, subdomains: ResizeArray<string>, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: WMSOptions.crossOrigin, ?referrerPolicy: WMSOptions.referrerPolicy, ?layers: string, ?styles: string, ?format: string, ?transparent: bool, ?version: string, ?crs: Leaflet.CRS, ?uppercase: bool) : WMSOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (tileSize: Leaflet.Point, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: WMSOptions.crossOrigin, ?referrerPolicy: WMSOptions.referrerPolicy, ?layers: string, ?styles: string, ?format: string, ?transparent: bool, ?version: string, ?crs: Leaflet.CRS, ?uppercase: bool) : WMSOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (tileSize: Leaflet.Point, subdomains: string, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: WMSOptions.crossOrigin, ?referrerPolicy: WMSOptions.referrerPolicy, ?layers: string, ?styles: string, ?format: string, ?transparent: bool, ?version: string, ?crs: Leaflet.CRS, ?uppercase: bool) : WMSOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (tileSize: Leaflet.Point, subdomains: ResizeArray<string>, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: WMSOptions.crossOrigin, ?referrerPolicy: WMSOptions.referrerPolicy, ?layers: string, ?styles: string, ?format: string, ?transparent: bool, ?version: string, ?crs: Leaflet.CRS, ?uppercase: bool) : WMSOptions = nativeOnly
+        static member Create (?attribution: string, ?tileSize: U2<float, Leaflet.Point>, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?subdomains: U2<string, ResizeArray<string>>, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: WMSOptions.crossOrigin, ?referrerPolicy: WMSOptions.referrerPolicy, ?layers: string, ?styles: string, ?format: string, ?transparent: bool, ?version: string, ?crs: Leaflet.CRS, ?uppercase: bool) : WMSOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3932,6 +3920,12 @@ Class.callInitHooks()""")>]
         /// Whether default Markers for "Point" type Features inherit from group options.
         /// </summary>
         abstract member markersInheritOptions: bool option with get, set
+        [<ParamObject; Emit("$0")>]
+        static member Create (?pane: string, ?attribution: string, ?interactive: bool, ?bubblingMouseEvents: bool, ?pointToLayer: GeoJSONOptions.pointToLayer_1<'P>, ?onEachFeature: GeoJSONOptions.onEachFeature_1<'G, 'P>, ?filter: (Glutinum.Geojson.Feature<'G, 'P> -> bool), ?coordsToLatLng: (U2<float * float, float * float * float> -> Leaflet.LatLng), ?markersInheritOptions: bool) : GeoJSONOptions<'P, 'G> = nativeOnly
+        [<ParamObject; Emit("$0")>]
+        static member Create (style: Leaflet.PathOptions, ?pane: string, ?attribution: string, ?interactive: bool, ?bubblingMouseEvents: bool, ?pointToLayer: GeoJSONOptions.pointToLayer_1<'P>, ?onEachFeature: GeoJSONOptions.onEachFeature_1<'G, 'P>, ?filter: (Glutinum.Geojson.Feature<'G, 'P> -> bool), ?coordsToLatLng: (U2<float * float, float * float * float> -> Leaflet.LatLng), ?markersInheritOptions: bool) : GeoJSONOptions<'P, 'G> = nativeOnly
+        [<ParamObject; Emit("$0")>]
+        static member Create (style: Leaflet.StyleFunction<'P>, ?pane: string, ?attribution: string, ?interactive: bool, ?bubblingMouseEvents: bool, ?pointToLayer: GeoJSONOptions.pointToLayer_1<'P>, ?onEachFeature: GeoJSONOptions.onEachFeature_1<'G, 'P>, ?filter: (Glutinum.Geojson.Feature<'G, 'P> -> bool), ?coordsToLatLng: (U2<float * float, float * float * float> -> Leaflet.LatLng), ?markersInheritOptions: bool) : GeoJSONOptions<'P, 'G> = nativeOnly
 
     /// <summary>
     /// Represents a GeoJSON object or an array of GeoJSON objects.
@@ -3945,54 +3939,46 @@ Class.callInitHooks()""")>]
         /// <summary>
         /// Convert layer into GeoJSON feature
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.getFeature($0, $1)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.getFeature($0, $1)")>]
         static member inline getFeature (layer: Leaflet.Layer, newGeometry: Glutinum.Geojson.Feature<'G, 'P>): Glutinum.Geojson.Feature<'G, 'P> = nativeOnly
         /// <summary>
         /// Convert layer into GeoJSON feature
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.getFeature($0, $1)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.getFeature($0, $1)")>]
         static member inline getFeature (layer: Leaflet.Layer, newGeometry: 'G): Glutinum.Geojson.Feature<'G, 'P> = nativeOnly
         /// <summary>
         /// Convert layer into GeoJSON feature
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.getFeature($0, $1)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.getFeature($0, $1)")>]
         static member inline getFeature (layer: Leaflet.Layer, newGeometry: Glutinum.Geojson.Feature<Glutinum.Geojson.GeometryObject, obj>): Glutinum.Geojson.Feature<Glutinum.Geojson.GeometryObject, obj> = nativeOnly
         /// <summary>
         /// Convert layer into GeoJSON feature
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.getFeature($0, $1)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.getFeature($0, $1)")>]
         static member inline getFeature (layer: Leaflet.Layer, newGeometry: Glutinum.Geojson.GeometryObject): Glutinum.Geojson.Feature<Glutinum.Geojson.GeometryObject, obj> = nativeOnly
         /// <summary>
         /// Creates a Layer from a given GeoJSON feature. Can use a custom pointToLayer
         /// and/or coordsToLatLng functions if provided as options.
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.geometryToLayer($0, $1)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.geometryToLayer($0, $1)")>]
         static member inline geometryToLayer (featureData: Glutinum.Geojson.Feature<'G, 'P>, ?options: Leaflet.GeoJSONOptions<'P, 'G>): Leaflet.Layer = nativeOnly
         /// <summary>
         /// Creates a Layer from a given GeoJSON feature. Can use a custom pointToLayer
         /// and/or coordsToLatLng functions if provided as options.
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.geometryToLayer($0, $1)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.geometryToLayer($0, $1)")>]
         static member inline geometryToLayer (featureData: Glutinum.Geojson.Feature<Glutinum.Geojson.GeometryObject, obj>, ?options: Leaflet.GeoJSONOptions<obj, Glutinum.Geojson.GeometryObject>): Leaflet.Layer = nativeOnly
         /// <summary>
         /// Creates a LatLng object from an array of 2 numbers (longitude, latitude) or
         /// 3 numbers (longitude, latitude, altitude) used in GeoJSON for points.
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.coordsToLatLng($0)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.coordsToLatLng($0)")>]
         static member inline coordsToLatLng (coords: (float * float)): Leaflet.LatLng = nativeOnly
         /// <summary>
         /// Creates a LatLng object from an array of 2 numbers (longitude, latitude) or
         /// 3 numbers (longitude, latitude, altitude) used in GeoJSON for points.
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.coordsToLatLng($0)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.coordsToLatLng($0)")>]
         static member inline coordsToLatLng (coords: (float * float * float)): Leaflet.LatLng = nativeOnly
         /// <summary>
         /// Creates a multidimensional array of LatLngs from a GeoJSON coordinates array.
@@ -4000,46 +3986,39 @@ GeoJSON.coordsToLatLng($0)""")>]
         /// arrays of points, etc., 0 by default).
         /// Can use a custom coordsToLatLng function.
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.coordsToLatLngs($0, $1, $2)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.coordsToLatLngs($0, $1, $2)")>]
         static member inline coordsToLatLngs (coords: ResizeArray<obj>, ?levelsDeep: float, ?coordsToLatLng: (U2<float * float, float * float * float> -> Leaflet.LatLng)): ResizeArray<obj> = nativeOnly
         /// <summary>
         /// Reverse of coordsToLatLng
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.latLngToCoords($0)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.latLngToCoords($0)")>]
         static member inline latLngToCoords (latlng: Leaflet.LatLng): U2<float * float, float * float * float> = nativeOnly
         /// <summary>
         /// Reverse of coordsToLatLngs closed determines whether the first point should be
         /// appended to the end of the array to close the feature, only used when levelsDeep is 0.
         /// False by default.
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.latLngsToCoords($0, $1, $2)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.latLngsToCoords($0, $1, $2)")>]
         static member inline latLngsToCoords (latlngs: ResizeArray<obj>, ?levelsDeep: float, ?closed: bool): ResizeArray<obj> = nativeOnly
         /// <summary>
         /// Normalize GeoJSON geometries/features into GeoJSON features.
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.asFeature($0)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.asFeature($0)")>]
         static member inline asFeature (geojson: Glutinum.Geojson.Feature<'G, 'P>): Glutinum.Geojson.Feature<'G, 'P> = nativeOnly
         /// <summary>
         /// Normalize GeoJSON geometries/features into GeoJSON features.
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.asFeature($0)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.asFeature($0)")>]
         static member inline asFeature (geojson: 'G): Glutinum.Geojson.Feature<'G, 'P> = nativeOnly
         /// <summary>
         /// Normalize GeoJSON geometries/features into GeoJSON features.
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.asFeature($0)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.asFeature($0)")>]
         static member inline asFeature (geojson: Glutinum.Geojson.Feature<Glutinum.Geojson.GeometryObject, obj>): Glutinum.Geojson.Feature<Glutinum.Geojson.GeometryObject, obj> = nativeOnly
         /// <summary>
         /// Normalize GeoJSON geometries/features into GeoJSON features.
         /// </summary>
-        [<Emit("""import { GeoJSON } from "leaflet";
-GeoJSON.asFeature($0)""")>]
+        [<Emit("import { GeoJSON } from \"leaflet\";\nGeoJSON.asFeature($0)")>]
         static member inline asFeature (geojson: Glutinum.Geojson.GeometryObject): Glutinum.Geojson.Feature<Glutinum.Geojson.GeometryObject, obj> = nativeOnly
         /// <summary>
         /// Adds a GeoJSON object to the layer.
@@ -4138,8 +4117,7 @@ GeoJSON.asFeature($0)""")>]
     [<Import("Control", "leaflet")>]
     type Control<'Options> =
         inherit Leaflet.Class
-        [<Emit("""import { Control } from "leaflet";
-Control.extend($0)""")>]
+        [<Emit("import { Control } from \"leaflet\";\nControl.extend($0)")>]
         static member inline extend (props: 'T): obj = nativeOnly
         abstract member getPosition: unit -> Leaflet.ControlPosition
         abstract member setPosition: position: Leaflet.ControlPosition -> Control<'Options>
@@ -4229,6 +4207,8 @@ Control.extend($0)""")>]
         type LayersObject =
             [<EmitIndexer>]
             abstract member Item: name: string -> Leaflet.Layer with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * Leaflet.Layer>) : LayersObject = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -4748,6 +4728,8 @@ Control.extend($0)""")>]
                 type eventMap =
                     [<EmitIndexer>]
                     abstract member Item: eventName: string -> Leaflet.DomEvent_.EventHandlerFn with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * Leaflet.DomEvent_.EventHandlerFn>) : eventMap = nativeOnly
 
             module off =
 
@@ -4756,6 +4738,8 @@ Control.extend($0)""")>]
                 type eventMap =
                     [<EmitIndexer>]
                     abstract member Item: eventName: string -> Leaflet.DomEvent_.EventHandlerFn with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * Leaflet.DomEvent_.EventHandlerFn>) : eventMap = nativeOnly
 
             module addListener =
 
@@ -4764,6 +4748,8 @@ Control.extend($0)""")>]
                 type eventMap =
                     [<EmitIndexer>]
                     abstract member Item: eventName: string -> Leaflet.DomEvent_.EventHandlerFn with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * Leaflet.DomEvent_.EventHandlerFn>) : eventMap = nativeOnly
 
             module removeListener =
 
@@ -4772,6 +4758,8 @@ Control.extend($0)""")>]
                 type eventMap =
                     [<EmitIndexer>]
                     abstract member Item: eventName: string -> Leaflet.DomEvent_.EventHandlerFn with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * Leaflet.DomEvent_.EventHandlerFn>) : eventMap = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -4860,7 +4848,7 @@ Control.extend($0)""")>]
         abstract member flyTo: latlng: Leaflet.LatLngTuple * ?zoom: float * ?options: Leaflet.ZoomPanOptions -> Map
         abstract member flyToBounds: bounds: Leaflet.LatLngBounds * ?options: Leaflet.FitBoundsOptions -> Map
         abstract member flyToBounds: bounds: Leaflet.LatLngBoundsLiteral * ?options: Leaflet.FitBoundsOptions -> Map
-        abstract member addHandler: name: string * HandlerClass: Leaflet.Handler -> Map
+        abstract member addHandler: name: string * HandlerClass: Leaflet.Handler.Constructor -> Map
         abstract member remove: unit -> Map
         abstract member createPane: name: string * ?container: Glutinum.Web.HTMLElement -> Glutinum.Web.HTMLElement
         /// <summary>
@@ -4993,8 +4981,7 @@ Control.extend($0)""")>]
         [<Interface>]
         type Default =
             inherit Leaflet.Icon<Leaflet.Icon_.DefaultIconOptions>
-            [<Emit("""import { Default } from "leaflet";
-Default.imagePath{{=$0}}""")>]
+            [<Emit("import { Default } from \"leaflet\";\nDefault.imagePath{{=$0}}")>]
             static member inline imagePath
                 with get () : string =
                     nativeOnly
@@ -5179,13 +5166,13 @@ Default.imagePath{{=$0}}""")>]
         [<Erase>]
         type Exports =
             [<Emit("$0.extend($1...)")>]
-            abstract member extend: dest: obj * ?src: obj -> obj
+            abstract member extend<'D, 'S1>: dest: 'D * ?src: 'S1 -> obj
             [<Emit("$0.extend($1...)")>]
-            abstract member extend: dest: obj * src1: obj * src2: obj -> obj
+            abstract member extend<'D, 'S1, 'S2>: dest: 'D * src1: 'S1 * src2: 'S2 -> obj
             [<Emit("$0.extend($1...)")>]
-            abstract member extend: dest: obj * src1: obj * src2: obj * src3: obj -> obj
+            abstract member extend<'D, 'S1, 'S2, 'S3>: dest: 'D * src1: 'S1 * src2: 'S2 * src3: 'S3 -> obj
             [<Emit("$0.create($1...)")>]
-            abstract member create: proto: obj option * ?properties: obj -> obj
+            abstract member create: proto: obj option * ?properties: PropertyDescriptorMap -> obj
             [<Emit("$0.bind($1...)")>]
             abstract member bind: fn: System.Delegate * [<ParamArray>] obj: obj [] -> (unit -> unit)
             [<Emit("$0.stamp($1...)")>]
@@ -5229,6 +5216,17 @@ Default.imagePath{{=$0}}""")>]
 
     type GeoJSONOptions =
         GeoJSONOptions<obj, Glutinum.Geojson.GeometryObject>
+
+    module CRS =
+
+        type latLngToPoint =
+            delegate of latlng: Leaflet.LatLngExpression * zoom: float -> Leaflet.Point
+
+        type pointToLatLng =
+            delegate of point: Leaflet.PointExpression * zoom: float -> Leaflet.LatLng
+
+        type distance =
+            delegate of latlng1: Leaflet.LatLngExpression * latlng2: Leaflet.LatLngExpression -> float
 
     module Events =
 
@@ -6455,6 +6453,8 @@ Default.imagePath{{=$0}}""")>]
         type getEvents =
             [<EmitIndexer>]
             abstract member Item: name: string -> Leaflet.LeafletEventHandlerFn with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * Leaflet.LeafletEventHandlerFn>) : getEvents = nativeOnly
 
     module InternalTiles =
 
@@ -6577,6 +6577,20 @@ Default.imagePath{{=$0}}""")>]
         type onEachFeature =
             delegate of feature: Glutinum.Geojson.Feature<obj, obj> * layer: Leaflet.Layer -> unit
 
+        type pointToLayer_1<'P> =
+            delegate of geoJsonPoint: Glutinum.Geojson.Feature<Glutinum.Geojson.Point, 'P> * latlng: Leaflet.LatLng -> Leaflet.Layer
+
+        type onEachFeature_1<'G, 'P> =
+            delegate of feature: Glutinum.Geojson.Feature<'G, 'P> * layer: Leaflet.Layer -> unit
+
+    module Handler =
+
+        [<AllowNullLiteral>]
+        [<Interface>]
+        type Constructor =
+            [<EmitConstructor>]
+            abstract member Create: map: Leaflet.Map -> Handler
+
     module Map =
 
         [<AllowNullLiteral>]
@@ -6636,25 +6650,3 @@ Default.imagePath{{=$0}}""")>]
                 abstract member y: float with get, set
                 [<ParamObject; Emit("$0")>]
                 static member Create (x: float, y: float) : coords = nativeOnly
-
-        module extend__ =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Type =
-                [<Emit("$0($1...)")>]
-                abstract member Invoke<'D, 'S1>: dest: 'D * ?src: 'S1 -> obj
-                [<Emit("$0($1...)")>]
-                abstract member Invoke<'D, 'S1, 'S2>: dest: 'D * src1: 'S1 * src2: 'S2 -> obj
-                [<Emit("$0($1...)")>]
-                abstract member Invoke<'D, 'S1, 'S2, 'S3>: dest: 'D * src1: 'S1 * src2: 'S2 * src3: 'S3 -> obj
-
-        module bind__ =
-
-            type Type =
-                delegate of fn: System.Delegate * [<ParamArray>] obj: obj [] -> (unit -> unit)
-
-        module setOptions__ =
-
-            type Type =
-                delegate of obj: obj * options: obj -> unit

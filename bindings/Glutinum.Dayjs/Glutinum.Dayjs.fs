@@ -1263,12 +1263,26 @@ module Dayjs =
             abstract member locale: preset: Dayjs.ILocale * ?``object``: Dayjs.dayjs_.Dayjs_.locale.``object`` -> Dayjs.dayjs_.Dayjs
 
         type PluginFunc<'T> =
-            delegate of option: 'T * c: Dayjs.dayjs_.Dayjs * d: (Dayjs.dayjs_.ConfigType option -> Dayjs.dayjs_.Dayjs) -> unit
+            delegate of option: 'T * c: Dayjs.dayjs_.Dayjs_.Constructor * d: (Dayjs.dayjs_.ConfigType option -> Dayjs.dayjs_.Dayjs) -> unit
 
         type PluginFunc =
             PluginFunc<obj>
 
         module Dayjs_ =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Constructor =
+                [<EmitConstructor>]
+                abstract member Create: unit -> Dayjs
+                [<EmitConstructor>]
+                abstract member Create: config: string -> Dayjs
+                [<EmitConstructor>]
+                abstract member Create: config: float -> Dayjs
+                [<EmitConstructor>]
+                abstract member Create: config: Date -> Dayjs
+                [<EmitConstructor>]
+                abstract member Create: config: Dayjs.dayjs_.Dayjs -> Dayjs
 
             [<RequireQualifiedAccess>]
             type day =
@@ -1383,6 +1397,8 @@ module Dayjs =
                 type Type =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> Dayjs.ILocale with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * Dayjs.ILocale>) : Type = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -1573,3 +1589,5 @@ module Dayjs =
             type Type =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> Dayjs.ILocale with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * Dayjs.ILocale>) : Type = nativeOnly

@@ -15,7 +15,7 @@ let create () =
     let app = Exports.express ()
 
     // The JSON body parser, a middleware
-    app.``use`` (ExpressAdapter.Middleware(Exports.json None)) |> ignore
+    app.``use`` (ExpressAdapter.Middleware(Exports.json ())) |> ignore
 
     app.get (
         "/",

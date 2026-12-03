@@ -177,7 +177,7 @@ module CodemirrorView =
         /// extension.
         /// </summary>
         [<Import("hoverTooltip", "@codemirror/view")>]
-        static member hoverTooltip (source: CodemirrorView.HoverTooltipSource, ?options: Exports.hoverTooltip__.options) : obj = nativeOnly
+        static member hoverTooltip (source: CodemirrorView.HoverTooltipSource, ?options: Exports.hoverTooltip__.options) : Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// Activate hover tooltips for the given position and side. If you
         /// provide a specific hover tooltip (the value returned from
@@ -211,7 +211,7 @@ module CodemirrorView =
         /// Transaction effect that closes a specific hover tooltip.
         /// </summary>
         [<Import("closeHoverTooltip", "@codemirror/view")>]
-        static member closeHoverTooltip (tooltip: obj) : Glutinum.CodemirrorState.StateEffect<obj> = nativeOnly
+        static member closeHoverTooltip (tooltip: Glutinum.CodemirrorState.Extension) : Glutinum.CodemirrorState.StateEffect<obj> = nativeOnly
         /// <summary>
         /// Tell the tooltip extension to recompute the position of the active
         /// tooltips. This can be useful when something happens (such as a
@@ -401,6 +401,8 @@ module CodemirrorView =
     type Attrs =
         [<EmitIndexer>]
         abstract member Item: name: string -> string with get, set
+        [<Emit("Object.fromEntries($0)")>]
+        static member Create (entries: seq<string * string>) : Attrs = nativeOnly
 
     /// <summary>
     /// Basic rectangle type.
@@ -678,56 +680,53 @@ module CodemirrorView =
         /// Such elements are split on line boundaries and on the boundaries
         /// of lower-precedence decorations.
         /// </summary>
-        [<Emit("""import { Decoration } from "@codemirror/view";
-Decoration.mark($0)""")>]
+        [<Emit("import { Decoration } from \"@codemirror/view\";\nDecoration.mark($0)")>]
         static member inline mark (spec: CodemirrorView.MarkDecorationSpec): CodemirrorView.Decoration = nativeOnly
         /// <summary>
         /// Create a widget decoration, which displays a DOM element at the
         /// given position.
         /// </summary>
-        [<Emit("""import { Decoration } from "@codemirror/view";
-Decoration.widget($0)""")>]
+        [<Emit("import { Decoration } from \"@codemirror/view\";\nDecoration.widget($0)")>]
         static member inline widget (spec: CodemirrorView.WidgetDecorationSpec): CodemirrorView.Decoration = nativeOnly
         /// <summary>
         /// Create a replace decoration which replaces the given range with
         /// a widget, or simply hides it.
         /// </summary>
-        [<Emit("""import { Decoration } from "@codemirror/view";
-Decoration.replace($0)""")>]
+        [<Emit("import { Decoration } from \"@codemirror/view\";\nDecoration.replace($0)")>]
         static member inline replace (spec: CodemirrorView.ReplaceDecorationSpec): CodemirrorView.Decoration = nativeOnly
         /// <summary>
         /// Create a line decoration, which can add DOM attributes to the
         /// line starting at the given position.
         /// </summary>
-        [<Emit("""import { Decoration } from "@codemirror/view";
-Decoration.line($0)""")>]
+        [<Emit("import { Decoration } from \"@codemirror/view\";\nDecoration.line($0)")>]
         static member inline line (spec: CodemirrorView.LineDecorationSpec): CodemirrorView.Decoration = nativeOnly
         /// <summary>
         /// Build a [<c>DecorationSet</c>](https://codemirror.net/6/docs/ref/#view.DecorationSet) from the given
         /// decorated range or ranges. If the ranges aren't already sorted,
         /// pass <c>true</c> for <c>sort</c> to make the library sort them for you.
         /// </summary>
-        [<Emit("""import { Decoration } from "@codemirror/view";
-Decoration.set($0, $1)""")>]
+        [<Emit("import { Decoration } from \"@codemirror/view\";\nDecoration.set($0, $1)")>]
         static member inline set (``of``: Glutinum.CodemirrorState.Range<CodemirrorView.Decoration>, ?sort: bool): CodemirrorView.DecorationSet = nativeOnly
         /// <summary>
         /// Build a [<c>DecorationSet</c>](https://codemirror.net/6/docs/ref/#view.DecorationSet) from the given
         /// decorated range or ranges. If the ranges aren't already sorted,
         /// pass <c>true</c> for <c>sort</c> to make the library sort them for you.
         /// </summary>
-        [<Emit("""import { Decoration } from "@codemirror/view";
-Decoration.set($0, $1)""")>]
+        [<Emit("import { Decoration } from \"@codemirror/view\";\nDecoration.set($0, $1)")>]
         static member inline set (``of``: ResizeArray<Glutinum.CodemirrorState.Range<CodemirrorView.Decoration>>, ?sort: bool): CodemirrorView.DecorationSet = nativeOnly
         /// <summary>
         /// The empty set of decorations.
         /// </summary>
-        [<Emit("""import { Decoration } from "@codemirror/view";
-Decoration.none{{=$0}}""")>]
+        [<Emit("import { Decoration } from \"@codemirror/view\";\nDecoration.none{{=$0}}")>]
         static member inline none
             with get () : CodemirrorView.DecorationSet =
                 nativeOnly
             and set (value: CodemirrorView.DecorationSet) =
                 nativeOnly
+        /// <summary>
+        /// Create a [range](https://codemirror.net/6/docs/ref/#state.Range) with this value.
+        /// </summary>
+        abstract member range: from: float * ?``to``: float -> Glutinum.CodemirrorState.Range<Decoration>
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -773,21 +772,22 @@ Decoration.none{{=$0}}""")>]
         /// Create a block wrapper object with the given tag name and
         /// attributes.
         /// </summary>
-        [<Emit("""import { BlockWrapper } from "@codemirror/view";
-BlockWrapper.create($0)""")>]
+        [<Emit("import { BlockWrapper } from \"@codemirror/view\";\nBlockWrapper.create($0)")>]
         static member inline create (spec: CodemirrorView.BlockWrapperSpec): CodemirrorView.BlockWrapper = nativeOnly
         /// <summary>
         /// Create a range set from the given block wrapper ranges.
         /// </summary>
-        [<Emit("""import { BlockWrapper } from "@codemirror/view";
-BlockWrapper.set($0, $1)""")>]
+        [<Emit("import { BlockWrapper } from \"@codemirror/view\";\nBlockWrapper.set($0, $1)")>]
         static member inline set (``of``: Glutinum.CodemirrorState.Range<CodemirrorView.BlockWrapper>, ?sort: bool): Glutinum.CodemirrorState.RangeSet<CodemirrorView.BlockWrapper> = nativeOnly
         /// <summary>
         /// Create a range set from the given block wrapper ranges.
         /// </summary>
-        [<Emit("""import { BlockWrapper } from "@codemirror/view";
-BlockWrapper.set($0, $1)""")>]
+        [<Emit("import { BlockWrapper } from \"@codemirror/view\";\nBlockWrapper.set($0, $1)")>]
         static member inline set (``of``: ResizeArray<Glutinum.CodemirrorState.Range<CodemirrorView.BlockWrapper>>, ?sort: bool): Glutinum.CodemirrorState.RangeSet<CodemirrorView.BlockWrapper> = nativeOnly
+        /// <summary>
+        /// Create a [range](https://codemirror.net/6/docs/ref/#state.Range) with this value.
+        /// </summary>
+        abstract member range: from: float * ?``to``: float -> Glutinum.CodemirrorState.Range<BlockWrapper>
 
     /// <summary>
     /// Command functions are used in key bindings and other types of user
@@ -903,15 +903,13 @@ BlockWrapper.set($0, $1)""")>]
         /// Define a plugin from a constructor function that creates the
         /// plugin's value, given an editor view.
         /// </summary>
-        [<Emit("""import { ViewPlugin } from "@codemirror/view";
-ViewPlugin.define($0, $1)""")>]
+        [<Emit("import { ViewPlugin } from \"@codemirror/view\";\nViewPlugin.define($0, $1)")>]
         static member inline define (create: ViewPlugin.define__.create<'V, 'Arg>, ?spec: CodemirrorView.PluginSpec<'V>): CodemirrorView.ViewPlugin<'V, 'Arg> = nativeOnly
         /// <summary>
         /// Create a plugin for a class whose constructor takes a single
         /// editor view as argument.
         /// </summary>
-        [<Emit("""import { ViewPlugin } from "@codemirror/view";
-ViewPlugin.fromClass($0, $1)""")>]
+        [<Emit("import { ViewPlugin } from \"@codemirror/view\";\nViewPlugin.fromClass($0, $1)")>]
         static member inline fromClass (cls: ViewPlugin.fromClass__.cls<'V, 'Arg>, ?spec: CodemirrorView.PluginSpec<'V>): CodemirrorView.ViewPlugin<'V, 'Arg> = nativeOnly
 
     type ViewPlugin<'V> =
@@ -935,6 +933,8 @@ ViewPlugin.fromClass($0, $1)""")>]
         /// last one will actually be run.
         /// </summary>
         abstract member key: obj option with get, set
+        [<ParamObject; Emit("$0")>]
+        static member Create (read: (CodemirrorView.EditorView -> 'T), ?write: MeasureRequest.write_1<'T>, ?key: obj) : MeasureRequest<'T> = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -1559,16 +1559,14 @@ ViewPlugin.fromClass($0, $1)""")>]
         /// [added](https://codemirror.net/6/docs/ref/#state.TransactionSpec.effects) to a transaction to
         /// cause it to scroll the given position or range into view.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.scrollIntoView($0, $1)""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.scrollIntoView($0, $1)")>]
         static member inline scrollIntoView (pos: float, ?options: EditorView.scrollIntoView__.options): Glutinum.CodemirrorState.StateEffect<obj> = nativeOnly
         /// <summary>
         /// Returns an effect that can be
         /// [added](https://codemirror.net/6/docs/ref/#state.TransactionSpec.effects) to a transaction to
         /// cause it to scroll the given position or range into view.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.scrollIntoView($0, $1)""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.scrollIntoView($0, $1)")>]
         static member inline scrollIntoView (pos: Glutinum.CodemirrorState.SelectionRange, ?options: EditorView.scrollIntoView__.options): Glutinum.CodemirrorState.StateEffect<obj> = nativeOnly
         /// <summary>
         /// Return an effect that resets the editor to its current (at the
@@ -1626,8 +1624,7 @@ EditorView.scrollIntoView($0, $1)""")>]
         /// mounted in its [document
         /// root](https://codemirror.net/6/docs/ref/#view.EditorView.constructor^config.root).
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.styleModule{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.styleModule{{=$0}}")>]
         static member inline styleModule
             with get () : Glutinum.CodemirrorState.Facet<Glutinum.StyleMod.StyleModule, ReadonlyArray<Glutinum.StyleMod.StyleModule>> =
                 nativeOnly
@@ -1645,9 +1642,8 @@ EditorView.styleModule{{=$0}}""")>]
         /// editor's [scroll element](https://codemirror.net/6/docs/ref/#view.EditorView.scrollDOM) or one of
         /// its parent nodes is scrolled.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.domEventHandlers($0)""")>]
-        static member inline domEventHandlers (handlers: EditorView.domEventHandlers__.handlers): Glutinum.CodemirrorState.Extension = nativeOnly
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.domEventHandlers($0)")>]
+        static member inline domEventHandlers (handlers: CodemirrorView.DOMEventHandlers<obj>): Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// Create an extension that registers DOM event observers. Contrary
         /// to event [handlers](https://codemirror.net/6/docs/ref/#view.EditorView^domEventHandlers),
@@ -1656,9 +1652,8 @@ EditorView.domEventHandlers($0)""")>]
         /// and observers from running when they return true, and should not
         /// call <c>preventDefault</c>.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.domEventObservers($0)""")>]
-        static member inline domEventObservers (observers: EditorView.domEventObservers__.observers): Glutinum.CodemirrorState.Extension = nativeOnly
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.domEventObservers($0)")>]
+        static member inline domEventObservers (observers: CodemirrorView.DOMEventHandlers<obj>): Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// An input handler can override the way changes to the editable
         /// DOM content are handled. Handlers are passed the document
@@ -1670,8 +1665,7 @@ EditorView.domEventObservers($0)""")>]
         /// that would be applied for this input. This can be useful when
         /// dispatching the custom behavior as a separate transaction.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.inputHandler{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.inputHandler{{=$0}}")>]
         static member inline inputHandler
             with get () : Glutinum.CodemirrorState.Facet<EditorView.inputHandler__, ReadonlyArray<EditorView.inputHandler__.Item>> =
                 nativeOnly
@@ -1681,8 +1675,7 @@ EditorView.inputHandler{{=$0}}""")>]
         /// Functions provided in this facet will be used to transform text
         /// pasted or dropped into the editor.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.clipboardInputFilter{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.clipboardInputFilter{{=$0}}")>]
         static member inline clipboardInputFilter
             with get () : Glutinum.CodemirrorState.Facet<EditorView.clipboardInputFilter__, ReadonlyArray<EditorView.clipboardInputFilter__.Item>> =
                 nativeOnly
@@ -1691,8 +1684,7 @@ EditorView.clipboardInputFilter{{=$0}}""")>]
         /// <summary>
         /// Transform text copied or dragged from the editor.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.clipboardOutputFilter{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.clipboardOutputFilter{{=$0}}")>]
         static member inline clipboardOutputFilter
             with get () : Glutinum.CodemirrorState.Facet<EditorView.clipboardOutputFilter__, ReadonlyArray<EditorView.clipboardOutputFilter__.Item>> =
                 nativeOnly
@@ -1704,8 +1696,7 @@ EditorView.clipboardOutputFilter{{=$0}}""")>]
         /// scrolling. If they return false, the default scroll behavior is
         /// applied. Scroll handlers should never initiate editor updates.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.scrollHandler{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.scrollHandler{{=$0}}")>]
         static member inline scrollHandler
             with get () : Glutinum.CodemirrorState.Facet<EditorView.scrollHandler__, ReadonlyArray<EditorView.scrollHandler__.Item>> =
                 nativeOnly
@@ -1715,8 +1706,7 @@ EditorView.scrollHandler{{=$0}}""")>]
         /// This facet can be used to provide functions that create effects
         /// to be dispatched when the editor's focus state changes.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.focusChangeEffect{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.focusChangeEffect{{=$0}}")>]
         static member inline focusChangeEffect
             with get () : Glutinum.CodemirrorState.Facet<EditorView.focusChangeEffect__, ReadonlyArray<EditorView.focusChangeEffect__.Item>> =
                 nativeOnly
@@ -1728,8 +1718,7 @@ EditorView.focusChangeEffect{{=$0}}""")>]
         /// value to make it read the text direction of every (rendered)
         /// line separately.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.perLineTextDirection{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.perLineTextDirection{{=$0}}")>]
         static member inline perLineTextDirection
             with get () : Glutinum.CodemirrorState.Facet<bool, bool> =
                 nativeOnly
@@ -1742,8 +1731,7 @@ EditorView.perLineTextDirection{{=$0}}""")>]
         /// from user-code-provided callbacks). This is mostly useful for
         /// debugging and logging. See [<c>logException</c>](https://codemirror.net/6/docs/ref/#view.logException).
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.exceptionSink{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.exceptionSink{{=$0}}")>]
         static member inline exceptionSink
             with get () : Glutinum.CodemirrorState.Facet<(obj -> unit), ReadonlyArray<(obj -> unit)>> =
                 nativeOnly
@@ -1753,8 +1741,7 @@ EditorView.exceptionSink{{=$0}}""")>]
         /// A facet that can be used to register a function to be called
         /// every time the view updates.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.updateListener{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.updateListener{{=$0}}")>]
         static member inline updateListener
             with get () : Glutinum.CodemirrorState.Facet<(CodemirrorView.ViewUpdate -> unit), ReadonlyArray<(CodemirrorView.ViewUpdate -> unit)>> =
                 nativeOnly
@@ -1768,8 +1755,7 @@ EditorView.updateListener{{=$0}}""")>]
         /// when those are bound to keys or buttons. See the
         /// [<c>readOnly</c>](https://codemirror.net/6/docs/ref/#state.EditorState.readOnly) facet for that.)
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.editable{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.editable{{=$0}}")>]
         static member inline editable
             with get () : Glutinum.CodemirrorState.Facet<bool, bool> =
                 nativeOnly
@@ -1781,8 +1767,7 @@ EditorView.editable{{=$0}}""")>]
         /// on the editor, and can return an object that overrides the way a
         /// selection is computed from that mouse click or drag.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.mouseSelectionStyle{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.mouseSelectionStyle{{=$0}}")>]
         static member inline mouseSelectionStyle
             with get () : Glutinum.CodemirrorState.Facet<CodemirrorView.MakeSelectionStyle, ReadonlyArray<CodemirrorView.MakeSelectionStyle>> =
                 nativeOnly
@@ -1794,8 +1779,7 @@ EditorView.mouseSelectionStyle{{=$0}}""")>]
         /// called with the <c>mousedown</c> event, and can return <c>true</c> when
         /// the drag should move the content.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.dragMovesSelection{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.dragMovesSelection{{=$0}}")>]
         static member inline dragMovesSelection
             with get () : Glutinum.CodemirrorState.Facet<(Glutinum.Web.MouseEvent -> bool), ReadonlyArray<(Glutinum.Web.MouseEvent -> bool)>> =
                 nativeOnly
@@ -1807,8 +1791,7 @@ EditorView.dragMovesSelection{{=$0}}""")>]
         /// default behavior is to check <c>event.metaKey</c> on macOS, and
         /// <c>event.ctrlKey</c> elsewhere.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.clickAddsSelectionRange{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.clickAddsSelectionRange{{=$0}}")>]
         static member inline clickAddsSelectionRange
             with get () : Glutinum.CodemirrorState.Facet<(Glutinum.Web.MouseEvent -> bool), ReadonlyArray<(Glutinum.Web.MouseEvent -> bool)>> =
                 nativeOnly
@@ -1830,8 +1813,7 @@ EditorView.clickAddsSelectionRange{{=$0}}""")>]
         /// containing the decorations to
         /// [<c>EditorView.atomicRanges</c>](https://codemirror.net/6/docs/ref/#view.EditorView^atomicRanges).
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.decorations{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.decorations{{=$0}}")>]
         static member inline decorations
             with get () : Glutinum.CodemirrorState.Facet<U2<CodemirrorView.DecorationSet, (CodemirrorView.EditorView -> CodemirrorView.DecorationSet)>, ReadonlyArray<U2<CodemirrorView.DecorationSet, (CodemirrorView.EditorView -> CodemirrorView.DecorationSet)>>> =
                 nativeOnly
@@ -1844,8 +1826,7 @@ EditorView.decorations{{=$0}}""")>]
         /// nested in a similar way when they overlap. A wrapper affects all
         /// lines and block widgets that start inside its range.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.blockWrappers{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.blockWrappers{{=$0}}")>]
         static member inline blockWrappers
             with get () : Glutinum.CodemirrorState.Facet<U2<Glutinum.CodemirrorState.RangeSet<CodemirrorView.BlockWrapper>, (CodemirrorView.EditorView -> Glutinum.CodemirrorState.RangeSet<CodemirrorView.BlockWrapper>)>, ReadonlyArray<U2<Glutinum.CodemirrorState.RangeSet<CodemirrorView.BlockWrapper>, (CodemirrorView.EditorView -> Glutinum.CodemirrorState.RangeSet<CodemirrorView.BlockWrapper>)>>> =
                 nativeOnly
@@ -1860,8 +1841,7 @@ EditorView.blockWrappers{{=$0}}""")>]
         /// regular decorations. Use this for mark elements that should, as
         /// much as possible, remain in one piece.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.outerDecorations{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.outerDecorations{{=$0}}")>]
         static member inline outerDecorations
             with get () : Glutinum.CodemirrorState.Facet<U2<CodemirrorView.DecorationSet, (CodemirrorView.EditorView -> CodemirrorView.DecorationSet)>, ReadonlyArray<U2<CodemirrorView.DecorationSet, (CodemirrorView.EditorView -> CodemirrorView.DecorationSet)>>> =
                 nativeOnly
@@ -1878,8 +1858,7 @@ EditorView.outerDecorations{{=$0}}""")>]
         /// updates](https://codemirror.net/6/docs/ref/#state.TransactionSpec.selection) from moving into such
         /// regions.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.atomicRanges{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.atomicRanges{{=$0}}")>]
         static member inline atomicRanges
             with get () : Glutinum.CodemirrorState.Facet<(CodemirrorView.EditorView -> Glutinum.CodemirrorState.RangeSet<obj>), ReadonlyArray<(CodemirrorView.EditorView -> Glutinum.CodemirrorState.RangeSet<obj>)>> =
                 nativeOnly
@@ -1894,8 +1873,7 @@ EditorView.atomicRanges{{=$0}}""")>]
         /// for <c>unicode-bidi</c>, except of course <c>normal</c>, are not
         /// supported.)
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.bidiIsolatedRanges{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.bidiIsolatedRanges{{=$0}}")>]
         static member inline bidiIsolatedRanges
             with get () : Glutinum.CodemirrorState.Facet<U2<CodemirrorView.DecorationSet, (CodemirrorView.EditorView -> CodemirrorView.DecorationSet)>, ReadonlyArray<U2<CodemirrorView.DecorationSet, (CodemirrorView.EditorView -> CodemirrorView.DecorationSet)>>> =
                 nativeOnly
@@ -1907,8 +1885,7 @@ EditorView.bidiIsolatedRanges{{=$0}}""")>]
         /// single pixel number or two different values for the different
         /// axes. Defaults to 5 pixels on both axes.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.cursorScrollMargin{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.cursorScrollMargin{{=$0}}")>]
         static member inline cursorScrollMargin
             with get () : Glutinum.CodemirrorState.Facet<U2<float, EditorView.cursorScrollMargin__.U2.Case2>, EditorView.cursorScrollMargin__> =
                 nativeOnly
@@ -1922,8 +1899,7 @@ EditorView.cursorScrollMargin{{=$0}}""")>]
         /// example a horizontally fixed gutter). Not to be confused with
         /// [<c>cursorScrollMargin</c>](https://codemirror.net/6/docs/ref/#view.EditorView^cursorScrollMargin).
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.scrollMargins{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.scrollMargins{{=$0}}")>]
         static member inline scrollMargins
             with get () : Glutinum.CodemirrorState.Facet<(CodemirrorView.EditorView -> EditorView.scrollMargins__ option), ReadonlyArray<(CodemirrorView.EditorView -> EditorView.scrollMargins__.Item option)>> =
                 nativeOnly
@@ -1947,8 +1923,7 @@ EditorView.scrollMargins{{=$0}}""")>]
         /// themes](https://codemirror.net/6/docs/ref/#view.EditorView^baseTheme) to be used (as opposed to
         /// <c>&light</c> when a light theme is active).
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.theme($0, $1)""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.theme($0, $1)")>]
         static member inline theme (spec: EditorView.theme__.spec, ?options: EditorView.theme__.options): Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// This facet records whether a dark theme is active. The extension
@@ -1956,8 +1931,7 @@ EditorView.theme($0, $1)""")>]
         /// includes an instance of this when the <c>dark</c> option is set to
         /// true.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.darkTheme{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.darkTheme{{=$0}}")>]
         static member inline darkTheme
             with get () : Glutinum.CodemirrorState.Facet<bool, bool> =
                 nativeOnly
@@ -1970,16 +1944,14 @@ EditorView.darkTheme{{=$0}}""")>]
         /// that. You can also use <c>&dark</c> or <c>&light</c> instead to only
         /// target editors with a dark or light theme.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.baseTheme($0)""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.baseTheme($0)")>]
         static member inline baseTheme (spec: EditorView.baseTheme__.spec): Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// Provides a Content Security Policy nonce to use when creating
         /// the style sheets for the editor. Holds the empty string when no
         /// nonce has been provided.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.cspNonce{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.cspNonce{{=$0}}")>]
         static member inline cspNonce
             with get () : Glutinum.CodemirrorState.Facet<string, string> =
                 nativeOnly
@@ -1989,8 +1961,7 @@ EditorView.cspNonce{{=$0}}""")>]
         /// Facet that provides additional DOM attributes for the editor's
         /// editable DOM element.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.contentAttributes{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.contentAttributes{{=$0}}")>]
         static member inline contentAttributes
             with get () : Glutinum.CodemirrorState.Facet<CodemirrorView.AttrSource, ReadonlyArray<CodemirrorView.AttrSource>> =
                 nativeOnly
@@ -2000,12 +1971,21 @@ EditorView.contentAttributes{{=$0}}""")>]
         /// Facet that provides DOM attributes for the editor's outer
         /// element.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.editorAttributes{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.editorAttributes{{=$0}}")>]
         static member inline editorAttributes
             with get () : Glutinum.CodemirrorState.Facet<CodemirrorView.AttrSource, ReadonlyArray<CodemirrorView.AttrSource>> =
                 nativeOnly
             and set (value: Glutinum.CodemirrorState.Facet<CodemirrorView.AttrSource, ReadonlyArray<CodemirrorView.AttrSource>>) =
+                nativeOnly
+        /// <summary>
+        /// An extension that enables line wrapping in the editor (by
+        /// setting CSS <c>white-space</c> to <c>pre-wrap</c> in the content).
+        /// </summary>
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.lineWrapping{{=$0}}")>]
+        static member inline lineWrapping_
+            with get () : Glutinum.CodemirrorState.Extension =
+                nativeOnly
+            and set (value: Glutinum.CodemirrorState.Extension) =
                 nativeOnly
         /// <summary>
         /// State effect used to include screen reader announcements in a
@@ -2015,8 +1995,7 @@ EditorView.editorAttributes{{=$0}}""")>]
         /// noticed by screen reader users (such as moving to the next
         /// search match).
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.announce{{=$0}}""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.announce{{=$0}}")>]
         static member inline announce
             with get () : Glutinum.CodemirrorState.StateEffectType<string> =
                 nativeOnly
@@ -2026,8 +2005,7 @@ EditorView.announce{{=$0}}""")>]
         /// Retrieve an editor view instance from the view's DOM
         /// representation.
         /// </summary>
-        [<Emit("""import { EditorView } from "@codemirror/view";
-EditorView.findFromDOM($0)""")>]
+        [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.findFromDOM($0)")>]
         static member inline findFromDOM (dom: Glutinum.Web.HTMLElement): CodemirrorView.EditorView option = nativeOnly
 
     /// <summary>
@@ -2041,10 +2019,126 @@ EditorView.findFromDOM($0)""")>]
         [<EmitIndexer>]
         abstract member Item: other: string -> obj with get, set
 
+    /// <summary>
+    /// Event handlers are specified with objects like this. For event
+    /// types known by TypeScript, this will infer the event argument type
+    /// to hold the appropriate event object type. For unknown events, it
+    /// is inferred to <c>any</c>, and should be explicitly set if you want type
+    /// checking.
+    /// </summary>
     [<AllowNullLiteral>]
     [<Interface>]
     type DOMEventHandlers<'This> =
-        interface end
+        abstract member fullscreenchange: DOMEventHandlers.fullscreenchange option with get, set
+        abstract member fullscreenerror: DOMEventHandlers.fullscreenerror option with get, set
+        abstract member abort: DOMEventHandlers.abort option with get, set
+        abstract member animationcancel: DOMEventHandlers.animationcancel option with get, set
+        abstract member animationend: DOMEventHandlers.animationend option with get, set
+        abstract member animationiteration: DOMEventHandlers.animationiteration option with get, set
+        abstract member animationstart: DOMEventHandlers.animationstart option with get, set
+        abstract member auxclick: DOMEventHandlers.auxclick option with get, set
+        abstract member beforeinput: DOMEventHandlers.beforeinput option with get, set
+        abstract member beforematch: DOMEventHandlers.beforematch option with get, set
+        abstract member beforetoggle: DOMEventHandlers.beforetoggle option with get, set
+        abstract member blur: DOMEventHandlers.blur option with get, set
+        abstract member cancel: DOMEventHandlers.cancel option with get, set
+        abstract member canplay: DOMEventHandlers.canplay option with get, set
+        abstract member canplaythrough: DOMEventHandlers.canplaythrough option with get, set
+        abstract member change: DOMEventHandlers.change option with get, set
+        abstract member click: DOMEventHandlers.click option with get, set
+        abstract member close: DOMEventHandlers.close option with get, set
+        abstract member command: DOMEventHandlers.command option with get, set
+        abstract member compositionend: DOMEventHandlers.compositionend option with get, set
+        abstract member compositionstart: DOMEventHandlers.compositionstart option with get, set
+        abstract member compositionupdate: DOMEventHandlers.compositionupdate option with get, set
+        abstract member contextlost: DOMEventHandlers.contextlost option with get, set
+        abstract member contextmenu: DOMEventHandlers.contextmenu option with get, set
+        abstract member contextrestored: DOMEventHandlers.contextrestored option with get, set
+        abstract member copy: DOMEventHandlers.copy option with get, set
+        abstract member cuechange: DOMEventHandlers.cuechange option with get, set
+        abstract member cut: DOMEventHandlers.cut option with get, set
+        abstract member dblclick: DOMEventHandlers.dblclick option with get, set
+        abstract member drag: DOMEventHandlers.drag option with get, set
+        abstract member dragend: DOMEventHandlers.dragend option with get, set
+        abstract member dragenter: DOMEventHandlers.dragenter option with get, set
+        abstract member dragleave: DOMEventHandlers.dragleave option with get, set
+        abstract member dragover: DOMEventHandlers.dragover option with get, set
+        abstract member dragstart: DOMEventHandlers.dragstart option with get, set
+        abstract member drop: DOMEventHandlers.drop option with get, set
+        abstract member durationchange: DOMEventHandlers.durationchange option with get, set
+        abstract member emptied: DOMEventHandlers.emptied option with get, set
+        abstract member ended: DOMEventHandlers.ended option with get, set
+        abstract member error: DOMEventHandlers.error option with get, set
+        abstract member focus: DOMEventHandlers.focus option with get, set
+        abstract member focusin: DOMEventHandlers.focusin option with get, set
+        abstract member focusout: DOMEventHandlers.focusout option with get, set
+        abstract member formdata: DOMEventHandlers.formdata option with get, set
+        abstract member gotpointercapture: DOMEventHandlers.gotpointercapture option with get, set
+        abstract member input: DOMEventHandlers.input option with get, set
+        abstract member invalid: DOMEventHandlers.invalid option with get, set
+        abstract member keydown: DOMEventHandlers.keydown option with get, set
+        abstract member keypress: DOMEventHandlers.keypress option with get, set
+        abstract member keyup: DOMEventHandlers.keyup option with get, set
+        abstract member load: DOMEventHandlers.load option with get, set
+        abstract member loadeddata: DOMEventHandlers.loadeddata option with get, set
+        abstract member loadedmetadata: DOMEventHandlers.loadedmetadata option with get, set
+        abstract member loadstart: DOMEventHandlers.loadstart option with get, set
+        abstract member lostpointercapture: DOMEventHandlers.lostpointercapture option with get, set
+        abstract member mousedown: DOMEventHandlers.mousedown option with get, set
+        abstract member mouseenter: DOMEventHandlers.mouseenter option with get, set
+        abstract member mouseleave: DOMEventHandlers.mouseleave option with get, set
+        abstract member mousemove: DOMEventHandlers.mousemove option with get, set
+        abstract member mouseout: DOMEventHandlers.mouseout option with get, set
+        abstract member mouseover: DOMEventHandlers.mouseover option with get, set
+        abstract member mouseup: DOMEventHandlers.mouseup option with get, set
+        abstract member paste: DOMEventHandlers.paste option with get, set
+        abstract member pause: DOMEventHandlers.pause option with get, set
+        abstract member play: DOMEventHandlers.play option with get, set
+        abstract member playing: DOMEventHandlers.playing option with get, set
+        abstract member pointercancel: DOMEventHandlers.pointercancel option with get, set
+        abstract member pointerdown: DOMEventHandlers.pointerdown option with get, set
+        abstract member pointerenter: DOMEventHandlers.pointerenter option with get, set
+        abstract member pointerleave: DOMEventHandlers.pointerleave option with get, set
+        abstract member pointermove: DOMEventHandlers.pointermove option with get, set
+        abstract member pointerout: DOMEventHandlers.pointerout option with get, set
+        abstract member pointerover: DOMEventHandlers.pointerover option with get, set
+        abstract member pointerrawupdate: DOMEventHandlers.pointerrawupdate option with get, set
+        abstract member pointerup: DOMEventHandlers.pointerup option with get, set
+        abstract member progress: DOMEventHandlers.progress option with get, set
+        abstract member ratechange: DOMEventHandlers.ratechange option with get, set
+        abstract member reset: DOMEventHandlers.reset option with get, set
+        abstract member resize: DOMEventHandlers.resize option with get, set
+        abstract member scroll: DOMEventHandlers.scroll option with get, set
+        abstract member scrollend: DOMEventHandlers.scrollend option with get, set
+        abstract member securitypolicyviolation: DOMEventHandlers.securitypolicyviolation option with get, set
+        abstract member seeked: DOMEventHandlers.seeked option with get, set
+        abstract member seeking: DOMEventHandlers.seeking option with get, set
+        abstract member select: DOMEventHandlers.select option with get, set
+        abstract member selectionchange: DOMEventHandlers.selectionchange option with get, set
+        abstract member selectstart: DOMEventHandlers.selectstart option with get, set
+        abstract member slotchange: DOMEventHandlers.slotchange option with get, set
+        abstract member stalled: DOMEventHandlers.stalled option with get, set
+        abstract member submit: DOMEventHandlers.submit option with get, set
+        abstract member suspend: DOMEventHandlers.suspend option with get, set
+        abstract member timeupdate: DOMEventHandlers.timeupdate option with get, set
+        abstract member toggle: DOMEventHandlers.toggle option with get, set
+        abstract member touchcancel: DOMEventHandlers.touchcancel option with get, set
+        abstract member touchend: DOMEventHandlers.touchend option with get, set
+        abstract member touchmove: DOMEventHandlers.touchmove option with get, set
+        abstract member touchstart: DOMEventHandlers.touchstart option with get, set
+        abstract member transitioncancel: DOMEventHandlers.transitioncancel option with get, set
+        abstract member transitionend: DOMEventHandlers.transitionend option with get, set
+        abstract member transitionrun: DOMEventHandlers.transitionrun option with get, set
+        abstract member transitionstart: DOMEventHandlers.transitionstart option with get, set
+        abstract member volumechange: DOMEventHandlers.volumechange option with get, set
+        abstract member waiting: DOMEventHandlers.waiting option with get, set
+        abstract member webkitanimationend: DOMEventHandlers.webkitanimationend option with get, set
+        abstract member webkitanimationiteration: DOMEventHandlers.webkitanimationiteration option with get, set
+        abstract member webkitanimationstart: DOMEventHandlers.webkitanimationstart option with get, set
+        abstract member webkittransitionend: DOMEventHandlers.webkittransitionend option with get, set
+        abstract member wheel: DOMEventHandlers.wheel option with get, set
+        [<ParamObject; Emit("$0")>]
+        static member Create (?fullscreenchange: DOMEventHandlers.fullscreenchange, ?fullscreenerror: DOMEventHandlers.fullscreenerror, ?abort: DOMEventHandlers.abort, ?animationcancel: DOMEventHandlers.animationcancel, ?animationend: DOMEventHandlers.animationend, ?animationiteration: DOMEventHandlers.animationiteration, ?animationstart: DOMEventHandlers.animationstart, ?auxclick: DOMEventHandlers.auxclick, ?beforeinput: DOMEventHandlers.beforeinput, ?beforematch: DOMEventHandlers.beforematch, ?beforetoggle: DOMEventHandlers.beforetoggle, ?blur: DOMEventHandlers.blur, ?cancel: DOMEventHandlers.cancel, ?canplay: DOMEventHandlers.canplay, ?canplaythrough: DOMEventHandlers.canplaythrough, ?change: DOMEventHandlers.change, ?click: DOMEventHandlers.click, ?close: DOMEventHandlers.close, ?command: DOMEventHandlers.command, ?compositionend: DOMEventHandlers.compositionend, ?compositionstart: DOMEventHandlers.compositionstart, ?compositionupdate: DOMEventHandlers.compositionupdate, ?contextlost: DOMEventHandlers.contextlost, ?contextmenu: DOMEventHandlers.contextmenu, ?contextrestored: DOMEventHandlers.contextrestored, ?copy: DOMEventHandlers.copy, ?cuechange: DOMEventHandlers.cuechange, ?cut: DOMEventHandlers.cut, ?dblclick: DOMEventHandlers.dblclick, ?drag: DOMEventHandlers.drag, ?dragend: DOMEventHandlers.dragend, ?dragenter: DOMEventHandlers.dragenter, ?dragleave: DOMEventHandlers.dragleave, ?dragover: DOMEventHandlers.dragover, ?dragstart: DOMEventHandlers.dragstart, ?drop: DOMEventHandlers.drop, ?durationchange: DOMEventHandlers.durationchange, ?emptied: DOMEventHandlers.emptied, ?ended: DOMEventHandlers.ended, ?error: DOMEventHandlers.error, ?focus: DOMEventHandlers.focus, ?focusin: DOMEventHandlers.focusin, ?focusout: DOMEventHandlers.focusout, ?formdata: DOMEventHandlers.formdata, ?gotpointercapture: DOMEventHandlers.gotpointercapture, ?input: DOMEventHandlers.input, ?invalid: DOMEventHandlers.invalid, ?keydown: DOMEventHandlers.keydown, ?keypress: DOMEventHandlers.keypress, ?keyup: DOMEventHandlers.keyup, ?load: DOMEventHandlers.load, ?loadeddata: DOMEventHandlers.loadeddata, ?loadedmetadata: DOMEventHandlers.loadedmetadata, ?loadstart: DOMEventHandlers.loadstart, ?lostpointercapture: DOMEventHandlers.lostpointercapture, ?mousedown: DOMEventHandlers.mousedown, ?mouseenter: DOMEventHandlers.mouseenter, ?mouseleave: DOMEventHandlers.mouseleave, ?mousemove: DOMEventHandlers.mousemove, ?mouseout: DOMEventHandlers.mouseout, ?mouseover: DOMEventHandlers.mouseover, ?mouseup: DOMEventHandlers.mouseup, ?paste: DOMEventHandlers.paste, ?pause: DOMEventHandlers.pause, ?play: DOMEventHandlers.play, ?playing: DOMEventHandlers.playing, ?pointercancel: DOMEventHandlers.pointercancel, ?pointerdown: DOMEventHandlers.pointerdown, ?pointerenter: DOMEventHandlers.pointerenter, ?pointerleave: DOMEventHandlers.pointerleave, ?pointermove: DOMEventHandlers.pointermove, ?pointerout: DOMEventHandlers.pointerout, ?pointerover: DOMEventHandlers.pointerover, ?pointerrawupdate: DOMEventHandlers.pointerrawupdate, ?pointerup: DOMEventHandlers.pointerup, ?progress: DOMEventHandlers.progress, ?ratechange: DOMEventHandlers.ratechange, ?reset: DOMEventHandlers.reset, ?resize: DOMEventHandlers.resize, ?scroll: DOMEventHandlers.scroll, ?scrollend: DOMEventHandlers.scrollend, ?securitypolicyviolation: DOMEventHandlers.securitypolicyviolation, ?seeked: DOMEventHandlers.seeked, ?seeking: DOMEventHandlers.seeking, ?select: DOMEventHandlers.select, ?selectionchange: DOMEventHandlers.selectionchange, ?selectstart: DOMEventHandlers.selectstart, ?slotchange: DOMEventHandlers.slotchange, ?stalled: DOMEventHandlers.stalled, ?submit: DOMEventHandlers.submit, ?suspend: DOMEventHandlers.suspend, ?timeupdate: DOMEventHandlers.timeupdate, ?toggle: DOMEventHandlers.toggle, ?touchcancel: DOMEventHandlers.touchcancel, ?touchend: DOMEventHandlers.touchend, ?touchmove: DOMEventHandlers.touchmove, ?touchstart: DOMEventHandlers.touchstart, ?transitioncancel: DOMEventHandlers.transitioncancel, ?transitionend: DOMEventHandlers.transitionend, ?transitionrun: DOMEventHandlers.transitionrun, ?transitionstart: DOMEventHandlers.transitionstart, ?volumechange: DOMEventHandlers.volumechange, ?waiting: DOMEventHandlers.waiting, ?webkitanimationend: DOMEventHandlers.webkitanimationend, ?webkitanimationiteration: DOMEventHandlers.webkitanimationiteration, ?webkitanimationstart: DOMEventHandlers.webkitanimationstart, ?webkittransitionend: DOMEventHandlers.webkittransitionend, ?wheel: DOMEventHandlers.wheel) : DOMEventHandlers<'This> = nativeOnly
 
     /// <summary>
     /// Key bindings associate key names with
@@ -2265,8 +2359,7 @@ EditorView.findFromDOM($0)""")>]
         /// rectangles covering the range's content (in a bidi-aware
         /// way) for non-empty ones.
         /// </summary>
-        [<Emit("""import { RectangleMarker } from "@codemirror/view";
-RectangleMarker.forRange($0, $1, $2)""")>]
+        [<Emit("import { RectangleMarker } from \"@codemirror/view\";\nRectangleMarker.forRange($0, $1, $2)")>]
         static member inline forRange (view: CodemirrorView.EditorView, className: string, range: Glutinum.CodemirrorState.SelectionRange): ReadonlyArray<CodemirrorView.RectangleMarker> = nativeOnly
 
     [<AllowNullLiteral>]
@@ -2305,6 +2398,8 @@ RectangleMarker.forRange($0, $1, $2)""")>]
         /// the entire editor is destroyed.
         /// </summary>
         abstract member destroy: LayerConfig.destroy option with get, set
+        [<ParamObject; Emit("$0")>]
+        static member Create (above: bool, update: LayerConfig.update, markers: (CodemirrorView.EditorView -> ResizeArray<CodemirrorView.LayerMarker>), ?``class``: string, ?updateOnDocViewUpdate: bool, ?mount: LayerConfig.mount, ?destroy: LayerConfig.destroy) : LayerConfig = nativeOnly
 
     /// <summary>
     /// Helper class used to make it easier to maintain decorations on
@@ -2375,6 +2470,8 @@ RectangleMarker.forRange($0, $1, $2)""")>]
         /// off.
         /// </summary>
         abstract member clip: bool option with get, set
+        [<ParamObject; Emit("$0")>]
+        static member Create (pos: float, create: (CodemirrorView.EditorView -> CodemirrorView.TooltipView), ?``end``: float, ?above: bool, ?strictSide: bool, ?arrow: bool, ?clip: bool) : Tooltip = nativeOnly
 
     /// <summary>
     /// Describes the way a tooltip is displayed.
@@ -2433,6 +2530,8 @@ RectangleMarker.forRange($0, $1, $2)""")>]
         /// false to disable that.
         /// </summary>
         abstract member resize: bool option with get, set
+        [<ParamObject; Emit("$0")>]
+        static member Create (dom: Glutinum.Web.HTMLElement, ?offset: TooltipView.offset, ?getCoords: (float -> CodemirrorView.Rect), ?overlap: bool, ?mount: (CodemirrorView.EditorView -> unit), ?update: (CodemirrorView.ViewUpdate -> unit), ?destroy: (unit -> unit), ?positioned: (CodemirrorView.Rect -> unit), ?resize: bool) : TooltipView = nativeOnly
 
     /// <summary>
     /// The type of function that can be used as a [hover tooltip
@@ -2486,6 +2585,8 @@ RectangleMarker.forRange($0, $1, $2)""")>]
         /// Defaults to false.
         /// </summary>
         abstract member top: bool option with get, set
+        [<ParamObject; Emit("$0")>]
+        static member Create (dom: Glutinum.Web.HTMLElement, ?mount: (unit -> unit), ?update: (CodemirrorView.ViewUpdate -> unit), ?destroy: (unit -> unit), ?top: bool) : Panel = nativeOnly
 
     /// <summary>
     /// A function that initializes a panel. Used in
@@ -2571,12 +2672,18 @@ RectangleMarker.forRange($0, $1, $2)""")>]
         /// was removed from a gutter.
         /// </summary>
         abstract member destroy: dom: Glutinum.Web.Node -> unit
+        /// <summary>
+        /// Create a [range](https://codemirror.net/6/docs/ref/#state.Range) with this value.
+        /// </summary>
+        abstract member range: from: float * ?``to``: float -> Glutinum.CodemirrorState.Range<GutterMarker>
 
     [<AllowNullLiteral>]
     [<Interface>]
     type Handlers =
         [<EmitIndexer>]
         abstract member Item: event: string -> Handlers.Item with get, set
+        [<Emit("Object.fromEntries($0)")>]
+        static member Create (entries: seq<string * Handlers.Item>) : Handlers = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2653,6 +2760,8 @@ RectangleMarker.forRange($0, $1, $2)""")>]
         type attributes =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : attributes = nativeOnly
 
     module LineDecorationSpec =
 
@@ -2661,6 +2770,8 @@ RectangleMarker.forRange($0, $1, $2)""")>]
         type attributes =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : attributes = nativeOnly
 
     module BlockWrapperSpec =
 
@@ -2669,6 +2780,8 @@ RectangleMarker.forRange($0, $1, $2)""")>]
         type attributes =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : attributes = nativeOnly
 
     module ViewPlugin =
 
@@ -2689,6 +2802,9 @@ RectangleMarker.forRange($0, $1, $2)""")>]
 
         type write =
             delegate of ``measure``: obj * view: CodemirrorView.EditorView -> unit
+
+        type write_1<'T> =
+            delegate of ``measure``: 'T * view: CodemirrorView.EditorView -> unit
 
     module MouseSelectionStyle =
 
@@ -2863,890 +2979,6 @@ RectangleMarker.forRange($0, $1, $2)""")>]
                 [<ParamObject; Emit("$0")>]
                 static member Create (?y: CodemirrorView.ScrollStrategy, ?x: CodemirrorView.ScrollStrategy, ?yMargin: float, ?xMargin: float) : options = nativeOnly
 
-        module domEventHandlers__ =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type handlers =
-                abstract member fullscreenchange: EditorView.domEventHandlers__.handlers.fullscreenchange option with get, set
-                abstract member fullscreenerror: EditorView.domEventHandlers__.handlers.fullscreenerror option with get, set
-                abstract member abort: EditorView.domEventHandlers__.handlers.abort option with get, set
-                abstract member animationcancel: EditorView.domEventHandlers__.handlers.animationcancel option with get, set
-                abstract member animationend: EditorView.domEventHandlers__.handlers.animationend option with get, set
-                abstract member animationiteration: EditorView.domEventHandlers__.handlers.animationiteration option with get, set
-                abstract member animationstart: EditorView.domEventHandlers__.handlers.animationstart option with get, set
-                abstract member auxclick: EditorView.domEventHandlers__.handlers.auxclick option with get, set
-                abstract member beforeinput: EditorView.domEventHandlers__.handlers.beforeinput option with get, set
-                abstract member beforematch: EditorView.domEventHandlers__.handlers.beforematch option with get, set
-                abstract member beforetoggle: EditorView.domEventHandlers__.handlers.beforetoggle option with get, set
-                abstract member blur: EditorView.domEventHandlers__.handlers.blur option with get, set
-                abstract member cancel: EditorView.domEventHandlers__.handlers.cancel option with get, set
-                abstract member canplay: EditorView.domEventHandlers__.handlers.canplay option with get, set
-                abstract member canplaythrough: EditorView.domEventHandlers__.handlers.canplaythrough option with get, set
-                abstract member change: EditorView.domEventHandlers__.handlers.change option with get, set
-                abstract member click: EditorView.domEventHandlers__.handlers.click option with get, set
-                abstract member close: EditorView.domEventHandlers__.handlers.close option with get, set
-                abstract member command: EditorView.domEventHandlers__.handlers.command option with get, set
-                abstract member compositionend: EditorView.domEventHandlers__.handlers.compositionend option with get, set
-                abstract member compositionstart: EditorView.domEventHandlers__.handlers.compositionstart option with get, set
-                abstract member compositionupdate: EditorView.domEventHandlers__.handlers.compositionupdate option with get, set
-                abstract member contextlost: EditorView.domEventHandlers__.handlers.contextlost option with get, set
-                abstract member contextmenu: EditorView.domEventHandlers__.handlers.contextmenu option with get, set
-                abstract member contextrestored: EditorView.domEventHandlers__.handlers.contextrestored option with get, set
-                abstract member copy: EditorView.domEventHandlers__.handlers.copy option with get, set
-                abstract member cuechange: EditorView.domEventHandlers__.handlers.cuechange option with get, set
-                abstract member cut: EditorView.domEventHandlers__.handlers.cut option with get, set
-                abstract member dblclick: EditorView.domEventHandlers__.handlers.dblclick option with get, set
-                abstract member drag: EditorView.domEventHandlers__.handlers.drag option with get, set
-                abstract member dragend: EditorView.domEventHandlers__.handlers.dragend option with get, set
-                abstract member dragenter: EditorView.domEventHandlers__.handlers.dragenter option with get, set
-                abstract member dragleave: EditorView.domEventHandlers__.handlers.dragleave option with get, set
-                abstract member dragover: EditorView.domEventHandlers__.handlers.dragover option with get, set
-                abstract member dragstart: EditorView.domEventHandlers__.handlers.dragstart option with get, set
-                abstract member drop: EditorView.domEventHandlers__.handlers.drop option with get, set
-                abstract member durationchange: EditorView.domEventHandlers__.handlers.durationchange option with get, set
-                abstract member emptied: EditorView.domEventHandlers__.handlers.emptied option with get, set
-                abstract member ended: EditorView.domEventHandlers__.handlers.ended option with get, set
-                abstract member error: EditorView.domEventHandlers__.handlers.error option with get, set
-                abstract member focus: EditorView.domEventHandlers__.handlers.focus option with get, set
-                abstract member focusin: EditorView.domEventHandlers__.handlers.focusin option with get, set
-                abstract member focusout: EditorView.domEventHandlers__.handlers.focusout option with get, set
-                abstract member formdata: EditorView.domEventHandlers__.handlers.formdata option with get, set
-                abstract member gotpointercapture: EditorView.domEventHandlers__.handlers.gotpointercapture option with get, set
-                abstract member input: EditorView.domEventHandlers__.handlers.input option with get, set
-                abstract member invalid: EditorView.domEventHandlers__.handlers.invalid option with get, set
-                abstract member keydown: EditorView.domEventHandlers__.handlers.keydown option with get, set
-                abstract member keypress: EditorView.domEventHandlers__.handlers.keypress option with get, set
-                abstract member keyup: EditorView.domEventHandlers__.handlers.keyup option with get, set
-                abstract member load: EditorView.domEventHandlers__.handlers.load option with get, set
-                abstract member loadeddata: EditorView.domEventHandlers__.handlers.loadeddata option with get, set
-                abstract member loadedmetadata: EditorView.domEventHandlers__.handlers.loadedmetadata option with get, set
-                abstract member loadstart: EditorView.domEventHandlers__.handlers.loadstart option with get, set
-                abstract member lostpointercapture: EditorView.domEventHandlers__.handlers.lostpointercapture option with get, set
-                abstract member mousedown: EditorView.domEventHandlers__.handlers.mousedown option with get, set
-                abstract member mouseenter: EditorView.domEventHandlers__.handlers.mouseenter option with get, set
-                abstract member mouseleave: EditorView.domEventHandlers__.handlers.mouseleave option with get, set
-                abstract member mousemove: EditorView.domEventHandlers__.handlers.mousemove option with get, set
-                abstract member mouseout: EditorView.domEventHandlers__.handlers.mouseout option with get, set
-                abstract member mouseover: EditorView.domEventHandlers__.handlers.mouseover option with get, set
-                abstract member mouseup: EditorView.domEventHandlers__.handlers.mouseup option with get, set
-                abstract member paste: EditorView.domEventHandlers__.handlers.paste option with get, set
-                abstract member pause: EditorView.domEventHandlers__.handlers.pause option with get, set
-                abstract member play: EditorView.domEventHandlers__.handlers.play option with get, set
-                abstract member playing: EditorView.domEventHandlers__.handlers.playing option with get, set
-                abstract member pointercancel: EditorView.domEventHandlers__.handlers.pointercancel option with get, set
-                abstract member pointerdown: EditorView.domEventHandlers__.handlers.pointerdown option with get, set
-                abstract member pointerenter: EditorView.domEventHandlers__.handlers.pointerenter option with get, set
-                abstract member pointerleave: EditorView.domEventHandlers__.handlers.pointerleave option with get, set
-                abstract member pointermove: EditorView.domEventHandlers__.handlers.pointermove option with get, set
-                abstract member pointerout: EditorView.domEventHandlers__.handlers.pointerout option with get, set
-                abstract member pointerover: EditorView.domEventHandlers__.handlers.pointerover option with get, set
-                abstract member pointerrawupdate: EditorView.domEventHandlers__.handlers.pointerrawupdate option with get, set
-                abstract member pointerup: EditorView.domEventHandlers__.handlers.pointerup option with get, set
-                abstract member progress: EditorView.domEventHandlers__.handlers.progress option with get, set
-                abstract member ratechange: EditorView.domEventHandlers__.handlers.ratechange option with get, set
-                abstract member reset: EditorView.domEventHandlers__.handlers.reset option with get, set
-                abstract member resize: EditorView.domEventHandlers__.handlers.resize option with get, set
-                abstract member scroll: EditorView.domEventHandlers__.handlers.scroll option with get, set
-                abstract member scrollend: EditorView.domEventHandlers__.handlers.scrollend option with get, set
-                abstract member securitypolicyviolation: EditorView.domEventHandlers__.handlers.securitypolicyviolation option with get, set
-                abstract member seeked: EditorView.domEventHandlers__.handlers.seeked option with get, set
-                abstract member seeking: EditorView.domEventHandlers__.handlers.seeking option with get, set
-                abstract member select: EditorView.domEventHandlers__.handlers.select option with get, set
-                abstract member selectionchange: EditorView.domEventHandlers__.handlers.selectionchange option with get, set
-                abstract member selectstart: EditorView.domEventHandlers__.handlers.selectstart option with get, set
-                abstract member slotchange: EditorView.domEventHandlers__.handlers.slotchange option with get, set
-                abstract member stalled: EditorView.domEventHandlers__.handlers.stalled option with get, set
-                abstract member submit: EditorView.domEventHandlers__.handlers.submit option with get, set
-                abstract member suspend: EditorView.domEventHandlers__.handlers.suspend option with get, set
-                abstract member timeupdate: EditorView.domEventHandlers__.handlers.timeupdate option with get, set
-                abstract member toggle: EditorView.domEventHandlers__.handlers.toggle option with get, set
-                abstract member touchcancel: EditorView.domEventHandlers__.handlers.touchcancel option with get, set
-                abstract member touchend: EditorView.domEventHandlers__.handlers.touchend option with get, set
-                abstract member touchmove: EditorView.domEventHandlers__.handlers.touchmove option with get, set
-                abstract member touchstart: EditorView.domEventHandlers__.handlers.touchstart option with get, set
-                abstract member transitioncancel: EditorView.domEventHandlers__.handlers.transitioncancel option with get, set
-                abstract member transitionend: EditorView.domEventHandlers__.handlers.transitionend option with get, set
-                abstract member transitionrun: EditorView.domEventHandlers__.handlers.transitionrun option with get, set
-                abstract member transitionstart: EditorView.domEventHandlers__.handlers.transitionstart option with get, set
-                abstract member volumechange: EditorView.domEventHandlers__.handlers.volumechange option with get, set
-                abstract member waiting: EditorView.domEventHandlers__.handlers.waiting option with get, set
-                abstract member webkitanimationend: EditorView.domEventHandlers__.handlers.webkitanimationend option with get, set
-                abstract member webkitanimationiteration: EditorView.domEventHandlers__.handlers.webkitanimationiteration option with get, set
-                abstract member webkitanimationstart: EditorView.domEventHandlers__.handlers.webkitanimationstart option with get, set
-                abstract member webkittransitionend: EditorView.domEventHandlers__.handlers.webkittransitionend option with get, set
-                abstract member wheel: EditorView.domEventHandlers__.handlers.wheel option with get, set
-                [<ParamObject; Emit("$0")>]
-                static member Create (?fullscreenchange: EditorView.domEventHandlers__.handlers.fullscreenchange, ?fullscreenerror: EditorView.domEventHandlers__.handlers.fullscreenerror, ?abort: EditorView.domEventHandlers__.handlers.abort, ?animationcancel: EditorView.domEventHandlers__.handlers.animationcancel, ?animationend: EditorView.domEventHandlers__.handlers.animationend, ?animationiteration: EditorView.domEventHandlers__.handlers.animationiteration, ?animationstart: EditorView.domEventHandlers__.handlers.animationstart, ?auxclick: EditorView.domEventHandlers__.handlers.auxclick, ?beforeinput: EditorView.domEventHandlers__.handlers.beforeinput, ?beforematch: EditorView.domEventHandlers__.handlers.beforematch, ?beforetoggle: EditorView.domEventHandlers__.handlers.beforetoggle, ?blur: EditorView.domEventHandlers__.handlers.blur, ?cancel: EditorView.domEventHandlers__.handlers.cancel, ?canplay: EditorView.domEventHandlers__.handlers.canplay, ?canplaythrough: EditorView.domEventHandlers__.handlers.canplaythrough, ?change: EditorView.domEventHandlers__.handlers.change, ?click: EditorView.domEventHandlers__.handlers.click, ?close: EditorView.domEventHandlers__.handlers.close, ?command: EditorView.domEventHandlers__.handlers.command, ?compositionend: EditorView.domEventHandlers__.handlers.compositionend, ?compositionstart: EditorView.domEventHandlers__.handlers.compositionstart, ?compositionupdate: EditorView.domEventHandlers__.handlers.compositionupdate, ?contextlost: EditorView.domEventHandlers__.handlers.contextlost, ?contextmenu: EditorView.domEventHandlers__.handlers.contextmenu, ?contextrestored: EditorView.domEventHandlers__.handlers.contextrestored, ?copy: EditorView.domEventHandlers__.handlers.copy, ?cuechange: EditorView.domEventHandlers__.handlers.cuechange, ?cut: EditorView.domEventHandlers__.handlers.cut, ?dblclick: EditorView.domEventHandlers__.handlers.dblclick, ?drag: EditorView.domEventHandlers__.handlers.drag, ?dragend: EditorView.domEventHandlers__.handlers.dragend, ?dragenter: EditorView.domEventHandlers__.handlers.dragenter, ?dragleave: EditorView.domEventHandlers__.handlers.dragleave, ?dragover: EditorView.domEventHandlers__.handlers.dragover, ?dragstart: EditorView.domEventHandlers__.handlers.dragstart, ?drop: EditorView.domEventHandlers__.handlers.drop, ?durationchange: EditorView.domEventHandlers__.handlers.durationchange, ?emptied: EditorView.domEventHandlers__.handlers.emptied, ?ended: EditorView.domEventHandlers__.handlers.ended, ?error: EditorView.domEventHandlers__.handlers.error, ?focus: EditorView.domEventHandlers__.handlers.focus, ?focusin: EditorView.domEventHandlers__.handlers.focusin, ?focusout: EditorView.domEventHandlers__.handlers.focusout, ?formdata: EditorView.domEventHandlers__.handlers.formdata, ?gotpointercapture: EditorView.domEventHandlers__.handlers.gotpointercapture, ?input: EditorView.domEventHandlers__.handlers.input, ?invalid: EditorView.domEventHandlers__.handlers.invalid, ?keydown: EditorView.domEventHandlers__.handlers.keydown, ?keypress: EditorView.domEventHandlers__.handlers.keypress, ?keyup: EditorView.domEventHandlers__.handlers.keyup, ?load: EditorView.domEventHandlers__.handlers.load, ?loadeddata: EditorView.domEventHandlers__.handlers.loadeddata, ?loadedmetadata: EditorView.domEventHandlers__.handlers.loadedmetadata, ?loadstart: EditorView.domEventHandlers__.handlers.loadstart, ?lostpointercapture: EditorView.domEventHandlers__.handlers.lostpointercapture, ?mousedown: EditorView.domEventHandlers__.handlers.mousedown, ?mouseenter: EditorView.domEventHandlers__.handlers.mouseenter, ?mouseleave: EditorView.domEventHandlers__.handlers.mouseleave, ?mousemove: EditorView.domEventHandlers__.handlers.mousemove, ?mouseout: EditorView.domEventHandlers__.handlers.mouseout, ?mouseover: EditorView.domEventHandlers__.handlers.mouseover, ?mouseup: EditorView.domEventHandlers__.handlers.mouseup, ?paste: EditorView.domEventHandlers__.handlers.paste, ?pause: EditorView.domEventHandlers__.handlers.pause, ?play: EditorView.domEventHandlers__.handlers.play, ?playing: EditorView.domEventHandlers__.handlers.playing, ?pointercancel: EditorView.domEventHandlers__.handlers.pointercancel, ?pointerdown: EditorView.domEventHandlers__.handlers.pointerdown, ?pointerenter: EditorView.domEventHandlers__.handlers.pointerenter, ?pointerleave: EditorView.domEventHandlers__.handlers.pointerleave, ?pointermove: EditorView.domEventHandlers__.handlers.pointermove, ?pointerout: EditorView.domEventHandlers__.handlers.pointerout, ?pointerover: EditorView.domEventHandlers__.handlers.pointerover, ?pointerrawupdate: EditorView.domEventHandlers__.handlers.pointerrawupdate, ?pointerup: EditorView.domEventHandlers__.handlers.pointerup, ?progress: EditorView.domEventHandlers__.handlers.progress, ?ratechange: EditorView.domEventHandlers__.handlers.ratechange, ?reset: EditorView.domEventHandlers__.handlers.reset, ?resize: EditorView.domEventHandlers__.handlers.resize, ?scroll: EditorView.domEventHandlers__.handlers.scroll, ?scrollend: EditorView.domEventHandlers__.handlers.scrollend, ?securitypolicyviolation: EditorView.domEventHandlers__.handlers.securitypolicyviolation, ?seeked: EditorView.domEventHandlers__.handlers.seeked, ?seeking: EditorView.domEventHandlers__.handlers.seeking, ?select: EditorView.domEventHandlers__.handlers.select, ?selectionchange: EditorView.domEventHandlers__.handlers.selectionchange, ?selectstart: EditorView.domEventHandlers__.handlers.selectstart, ?slotchange: EditorView.domEventHandlers__.handlers.slotchange, ?stalled: EditorView.domEventHandlers__.handlers.stalled, ?submit: EditorView.domEventHandlers__.handlers.submit, ?suspend: EditorView.domEventHandlers__.handlers.suspend, ?timeupdate: EditorView.domEventHandlers__.handlers.timeupdate, ?toggle: EditorView.domEventHandlers__.handlers.toggle, ?touchcancel: EditorView.domEventHandlers__.handlers.touchcancel, ?touchend: EditorView.domEventHandlers__.handlers.touchend, ?touchmove: EditorView.domEventHandlers__.handlers.touchmove, ?touchstart: EditorView.domEventHandlers__.handlers.touchstart, ?transitioncancel: EditorView.domEventHandlers__.handlers.transitioncancel, ?transitionend: EditorView.domEventHandlers__.handlers.transitionend, ?transitionrun: EditorView.domEventHandlers__.handlers.transitionrun, ?transitionstart: EditorView.domEventHandlers__.handlers.transitionstart, ?volumechange: EditorView.domEventHandlers__.handlers.volumechange, ?waiting: EditorView.domEventHandlers__.handlers.waiting, ?webkitanimationend: EditorView.domEventHandlers__.handlers.webkitanimationend, ?webkitanimationiteration: EditorView.domEventHandlers__.handlers.webkitanimationiteration, ?webkitanimationstart: EditorView.domEventHandlers__.handlers.webkitanimationstart, ?webkittransitionend: EditorView.domEventHandlers__.handlers.webkittransitionend, ?wheel: EditorView.domEventHandlers__.handlers.wheel) : handlers = nativeOnly
-
-            module handlers =
-
-                type fullscreenchange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type fullscreenerror =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type abort =
-                    delegate of event: Glutinum.Web.UIEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type animationcancel =
-                    delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type animationend =
-                    delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type animationiteration =
-                    delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type animationstart =
-                    delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type auxclick =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type beforeinput =
-                    delegate of event: Glutinum.Web.InputEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type beforematch =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type beforetoggle =
-                    delegate of event: Glutinum.Web.ToggleEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type blur =
-                    delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type cancel =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type canplay =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type canplaythrough =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type change =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type click =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type close =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type command =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type compositionend =
-                    delegate of event: Glutinum.Web.CompositionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type compositionstart =
-                    delegate of event: Glutinum.Web.CompositionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type compositionupdate =
-                    delegate of event: Glutinum.Web.CompositionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type contextlost =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type contextmenu =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type contextrestored =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type copy =
-                    delegate of event: Glutinum.Web.ClipboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type cuechange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type cut =
-                    delegate of event: Glutinum.Web.ClipboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type dblclick =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type drag =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type dragend =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type dragenter =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type dragleave =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type dragover =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type dragstart =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type drop =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type durationchange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type emptied =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type ended =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type error =
-                    delegate of event: Glutinum.Web.ErrorEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type focus =
-                    delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type focusin =
-                    delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type focusout =
-                    delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type formdata =
-                    delegate of event: Glutinum.Web.FormDataEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type gotpointercapture =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type input =
-                    delegate of event: Glutinum.Web.InputEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type invalid =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type keydown =
-                    delegate of event: Glutinum.Web.KeyboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type keypress =
-                    delegate of event: Glutinum.Web.KeyboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type keyup =
-                    delegate of event: Glutinum.Web.KeyboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type load =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type loadeddata =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type loadedmetadata =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type loadstart =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type lostpointercapture =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mousedown =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mouseenter =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mouseleave =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mousemove =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mouseout =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mouseover =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mouseup =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type paste =
-                    delegate of event: Glutinum.Web.ClipboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pause =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type play =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type playing =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointercancel =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerdown =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerenter =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerleave =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointermove =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerout =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerover =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerrawupdate =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerup =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type progress =
-                    delegate of event: Glutinum.Web.ProgressEvent<Glutinum.Web.EventTarget> * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type ratechange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type reset =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type resize =
-                    delegate of event: Glutinum.Web.UIEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type scroll =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type scrollend =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type securitypolicyviolation =
-                    delegate of event: Glutinum.Web.SecurityPolicyViolationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type seeked =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type seeking =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type select =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type selectionchange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type selectstart =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type slotchange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type stalled =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type submit =
-                    delegate of event: Glutinum.Web.SubmitEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type suspend =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type timeupdate =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type toggle =
-                    delegate of event: Glutinum.Web.ToggleEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type touchcancel =
-                    delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type touchend =
-                    delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type touchmove =
-                    delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type touchstart =
-                    delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type transitioncancel =
-                    delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type transitionend =
-                    delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type transitionrun =
-                    delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type transitionstart =
-                    delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type volumechange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type waiting =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type webkitanimationend =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type webkitanimationiteration =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type webkitanimationstart =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type webkittransitionend =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type wheel =
-                    delegate of event: Glutinum.Web.WheelEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-        module domEventObservers__ =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type observers =
-                abstract member fullscreenchange: EditorView.domEventObservers__.observers.fullscreenchange option with get, set
-                abstract member fullscreenerror: EditorView.domEventObservers__.observers.fullscreenerror option with get, set
-                abstract member abort: EditorView.domEventObservers__.observers.abort option with get, set
-                abstract member animationcancel: EditorView.domEventObservers__.observers.animationcancel option with get, set
-                abstract member animationend: EditorView.domEventObservers__.observers.animationend option with get, set
-                abstract member animationiteration: EditorView.domEventObservers__.observers.animationiteration option with get, set
-                abstract member animationstart: EditorView.domEventObservers__.observers.animationstart option with get, set
-                abstract member auxclick: EditorView.domEventObservers__.observers.auxclick option with get, set
-                abstract member beforeinput: EditorView.domEventObservers__.observers.beforeinput option with get, set
-                abstract member beforematch: EditorView.domEventObservers__.observers.beforematch option with get, set
-                abstract member beforetoggle: EditorView.domEventObservers__.observers.beforetoggle option with get, set
-                abstract member blur: EditorView.domEventObservers__.observers.blur option with get, set
-                abstract member cancel: EditorView.domEventObservers__.observers.cancel option with get, set
-                abstract member canplay: EditorView.domEventObservers__.observers.canplay option with get, set
-                abstract member canplaythrough: EditorView.domEventObservers__.observers.canplaythrough option with get, set
-                abstract member change: EditorView.domEventObservers__.observers.change option with get, set
-                abstract member click: EditorView.domEventObservers__.observers.click option with get, set
-                abstract member close: EditorView.domEventObservers__.observers.close option with get, set
-                abstract member command: EditorView.domEventObservers__.observers.command option with get, set
-                abstract member compositionend: EditorView.domEventObservers__.observers.compositionend option with get, set
-                abstract member compositionstart: EditorView.domEventObservers__.observers.compositionstart option with get, set
-                abstract member compositionupdate: EditorView.domEventObservers__.observers.compositionupdate option with get, set
-                abstract member contextlost: EditorView.domEventObservers__.observers.contextlost option with get, set
-                abstract member contextmenu: EditorView.domEventObservers__.observers.contextmenu option with get, set
-                abstract member contextrestored: EditorView.domEventObservers__.observers.contextrestored option with get, set
-                abstract member copy: EditorView.domEventObservers__.observers.copy option with get, set
-                abstract member cuechange: EditorView.domEventObservers__.observers.cuechange option with get, set
-                abstract member cut: EditorView.domEventObservers__.observers.cut option with get, set
-                abstract member dblclick: EditorView.domEventObservers__.observers.dblclick option with get, set
-                abstract member drag: EditorView.domEventObservers__.observers.drag option with get, set
-                abstract member dragend: EditorView.domEventObservers__.observers.dragend option with get, set
-                abstract member dragenter: EditorView.domEventObservers__.observers.dragenter option with get, set
-                abstract member dragleave: EditorView.domEventObservers__.observers.dragleave option with get, set
-                abstract member dragover: EditorView.domEventObservers__.observers.dragover option with get, set
-                abstract member dragstart: EditorView.domEventObservers__.observers.dragstart option with get, set
-                abstract member drop: EditorView.domEventObservers__.observers.drop option with get, set
-                abstract member durationchange: EditorView.domEventObservers__.observers.durationchange option with get, set
-                abstract member emptied: EditorView.domEventObservers__.observers.emptied option with get, set
-                abstract member ended: EditorView.domEventObservers__.observers.ended option with get, set
-                abstract member error: EditorView.domEventObservers__.observers.error option with get, set
-                abstract member focus: EditorView.domEventObservers__.observers.focus option with get, set
-                abstract member focusin: EditorView.domEventObservers__.observers.focusin option with get, set
-                abstract member focusout: EditorView.domEventObservers__.observers.focusout option with get, set
-                abstract member formdata: EditorView.domEventObservers__.observers.formdata option with get, set
-                abstract member gotpointercapture: EditorView.domEventObservers__.observers.gotpointercapture option with get, set
-                abstract member input: EditorView.domEventObservers__.observers.input option with get, set
-                abstract member invalid: EditorView.domEventObservers__.observers.invalid option with get, set
-                abstract member keydown: EditorView.domEventObservers__.observers.keydown option with get, set
-                abstract member keypress: EditorView.domEventObservers__.observers.keypress option with get, set
-                abstract member keyup: EditorView.domEventObservers__.observers.keyup option with get, set
-                abstract member load: EditorView.domEventObservers__.observers.load option with get, set
-                abstract member loadeddata: EditorView.domEventObservers__.observers.loadeddata option with get, set
-                abstract member loadedmetadata: EditorView.domEventObservers__.observers.loadedmetadata option with get, set
-                abstract member loadstart: EditorView.domEventObservers__.observers.loadstart option with get, set
-                abstract member lostpointercapture: EditorView.domEventObservers__.observers.lostpointercapture option with get, set
-                abstract member mousedown: EditorView.domEventObservers__.observers.mousedown option with get, set
-                abstract member mouseenter: EditorView.domEventObservers__.observers.mouseenter option with get, set
-                abstract member mouseleave: EditorView.domEventObservers__.observers.mouseleave option with get, set
-                abstract member mousemove: EditorView.domEventObservers__.observers.mousemove option with get, set
-                abstract member mouseout: EditorView.domEventObservers__.observers.mouseout option with get, set
-                abstract member mouseover: EditorView.domEventObservers__.observers.mouseover option with get, set
-                abstract member mouseup: EditorView.domEventObservers__.observers.mouseup option with get, set
-                abstract member paste: EditorView.domEventObservers__.observers.paste option with get, set
-                abstract member pause: EditorView.domEventObservers__.observers.pause option with get, set
-                abstract member play: EditorView.domEventObservers__.observers.play option with get, set
-                abstract member playing: EditorView.domEventObservers__.observers.playing option with get, set
-                abstract member pointercancel: EditorView.domEventObservers__.observers.pointercancel option with get, set
-                abstract member pointerdown: EditorView.domEventObservers__.observers.pointerdown option with get, set
-                abstract member pointerenter: EditorView.domEventObservers__.observers.pointerenter option with get, set
-                abstract member pointerleave: EditorView.domEventObservers__.observers.pointerleave option with get, set
-                abstract member pointermove: EditorView.domEventObservers__.observers.pointermove option with get, set
-                abstract member pointerout: EditorView.domEventObservers__.observers.pointerout option with get, set
-                abstract member pointerover: EditorView.domEventObservers__.observers.pointerover option with get, set
-                abstract member pointerrawupdate: EditorView.domEventObservers__.observers.pointerrawupdate option with get, set
-                abstract member pointerup: EditorView.domEventObservers__.observers.pointerup option with get, set
-                abstract member progress: EditorView.domEventObservers__.observers.progress option with get, set
-                abstract member ratechange: EditorView.domEventObservers__.observers.ratechange option with get, set
-                abstract member reset: EditorView.domEventObservers__.observers.reset option with get, set
-                abstract member resize: EditorView.domEventObservers__.observers.resize option with get, set
-                abstract member scroll: EditorView.domEventObservers__.observers.scroll option with get, set
-                abstract member scrollend: EditorView.domEventObservers__.observers.scrollend option with get, set
-                abstract member securitypolicyviolation: EditorView.domEventObservers__.observers.securitypolicyviolation option with get, set
-                abstract member seeked: EditorView.domEventObservers__.observers.seeked option with get, set
-                abstract member seeking: EditorView.domEventObservers__.observers.seeking option with get, set
-                abstract member select: EditorView.domEventObservers__.observers.select option with get, set
-                abstract member selectionchange: EditorView.domEventObservers__.observers.selectionchange option with get, set
-                abstract member selectstart: EditorView.domEventObservers__.observers.selectstart option with get, set
-                abstract member slotchange: EditorView.domEventObservers__.observers.slotchange option with get, set
-                abstract member stalled: EditorView.domEventObservers__.observers.stalled option with get, set
-                abstract member submit: EditorView.domEventObservers__.observers.submit option with get, set
-                abstract member suspend: EditorView.domEventObservers__.observers.suspend option with get, set
-                abstract member timeupdate: EditorView.domEventObservers__.observers.timeupdate option with get, set
-                abstract member toggle: EditorView.domEventObservers__.observers.toggle option with get, set
-                abstract member touchcancel: EditorView.domEventObservers__.observers.touchcancel option with get, set
-                abstract member touchend: EditorView.domEventObservers__.observers.touchend option with get, set
-                abstract member touchmove: EditorView.domEventObservers__.observers.touchmove option with get, set
-                abstract member touchstart: EditorView.domEventObservers__.observers.touchstart option with get, set
-                abstract member transitioncancel: EditorView.domEventObservers__.observers.transitioncancel option with get, set
-                abstract member transitionend: EditorView.domEventObservers__.observers.transitionend option with get, set
-                abstract member transitionrun: EditorView.domEventObservers__.observers.transitionrun option with get, set
-                abstract member transitionstart: EditorView.domEventObservers__.observers.transitionstart option with get, set
-                abstract member volumechange: EditorView.domEventObservers__.observers.volumechange option with get, set
-                abstract member waiting: EditorView.domEventObservers__.observers.waiting option with get, set
-                abstract member webkitanimationend: EditorView.domEventObservers__.observers.webkitanimationend option with get, set
-                abstract member webkitanimationiteration: EditorView.domEventObservers__.observers.webkitanimationiteration option with get, set
-                abstract member webkitanimationstart: EditorView.domEventObservers__.observers.webkitanimationstart option with get, set
-                abstract member webkittransitionend: EditorView.domEventObservers__.observers.webkittransitionend option with get, set
-                abstract member wheel: EditorView.domEventObservers__.observers.wheel option with get, set
-                [<ParamObject; Emit("$0")>]
-                static member Create (?fullscreenchange: EditorView.domEventObservers__.observers.fullscreenchange, ?fullscreenerror: EditorView.domEventObservers__.observers.fullscreenerror, ?abort: EditorView.domEventObservers__.observers.abort, ?animationcancel: EditorView.domEventObservers__.observers.animationcancel, ?animationend: EditorView.domEventObservers__.observers.animationend, ?animationiteration: EditorView.domEventObservers__.observers.animationiteration, ?animationstart: EditorView.domEventObservers__.observers.animationstart, ?auxclick: EditorView.domEventObservers__.observers.auxclick, ?beforeinput: EditorView.domEventObservers__.observers.beforeinput, ?beforematch: EditorView.domEventObservers__.observers.beforematch, ?beforetoggle: EditorView.domEventObservers__.observers.beforetoggle, ?blur: EditorView.domEventObservers__.observers.blur, ?cancel: EditorView.domEventObservers__.observers.cancel, ?canplay: EditorView.domEventObservers__.observers.canplay, ?canplaythrough: EditorView.domEventObservers__.observers.canplaythrough, ?change: EditorView.domEventObservers__.observers.change, ?click: EditorView.domEventObservers__.observers.click, ?close: EditorView.domEventObservers__.observers.close, ?command: EditorView.domEventObservers__.observers.command, ?compositionend: EditorView.domEventObservers__.observers.compositionend, ?compositionstart: EditorView.domEventObservers__.observers.compositionstart, ?compositionupdate: EditorView.domEventObservers__.observers.compositionupdate, ?contextlost: EditorView.domEventObservers__.observers.contextlost, ?contextmenu: EditorView.domEventObservers__.observers.contextmenu, ?contextrestored: EditorView.domEventObservers__.observers.contextrestored, ?copy: EditorView.domEventObservers__.observers.copy, ?cuechange: EditorView.domEventObservers__.observers.cuechange, ?cut: EditorView.domEventObservers__.observers.cut, ?dblclick: EditorView.domEventObservers__.observers.dblclick, ?drag: EditorView.domEventObservers__.observers.drag, ?dragend: EditorView.domEventObservers__.observers.dragend, ?dragenter: EditorView.domEventObservers__.observers.dragenter, ?dragleave: EditorView.domEventObservers__.observers.dragleave, ?dragover: EditorView.domEventObservers__.observers.dragover, ?dragstart: EditorView.domEventObservers__.observers.dragstart, ?drop: EditorView.domEventObservers__.observers.drop, ?durationchange: EditorView.domEventObservers__.observers.durationchange, ?emptied: EditorView.domEventObservers__.observers.emptied, ?ended: EditorView.domEventObservers__.observers.ended, ?error: EditorView.domEventObservers__.observers.error, ?focus: EditorView.domEventObservers__.observers.focus, ?focusin: EditorView.domEventObservers__.observers.focusin, ?focusout: EditorView.domEventObservers__.observers.focusout, ?formdata: EditorView.domEventObservers__.observers.formdata, ?gotpointercapture: EditorView.domEventObservers__.observers.gotpointercapture, ?input: EditorView.domEventObservers__.observers.input, ?invalid: EditorView.domEventObservers__.observers.invalid, ?keydown: EditorView.domEventObservers__.observers.keydown, ?keypress: EditorView.domEventObservers__.observers.keypress, ?keyup: EditorView.domEventObservers__.observers.keyup, ?load: EditorView.domEventObservers__.observers.load, ?loadeddata: EditorView.domEventObservers__.observers.loadeddata, ?loadedmetadata: EditorView.domEventObservers__.observers.loadedmetadata, ?loadstart: EditorView.domEventObservers__.observers.loadstart, ?lostpointercapture: EditorView.domEventObservers__.observers.lostpointercapture, ?mousedown: EditorView.domEventObservers__.observers.mousedown, ?mouseenter: EditorView.domEventObservers__.observers.mouseenter, ?mouseleave: EditorView.domEventObservers__.observers.mouseleave, ?mousemove: EditorView.domEventObservers__.observers.mousemove, ?mouseout: EditorView.domEventObservers__.observers.mouseout, ?mouseover: EditorView.domEventObservers__.observers.mouseover, ?mouseup: EditorView.domEventObservers__.observers.mouseup, ?paste: EditorView.domEventObservers__.observers.paste, ?pause: EditorView.domEventObservers__.observers.pause, ?play: EditorView.domEventObservers__.observers.play, ?playing: EditorView.domEventObservers__.observers.playing, ?pointercancel: EditorView.domEventObservers__.observers.pointercancel, ?pointerdown: EditorView.domEventObservers__.observers.pointerdown, ?pointerenter: EditorView.domEventObservers__.observers.pointerenter, ?pointerleave: EditorView.domEventObservers__.observers.pointerleave, ?pointermove: EditorView.domEventObservers__.observers.pointermove, ?pointerout: EditorView.domEventObservers__.observers.pointerout, ?pointerover: EditorView.domEventObservers__.observers.pointerover, ?pointerrawupdate: EditorView.domEventObservers__.observers.pointerrawupdate, ?pointerup: EditorView.domEventObservers__.observers.pointerup, ?progress: EditorView.domEventObservers__.observers.progress, ?ratechange: EditorView.domEventObservers__.observers.ratechange, ?reset: EditorView.domEventObservers__.observers.reset, ?resize: EditorView.domEventObservers__.observers.resize, ?scroll: EditorView.domEventObservers__.observers.scroll, ?scrollend: EditorView.domEventObservers__.observers.scrollend, ?securitypolicyviolation: EditorView.domEventObservers__.observers.securitypolicyviolation, ?seeked: EditorView.domEventObservers__.observers.seeked, ?seeking: EditorView.domEventObservers__.observers.seeking, ?select: EditorView.domEventObservers__.observers.select, ?selectionchange: EditorView.domEventObservers__.observers.selectionchange, ?selectstart: EditorView.domEventObservers__.observers.selectstart, ?slotchange: EditorView.domEventObservers__.observers.slotchange, ?stalled: EditorView.domEventObservers__.observers.stalled, ?submit: EditorView.domEventObservers__.observers.submit, ?suspend: EditorView.domEventObservers__.observers.suspend, ?timeupdate: EditorView.domEventObservers__.observers.timeupdate, ?toggle: EditorView.domEventObservers__.observers.toggle, ?touchcancel: EditorView.domEventObservers__.observers.touchcancel, ?touchend: EditorView.domEventObservers__.observers.touchend, ?touchmove: EditorView.domEventObservers__.observers.touchmove, ?touchstart: EditorView.domEventObservers__.observers.touchstart, ?transitioncancel: EditorView.domEventObservers__.observers.transitioncancel, ?transitionend: EditorView.domEventObservers__.observers.transitionend, ?transitionrun: EditorView.domEventObservers__.observers.transitionrun, ?transitionstart: EditorView.domEventObservers__.observers.transitionstart, ?volumechange: EditorView.domEventObservers__.observers.volumechange, ?waiting: EditorView.domEventObservers__.observers.waiting, ?webkitanimationend: EditorView.domEventObservers__.observers.webkitanimationend, ?webkitanimationiteration: EditorView.domEventObservers__.observers.webkitanimationiteration, ?webkitanimationstart: EditorView.domEventObservers__.observers.webkitanimationstart, ?webkittransitionend: EditorView.domEventObservers__.observers.webkittransitionend, ?wheel: EditorView.domEventObservers__.observers.wheel) : observers = nativeOnly
-
-            module observers =
-
-                type fullscreenchange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type fullscreenerror =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type abort =
-                    delegate of event: Glutinum.Web.UIEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type animationcancel =
-                    delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type animationend =
-                    delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type animationiteration =
-                    delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type animationstart =
-                    delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type auxclick =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type beforeinput =
-                    delegate of event: Glutinum.Web.InputEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type beforematch =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type beforetoggle =
-                    delegate of event: Glutinum.Web.ToggleEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type blur =
-                    delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type cancel =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type canplay =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type canplaythrough =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type change =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type click =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type close =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type command =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type compositionend =
-                    delegate of event: Glutinum.Web.CompositionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type compositionstart =
-                    delegate of event: Glutinum.Web.CompositionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type compositionupdate =
-                    delegate of event: Glutinum.Web.CompositionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type contextlost =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type contextmenu =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type contextrestored =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type copy =
-                    delegate of event: Glutinum.Web.ClipboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type cuechange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type cut =
-                    delegate of event: Glutinum.Web.ClipboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type dblclick =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type drag =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type dragend =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type dragenter =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type dragleave =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type dragover =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type dragstart =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type drop =
-                    delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type durationchange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type emptied =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type ended =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type error =
-                    delegate of event: Glutinum.Web.ErrorEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type focus =
-                    delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type focusin =
-                    delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type focusout =
-                    delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type formdata =
-                    delegate of event: Glutinum.Web.FormDataEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type gotpointercapture =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type input =
-                    delegate of event: Glutinum.Web.InputEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type invalid =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type keydown =
-                    delegate of event: Glutinum.Web.KeyboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type keypress =
-                    delegate of event: Glutinum.Web.KeyboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type keyup =
-                    delegate of event: Glutinum.Web.KeyboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type load =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type loadeddata =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type loadedmetadata =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type loadstart =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type lostpointercapture =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mousedown =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mouseenter =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mouseleave =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mousemove =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mouseout =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mouseover =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type mouseup =
-                    delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type paste =
-                    delegate of event: Glutinum.Web.ClipboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pause =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type play =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type playing =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointercancel =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerdown =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerenter =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerleave =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointermove =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerout =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerover =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerrawupdate =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type pointerup =
-                    delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type progress =
-                    delegate of event: Glutinum.Web.ProgressEvent<Glutinum.Web.EventTarget> * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type ratechange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type reset =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type resize =
-                    delegate of event: Glutinum.Web.UIEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type scroll =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type scrollend =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type securitypolicyviolation =
-                    delegate of event: Glutinum.Web.SecurityPolicyViolationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type seeked =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type seeking =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type select =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type selectionchange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type selectstart =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type slotchange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type stalled =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type submit =
-                    delegate of event: Glutinum.Web.SubmitEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type suspend =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type timeupdate =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type toggle =
-                    delegate of event: Glutinum.Web.ToggleEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type touchcancel =
-                    delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type touchend =
-                    delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type touchmove =
-                    delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type touchstart =
-                    delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type transitioncancel =
-                    delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type transitionend =
-                    delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type transitionrun =
-                    delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type transitionstart =
-                    delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type volumechange =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type waiting =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type webkitanimationend =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type webkitanimationiteration =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type webkitanimationstart =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type webkittransitionend =
-                    delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
-
-                type wheel =
-                    delegate of event: Glutinum.Web.WheelEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
-
         module inputHandler__ =
 
             type Item =
@@ -3823,6 +3055,8 @@ RectangleMarker.forRange($0, $1, $2)""")>]
             type spec =
                 [<EmitIndexer>]
                 abstract member Item: selector: string -> Glutinum.StyleMod.StyleSpec with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * Glutinum.StyleMod.StyleSpec>) : spec = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -3838,6 +3072,334 @@ RectangleMarker.forRange($0, $1, $2)""")>]
             type spec =
                 [<EmitIndexer>]
                 abstract member Item: selector: string -> Glutinum.StyleMod.StyleSpec with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * Glutinum.StyleMod.StyleSpec>) : spec = nativeOnly
+
+    module DOMEventHandlers =
+
+        type fullscreenchange =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type fullscreenerror =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type abort =
+            delegate of event: Glutinum.Web.UIEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type animationcancel =
+            delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type animationend =
+            delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type animationiteration =
+            delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type animationstart =
+            delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type auxclick =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type beforeinput =
+            delegate of event: Glutinum.Web.InputEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type beforematch =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type beforetoggle =
+            delegate of event: Glutinum.Web.ToggleEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type blur =
+            delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type cancel =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type canplay =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type canplaythrough =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type change =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type click =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type close =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type command =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type compositionend =
+            delegate of event: Glutinum.Web.CompositionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type compositionstart =
+            delegate of event: Glutinum.Web.CompositionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type compositionupdate =
+            delegate of event: Glutinum.Web.CompositionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type contextlost =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type contextmenu =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type contextrestored =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type copy =
+            delegate of event: Glutinum.Web.ClipboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type cuechange =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type cut =
+            delegate of event: Glutinum.Web.ClipboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type dblclick =
+            delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type drag =
+            delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type dragend =
+            delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type dragenter =
+            delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type dragleave =
+            delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type dragover =
+            delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type dragstart =
+            delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type drop =
+            delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type durationchange =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type emptied =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type ended =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type error =
+            delegate of event: Glutinum.Web.ErrorEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type focus =
+            delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type focusin =
+            delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type focusout =
+            delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type formdata =
+            delegate of event: Glutinum.Web.FormDataEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type gotpointercapture =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type input =
+            delegate of event: Glutinum.Web.InputEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type invalid =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type keydown =
+            delegate of event: Glutinum.Web.KeyboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type keypress =
+            delegate of event: Glutinum.Web.KeyboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type keyup =
+            delegate of event: Glutinum.Web.KeyboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type load =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type loadeddata =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type loadedmetadata =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type loadstart =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type lostpointercapture =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type mousedown =
+            delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type mouseenter =
+            delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type mouseleave =
+            delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type mousemove =
+            delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type mouseout =
+            delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type mouseover =
+            delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type mouseup =
+            delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type paste =
+            delegate of event: Glutinum.Web.ClipboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type pause =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type play =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type playing =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type pointercancel =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type pointerdown =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type pointerenter =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type pointerleave =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type pointermove =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type pointerout =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type pointerover =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type pointerrawupdate =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type pointerup =
+            delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type progress =
+            delegate of event: Glutinum.Web.ProgressEvent<Glutinum.Web.EventTarget> * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type ratechange =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type reset =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type resize =
+            delegate of event: Glutinum.Web.UIEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type scroll =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type scrollend =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type securitypolicyviolation =
+            delegate of event: Glutinum.Web.SecurityPolicyViolationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type seeked =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type seeking =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type select =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type selectionchange =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type selectstart =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type slotchange =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type stalled =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type submit =
+            delegate of event: Glutinum.Web.SubmitEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type suspend =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type timeupdate =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type toggle =
+            delegate of event: Glutinum.Web.ToggleEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type touchcancel =
+            delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type touchend =
+            delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type touchmove =
+            delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type touchstart =
+            delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type transitioncancel =
+            delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type transitionend =
+            delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type transitionrun =
+            delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type transitionstart =
+            delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type volumechange =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type waiting =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type webkitanimationend =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type webkitanimationiteration =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type webkitanimationstart =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type webkittransitionend =
+            delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
+
+        type wheel =
+            delegate of event: Glutinum.Web.WheelEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
     module KeyBinding =
 
@@ -3861,6 +3423,9 @@ RectangleMarker.forRange($0, $1, $2)""")>]
 
         type destroy =
             delegate of layer: Glutinum.Web.HTMLElement * view: CodemirrorView.EditorView -> unit
+
+        type update =
+            delegate of update: CodemirrorView.ViewUpdate * layer: Glutinum.Web.HTMLElement -> bool
 
     module TooltipView =
 
@@ -3889,6 +3454,8 @@ RectangleMarker.forRange($0, $1, $2)""")>]
         type input =
             [<EmitIndexer>]
             abstract member Item: attr: string -> string with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : input = nativeOnly
 
     module Handlers =
 

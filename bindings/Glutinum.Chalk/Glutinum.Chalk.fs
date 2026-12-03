@@ -668,6 +668,9 @@ module Chalk =
         | ``2`` = 2
         | ``3`` = 3
 
+    /// <summary>
+    /// Detect whether the terminal supports color.
+    /// </summary>
     [<AllowNullLiteral>]
     [<Interface>]
     type ColorSupport =

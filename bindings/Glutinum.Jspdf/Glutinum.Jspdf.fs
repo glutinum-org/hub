@@ -832,7 +832,7 @@ module Jspdf =
         abstract member movePage: targetPage: float * beforePage: float -> Jspdf.jsPDF
         abstract member output: unit -> string
         [<Emit("$0.output('arraybuffer')")>]
-        abstract member output_arraybuffer: unit -> obj
+        abstract member output_arraybuffer: unit -> JS.ArrayBuffer
         [<Emit("$0.output('blob')")>]
         abstract member output_blob: unit -> Glutinum.Web.Blob
         abstract member output: ``type``: jsPDF.output.``type`` -> Glutinum.Web.URL
@@ -1173,12 +1173,17 @@ module Jspdf =
         abstract member addShadingPattern: key: string * pattern: Jspdf.ShadingPattern -> Jspdf.jsPDF
         abstract member beginTilingPattern: pattern: Jspdf.TilingPattern -> unit
         abstract member endTilingPattern: key: string * pattern: Jspdf.TilingPattern -> unit
-        [<Emit("""import { jsPDF } from "jspdf";
-jsPDF.API{{=$0}}""")>]
+        [<Emit("import { jsPDF } from \"jspdf\";\njsPDF.API{{=$0}}")>]
         static member inline API
             with get () : Jspdf.jsPDFAPI =
                 nativeOnly
             and set (value: Jspdf.jsPDFAPI) =
+                nativeOnly
+        [<Emit("import { jsPDF } from \"jspdf\";\njsPDF.version{{=$0}}")>]
+        static member inline version_
+            with get () : string =
+                nativeOnly
+            and set (value: string) =
                 nativeOnly
 
     [<AllowNullLiteral>]
@@ -1213,6 +1218,8 @@ jsPDF.API{{=$0}}""")>]
         abstract member applyToPoint: point: Jspdf.Point -> Jspdf.Point
         abstract member applyToRectangle: rect: Jspdf.Rectangle -> Jspdf.Rectangle
         abstract member clone: unit -> Jspdf.Matrix
+        [<ParamObject; Emit("$0")>]
+        static member Create (a: float, b: float, c: float, d: float, e: float, f: float, sx: float, shy: float, shx: float, sy: float, tx: float, ty: float, join: (string option -> string), multiply: (Jspdf.Matrix -> Jspdf.Matrix), decompose: (unit -> Matrix.decompose), toString: (unit -> string), inversed: (unit -> Jspdf.Matrix), applyToPoint: (Jspdf.Point -> Jspdf.Point), applyToRectangle: (Jspdf.Rectangle -> Jspdf.Rectangle), clone: (unit -> Jspdf.Matrix)) : Matrix = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -1317,7 +1324,7 @@ jsPDF.API{{=$0}}""")>]
             [<Emit("$0($1...)")>]
             abstract member Invoke: unit -> string
             [<Emit("$0($1...)")>]
-            abstract member Invoke: ``type``: string -> obj
+            abstract member Invoke: ``type``: string -> JS.ArrayBuffer
             [<Emit("$0($1...)")>]
             abstract member Invoke: ``type``: HTMLWorker.outputPdf.Invoke.``type`` -> Glutinum.Web.URL
             [<Emit("$0($1...)")>]
@@ -1779,6 +1786,8 @@ jsPDF.API{{=$0}}""")>]
         type getFontList =
             [<EmitIndexer>]
             abstract member Item: key: string -> ResizeArray<string> with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * ResizeArray<string>>) : getFontList = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -1976,6 +1985,8 @@ jsPDF.API{{=$0}}""")>]
                 type Item =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : Item = nativeOnly
 
         module setLanguage =
 

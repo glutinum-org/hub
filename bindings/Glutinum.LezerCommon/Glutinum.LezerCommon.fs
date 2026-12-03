@@ -146,16 +146,14 @@ module LezerCommon =
         /// fragment has [<c>openEnd</c>](#common.TreeFragment.openEnd) set to
         /// true.
         /// </summary>
-        [<Emit("""import { TreeFragment } from "@lezer/common";
-TreeFragment.addTree($0, $1, $2)""")>]
+        [<Emit("import { TreeFragment } from \"@lezer/common\";\nTreeFragment.addTree($0, $1, $2)")>]
         static member inline addTree (tree: LezerCommon.Tree, ?fragments: ResizeArray<LezerCommon.TreeFragment>, ?partial: bool): ReadonlyArray<LezerCommon.TreeFragment> = nativeOnly
         /// <summary>
         /// Apply a set of edits to an array of fragments, removing or
         /// splitting fragments as necessary to remove edited ranges, and
         /// adjusting offsets for fragments that moved.
         /// </summary>
-        [<Emit("""import { TreeFragment } from "@lezer/common";
-TreeFragment.applyChanges($0, $1, $2)""")>]
+        [<Emit("import { TreeFragment } from \"@lezer/common\";\nTreeFragment.applyChanges($0, $1, $2)")>]
         static member inline applyChanges (fragments: ResizeArray<LezerCommon.TreeFragment>, changes: ResizeArray<LezerCommon.ChangedRange>, ?minGap: float): ReadonlyArray<LezerCommon.TreeFragment> = nativeOnly
 
     /// <summary>
@@ -319,8 +317,7 @@ TreeFragment.applyChanges($0, $1, $2)""")>]
         /// space-separated string when declaring this prop in a grammar)
         /// for the node types of closing delimiters that match it.
         /// </summary>
-        [<Emit("""import { NodeProp } from "@lezer/common";
-NodeProp.closedBy{{=$0}}""")>]
+        [<Emit("import { NodeProp } from \"@lezer/common\";\nNodeProp.closedBy{{=$0}}")>]
         static member inline closedBy
             with get () : LezerCommon.NodeProp<ReadonlyArray<string>> =
                 nativeOnly
@@ -331,8 +328,7 @@ NodeProp.closedBy{{=$0}}""")>]
         /// attached to closing delimiters, holding an array of node names
         /// of types of matching opening delimiters.
         /// </summary>
-        [<Emit("""import { NodeProp } from "@lezer/common";
-NodeProp.openedBy{{=$0}}""")>]
+        [<Emit("import { NodeProp } from \"@lezer/common\";\nNodeProp.openedBy{{=$0}}")>]
         static member inline openedBy
             with get () : LezerCommon.NodeProp<ReadonlyArray<string>> =
                 nativeOnly
@@ -343,8 +339,7 @@ NodeProp.openedBy{{=$0}}""")>]
         /// types that represent an expression could be tagged with an
         /// <c>"Expression"</c> group).
         /// </summary>
-        [<Emit("""import { NodeProp } from "@lezer/common";
-NodeProp.group{{=$0}}""")>]
+        [<Emit("import { NodeProp } from \"@lezer/common\";\nNodeProp.group{{=$0}}")>]
         static member inline group
             with get () : LezerCommon.NodeProp<ReadonlyArray<string>> =
                 nativeOnly
@@ -361,8 +356,7 @@ NodeProp.group{{=$0}}""")>]
         /// not given a value, in a grammar declaration, defaults to
         /// <c>"auto"</c>.
         /// </summary>
-        [<Emit("""import { NodeProp } from "@lezer/common";
-NodeProp.isolate{{=$0}}""")>]
+        [<Emit("import { NodeProp } from \"@lezer/common\";\nNodeProp.isolate{{=$0}}")>]
         static member inline isolate
             with get () : LezerCommon.NodeProp<NodeProp.isolate__> =
                 nativeOnly
@@ -373,8 +367,7 @@ NodeProp.isolate{{=$0}}""")>]
         /// that the node was parsed in, if any. Used to limit reuse of
         /// contextual nodes.
         /// </summary>
-        [<Emit("""import { NodeProp } from "@lezer/common";
-NodeProp.contextHash{{=$0}}""")>]
+        [<Emit("import { NodeProp } from \"@lezer/common\";\nNodeProp.contextHash{{=$0}}")>]
         static member inline contextHash
             with get () : LezerCommon.NodeProp<float> =
                 nativeOnly
@@ -386,8 +379,7 @@ NodeProp.contextHash{{=$0}}""")>]
         /// parser only stores this when it is larger than 25, for
         /// efficiency reasons.)
         /// </summary>
-        [<Emit("""import { NodeProp } from "@lezer/common";
-NodeProp.lookAhead{{=$0}}""")>]
+        [<Emit("import { NodeProp } from \"@lezer/common\";\nNodeProp.lookAhead{{=$0}}")>]
         static member inline lookAhead
             with get () : LezerCommon.NodeProp<float> =
                 nativeOnly
@@ -398,8 +390,7 @@ NodeProp.lookAhead{{=$0}}""")>]
         /// node, with another tree. This is useful to include trees from
         /// different languages in mixed-language parsers.
         /// </summary>
-        [<Emit("""import { NodeProp } from "@lezer/common";
-NodeProp.mounted{{=$0}}""")>]
+        [<Emit("import { NodeProp } from \"@lezer/common\";\nNodeProp.mounted{{=$0}}")>]
         static member inline mounted
             with get () : LezerCommon.NodeProp<LezerCommon.MountedTree> =
                 nativeOnly
@@ -470,8 +461,7 @@ NodeProp.mounted{{=$0}}""")>]
         /// <summary>
         /// Define a node type.
         /// </summary>
-        [<Emit("""import { NodeType } from "@lezer/common";
-NodeType.define($0)""")>]
+        [<Emit("import { NodeType } from \"@lezer/common\";\nNodeType.define($0)")>]
         static member inline define (spec: NodeType.define__.spec): LezerCommon.NodeType = nativeOnly
         /// <summary>
         /// Retrieves a node prop for this type. Will return <c>undefined</c> if
@@ -508,8 +498,7 @@ NodeType.define($0)""")>]
         /// <summary>
         /// An empty dummy node type to use when no actual type is available.
         /// </summary>
-        [<Emit("""import { NodeType } from "@lezer/common";
-NodeType.none{{=$0}}""")>]
+        [<Emit("import { NodeType } from \"@lezer/common\";\nNodeType.none{{=$0}}")>]
         static member inline none
             with get () : LezerCommon.NodeType =
                 nativeOnly
@@ -523,8 +512,7 @@ NodeType.none{{=$0}}""")>]
         /// names, separated by spaces, in a single property name to map
         /// multiple node names to a single value.
         /// </summary>
-        [<Emit("""import { NodeType } from "@lezer/common";
-NodeType.match($0)""")>]
+        [<Emit("import { NodeType } from \"@lezer/common\";\nNodeType.match($0)")>]
         static member inline ``match`` (map: NodeType.match__.map<'T>): (LezerCommon.NodeType -> 'T option) = nativeOnly
 
     /// <summary>
@@ -599,8 +587,7 @@ NodeType.match($0)""")>]
         /// <summary>
         /// The empty tree
         /// </summary>
-        [<Emit("""import { Tree } from "@lezer/common";
-Tree.empty{{=$0}}""")>]
+        [<Emit("import { Tree } from \"@lezer/common\";\nTree.empty{{=$0}}")>]
         static member inline empty
             with get () : LezerCommon.Tree =
                 nativeOnly
@@ -680,10 +667,12 @@ Tree.empty{{=$0}}""")>]
         /// Build a tree from a postfix-ordered buffer of node information,
         /// or a cursor over such a buffer.
         /// </summary>
-        [<Emit("""import { Tree } from "@lezer/common";
-Tree.build($0)""")>]
+        [<Emit("import { Tree } from \"@lezer/common\";\nTree.build($0)")>]
         static member inline build (data: LezerCommon.BuildData): LezerCommon.Tree = nativeOnly
 
+    /// <summary>
+    /// Represents a sequence of nodes.
+    /// </summary>
     [<AllowNullLiteral>]
     [<Interface>]
     type NodeIterator =
@@ -799,6 +788,8 @@ Tree.build($0)""")>]
         /// Create a copy of this cursor.
         /// </summary>
         abstract member fork: unit -> LezerCommon.BufferCursor
+        [<ParamObject; Emit("$0")>]
+        static member Create (pos: float, id: float, start: float, ``end``: float, size: float, next: (unit -> unit), fork: (unit -> LezerCommon.BufferCursor)) : BufferCursor = nativeOnly
 
     /// <summary>
     /// Tree buffers contain (type, start, end, endIndex) quads for each
@@ -1280,6 +1271,8 @@ Tree.build($0)""")>]
             type ``match``<'T> =
                 [<EmitIndexer>]
                 abstract member Item: selector: string -> 'T with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * 'T>) : ``match``<'T> = nativeOnly
 
     module MountedTree =
 
@@ -1340,6 +1333,8 @@ Tree.build($0)""")>]
             type map<'T> =
                 [<EmitIndexer>]
                 abstract member Item: selector: string -> 'T with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * 'T>) : map<'T> = nativeOnly
 
     module Tree =
 

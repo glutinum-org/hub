@@ -280,23 +280,19 @@ module Playwright =
             /// Defines Playwright config
             /// </summary>
             [<Import("defineConfig", "playwright/test")>]
-            static member defineConfig (config: Playwright.types.test.PlaywrightTestConfig) : Playwright.types.test.PlaywrightTestConfig = nativeOnly
+            static member defineConfig<'T, 'W> (config: Playwright.types.test.PlaywrightTestConfig<'T, 'W>) : Playwright.types.test.PlaywrightTestConfig<'T, 'W> = nativeOnly
             [<Import("defineConfig", "playwright/test")>]
-            static member defineConfig<'T> (config: Playwright.types.test.PlaywrightTestConfig<'T>) : Playwright.types.test.PlaywrightTestConfig<'T> = nativeOnly
-            [<Import("defineConfig", "playwright/test")>]
-            static member defineConfig (config: Playwright.types.test.PlaywrightTestConfig, [<ParamArray>] configs: Playwright.types.test.PlaywrightTestConfig []) : Playwright.types.test.PlaywrightTestConfig = nativeOnly
-            [<Import("defineConfig", "playwright/test")>]
-            static member defineConfig<'T> (config: Playwright.types.test.PlaywrightTestConfig<'T>, [<ParamArray>] configs: Playwright.types.test.PlaywrightTestConfig<'T> []) : Playwright.types.test.PlaywrightTestConfig<'T> = nativeOnly
+            static member defineConfig<'T, 'W> (config: Playwright.types.test.PlaywrightTestConfig<'T, 'W>, [<ParamArray>] configs: Playwright.types.test.PlaywrightTestConfig<'T, 'W> []) : Playwright.types.test.PlaywrightTestConfig<'T, 'W> = nativeOnly
             /// <summary>
             /// Merges fixtures
             /// </summary>
             [<Import("mergeTests", "playwright/test")>]
-            static member mergeTests<'List> ([<ParamArray>] tests: 'List []) : Playwright.types.test.TestType<obj, obj> = nativeOnly
+            static member mergeTests<'List> ([<ParamArray>] tests: obj []) : Playwright.types.test.TestType<obj, obj> = nativeOnly
             /// <summary>
             /// Merges expects
             /// </summary>
             [<Import("mergeExpects", "playwright/test")>]
-            static member mergeExpects<'List> ([<ParamArray>] expects: 'List []) : Playwright.types.test.Expect<obj> = nativeOnly
+            static member mergeExpects<'List> ([<ParamArray>] expects: obj []) : Playwright.types.test.Expect<obj> = nativeOnly
             /// <summary>
             /// These tests are executed in Playwright environment that launches the browser
             /// and provides a fresh page to each test.
@@ -1782,7 +1778,7 @@ module Playwright =
                 module Type =
 
                     type mount<'Story, 'Id> =
-                        delegate of storyId: 'Id * ?props: Playwright.types.test.MountProps<'Story, 'Id> -> JS.Promise<Playwright.test.Exports.test__.Type.mount.ReturnType<'Story, 'Id>>
+                        delegate of storyId: 'Id * ?props: obj -> JS.Promise<Playwright.test.Exports.test__.Type.mount.ReturnType<'Story, 'Id>>
 
                     [<AllowNullLiteral>]
                     [<Interface>]
@@ -4301,10 +4297,10 @@ module Playwright =
                             ///
                             /// </param>
                             abstract member waitFor: ?options: Playwright.test.Exports.test__.Type.mount.ReturnType.waitFor.options -> JS.Promise<unit>
-                            abstract member update: ?props: Playwright.types.test.MountProps<'Story, 'Id> -> JS.Promise<unit>
+                            abstract member update: ?props: obj -> JS.Promise<unit>
                             abstract member unmount: unit -> JS.Promise<unit>
                             [<ParamObject; Emit("$0")>]
-                            static member Create (evaluate: Playwright.test.Exports.test__.Type.mount.ReturnType.evaluate<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateHandle: Playwright.test.Exports.test__.Type.mount.ReturnType.evaluateHandle<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateAll: Playwright.test.Exports.test__.Type.mount.ReturnType.evaluateAll<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, waitForFunction: Playwright.test.Exports.test__.Type.mount.ReturnType.waitForFunction<obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, elementHandle: (Playwright.test.Exports.test__.Type.mount.ReturnType.elementHandle.options option -> JS.Promise<PlaywrightCore.ElementHandle<U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>>), highlight: (Playwright.test.Exports.test__.Type.mount.ReturnType.highlight.options option -> JS.Promise<PlaywrightCore.Disposable>), toString: (unit -> string), all: (unit -> JS.Promise<ResizeArray<PlaywrightCore.Locator>>), allInnerTexts: (unit -> JS.Promise<ResizeArray<string>>), allTextContents: (unit -> JS.Promise<ResizeArray<string>>), ``and``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), ariaSnapshot: (Playwright.test.Exports.test__.Type.mount.ReturnType.ariaSnapshot.options option -> JS.Promise<string>), ariaSnapshotJSON: (Playwright.test.Exports.test__.Type.mount.ReturnType.ariaSnapshotJSON.options option -> JS.Promise<PlaywrightCore.Serializable>), blur: (Playwright.test.Exports.test__.Type.mount.ReturnType.blur.options option -> JS.Promise<unit>), boundingBox: (Playwright.test.Exports.test__.Type.mount.ReturnType.boundingBox.options option -> JS.Promise<Playwright.test.Exports.test__.Type.mount.ReturnType.boundingBox option>), check: (Playwright.test.Exports.test__.Type.mount.ReturnType.check.options option -> JS.Promise<unit>), clear: (Playwright.test.Exports.test__.Type.mount.ReturnType.clear.options option -> JS.Promise<unit>), click: (Playwright.test.Exports.test__.Type.mount.ReturnType.click.options option -> JS.Promise<unit>), contentFrame: (unit -> PlaywrightCore.FrameLocator), count: (unit -> JS.Promise<float>), dblclick: (Playwright.test.Exports.test__.Type.mount.ReturnType.dblclick.options option -> JS.Promise<unit>), describe: (string -> PlaywrightCore.Locator), description: (unit -> string option), dispatchEvent: Playwright.test.Exports.test__.Type.mount.ReturnType.dispatchEvent, dragTo: Playwright.test.Exports.test__.Type.mount.ReturnType.dragTo, drop: Playwright.test.Exports.test__.Type.mount.ReturnType.drop, elementHandles: (unit -> JS.Promise<ResizeArray<PlaywrightCore.ElementHandle>>), fill: Playwright.test.Exports.test__.Type.mount.ReturnType.fill, filter: (Playwright.test.Exports.test__.Type.mount.ReturnType.filter.options option -> PlaywrightCore.Locator), first: (unit -> PlaywrightCore.Locator), focus: (Playwright.test.Exports.test__.Type.mount.ReturnType.focus.options option -> JS.Promise<unit>), frameLocator: (string -> PlaywrightCore.FrameLocator), getAttribute: Playwright.test.Exports.test__.Type.mount.ReturnType.getAttribute, getByAltText: Playwright.test.Exports.test__.Type.mount.ReturnType.getByAltText, getByLabel: Playwright.test.Exports.test__.Type.mount.ReturnType.getByLabel, getByPlaceholder: Playwright.test.Exports.test__.Type.mount.ReturnType.getByPlaceholder, getByRole: Playwright.test.Exports.test__.Type.mount.ReturnType.getByRole, getByTestId: (U2<string, RegExp> -> PlaywrightCore.Locator), getByText: Playwright.test.Exports.test__.Type.mount.ReturnType.getByText, getByTitle: Playwright.test.Exports.test__.Type.mount.ReturnType.getByTitle, hideHighlight: (unit -> JS.Promise<unit>), hover: (Playwright.test.Exports.test__.Type.mount.ReturnType.hover.options option -> JS.Promise<unit>), innerHTML: (Playwright.test.Exports.test__.Type.mount.ReturnType.innerHTML.options option -> JS.Promise<string>), innerText: (Playwright.test.Exports.test__.Type.mount.ReturnType.innerText.options option -> JS.Promise<string>), inputValue: (Playwright.test.Exports.test__.Type.mount.ReturnType.inputValue.options option -> JS.Promise<string>), isChecked: (Playwright.test.Exports.test__.Type.mount.ReturnType.isChecked.options option -> JS.Promise<bool>), isDisabled: (Playwright.test.Exports.test__.Type.mount.ReturnType.isDisabled.options option -> JS.Promise<bool>), isEditable: (Playwright.test.Exports.test__.Type.mount.ReturnType.isEditable.options option -> JS.Promise<bool>), isEnabled: (Playwright.test.Exports.test__.Type.mount.ReturnType.isEnabled.options option -> JS.Promise<bool>), isHidden: (Playwright.test.Exports.test__.Type.mount.ReturnType.isHidden.options option -> JS.Promise<bool>), isVisible: (Playwright.test.Exports.test__.Type.mount.ReturnType.isVisible.options option -> JS.Promise<bool>), last: (unit -> PlaywrightCore.Locator), locator: Playwright.test.Exports.test__.Type.mount.ReturnType.locator, normalize: (unit -> JS.Promise<PlaywrightCore.Locator>), nth: (float -> PlaywrightCore.Locator), ``or``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), page: (unit -> PlaywrightCore.Page), press: Playwright.test.Exports.test__.Type.mount.ReturnType.press, pressSequentially: Playwright.test.Exports.test__.Type.mount.ReturnType.pressSequentially, screenshot: (PlaywrightCore.LocatorScreenshotOptions option -> JS.Promise<Glutinum.Node.Buffer>), scrollIntoViewIfNeeded: (Playwright.test.Exports.test__.Type.mount.ReturnType.scrollIntoViewIfNeeded.options option -> JS.Promise<unit>), selectOption: Playwright.test.Exports.test__.Type.mount.ReturnType.selectOption, selectText: (Playwright.test.Exports.test__.Type.mount.ReturnType.selectText.options option -> JS.Promise<unit>), setChecked: Playwright.test.Exports.test__.Type.mount.ReturnType.setChecked, setInputFiles: Playwright.test.Exports.test__.Type.mount.ReturnType.setInputFiles, tap: (Playwright.test.Exports.test__.Type.mount.ReturnType.tap.options option -> JS.Promise<unit>), textContent: (Playwright.test.Exports.test__.Type.mount.ReturnType.textContent.options option -> JS.Promise<string option>), ``type``: Playwright.test.Exports.test__.Type.mount.ReturnType.``type``, uncheck: (Playwright.test.Exports.test__.Type.mount.ReturnType.uncheck.options option -> JS.Promise<unit>), visible: (unit -> PlaywrightCore.Locator), waitFor: (Playwright.test.Exports.test__.Type.mount.ReturnType.waitFor.options option -> JS.Promise<unit>), update: (Playwright.types.test.MountProps<'Story, 'Id> option -> JS.Promise<unit>), unmount: (unit -> JS.Promise<unit>)) : ReturnType<'Story, 'Id> = nativeOnly
+                            static member Create (evaluate: Playwright.test.Exports.test__.Type.mount.ReturnType.evaluate<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateHandle: Playwright.test.Exports.test__.Type.mount.ReturnType.evaluateHandle<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateAll: Playwright.test.Exports.test__.Type.mount.ReturnType.evaluateAll<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, waitForFunction: Playwright.test.Exports.test__.Type.mount.ReturnType.waitForFunction<obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, elementHandle: (Playwright.test.Exports.test__.Type.mount.ReturnType.elementHandle.options option -> JS.Promise<PlaywrightCore.ElementHandle<U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>>), highlight: (Playwright.test.Exports.test__.Type.mount.ReturnType.highlight.options option -> JS.Promise<PlaywrightCore.Disposable>), toString: (unit -> string), all: (unit -> JS.Promise<ResizeArray<PlaywrightCore.Locator>>), allInnerTexts: (unit -> JS.Promise<ResizeArray<string>>), allTextContents: (unit -> JS.Promise<ResizeArray<string>>), ``and``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), ariaSnapshot: (Playwright.test.Exports.test__.Type.mount.ReturnType.ariaSnapshot.options option -> JS.Promise<string>), ariaSnapshotJSON: (Playwright.test.Exports.test__.Type.mount.ReturnType.ariaSnapshotJSON.options option -> JS.Promise<PlaywrightCore.Serializable>), blur: (Playwright.test.Exports.test__.Type.mount.ReturnType.blur.options option -> JS.Promise<unit>), boundingBox: (Playwright.test.Exports.test__.Type.mount.ReturnType.boundingBox.options option -> JS.Promise<Playwright.test.Exports.test__.Type.mount.ReturnType.boundingBox option>), check: (Playwright.test.Exports.test__.Type.mount.ReturnType.check.options option -> JS.Promise<unit>), clear: (Playwright.test.Exports.test__.Type.mount.ReturnType.clear.options option -> JS.Promise<unit>), click: (Playwright.test.Exports.test__.Type.mount.ReturnType.click.options option -> JS.Promise<unit>), contentFrame: (unit -> PlaywrightCore.FrameLocator), count: (unit -> JS.Promise<float>), dblclick: (Playwright.test.Exports.test__.Type.mount.ReturnType.dblclick.options option -> JS.Promise<unit>), describe: (string -> PlaywrightCore.Locator), description: (unit -> string option), dispatchEvent: Playwright.test.Exports.test__.Type.mount.ReturnType.dispatchEvent, dragTo: Playwright.test.Exports.test__.Type.mount.ReturnType.dragTo, drop: Playwright.test.Exports.test__.Type.mount.ReturnType.drop, elementHandles: (unit -> JS.Promise<ResizeArray<PlaywrightCore.ElementHandle>>), fill: Playwright.test.Exports.test__.Type.mount.ReturnType.fill, filter: (Playwright.test.Exports.test__.Type.mount.ReturnType.filter.options option -> PlaywrightCore.Locator), first: (unit -> PlaywrightCore.Locator), focus: (Playwright.test.Exports.test__.Type.mount.ReturnType.focus.options option -> JS.Promise<unit>), frameLocator: (string -> PlaywrightCore.FrameLocator), getAttribute: Playwright.test.Exports.test__.Type.mount.ReturnType.getAttribute, getByAltText: Playwright.test.Exports.test__.Type.mount.ReturnType.getByAltText, getByLabel: Playwright.test.Exports.test__.Type.mount.ReturnType.getByLabel, getByPlaceholder: Playwright.test.Exports.test__.Type.mount.ReturnType.getByPlaceholder, getByRole: Playwright.test.Exports.test__.Type.mount.ReturnType.getByRole, getByTestId: (U2<string, RegExp> -> PlaywrightCore.Locator), getByText: Playwright.test.Exports.test__.Type.mount.ReturnType.getByText, getByTitle: Playwright.test.Exports.test__.Type.mount.ReturnType.getByTitle, hideHighlight: (unit -> JS.Promise<unit>), hover: (Playwright.test.Exports.test__.Type.mount.ReturnType.hover.options option -> JS.Promise<unit>), innerHTML: (Playwright.test.Exports.test__.Type.mount.ReturnType.innerHTML.options option -> JS.Promise<string>), innerText: (Playwright.test.Exports.test__.Type.mount.ReturnType.innerText.options option -> JS.Promise<string>), inputValue: (Playwright.test.Exports.test__.Type.mount.ReturnType.inputValue.options option -> JS.Promise<string>), isChecked: (Playwright.test.Exports.test__.Type.mount.ReturnType.isChecked.options option -> JS.Promise<bool>), isDisabled: (Playwright.test.Exports.test__.Type.mount.ReturnType.isDisabled.options option -> JS.Promise<bool>), isEditable: (Playwright.test.Exports.test__.Type.mount.ReturnType.isEditable.options option -> JS.Promise<bool>), isEnabled: (Playwright.test.Exports.test__.Type.mount.ReturnType.isEnabled.options option -> JS.Promise<bool>), isHidden: (Playwright.test.Exports.test__.Type.mount.ReturnType.isHidden.options option -> JS.Promise<bool>), isVisible: (Playwright.test.Exports.test__.Type.mount.ReturnType.isVisible.options option -> JS.Promise<bool>), last: (unit -> PlaywrightCore.Locator), locator: Playwright.test.Exports.test__.Type.mount.ReturnType.locator, normalize: (unit -> JS.Promise<PlaywrightCore.Locator>), nth: (float -> PlaywrightCore.Locator), ``or``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), page: (unit -> PlaywrightCore.Page), press: Playwright.test.Exports.test__.Type.mount.ReturnType.press, pressSequentially: Playwright.test.Exports.test__.Type.mount.ReturnType.pressSequentially, screenshot: (PlaywrightCore.LocatorScreenshotOptions option -> JS.Promise<Glutinum.Node.Buffer>), scrollIntoViewIfNeeded: (Playwright.test.Exports.test__.Type.mount.ReturnType.scrollIntoViewIfNeeded.options option -> JS.Promise<unit>), selectOption: Playwright.test.Exports.test__.Type.mount.ReturnType.selectOption, selectText: (Playwright.test.Exports.test__.Type.mount.ReturnType.selectText.options option -> JS.Promise<unit>), setChecked: Playwright.test.Exports.test__.Type.mount.ReturnType.setChecked, setInputFiles: Playwright.test.Exports.test__.Type.mount.ReturnType.setInputFiles, tap: (Playwright.test.Exports.test__.Type.mount.ReturnType.tap.options option -> JS.Promise<unit>), textContent: (Playwright.test.Exports.test__.Type.mount.ReturnType.textContent.options option -> JS.Promise<string option>), ``type``: Playwright.test.Exports.test__.Type.mount.ReturnType.``type``, uncheck: (Playwright.test.Exports.test__.Type.mount.ReturnType.uncheck.options option -> JS.Promise<unit>), visible: (unit -> PlaywrightCore.Locator), waitFor: (Playwright.test.Exports.test__.Type.mount.ReturnType.waitFor.options option -> JS.Promise<unit>), update: (obj option -> JS.Promise<unit>), unmount: (unit -> JS.Promise<unit>)) : ReturnType<'Story, 'Id> = nativeOnly
 
                         module ReturnType =
 
@@ -4470,6 +4466,8 @@ module Playwright =
                                             type Case2 =
                                                 [<EmitIndexer>]
                                                 abstract member Item: key: string -> U2<string, float> with get, set
+                                                [<Emit("Object.fromEntries($0)")>]
+                                                static member Create (entries: seq<string * U2<string, float>>) : Case2 = nativeOnly
 
                             module ariaSnapshot =
 
@@ -5097,6 +5095,8 @@ module Playwright =
                                     type data =
                                         [<EmitIndexer>]
                                         abstract member Item: key: string -> string with get, set
+                                        [<Emit("Object.fromEntries($0)")>]
+                                        static member Create (entries: seq<string * string>) : data = nativeOnly
 
                                     module files =
 
@@ -6453,12 +6453,16 @@ module Playwright =
                         type env =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string option with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : env = nativeOnly
 
                         [<AllowNullLiteral>]
                         [<Interface>]
                         type firefoxUserPrefs =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : firefoxUserPrefs = nativeOnly
 
                     module screenshot =
 
@@ -7637,7 +7641,7 @@ module Playwright =
                 module Type =
 
                     type mount<'Story, 'Id> =
-                        delegate of storyId: 'Id * ?props: Playwright.types.test.MountProps<'Story, 'Id> -> JS.Promise<Playwright.test.Exports.default__.Type.mount.ReturnType<'Story, 'Id>>
+                        delegate of storyId: 'Id * ?props: obj -> JS.Promise<Playwright.test.Exports.default__.Type.mount.ReturnType<'Story, 'Id>>
 
                     [<AllowNullLiteral>]
                     [<Interface>]
@@ -10156,10 +10160,10 @@ module Playwright =
                             ///
                             /// </param>
                             abstract member waitFor: ?options: Playwright.test.Exports.test__.Type.mount.ReturnType.waitFor.options -> JS.Promise<unit>
-                            abstract member update: ?props: Playwright.types.test.MountProps<'Story, 'Id> -> JS.Promise<unit>
+                            abstract member update: ?props: obj -> JS.Promise<unit>
                             abstract member unmount: unit -> JS.Promise<unit>
                             [<ParamObject; Emit("$0")>]
-                            static member Create (evaluate: Playwright.test.Exports.default__.Type.mount.ReturnType.evaluate<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateHandle: Playwright.test.Exports.default__.Type.mount.ReturnType.evaluateHandle<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateAll: Playwright.test.Exports.default__.Type.mount.ReturnType.evaluateAll<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, waitForFunction: Playwright.test.Exports.default__.Type.mount.ReturnType.waitForFunction<obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, elementHandle: (Playwright.test.Exports.test__.Type.mount.ReturnType.elementHandle.options option -> JS.Promise<PlaywrightCore.ElementHandle<U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>>), highlight: (Playwright.test.Exports.test__.Type.mount.ReturnType.highlight.options option -> JS.Promise<PlaywrightCore.Disposable>), toString: (unit -> string), all: (unit -> JS.Promise<ResizeArray<PlaywrightCore.Locator>>), allInnerTexts: (unit -> JS.Promise<ResizeArray<string>>), allTextContents: (unit -> JS.Promise<ResizeArray<string>>), ``and``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), ariaSnapshot: (Playwright.test.Exports.test__.Type.mount.ReturnType.ariaSnapshot.options option -> JS.Promise<string>), ariaSnapshotJSON: (Playwright.test.Exports.test__.Type.mount.ReturnType.ariaSnapshotJSON.options option -> JS.Promise<PlaywrightCore.Serializable>), blur: (Playwright.test.Exports.test__.Type.mount.ReturnType.blur.options option -> JS.Promise<unit>), boundingBox: (Playwright.test.Exports.test__.Type.mount.ReturnType.boundingBox.options option -> JS.Promise<Playwright.test.Exports.test__.Type.mount.ReturnType.boundingBox option>), check: (Playwright.test.Exports.test__.Type.mount.ReturnType.check.options option -> JS.Promise<unit>), clear: (Playwright.test.Exports.test__.Type.mount.ReturnType.clear.options option -> JS.Promise<unit>), click: (Playwright.test.Exports.test__.Type.mount.ReturnType.click.options option -> JS.Promise<unit>), contentFrame: (unit -> PlaywrightCore.FrameLocator), count: (unit -> JS.Promise<float>), dblclick: (Playwright.test.Exports.test__.Type.mount.ReturnType.dblclick.options option -> JS.Promise<unit>), describe: (string -> PlaywrightCore.Locator), description: (unit -> string option), dispatchEvent: Playwright.test.Exports.default__.Type.mount.ReturnType.dispatchEvent, dragTo: Playwright.test.Exports.default__.Type.mount.ReturnType.dragTo, drop: Playwright.test.Exports.default__.Type.mount.ReturnType.drop, elementHandles: (unit -> JS.Promise<ResizeArray<PlaywrightCore.ElementHandle>>), fill: Playwright.test.Exports.default__.Type.mount.ReturnType.fill, filter: (Playwright.test.Exports.test__.Type.mount.ReturnType.filter.options option -> PlaywrightCore.Locator), first: (unit -> PlaywrightCore.Locator), focus: (Playwright.test.Exports.test__.Type.mount.ReturnType.focus.options option -> JS.Promise<unit>), frameLocator: (string -> PlaywrightCore.FrameLocator), getAttribute: Playwright.test.Exports.default__.Type.mount.ReturnType.getAttribute, getByAltText: Playwright.test.Exports.default__.Type.mount.ReturnType.getByAltText, getByLabel: Playwright.test.Exports.default__.Type.mount.ReturnType.getByLabel, getByPlaceholder: Playwright.test.Exports.default__.Type.mount.ReturnType.getByPlaceholder, getByRole: Playwright.test.Exports.default__.Type.mount.ReturnType.getByRole, getByTestId: (U2<string, RegExp> -> PlaywrightCore.Locator), getByText: Playwright.test.Exports.default__.Type.mount.ReturnType.getByText, getByTitle: Playwright.test.Exports.default__.Type.mount.ReturnType.getByTitle, hideHighlight: (unit -> JS.Promise<unit>), hover: (Playwright.test.Exports.test__.Type.mount.ReturnType.hover.options option -> JS.Promise<unit>), innerHTML: (Playwright.test.Exports.test__.Type.mount.ReturnType.innerHTML.options option -> JS.Promise<string>), innerText: (Playwright.test.Exports.test__.Type.mount.ReturnType.innerText.options option -> JS.Promise<string>), inputValue: (Playwright.test.Exports.test__.Type.mount.ReturnType.inputValue.options option -> JS.Promise<string>), isChecked: (Playwright.test.Exports.test__.Type.mount.ReturnType.isChecked.options option -> JS.Promise<bool>), isDisabled: (Playwright.test.Exports.test__.Type.mount.ReturnType.isDisabled.options option -> JS.Promise<bool>), isEditable: (Playwright.test.Exports.test__.Type.mount.ReturnType.isEditable.options option -> JS.Promise<bool>), isEnabled: (Playwright.test.Exports.test__.Type.mount.ReturnType.isEnabled.options option -> JS.Promise<bool>), isHidden: (Playwright.test.Exports.test__.Type.mount.ReturnType.isHidden.options option -> JS.Promise<bool>), isVisible: (Playwright.test.Exports.test__.Type.mount.ReturnType.isVisible.options option -> JS.Promise<bool>), last: (unit -> PlaywrightCore.Locator), locator: Playwright.test.Exports.default__.Type.mount.ReturnType.locator, normalize: (unit -> JS.Promise<PlaywrightCore.Locator>), nth: (float -> PlaywrightCore.Locator), ``or``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), page: (unit -> PlaywrightCore.Page), press: Playwright.test.Exports.default__.Type.mount.ReturnType.press, pressSequentially: Playwright.test.Exports.default__.Type.mount.ReturnType.pressSequentially, screenshot: (PlaywrightCore.LocatorScreenshotOptions option -> JS.Promise<Glutinum.Node.Buffer>), scrollIntoViewIfNeeded: (Playwright.test.Exports.test__.Type.mount.ReturnType.scrollIntoViewIfNeeded.options option -> JS.Promise<unit>), selectOption: Playwright.test.Exports.default__.Type.mount.ReturnType.selectOption, selectText: (Playwright.test.Exports.test__.Type.mount.ReturnType.selectText.options option -> JS.Promise<unit>), setChecked: Playwright.test.Exports.default__.Type.mount.ReturnType.setChecked, setInputFiles: Playwright.test.Exports.default__.Type.mount.ReturnType.setInputFiles, tap: (Playwright.test.Exports.test__.Type.mount.ReturnType.tap.options option -> JS.Promise<unit>), textContent: (Playwright.test.Exports.test__.Type.mount.ReturnType.textContent.options option -> JS.Promise<string option>), ``type``: Playwright.test.Exports.default__.Type.mount.ReturnType.``type``, uncheck: (Playwright.test.Exports.test__.Type.mount.ReturnType.uncheck.options option -> JS.Promise<unit>), visible: (unit -> PlaywrightCore.Locator), waitFor: (Playwright.test.Exports.test__.Type.mount.ReturnType.waitFor.options option -> JS.Promise<unit>), update: (Playwright.types.test.MountProps<'Story, 'Id> option -> JS.Promise<unit>), unmount: (unit -> JS.Promise<unit>)) : ReturnType<'Story, 'Id> = nativeOnly
+                            static member Create (evaluate: Playwright.test.Exports.default__.Type.mount.ReturnType.evaluate<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateHandle: Playwright.test.Exports.default__.Type.mount.ReturnType.evaluateHandle<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateAll: Playwright.test.Exports.default__.Type.mount.ReturnType.evaluateAll<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, waitForFunction: Playwright.test.Exports.default__.Type.mount.ReturnType.waitForFunction<obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, elementHandle: (Playwright.test.Exports.test__.Type.mount.ReturnType.elementHandle.options option -> JS.Promise<PlaywrightCore.ElementHandle<U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>>), highlight: (Playwright.test.Exports.test__.Type.mount.ReturnType.highlight.options option -> JS.Promise<PlaywrightCore.Disposable>), toString: (unit -> string), all: (unit -> JS.Promise<ResizeArray<PlaywrightCore.Locator>>), allInnerTexts: (unit -> JS.Promise<ResizeArray<string>>), allTextContents: (unit -> JS.Promise<ResizeArray<string>>), ``and``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), ariaSnapshot: (Playwright.test.Exports.test__.Type.mount.ReturnType.ariaSnapshot.options option -> JS.Promise<string>), ariaSnapshotJSON: (Playwright.test.Exports.test__.Type.mount.ReturnType.ariaSnapshotJSON.options option -> JS.Promise<PlaywrightCore.Serializable>), blur: (Playwright.test.Exports.test__.Type.mount.ReturnType.blur.options option -> JS.Promise<unit>), boundingBox: (Playwright.test.Exports.test__.Type.mount.ReturnType.boundingBox.options option -> JS.Promise<Playwright.test.Exports.test__.Type.mount.ReturnType.boundingBox option>), check: (Playwright.test.Exports.test__.Type.mount.ReturnType.check.options option -> JS.Promise<unit>), clear: (Playwright.test.Exports.test__.Type.mount.ReturnType.clear.options option -> JS.Promise<unit>), click: (Playwright.test.Exports.test__.Type.mount.ReturnType.click.options option -> JS.Promise<unit>), contentFrame: (unit -> PlaywrightCore.FrameLocator), count: (unit -> JS.Promise<float>), dblclick: (Playwright.test.Exports.test__.Type.mount.ReturnType.dblclick.options option -> JS.Promise<unit>), describe: (string -> PlaywrightCore.Locator), description: (unit -> string option), dispatchEvent: Playwright.test.Exports.default__.Type.mount.ReturnType.dispatchEvent, dragTo: Playwright.test.Exports.default__.Type.mount.ReturnType.dragTo, drop: Playwright.test.Exports.default__.Type.mount.ReturnType.drop, elementHandles: (unit -> JS.Promise<ResizeArray<PlaywrightCore.ElementHandle>>), fill: Playwright.test.Exports.default__.Type.mount.ReturnType.fill, filter: (Playwright.test.Exports.test__.Type.mount.ReturnType.filter.options option -> PlaywrightCore.Locator), first: (unit -> PlaywrightCore.Locator), focus: (Playwright.test.Exports.test__.Type.mount.ReturnType.focus.options option -> JS.Promise<unit>), frameLocator: (string -> PlaywrightCore.FrameLocator), getAttribute: Playwright.test.Exports.default__.Type.mount.ReturnType.getAttribute, getByAltText: Playwright.test.Exports.default__.Type.mount.ReturnType.getByAltText, getByLabel: Playwright.test.Exports.default__.Type.mount.ReturnType.getByLabel, getByPlaceholder: Playwright.test.Exports.default__.Type.mount.ReturnType.getByPlaceholder, getByRole: Playwright.test.Exports.default__.Type.mount.ReturnType.getByRole, getByTestId: (U2<string, RegExp> -> PlaywrightCore.Locator), getByText: Playwright.test.Exports.default__.Type.mount.ReturnType.getByText, getByTitle: Playwright.test.Exports.default__.Type.mount.ReturnType.getByTitle, hideHighlight: (unit -> JS.Promise<unit>), hover: (Playwright.test.Exports.test__.Type.mount.ReturnType.hover.options option -> JS.Promise<unit>), innerHTML: (Playwright.test.Exports.test__.Type.mount.ReturnType.innerHTML.options option -> JS.Promise<string>), innerText: (Playwright.test.Exports.test__.Type.mount.ReturnType.innerText.options option -> JS.Promise<string>), inputValue: (Playwright.test.Exports.test__.Type.mount.ReturnType.inputValue.options option -> JS.Promise<string>), isChecked: (Playwright.test.Exports.test__.Type.mount.ReturnType.isChecked.options option -> JS.Promise<bool>), isDisabled: (Playwright.test.Exports.test__.Type.mount.ReturnType.isDisabled.options option -> JS.Promise<bool>), isEditable: (Playwright.test.Exports.test__.Type.mount.ReturnType.isEditable.options option -> JS.Promise<bool>), isEnabled: (Playwright.test.Exports.test__.Type.mount.ReturnType.isEnabled.options option -> JS.Promise<bool>), isHidden: (Playwright.test.Exports.test__.Type.mount.ReturnType.isHidden.options option -> JS.Promise<bool>), isVisible: (Playwright.test.Exports.test__.Type.mount.ReturnType.isVisible.options option -> JS.Promise<bool>), last: (unit -> PlaywrightCore.Locator), locator: Playwright.test.Exports.default__.Type.mount.ReturnType.locator, normalize: (unit -> JS.Promise<PlaywrightCore.Locator>), nth: (float -> PlaywrightCore.Locator), ``or``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), page: (unit -> PlaywrightCore.Page), press: Playwright.test.Exports.default__.Type.mount.ReturnType.press, pressSequentially: Playwright.test.Exports.default__.Type.mount.ReturnType.pressSequentially, screenshot: (PlaywrightCore.LocatorScreenshotOptions option -> JS.Promise<Glutinum.Node.Buffer>), scrollIntoViewIfNeeded: (Playwright.test.Exports.test__.Type.mount.ReturnType.scrollIntoViewIfNeeded.options option -> JS.Promise<unit>), selectOption: Playwright.test.Exports.default__.Type.mount.ReturnType.selectOption, selectText: (Playwright.test.Exports.test__.Type.mount.ReturnType.selectText.options option -> JS.Promise<unit>), setChecked: Playwright.test.Exports.default__.Type.mount.ReturnType.setChecked, setInputFiles: Playwright.test.Exports.default__.Type.mount.ReturnType.setInputFiles, tap: (Playwright.test.Exports.test__.Type.mount.ReturnType.tap.options option -> JS.Promise<unit>), textContent: (Playwright.test.Exports.test__.Type.mount.ReturnType.textContent.options option -> JS.Promise<string option>), ``type``: Playwright.test.Exports.default__.Type.mount.ReturnType.``type``, uncheck: (Playwright.test.Exports.test__.Type.mount.ReturnType.uncheck.options option -> JS.Promise<unit>), visible: (unit -> PlaywrightCore.Locator), waitFor: (Playwright.test.Exports.test__.Type.mount.ReturnType.waitFor.options option -> JS.Promise<unit>), update: (obj option -> JS.Promise<unit>), unmount: (unit -> JS.Promise<unit>)) : ReturnType<'Story, 'Id> = nativeOnly
 
                         module ReturnType =
 
@@ -10416,23 +10420,19 @@ module Playwright =
                 /// Defines Playwright config
                 /// </summary>
                 [<Import("defineConfig", "playwright/types/test")>]
-                static member defineConfig (config: Playwright.types.test.PlaywrightTestConfig) : Playwright.types.test.PlaywrightTestConfig = nativeOnly
+                static member defineConfig<'T, 'W> (config: Playwright.types.test.PlaywrightTestConfig<'T, 'W>) : Playwright.types.test.PlaywrightTestConfig<'T, 'W> = nativeOnly
                 [<Import("defineConfig", "playwright/types/test")>]
-                static member defineConfig<'T> (config: Playwright.types.test.PlaywrightTestConfig<'T>) : Playwright.types.test.PlaywrightTestConfig<'T> = nativeOnly
-                [<Import("defineConfig", "playwright/types/test")>]
-                static member defineConfig (config: Playwright.types.test.PlaywrightTestConfig, [<ParamArray>] configs: Playwright.types.test.PlaywrightTestConfig []) : Playwright.types.test.PlaywrightTestConfig = nativeOnly
-                [<Import("defineConfig", "playwright/types/test")>]
-                static member defineConfig<'T> (config: Playwright.types.test.PlaywrightTestConfig<'T>, [<ParamArray>] configs: Playwright.types.test.PlaywrightTestConfig<'T> []) : Playwright.types.test.PlaywrightTestConfig<'T> = nativeOnly
+                static member defineConfig<'T, 'W> (config: Playwright.types.test.PlaywrightTestConfig<'T, 'W>, [<ParamArray>] configs: Playwright.types.test.PlaywrightTestConfig<'T, 'W> []) : Playwright.types.test.PlaywrightTestConfig<'T, 'W> = nativeOnly
                 /// <summary>
                 /// Merges fixtures
                 /// </summary>
                 [<Import("mergeTests", "playwright/types/test")>]
-                static member mergeTests<'List> ([<ParamArray>] tests: 'List []) : Playwright.types.test.TestType<obj, obj> = nativeOnly
+                static member mergeTests<'List> ([<ParamArray>] tests: obj []) : Playwright.types.test.TestType<obj, obj> = nativeOnly
                 /// <summary>
                 /// Merges expects
                 /// </summary>
                 [<Import("mergeExpects", "playwright/types/test")>]
-                static member mergeExpects<'List> ([<ParamArray>] expects: 'List []) : Playwright.types.test.Expect<obj> = nativeOnly
+                static member mergeExpects<'List> ([<ParamArray>] expects: obj []) : Playwright.types.test.Expect<obj> = nativeOnly
 
             type Page =
                 PlaywrightCore.Page
@@ -12349,6 +12349,8 @@ module Playwright =
             type Metadata =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> obj with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * obj>) : Metadata = nativeOnly
 
             /// <summary>
             /// Resolved configuration which is accessible via
@@ -15184,6 +15186,8 @@ module Playwright =
             type ExtraHTTPHeaders =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> string with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * string>) : ExtraHTTPHeaders = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -17868,6 +17872,8 @@ module Playwright =
                 /// </code>
                 /// </summary>
                 abstract member not: Playwright.types.test.APIResponseAssertions with get, set
+                [<ParamObject; Emit("$0")>]
+                static member Create (toBeOK: (unit -> JS.Promise<unit>), not: Playwright.types.test.APIResponseAssertions) : APIResponseAssertions = nativeOnly
 
             /// <summary>
             /// The [LocatorAssertions](https://playwright.dev/docs/api/class-locatorassertions) class provides assertion methods
@@ -21469,12 +21475,16 @@ module Playwright =
                         type env =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string option with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : env = nativeOnly
 
                         [<AllowNullLiteral>]
                         [<Interface>]
                         type firefoxUserPrefs =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : firefoxUserPrefs = nativeOnly
 
                     module screenshot =
 
@@ -23098,6 +23108,8 @@ module Playwright =
                             type ``params`` =
                                 [<EmitIndexer>]
                                 abstract member Item: key: string -> obj with get, set
+                                [<Emit("Object.fromEntries($0)")>]
+                                static member Create (entries: seq<string * obj>) : ``params`` = nativeOnly
 
                     module skip =
 
@@ -23119,6 +23131,8 @@ module Playwright =
                             type ``params`` =
                                 [<EmitIndexer>]
                                 abstract member Item: key: string -> obj with get, set
+                                [<Emit("Object.fromEntries($0)")>]
+                                static member Create (entries: seq<string * obj>) : ``params`` = nativeOnly
 
             module ConnectOptions =
 
@@ -23127,6 +23141,8 @@ module Playwright =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
             module PlaywrightWorkerOptions =
 
@@ -23309,7 +23325,7 @@ module Playwright =
             module PlaywrightTestArgs =
 
                 type mount<'Story, 'Id> =
-                    delegate of storyId: 'Id * ?props: Playwright.types.test.MountProps<'Story, 'Id> -> JS.Promise<Playwright.types.test.PlaywrightTestArgs.mount.ReturnType<'Story, 'Id>>
+                    delegate of storyId: 'Id * ?props: obj -> JS.Promise<Playwright.types.test.PlaywrightTestArgs.mount.ReturnType<'Story, 'Id>>
 
                 module mount =
 
@@ -25673,10 +25689,10 @@ module Playwright =
                         ///
                         /// </param>
                         abstract member waitFor: ?options: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.waitFor.options -> JS.Promise<unit>
-                        abstract member update: ?props: Playwright.types.test.MountProps<'Story, 'Id> -> JS.Promise<unit>
+                        abstract member update: ?props: obj -> JS.Promise<unit>
                         abstract member unmount: unit -> JS.Promise<unit>
                         [<ParamObject; Emit("$0")>]
-                        static member Create (evaluate: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.evaluate<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateHandle: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.evaluateHandle<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateAll: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.evaluateAll<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, waitForFunction: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.waitForFunction<obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, elementHandle: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.elementHandle.options option -> JS.Promise<PlaywrightCore.ElementHandle<U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>>), highlight: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.highlight.options option -> JS.Promise<PlaywrightCore.Disposable>), toString: (unit -> string), all: (unit -> JS.Promise<ResizeArray<PlaywrightCore.Locator>>), allInnerTexts: (unit -> JS.Promise<ResizeArray<string>>), allTextContents: (unit -> JS.Promise<ResizeArray<string>>), ``and``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), ariaSnapshot: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.ariaSnapshot.options option -> JS.Promise<string>), ariaSnapshotJSON: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.ariaSnapshotJSON.options option -> JS.Promise<PlaywrightCore.Serializable>), blur: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.blur.options option -> JS.Promise<unit>), boundingBox: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.boundingBox.options option -> JS.Promise<Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.boundingBox option>), check: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.check.options option -> JS.Promise<unit>), clear: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.clear.options option -> JS.Promise<unit>), click: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.click.options option -> JS.Promise<unit>), contentFrame: (unit -> PlaywrightCore.FrameLocator), count: (unit -> JS.Promise<float>), dblclick: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.dblclick.options option -> JS.Promise<unit>), describe: (string -> PlaywrightCore.Locator), description: (unit -> string option), dispatchEvent: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.dispatchEvent, dragTo: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.dragTo, drop: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.drop, elementHandles: (unit -> JS.Promise<ResizeArray<PlaywrightCore.ElementHandle>>), fill: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.fill, filter: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.filter.options option -> PlaywrightCore.Locator), first: (unit -> PlaywrightCore.Locator), focus: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.focus.options option -> JS.Promise<unit>), frameLocator: (string -> PlaywrightCore.FrameLocator), getAttribute: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getAttribute, getByAltText: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getByAltText, getByLabel: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getByLabel, getByPlaceholder: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getByPlaceholder, getByRole: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getByRole, getByTestId: (U2<string, RegExp> -> PlaywrightCore.Locator), getByText: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getByText, getByTitle: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getByTitle, hideHighlight: (unit -> JS.Promise<unit>), hover: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.hover.options option -> JS.Promise<unit>), innerHTML: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.innerHTML.options option -> JS.Promise<string>), innerText: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.innerText.options option -> JS.Promise<string>), inputValue: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.inputValue.options option -> JS.Promise<string>), isChecked: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isChecked.options option -> JS.Promise<bool>), isDisabled: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isDisabled.options option -> JS.Promise<bool>), isEditable: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isEditable.options option -> JS.Promise<bool>), isEnabled: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isEnabled.options option -> JS.Promise<bool>), isHidden: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isHidden.options option -> JS.Promise<bool>), isVisible: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isVisible.options option -> JS.Promise<bool>), last: (unit -> PlaywrightCore.Locator), locator: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.locator, normalize: (unit -> JS.Promise<PlaywrightCore.Locator>), nth: (float -> PlaywrightCore.Locator), ``or``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), page: (unit -> PlaywrightCore.Page), press: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.press, pressSequentially: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.pressSequentially, screenshot: (PlaywrightCore.LocatorScreenshotOptions option -> JS.Promise<Glutinum.Node.Buffer>), scrollIntoViewIfNeeded: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.scrollIntoViewIfNeeded.options option -> JS.Promise<unit>), selectOption: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.selectOption, selectText: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.selectText.options option -> JS.Promise<unit>), setChecked: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.setChecked, setInputFiles: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.setInputFiles, tap: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.tap.options option -> JS.Promise<unit>), textContent: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.textContent.options option -> JS.Promise<string option>), ``type``: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.``type``, uncheck: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.uncheck.options option -> JS.Promise<unit>), visible: (unit -> PlaywrightCore.Locator), waitFor: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.waitFor.options option -> JS.Promise<unit>), update: (Playwright.types.test.MountProps<'Story, 'Id> option -> JS.Promise<unit>), unmount: (unit -> JS.Promise<unit>)) : ReturnType<'Story, 'Id> = nativeOnly
+                        static member Create (evaluate: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.evaluate<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateHandle: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.evaluateHandle<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateAll: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.evaluateAll<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, waitForFunction: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.waitForFunction<obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, elementHandle: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.elementHandle.options option -> JS.Promise<PlaywrightCore.ElementHandle<U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>>), highlight: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.highlight.options option -> JS.Promise<PlaywrightCore.Disposable>), toString: (unit -> string), all: (unit -> JS.Promise<ResizeArray<PlaywrightCore.Locator>>), allInnerTexts: (unit -> JS.Promise<ResizeArray<string>>), allTextContents: (unit -> JS.Promise<ResizeArray<string>>), ``and``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), ariaSnapshot: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.ariaSnapshot.options option -> JS.Promise<string>), ariaSnapshotJSON: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.ariaSnapshotJSON.options option -> JS.Promise<PlaywrightCore.Serializable>), blur: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.blur.options option -> JS.Promise<unit>), boundingBox: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.boundingBox.options option -> JS.Promise<Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.boundingBox option>), check: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.check.options option -> JS.Promise<unit>), clear: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.clear.options option -> JS.Promise<unit>), click: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.click.options option -> JS.Promise<unit>), contentFrame: (unit -> PlaywrightCore.FrameLocator), count: (unit -> JS.Promise<float>), dblclick: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.dblclick.options option -> JS.Promise<unit>), describe: (string -> PlaywrightCore.Locator), description: (unit -> string option), dispatchEvent: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.dispatchEvent, dragTo: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.dragTo, drop: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.drop, elementHandles: (unit -> JS.Promise<ResizeArray<PlaywrightCore.ElementHandle>>), fill: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.fill, filter: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.filter.options option -> PlaywrightCore.Locator), first: (unit -> PlaywrightCore.Locator), focus: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.focus.options option -> JS.Promise<unit>), frameLocator: (string -> PlaywrightCore.FrameLocator), getAttribute: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getAttribute, getByAltText: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getByAltText, getByLabel: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getByLabel, getByPlaceholder: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getByPlaceholder, getByRole: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getByRole, getByTestId: (U2<string, RegExp> -> PlaywrightCore.Locator), getByText: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getByText, getByTitle: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.getByTitle, hideHighlight: (unit -> JS.Promise<unit>), hover: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.hover.options option -> JS.Promise<unit>), innerHTML: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.innerHTML.options option -> JS.Promise<string>), innerText: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.innerText.options option -> JS.Promise<string>), inputValue: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.inputValue.options option -> JS.Promise<string>), isChecked: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isChecked.options option -> JS.Promise<bool>), isDisabled: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isDisabled.options option -> JS.Promise<bool>), isEditable: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isEditable.options option -> JS.Promise<bool>), isEnabled: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isEnabled.options option -> JS.Promise<bool>), isHidden: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isHidden.options option -> JS.Promise<bool>), isVisible: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isVisible.options option -> JS.Promise<bool>), last: (unit -> PlaywrightCore.Locator), locator: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.locator, normalize: (unit -> JS.Promise<PlaywrightCore.Locator>), nth: (float -> PlaywrightCore.Locator), ``or``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), page: (unit -> PlaywrightCore.Page), press: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.press, pressSequentially: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.pressSequentially, screenshot: (PlaywrightCore.LocatorScreenshotOptions option -> JS.Promise<Glutinum.Node.Buffer>), scrollIntoViewIfNeeded: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.scrollIntoViewIfNeeded.options option -> JS.Promise<unit>), selectOption: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.selectOption, selectText: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.selectText.options option -> JS.Promise<unit>), setChecked: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.setChecked, setInputFiles: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.setInputFiles, tap: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.tap.options option -> JS.Promise<unit>), textContent: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.textContent.options option -> JS.Promise<string option>), ``type``: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.``type``, uncheck: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.uncheck.options option -> JS.Promise<unit>), visible: (unit -> PlaywrightCore.Locator), waitFor: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.waitFor.options option -> JS.Promise<unit>), update: (obj option -> JS.Promise<unit>), unmount: (unit -> JS.Promise<unit>)) : ReturnType<'Story, 'Id> = nativeOnly
 
                     module ReturnType =
 
@@ -25842,6 +25858,8 @@ module Playwright =
                                         type Case2 =
                                             [<EmitIndexer>]
                                             abstract member Item: key: string -> U2<string, float> with get, set
+                                            [<Emit("Object.fromEntries($0)")>]
+                                            static member Create (entries: seq<string * U2<string, float>>) : Case2 = nativeOnly
 
                         module ariaSnapshot =
 
@@ -26469,6 +26487,8 @@ module Playwright =
                                 type data =
                                     [<EmitIndexer>]
                                     abstract member Item: key: string -> string with get, set
+                                    [<Emit("Object.fromEntries($0)")>]
+                                    static member Create (entries: seq<string * string>) : data = nativeOnly
 
                                 module files =
 
@@ -28819,17 +28839,7 @@ module Playwright =
                     /// </summary>
                     abstract member browser: PlaywrightCore.Browser with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (acceptDownloads: bool, bypassCSP: bool, colorScheme: Playwright.types.test.ColorScheme, contrast: Playwright.types.test.Contrast, forcedColors: Playwright.types.test.ForcedColors, hasTouch: bool, ignoreHTTPSErrors: bool, isMobile: bool, javaScriptEnabled: bool, offline: bool, reducedMotion: Playwright.types.test.ReducedMotion, contextOptions: PlaywrightCore.BrowserContextOptions, actionTimeout: float, navigationTimeout: float, serviceWorkers: Playwright.types.test.ServiceWorkerPolicy, testIdAttribute: string, browserName: Playwright.types.test.BrowserName, defaultBrowserType: Playwright.types.test.BrowserName, headless: bool, launchOptions: Playwright.types.test.CustomProperties.ExcludeProps.launchOptions, reuseContext: bool, screenshot: Playwright.types.test.ScreenshotMode, trace: Playwright.types.test.CustomProperties.ExcludeProps.trace, video: Playwright.types.test.CustomProperties.ExcludeProps.video, context: PlaywrightCore.BrowserContext, page: PlaywrightCore.Page, request: PlaywrightCore.APIRequestContext, mount: Playwright.types.test.CustomProperties.ExcludeProps.mount<obj, Playwright.types.test.StoryId>, playwright: obj, browser: PlaywrightCore.Browser, ?clientCertificates: ResizeArray<Playwright.types.test.ClientCertificate>, ?deviceScaleFactor: float, ?extraHTTPHeaders: Playwright.types.test.ExtraHTTPHeaders, ?geolocation: PlaywrightCore.Geolocation, ?locale: string, ?permissions: ResizeArray<string>, ?proxy: Playwright.types.test.Proxy, ?storageState: Playwright.types.test.StorageState, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize, ?baseURL: string, ?channel: Playwright.types.test.BrowserChannel, ?connectOptions: Playwright.types.test.ConnectOptions) : ExcludeProps = nativeOnly
-                    [<ParamObject; Emit("$0")>]
-                    static member Create (acceptDownloads: bool, bypassCSP: bool, colorScheme: Playwright.types.test.ColorScheme, contrast: Playwright.types.test.Contrast, forcedColors: Playwright.types.test.ForcedColors, hasTouch: bool, ignoreHTTPSErrors: bool, isMobile: bool, javaScriptEnabled: bool, offline: bool, reducedMotion: Playwright.types.test.ReducedMotion, contextOptions: PlaywrightCore.BrowserContextOptions, actionTimeout: float, navigationTimeout: float, serviceWorkers: Playwright.types.test.ServiceWorkerPolicy, testIdAttribute: string, browserName: Playwright.types.test.BrowserName, defaultBrowserType: Playwright.types.test.BrowserName, headless: bool, launchOptions: Playwright.types.test.CustomProperties.ExcludeProps.launchOptions, reuseContext: bool, screenshot: Playwright.types.test.ScreenshotMode, trace: Playwright.types.test.CustomProperties.ExcludeProps.trace, video: Playwright.types.test.CustomProperties.ExcludeProps.video, context: PlaywrightCore.BrowserContext, page: PlaywrightCore.Page, request: PlaywrightCore.APIRequestContext, mount: Playwright.types.test.CustomProperties.ExcludeProps.mount<obj, Playwright.types.test.StoryId>, playwright: obj, browser: PlaywrightCore.Browser, httpCredentials: PlaywrightCore.HTTPCredentials, ?clientCertificates: ResizeArray<Playwright.types.test.ClientCertificate>, ?deviceScaleFactor: float, ?extraHTTPHeaders: Playwright.types.test.ExtraHTTPHeaders, ?geolocation: PlaywrightCore.Geolocation, ?locale: string, ?permissions: ResizeArray<string>, ?proxy: Playwright.types.test.Proxy, ?storageState: Playwright.types.test.StorageState, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize, ?baseURL: string, ?channel: Playwright.types.test.BrowserChannel, ?connectOptions: Playwright.types.test.ConnectOptions) : ExcludeProps = nativeOnly
-                    [<ParamObject; Emit("$0")>]
-                    static member Create (acceptDownloads: bool, bypassCSP: bool, colorScheme: Playwright.types.test.ColorScheme, contrast: Playwright.types.test.Contrast, forcedColors: Playwright.types.test.ForcedColors, hasTouch: bool, ignoreHTTPSErrors: bool, isMobile: bool, javaScriptEnabled: bool, offline: bool, reducedMotion: Playwright.types.test.ReducedMotion, contextOptions: PlaywrightCore.BrowserContextOptions, actionTimeout: float, navigationTimeout: float, serviceWorkers: Playwright.types.test.ServiceWorkerPolicy, testIdAttribute: string, browserName: Playwright.types.test.BrowserName, defaultBrowserType: Playwright.types.test.BrowserName, headless: bool, launchOptions: Playwright.types.test.CustomProperties.ExcludeProps.launchOptions, reuseContext: bool, screenshot: Playwright.types.test.ScreenshotMode, trace: Playwright.types.test.CustomProperties.ExcludeProps.trace, video: Playwright.types.test.CustomProperties.ExcludeProps.video, context: PlaywrightCore.BrowserContext, page: PlaywrightCore.Page, request: PlaywrightCore.APIRequestContext, mount: Playwright.types.test.CustomProperties.ExcludeProps.mount<obj, Playwright.types.test.StoryId>, playwright: obj, browser: PlaywrightCore.Browser, httpCredentials: ResizeArray<PlaywrightCore.HTTPCredentials>, ?clientCertificates: ResizeArray<Playwright.types.test.ClientCertificate>, ?deviceScaleFactor: float, ?extraHTTPHeaders: Playwright.types.test.ExtraHTTPHeaders, ?geolocation: PlaywrightCore.Geolocation, ?locale: string, ?permissions: ResizeArray<string>, ?proxy: Playwright.types.test.Proxy, ?storageState: Playwright.types.test.StorageState, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize, ?baseURL: string, ?channel: Playwright.types.test.BrowserChannel, ?connectOptions: Playwright.types.test.ConnectOptions) : ExcludeProps = nativeOnly
-                    [<ParamObject; Emit("$0")>]
-                    static member Create (acceptDownloads: bool, bypassCSP: bool, colorScheme: Playwright.types.test.ColorScheme, contrast: Playwright.types.test.Contrast, forcedColors: Playwright.types.test.ForcedColors, hasTouch: bool, ignoreHTTPSErrors: bool, isMobile: bool, javaScriptEnabled: bool, offline: bool, reducedMotion: Playwright.types.test.ReducedMotion, contextOptions: PlaywrightCore.BrowserContextOptions, actionTimeout: float, navigationTimeout: float, serviceWorkers: Playwright.types.test.ServiceWorkerPolicy, testIdAttribute: string, browserName: Playwright.types.test.BrowserName, defaultBrowserType: Playwright.types.test.BrowserName, headless: bool, launchOptions: Playwright.types.test.CustomProperties.ExcludeProps.launchOptions, reuseContext: bool, screenshot: Playwright.types.test.CustomProperties.ExcludeProps.screenshot.U2.Case2, trace: Playwright.types.test.CustomProperties.ExcludeProps.trace, video: Playwright.types.test.CustomProperties.ExcludeProps.video, context: PlaywrightCore.BrowserContext, page: PlaywrightCore.Page, request: PlaywrightCore.APIRequestContext, mount: Playwright.types.test.CustomProperties.ExcludeProps.mount<obj, Playwright.types.test.StoryId>, playwright: obj, browser: PlaywrightCore.Browser, ?clientCertificates: ResizeArray<Playwright.types.test.ClientCertificate>, ?deviceScaleFactor: float, ?extraHTTPHeaders: Playwright.types.test.ExtraHTTPHeaders, ?geolocation: PlaywrightCore.Geolocation, ?locale: string, ?permissions: ResizeArray<string>, ?proxy: Playwright.types.test.Proxy, ?storageState: Playwright.types.test.StorageState, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize, ?baseURL: string, ?channel: Playwright.types.test.BrowserChannel, ?connectOptions: Playwright.types.test.ConnectOptions) : ExcludeProps = nativeOnly
-                    [<ParamObject; Emit("$0")>]
-                    static member Create (acceptDownloads: bool, bypassCSP: bool, colorScheme: Playwright.types.test.ColorScheme, contrast: Playwright.types.test.Contrast, forcedColors: Playwright.types.test.ForcedColors, hasTouch: bool, ignoreHTTPSErrors: bool, isMobile: bool, javaScriptEnabled: bool, offline: bool, reducedMotion: Playwright.types.test.ReducedMotion, contextOptions: PlaywrightCore.BrowserContextOptions, actionTimeout: float, navigationTimeout: float, serviceWorkers: Playwright.types.test.ServiceWorkerPolicy, testIdAttribute: string, browserName: Playwright.types.test.BrowserName, defaultBrowserType: Playwright.types.test.BrowserName, headless: bool, launchOptions: Playwright.types.test.CustomProperties.ExcludeProps.launchOptions, reuseContext: bool, screenshot: Playwright.types.test.CustomProperties.ExcludeProps.screenshot.U2.Case2, trace: Playwright.types.test.CustomProperties.ExcludeProps.trace, video: Playwright.types.test.CustomProperties.ExcludeProps.video, context: PlaywrightCore.BrowserContext, page: PlaywrightCore.Page, request: PlaywrightCore.APIRequestContext, mount: Playwright.types.test.CustomProperties.ExcludeProps.mount<obj, Playwright.types.test.StoryId>, playwright: obj, browser: PlaywrightCore.Browser, httpCredentials: PlaywrightCore.HTTPCredentials, ?clientCertificates: ResizeArray<Playwright.types.test.ClientCertificate>, ?deviceScaleFactor: float, ?extraHTTPHeaders: Playwright.types.test.ExtraHTTPHeaders, ?geolocation: PlaywrightCore.Geolocation, ?locale: string, ?permissions: ResizeArray<string>, ?proxy: Playwright.types.test.Proxy, ?storageState: Playwright.types.test.StorageState, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize, ?baseURL: string, ?channel: Playwright.types.test.BrowserChannel, ?connectOptions: Playwright.types.test.ConnectOptions) : ExcludeProps = nativeOnly
-                    [<ParamObject; Emit("$0")>]
-                    static member Create (acceptDownloads: bool, bypassCSP: bool, colorScheme: Playwright.types.test.ColorScheme, contrast: Playwright.types.test.Contrast, forcedColors: Playwright.types.test.ForcedColors, hasTouch: bool, ignoreHTTPSErrors: bool, isMobile: bool, javaScriptEnabled: bool, offline: bool, reducedMotion: Playwright.types.test.ReducedMotion, contextOptions: PlaywrightCore.BrowserContextOptions, actionTimeout: float, navigationTimeout: float, serviceWorkers: Playwright.types.test.ServiceWorkerPolicy, testIdAttribute: string, browserName: Playwright.types.test.BrowserName, defaultBrowserType: Playwright.types.test.BrowserName, headless: bool, launchOptions: Playwright.types.test.CustomProperties.ExcludeProps.launchOptions, reuseContext: bool, screenshot: Playwright.types.test.CustomProperties.ExcludeProps.screenshot.U2.Case2, trace: Playwright.types.test.CustomProperties.ExcludeProps.trace, video: Playwright.types.test.CustomProperties.ExcludeProps.video, context: PlaywrightCore.BrowserContext, page: PlaywrightCore.Page, request: PlaywrightCore.APIRequestContext, mount: Playwright.types.test.CustomProperties.ExcludeProps.mount<obj, Playwright.types.test.StoryId>, playwright: obj, browser: PlaywrightCore.Browser, httpCredentials: ResizeArray<PlaywrightCore.HTTPCredentials>, ?clientCertificates: ResizeArray<Playwright.types.test.ClientCertificate>, ?deviceScaleFactor: float, ?extraHTTPHeaders: Playwright.types.test.ExtraHTTPHeaders, ?geolocation: PlaywrightCore.Geolocation, ?locale: string, ?permissions: ResizeArray<string>, ?proxy: Playwright.types.test.Proxy, ?storageState: Playwright.types.test.StorageState, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize, ?baseURL: string, ?channel: Playwright.types.test.BrowserChannel, ?connectOptions: Playwright.types.test.ConnectOptions) : ExcludeProps = nativeOnly
+                    static member Create (acceptDownloads: bool, bypassCSP: bool, colorScheme: Playwright.types.test.ColorScheme, contrast: Playwright.types.test.Contrast, forcedColors: Playwright.types.test.ForcedColors, hasTouch: bool, ignoreHTTPSErrors: bool, isMobile: bool, javaScriptEnabled: bool, offline: bool, reducedMotion: Playwright.types.test.ReducedMotion, contextOptions: PlaywrightCore.BrowserContextOptions, actionTimeout: float, navigationTimeout: float, serviceWorkers: Playwright.types.test.ServiceWorkerPolicy, testIdAttribute: string, browserName: Playwright.types.test.BrowserName, defaultBrowserType: Playwright.types.test.BrowserName, headless: bool, launchOptions: Playwright.types.test.CustomProperties.ExcludeProps.launchOptions, reuseContext: bool, screenshot: U2<Playwright.types.test.ScreenshotMode, Playwright.types.test.CustomProperties.ExcludeProps.screenshot.U2.Case2>, trace: Playwright.types.test.CustomProperties.ExcludeProps.trace, video: Playwright.types.test.CustomProperties.ExcludeProps.video, context: PlaywrightCore.BrowserContext, page: PlaywrightCore.Page, request: PlaywrightCore.APIRequestContext, mount: Playwright.types.test.CustomProperties.ExcludeProps.mount<obj, Playwright.types.test.StoryId>, playwright: obj, browser: PlaywrightCore.Browser, ?clientCertificates: ResizeArray<Playwright.types.test.ClientCertificate>, ?deviceScaleFactor: float, ?extraHTTPHeaders: Playwright.types.test.ExtraHTTPHeaders, ?geolocation: PlaywrightCore.Geolocation, ?httpCredentials: U2<PlaywrightCore.HTTPCredentials, ResizeArray<PlaywrightCore.HTTPCredentials>>, ?locale: string, ?permissions: ResizeArray<string>, ?proxy: Playwright.types.test.Proxy, ?storageState: Playwright.types.test.StorageState, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize, ?baseURL: string, ?channel: Playwright.types.test.BrowserChannel, ?connectOptions: Playwright.types.test.ConnectOptions) : ExcludeProps = nativeOnly
 
                 module ExcludeProps =
 
@@ -28989,7 +28999,7 @@ module Playwright =
                         member _.AsCase2: Playwright.types.test.FullProject.``use``.video.Cases.Case2 = nativeOnly
 
                     type mount<'Story, 'Id> =
-                        delegate of storyId: 'Id * ?props: Playwright.types.test.MountProps<'Story, 'Id> -> JS.Promise<Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType<'Story, 'Id>>
+                        delegate of storyId: 'Id * ?props: obj -> JS.Promise<Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType<'Story, 'Id>>
 
                     module screenshot =
 
@@ -31374,10 +31384,10 @@ module Playwright =
                             ///
                             /// </param>
                             abstract member waitFor: ?options: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.waitFor.options -> JS.Promise<unit>
-                            abstract member update: ?props: Playwright.types.test.MountProps<'Story, 'Id> -> JS.Promise<unit>
+                            abstract member update: ?props: obj -> JS.Promise<unit>
                             abstract member unmount: unit -> JS.Promise<unit>
                             [<ParamObject; Emit("$0")>]
-                            static member Create (evaluate: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.evaluate<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateHandle: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.evaluateHandle<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateAll: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.evaluateAll<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, waitForFunction: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.waitForFunction<obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, elementHandle: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.elementHandle.options option -> JS.Promise<PlaywrightCore.ElementHandle<U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>>), highlight: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.highlight.options option -> JS.Promise<PlaywrightCore.Disposable>), toString: (unit -> string), all: (unit -> JS.Promise<ResizeArray<PlaywrightCore.Locator>>), allInnerTexts: (unit -> JS.Promise<ResizeArray<string>>), allTextContents: (unit -> JS.Promise<ResizeArray<string>>), ``and``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), ariaSnapshot: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.ariaSnapshot.options option -> JS.Promise<string>), ariaSnapshotJSON: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.ariaSnapshotJSON.options option -> JS.Promise<PlaywrightCore.Serializable>), blur: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.blur.options option -> JS.Promise<unit>), boundingBox: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.boundingBox.options option -> JS.Promise<Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.boundingBox option>), check: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.check.options option -> JS.Promise<unit>), clear: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.clear.options option -> JS.Promise<unit>), click: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.click.options option -> JS.Promise<unit>), contentFrame: (unit -> PlaywrightCore.FrameLocator), count: (unit -> JS.Promise<float>), dblclick: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.dblclick.options option -> JS.Promise<unit>), describe: (string -> PlaywrightCore.Locator), description: (unit -> string option), dispatchEvent: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.dispatchEvent, dragTo: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.dragTo, drop: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.drop, elementHandles: (unit -> JS.Promise<ResizeArray<PlaywrightCore.ElementHandle>>), fill: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.fill, filter: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.filter.options option -> PlaywrightCore.Locator), first: (unit -> PlaywrightCore.Locator), focus: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.focus.options option -> JS.Promise<unit>), frameLocator: (string -> PlaywrightCore.FrameLocator), getAttribute: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getAttribute, getByAltText: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getByAltText, getByLabel: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getByLabel, getByPlaceholder: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getByPlaceholder, getByRole: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getByRole, getByTestId: (U2<string, RegExp> -> PlaywrightCore.Locator), getByText: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getByText, getByTitle: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getByTitle, hideHighlight: (unit -> JS.Promise<unit>), hover: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.hover.options option -> JS.Promise<unit>), innerHTML: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.innerHTML.options option -> JS.Promise<string>), innerText: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.innerText.options option -> JS.Promise<string>), inputValue: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.inputValue.options option -> JS.Promise<string>), isChecked: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isChecked.options option -> JS.Promise<bool>), isDisabled: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isDisabled.options option -> JS.Promise<bool>), isEditable: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isEditable.options option -> JS.Promise<bool>), isEnabled: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isEnabled.options option -> JS.Promise<bool>), isHidden: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isHidden.options option -> JS.Promise<bool>), isVisible: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isVisible.options option -> JS.Promise<bool>), last: (unit -> PlaywrightCore.Locator), locator: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.locator, normalize: (unit -> JS.Promise<PlaywrightCore.Locator>), nth: (float -> PlaywrightCore.Locator), ``or``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), page: (unit -> PlaywrightCore.Page), press: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.press, pressSequentially: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.pressSequentially, screenshot: (PlaywrightCore.LocatorScreenshotOptions option -> JS.Promise<Glutinum.Node.Buffer>), scrollIntoViewIfNeeded: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.scrollIntoViewIfNeeded.options option -> JS.Promise<unit>), selectOption: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.selectOption, selectText: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.selectText.options option -> JS.Promise<unit>), setChecked: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.setChecked, setInputFiles: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.setInputFiles, tap: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.tap.options option -> JS.Promise<unit>), textContent: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.textContent.options option -> JS.Promise<string option>), ``type``: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.``type``, uncheck: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.uncheck.options option -> JS.Promise<unit>), visible: (unit -> PlaywrightCore.Locator), waitFor: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.waitFor.options option -> JS.Promise<unit>), update: (Playwright.types.test.MountProps<'Story, 'Id> option -> JS.Promise<unit>), unmount: (unit -> JS.Promise<unit>)) : ReturnType<'Story, 'Id> = nativeOnly
+                            static member Create (evaluate: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.evaluate<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateHandle: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.evaluateHandle<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateAll: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.evaluateAll<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, waitForFunction: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.waitForFunction<obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, elementHandle: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.elementHandle.options option -> JS.Promise<PlaywrightCore.ElementHandle<U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>>), highlight: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.highlight.options option -> JS.Promise<PlaywrightCore.Disposable>), toString: (unit -> string), all: (unit -> JS.Promise<ResizeArray<PlaywrightCore.Locator>>), allInnerTexts: (unit -> JS.Promise<ResizeArray<string>>), allTextContents: (unit -> JS.Promise<ResizeArray<string>>), ``and``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), ariaSnapshot: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.ariaSnapshot.options option -> JS.Promise<string>), ariaSnapshotJSON: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.ariaSnapshotJSON.options option -> JS.Promise<PlaywrightCore.Serializable>), blur: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.blur.options option -> JS.Promise<unit>), boundingBox: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.boundingBox.options option -> JS.Promise<Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.boundingBox option>), check: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.check.options option -> JS.Promise<unit>), clear: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.clear.options option -> JS.Promise<unit>), click: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.click.options option -> JS.Promise<unit>), contentFrame: (unit -> PlaywrightCore.FrameLocator), count: (unit -> JS.Promise<float>), dblclick: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.dblclick.options option -> JS.Promise<unit>), describe: (string -> PlaywrightCore.Locator), description: (unit -> string option), dispatchEvent: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.dispatchEvent, dragTo: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.dragTo, drop: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.drop, elementHandles: (unit -> JS.Promise<ResizeArray<PlaywrightCore.ElementHandle>>), fill: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.fill, filter: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.filter.options option -> PlaywrightCore.Locator), first: (unit -> PlaywrightCore.Locator), focus: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.focus.options option -> JS.Promise<unit>), frameLocator: (string -> PlaywrightCore.FrameLocator), getAttribute: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getAttribute, getByAltText: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getByAltText, getByLabel: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getByLabel, getByPlaceholder: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getByPlaceholder, getByRole: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getByRole, getByTestId: (U2<string, RegExp> -> PlaywrightCore.Locator), getByText: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getByText, getByTitle: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.getByTitle, hideHighlight: (unit -> JS.Promise<unit>), hover: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.hover.options option -> JS.Promise<unit>), innerHTML: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.innerHTML.options option -> JS.Promise<string>), innerText: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.innerText.options option -> JS.Promise<string>), inputValue: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.inputValue.options option -> JS.Promise<string>), isChecked: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isChecked.options option -> JS.Promise<bool>), isDisabled: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isDisabled.options option -> JS.Promise<bool>), isEditable: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isEditable.options option -> JS.Promise<bool>), isEnabled: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isEnabled.options option -> JS.Promise<bool>), isHidden: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isHidden.options option -> JS.Promise<bool>), isVisible: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isVisible.options option -> JS.Promise<bool>), last: (unit -> PlaywrightCore.Locator), locator: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.locator, normalize: (unit -> JS.Promise<PlaywrightCore.Locator>), nth: (float -> PlaywrightCore.Locator), ``or``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), page: (unit -> PlaywrightCore.Page), press: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.press, pressSequentially: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.pressSequentially, screenshot: (PlaywrightCore.LocatorScreenshotOptions option -> JS.Promise<Glutinum.Node.Buffer>), scrollIntoViewIfNeeded: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.scrollIntoViewIfNeeded.options option -> JS.Promise<unit>), selectOption: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.selectOption, selectText: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.selectText.options option -> JS.Promise<unit>), setChecked: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.setChecked, setInputFiles: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.setInputFiles, tap: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.tap.options option -> JS.Promise<unit>), textContent: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.textContent.options option -> JS.Promise<string option>), ``type``: Playwright.types.test.CustomProperties.ExcludeProps.mount.ReturnType.``type``, uncheck: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.uncheck.options option -> JS.Promise<unit>), visible: (unit -> PlaywrightCore.Locator), waitFor: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.waitFor.options option -> JS.Promise<unit>), update: (obj option -> JS.Promise<unit>), unmount: (unit -> JS.Promise<unit>)) : ReturnType<'Story, 'Id> = nativeOnly
 
                         module ReturnType =
 
@@ -35100,6 +35110,8 @@ module Playwright =
                 type env =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : env = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -36190,7 +36202,7 @@ module Playwright =
                     module Type =
 
                         type mount<'Story, 'Id> =
-                            delegate of storyId: 'Id * ?props: Playwright.types.test.MountProps<'Story, 'Id> -> JS.Promise<Playwright.types.test.Exports.test__.Type.mount.ReturnType<'Story, 'Id>>
+                            delegate of storyId: 'Id * ?props: obj -> JS.Promise<Playwright.types.test.Exports.test__.Type.mount.ReturnType<'Story, 'Id>>
 
                         [<AllowNullLiteral>]
                         [<Interface>]
@@ -38709,10 +38721,10 @@ module Playwright =
                                 ///
                                 /// </param>
                                 abstract member waitFor: ?options: Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.waitFor.options -> JS.Promise<unit>
-                                abstract member update: ?props: Playwright.types.test.MountProps<'Story, 'Id> -> JS.Promise<unit>
+                                abstract member update: ?props: obj -> JS.Promise<unit>
                                 abstract member unmount: unit -> JS.Promise<unit>
                                 [<ParamObject; Emit("$0")>]
-                                static member Create (evaluate: Playwright.types.test.Exports.test__.Type.mount.ReturnType.evaluate<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateHandle: Playwright.types.test.Exports.test__.Type.mount.ReturnType.evaluateHandle<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateAll: Playwright.types.test.Exports.test__.Type.mount.ReturnType.evaluateAll<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, waitForFunction: Playwright.types.test.Exports.test__.Type.mount.ReturnType.waitForFunction<obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, elementHandle: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.elementHandle.options option -> JS.Promise<PlaywrightCore.ElementHandle<U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>>), highlight: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.highlight.options option -> JS.Promise<PlaywrightCore.Disposable>), toString: (unit -> string), all: (unit -> JS.Promise<ResizeArray<PlaywrightCore.Locator>>), allInnerTexts: (unit -> JS.Promise<ResizeArray<string>>), allTextContents: (unit -> JS.Promise<ResizeArray<string>>), ``and``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), ariaSnapshot: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.ariaSnapshot.options option -> JS.Promise<string>), ariaSnapshotJSON: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.ariaSnapshotJSON.options option -> JS.Promise<PlaywrightCore.Serializable>), blur: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.blur.options option -> JS.Promise<unit>), boundingBox: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.boundingBox.options option -> JS.Promise<Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.boundingBox option>), check: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.check.options option -> JS.Promise<unit>), clear: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.clear.options option -> JS.Promise<unit>), click: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.click.options option -> JS.Promise<unit>), contentFrame: (unit -> PlaywrightCore.FrameLocator), count: (unit -> JS.Promise<float>), dblclick: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.dblclick.options option -> JS.Promise<unit>), describe: (string -> PlaywrightCore.Locator), description: (unit -> string option), dispatchEvent: Playwright.types.test.Exports.test__.Type.mount.ReturnType.dispatchEvent, dragTo: Playwright.types.test.Exports.test__.Type.mount.ReturnType.dragTo, drop: Playwright.types.test.Exports.test__.Type.mount.ReturnType.drop, elementHandles: (unit -> JS.Promise<ResizeArray<PlaywrightCore.ElementHandle>>), fill: Playwright.types.test.Exports.test__.Type.mount.ReturnType.fill, filter: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.filter.options option -> PlaywrightCore.Locator), first: (unit -> PlaywrightCore.Locator), focus: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.focus.options option -> JS.Promise<unit>), frameLocator: (string -> PlaywrightCore.FrameLocator), getAttribute: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getAttribute, getByAltText: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getByAltText, getByLabel: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getByLabel, getByPlaceholder: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getByPlaceholder, getByRole: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getByRole, getByTestId: (U2<string, RegExp> -> PlaywrightCore.Locator), getByText: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getByText, getByTitle: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getByTitle, hideHighlight: (unit -> JS.Promise<unit>), hover: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.hover.options option -> JS.Promise<unit>), innerHTML: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.innerHTML.options option -> JS.Promise<string>), innerText: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.innerText.options option -> JS.Promise<string>), inputValue: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.inputValue.options option -> JS.Promise<string>), isChecked: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isChecked.options option -> JS.Promise<bool>), isDisabled: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isDisabled.options option -> JS.Promise<bool>), isEditable: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isEditable.options option -> JS.Promise<bool>), isEnabled: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isEnabled.options option -> JS.Promise<bool>), isHidden: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isHidden.options option -> JS.Promise<bool>), isVisible: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isVisible.options option -> JS.Promise<bool>), last: (unit -> PlaywrightCore.Locator), locator: Playwright.types.test.Exports.test__.Type.mount.ReturnType.locator, normalize: (unit -> JS.Promise<PlaywrightCore.Locator>), nth: (float -> PlaywrightCore.Locator), ``or``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), page: (unit -> PlaywrightCore.Page), press: Playwright.types.test.Exports.test__.Type.mount.ReturnType.press, pressSequentially: Playwright.types.test.Exports.test__.Type.mount.ReturnType.pressSequentially, screenshot: (PlaywrightCore.LocatorScreenshotOptions option -> JS.Promise<Glutinum.Node.Buffer>), scrollIntoViewIfNeeded: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.scrollIntoViewIfNeeded.options option -> JS.Promise<unit>), selectOption: Playwright.types.test.Exports.test__.Type.mount.ReturnType.selectOption, selectText: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.selectText.options option -> JS.Promise<unit>), setChecked: Playwright.types.test.Exports.test__.Type.mount.ReturnType.setChecked, setInputFiles: Playwright.types.test.Exports.test__.Type.mount.ReturnType.setInputFiles, tap: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.tap.options option -> JS.Promise<unit>), textContent: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.textContent.options option -> JS.Promise<string option>), ``type``: Playwright.types.test.Exports.test__.Type.mount.ReturnType.``type``, uncheck: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.uncheck.options option -> JS.Promise<unit>), visible: (unit -> PlaywrightCore.Locator), waitFor: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.waitFor.options option -> JS.Promise<unit>), update: (Playwright.types.test.MountProps<'Story, 'Id> option -> JS.Promise<unit>), unmount: (unit -> JS.Promise<unit>)) : ReturnType<'Story, 'Id> = nativeOnly
+                                static member Create (evaluate: Playwright.types.test.Exports.test__.Type.mount.ReturnType.evaluate<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateHandle: Playwright.types.test.Exports.test__.Type.mount.ReturnType.evaluateHandle<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, evaluateAll: Playwright.types.test.Exports.test__.Type.mount.ReturnType.evaluateAll<obj, obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, waitForFunction: Playwright.types.test.Exports.test__.Type.mount.ReturnType.waitForFunction<obj, U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>, elementHandle: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.elementHandle.options option -> JS.Promise<PlaywrightCore.ElementHandle<U2<Glutinum.Web.SVGElement, Glutinum.Web.HTMLElement>>>), highlight: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.highlight.options option -> JS.Promise<PlaywrightCore.Disposable>), toString: (unit -> string), all: (unit -> JS.Promise<ResizeArray<PlaywrightCore.Locator>>), allInnerTexts: (unit -> JS.Promise<ResizeArray<string>>), allTextContents: (unit -> JS.Promise<ResizeArray<string>>), ``and``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), ariaSnapshot: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.ariaSnapshot.options option -> JS.Promise<string>), ariaSnapshotJSON: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.ariaSnapshotJSON.options option -> JS.Promise<PlaywrightCore.Serializable>), blur: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.blur.options option -> JS.Promise<unit>), boundingBox: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.boundingBox.options option -> JS.Promise<Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.boundingBox option>), check: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.check.options option -> JS.Promise<unit>), clear: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.clear.options option -> JS.Promise<unit>), click: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.click.options option -> JS.Promise<unit>), contentFrame: (unit -> PlaywrightCore.FrameLocator), count: (unit -> JS.Promise<float>), dblclick: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.dblclick.options option -> JS.Promise<unit>), describe: (string -> PlaywrightCore.Locator), description: (unit -> string option), dispatchEvent: Playwright.types.test.Exports.test__.Type.mount.ReturnType.dispatchEvent, dragTo: Playwright.types.test.Exports.test__.Type.mount.ReturnType.dragTo, drop: Playwright.types.test.Exports.test__.Type.mount.ReturnType.drop, elementHandles: (unit -> JS.Promise<ResizeArray<PlaywrightCore.ElementHandle>>), fill: Playwright.types.test.Exports.test__.Type.mount.ReturnType.fill, filter: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.filter.options option -> PlaywrightCore.Locator), first: (unit -> PlaywrightCore.Locator), focus: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.focus.options option -> JS.Promise<unit>), frameLocator: (string -> PlaywrightCore.FrameLocator), getAttribute: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getAttribute, getByAltText: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getByAltText, getByLabel: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getByLabel, getByPlaceholder: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getByPlaceholder, getByRole: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getByRole, getByTestId: (U2<string, RegExp> -> PlaywrightCore.Locator), getByText: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getByText, getByTitle: Playwright.types.test.Exports.test__.Type.mount.ReturnType.getByTitle, hideHighlight: (unit -> JS.Promise<unit>), hover: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.hover.options option -> JS.Promise<unit>), innerHTML: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.innerHTML.options option -> JS.Promise<string>), innerText: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.innerText.options option -> JS.Promise<string>), inputValue: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.inputValue.options option -> JS.Promise<string>), isChecked: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isChecked.options option -> JS.Promise<bool>), isDisabled: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isDisabled.options option -> JS.Promise<bool>), isEditable: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isEditable.options option -> JS.Promise<bool>), isEnabled: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isEnabled.options option -> JS.Promise<bool>), isHidden: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isHidden.options option -> JS.Promise<bool>), isVisible: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.isVisible.options option -> JS.Promise<bool>), last: (unit -> PlaywrightCore.Locator), locator: Playwright.types.test.Exports.test__.Type.mount.ReturnType.locator, normalize: (unit -> JS.Promise<PlaywrightCore.Locator>), nth: (float -> PlaywrightCore.Locator), ``or``: (PlaywrightCore.Locator -> PlaywrightCore.Locator), page: (unit -> PlaywrightCore.Page), press: Playwright.types.test.Exports.test__.Type.mount.ReturnType.press, pressSequentially: Playwright.types.test.Exports.test__.Type.mount.ReturnType.pressSequentially, screenshot: (PlaywrightCore.LocatorScreenshotOptions option -> JS.Promise<Glutinum.Node.Buffer>), scrollIntoViewIfNeeded: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.scrollIntoViewIfNeeded.options option -> JS.Promise<unit>), selectOption: Playwright.types.test.Exports.test__.Type.mount.ReturnType.selectOption, selectText: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.selectText.options option -> JS.Promise<unit>), setChecked: Playwright.types.test.Exports.test__.Type.mount.ReturnType.setChecked, setInputFiles: Playwright.types.test.Exports.test__.Type.mount.ReturnType.setInputFiles, tap: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.tap.options option -> JS.Promise<unit>), textContent: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.textContent.options option -> JS.Promise<string option>), ``type``: Playwright.types.test.Exports.test__.Type.mount.ReturnType.``type``, uncheck: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.uncheck.options option -> JS.Promise<unit>), visible: (unit -> PlaywrightCore.Locator), waitFor: (Playwright.types.test.PlaywrightTestArgs.mount.ReturnType.waitFor.options option -> JS.Promise<unit>), update: (obj option -> JS.Promise<unit>), unmount: (unit -> JS.Promise<unit>)) : ReturnType<'Story, 'Id> = nativeOnly
 
                             module ReturnType =
 
@@ -39400,6 +39412,8 @@ module Playwright =
                 /// -> ...<c>describe</c> -> <c>test</c>.
                 /// </summary>
                 abstract member ``type``: Playwright.types.testReporter.Suite.``type`` with get, set
+                [<ParamObject; Emit("$0")>]
+                static member Create (allTests: (unit -> ResizeArray<Playwright.types.testReporter.TestCase>), entries: (unit -> ResizeArray<U2<Playwright.types.testReporter.TestCase, Playwright.types.testReporter.Suite>>), project: (unit -> Playwright.types.test.FullProject option), titlePath: (unit -> ResizeArray<string>), suites: ResizeArray<Playwright.types.testReporter.Suite>, tests: ResizeArray<Playwright.types.testReporter.TestCase>, title: string, ``type``: Playwright.types.testReporter.Suite.``type``, ?location: Playwright.types.test.Location, ?parent: Playwright.types.testReporter.Suite) : Suite = nativeOnly
 
             /// <summary>
             /// <c>TestCase</c> corresponds to every
@@ -39503,6 +39517,8 @@ module Playwright =
                 /// [suite.entries()](https://playwright.dev/docs/api/class-suite#suite-entries).
                 /// </summary>
                 abstract member ``type``: string with get, set
+                [<ParamObject; Emit("$0")>]
+                static member Create (ok: (unit -> bool), outcome: (unit -> Playwright.types.testReporter.TestCase.outcome), titlePath: (unit -> ResizeArray<string>), annotations: ResizeArray<Playwright.types.testReporter.TestCase.annotations>, expectedStatus: Playwright.types.testReporter.TestCase.expectedStatus, id: string, location: Playwright.types.test.Location, parent: Playwright.types.testReporter.Suite, repeatEachIndex: float, results: ResizeArray<Playwright.types.testReporter.TestResult>, retries: float, tags: ResizeArray<string>, timeout: float, title: string, ``type``: string) : TestCase = nativeOnly
 
             /// <summary>
             /// Information about an error thrown during test execution.
@@ -39825,6 +39841,8 @@ module Playwright =
                 /// User-friendly test step title, for example <c>Click</c> or <c>Navigate</c>.
                 /// </summary>
                 abstract member title: string with get, set
+                [<ParamObject; Emit("$0")>]
+                static member Create (titlePath: (unit -> ResizeArray<string>), annotations: ResizeArray<Playwright.types.testReporter.TestStep.annotations>, attachments: ResizeArray<Playwright.types.testReporter.TestStep.attachments>, category: string, duration: float, startTime: Date, steps: ResizeArray<Playwright.types.testReporter.TestStep>, title: string, ?error: Playwright.types.testReporter.TestError, ?location: Playwright.types.test.Location, ?``params``: Playwright.types.testReporter.TestStep.``params``, ?parent: Playwright.types.testReporter.TestStep, ?subtitle: string) : TestStep = nativeOnly
 
             module FullResult =
 
@@ -40340,6 +40358,8 @@ module Playwright =
                 type ``params`` =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> obj with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * obj>) : ``params`` = nativeOnly
 
         module Exports =
 
@@ -40396,6 +40416,9 @@ module PlaywrightCore =
     type Serializable =
         obj
 
+    /// <summary>
+    /// Can be converted to JSON, but may also contain JSHandles.
+    /// </summary>
     [<AllowNullLiteral>]
     [<Interface>]
     type EvaluationArgument =
@@ -81102,7 +81125,7 @@ module PlaywrightCore =
         /// await handle.dispose();
         /// </code>
         /// </summary>
-        abstract member getProperties: unit -> JS.Promise<obj>
+        abstract member getProperties: unit -> JS.Promise<JS.Map<string, PlaywrightCore.JSHandle>>
         /// <summary>
         /// Fetches a single property from the referenced object.
         /// </summary>
@@ -86076,6 +86099,8 @@ module PlaywrightCore =
         abstract member close: unit -> unit
         abstract member onmessage: (obj -> unit) option with get, set
         abstract member onclose: (string option -> unit) option with get, set
+        [<ParamObject; Emit("$0")>]
+        static member Create (send: (obj -> unit), close: (unit -> unit), ?``open``: (unit -> unit), ?onmessage: (obj -> unit), ?onclose: (string option -> unit)) : ConnectOverCDPTransport = nativeOnly
 
     /// <summary>
     /// The <c>CDPSession</c> instances are used to talk raw Chrome Devtools Protocol:
@@ -92584,23 +92609,7 @@ module PlaywrightCore =
         /// </summary>
         abstract member viewport: PlaywrightCore.ViewportSize option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<BrowserContextOptions.clientCertificates>, ?colorScheme: BrowserContextOptions.colorScheme, ?contrast: BrowserContextOptions.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: BrowserContextOptions.extraHTTPHeaders, ?forcedColors: BrowserContextOptions.forcedColors, ?geolocation: PlaywrightCore.Geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserContextOptions.proxy, ?recordHar: BrowserContextOptions.recordHar, ?recordVideo: BrowserContextOptions.recordVideo, ?reducedMotion: BrowserContextOptions.reducedMotion, ?screen: BrowserContextOptions.screen, ?serviceWorkers: BrowserContextOptions.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize) : BrowserContextOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (storageState: string, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<BrowserContextOptions.clientCertificates>, ?colorScheme: BrowserContextOptions.colorScheme, ?contrast: BrowserContextOptions.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: BrowserContextOptions.extraHTTPHeaders, ?forcedColors: BrowserContextOptions.forcedColors, ?geolocation: PlaywrightCore.Geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserContextOptions.proxy, ?recordHar: BrowserContextOptions.recordHar, ?recordVideo: BrowserContextOptions.recordVideo, ?reducedMotion: BrowserContextOptions.reducedMotion, ?screen: BrowserContextOptions.screen, ?serviceWorkers: BrowserContextOptions.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize) : BrowserContextOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (storageState: BrowserContextOptions.storageState.U2.Case2, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<BrowserContextOptions.clientCertificates>, ?colorScheme: BrowserContextOptions.colorScheme, ?contrast: BrowserContextOptions.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: BrowserContextOptions.extraHTTPHeaders, ?forcedColors: BrowserContextOptions.forcedColors, ?geolocation: PlaywrightCore.Geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserContextOptions.proxy, ?recordHar: BrowserContextOptions.recordHar, ?recordVideo: BrowserContextOptions.recordVideo, ?reducedMotion: BrowserContextOptions.reducedMotion, ?screen: BrowserContextOptions.screen, ?serviceWorkers: BrowserContextOptions.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize) : BrowserContextOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (httpCredentials: PlaywrightCore.HTTPCredentials, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<BrowserContextOptions.clientCertificates>, ?colorScheme: BrowserContextOptions.colorScheme, ?contrast: BrowserContextOptions.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: BrowserContextOptions.extraHTTPHeaders, ?forcedColors: BrowserContextOptions.forcedColors, ?geolocation: PlaywrightCore.Geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserContextOptions.proxy, ?recordHar: BrowserContextOptions.recordHar, ?recordVideo: BrowserContextOptions.recordVideo, ?reducedMotion: BrowserContextOptions.reducedMotion, ?screen: BrowserContextOptions.screen, ?serviceWorkers: BrowserContextOptions.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize) : BrowserContextOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (httpCredentials: PlaywrightCore.HTTPCredentials, storageState: string, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<BrowserContextOptions.clientCertificates>, ?colorScheme: BrowserContextOptions.colorScheme, ?contrast: BrowserContextOptions.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: BrowserContextOptions.extraHTTPHeaders, ?forcedColors: BrowserContextOptions.forcedColors, ?geolocation: PlaywrightCore.Geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserContextOptions.proxy, ?recordHar: BrowserContextOptions.recordHar, ?recordVideo: BrowserContextOptions.recordVideo, ?reducedMotion: BrowserContextOptions.reducedMotion, ?screen: BrowserContextOptions.screen, ?serviceWorkers: BrowserContextOptions.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize) : BrowserContextOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (httpCredentials: PlaywrightCore.HTTPCredentials, storageState: BrowserContextOptions.storageState.U2.Case2, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<BrowserContextOptions.clientCertificates>, ?colorScheme: BrowserContextOptions.colorScheme, ?contrast: BrowserContextOptions.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: BrowserContextOptions.extraHTTPHeaders, ?forcedColors: BrowserContextOptions.forcedColors, ?geolocation: PlaywrightCore.Geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserContextOptions.proxy, ?recordHar: BrowserContextOptions.recordHar, ?recordVideo: BrowserContextOptions.recordVideo, ?reducedMotion: BrowserContextOptions.reducedMotion, ?screen: BrowserContextOptions.screen, ?serviceWorkers: BrowserContextOptions.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize) : BrowserContextOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (httpCredentials: ResizeArray<PlaywrightCore.HTTPCredentials>, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<BrowserContextOptions.clientCertificates>, ?colorScheme: BrowserContextOptions.colorScheme, ?contrast: BrowserContextOptions.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: BrowserContextOptions.extraHTTPHeaders, ?forcedColors: BrowserContextOptions.forcedColors, ?geolocation: PlaywrightCore.Geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserContextOptions.proxy, ?recordHar: BrowserContextOptions.recordHar, ?recordVideo: BrowserContextOptions.recordVideo, ?reducedMotion: BrowserContextOptions.reducedMotion, ?screen: BrowserContextOptions.screen, ?serviceWorkers: BrowserContextOptions.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize) : BrowserContextOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (httpCredentials: ResizeArray<PlaywrightCore.HTTPCredentials>, storageState: string, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<BrowserContextOptions.clientCertificates>, ?colorScheme: BrowserContextOptions.colorScheme, ?contrast: BrowserContextOptions.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: BrowserContextOptions.extraHTTPHeaders, ?forcedColors: BrowserContextOptions.forcedColors, ?geolocation: PlaywrightCore.Geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserContextOptions.proxy, ?recordHar: BrowserContextOptions.recordHar, ?recordVideo: BrowserContextOptions.recordVideo, ?reducedMotion: BrowserContextOptions.reducedMotion, ?screen: BrowserContextOptions.screen, ?serviceWorkers: BrowserContextOptions.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize) : BrowserContextOptions = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (httpCredentials: ResizeArray<PlaywrightCore.HTTPCredentials>, storageState: BrowserContextOptions.storageState.U2.Case2, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<BrowserContextOptions.clientCertificates>, ?colorScheme: BrowserContextOptions.colorScheme, ?contrast: BrowserContextOptions.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: BrowserContextOptions.extraHTTPHeaders, ?forcedColors: BrowserContextOptions.forcedColors, ?geolocation: PlaywrightCore.Geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserContextOptions.proxy, ?recordHar: BrowserContextOptions.recordHar, ?recordVideo: BrowserContextOptions.recordVideo, ?reducedMotion: BrowserContextOptions.reducedMotion, ?screen: BrowserContextOptions.screen, ?serviceWorkers: BrowserContextOptions.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize) : BrowserContextOptions = nativeOnly
+        static member Create (?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<BrowserContextOptions.clientCertificates>, ?colorScheme: BrowserContextOptions.colorScheme, ?contrast: BrowserContextOptions.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: BrowserContextOptions.extraHTTPHeaders, ?forcedColors: BrowserContextOptions.forcedColors, ?geolocation: PlaywrightCore.Geolocation, ?hasTouch: bool, ?httpCredentials: U2<PlaywrightCore.HTTPCredentials, ResizeArray<PlaywrightCore.HTTPCredentials>>, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserContextOptions.proxy, ?recordHar: BrowserContextOptions.recordHar, ?recordVideo: BrowserContextOptions.recordVideo, ?reducedMotion: BrowserContextOptions.reducedMotion, ?screen: BrowserContextOptions.screen, ?serviceWorkers: BrowserContextOptions.serviceWorkers, ?storageState: U2<string, BrowserContextOptions.storageState.U2.Case2>, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: PlaywrightCore.ViewportSize) : BrowserContextOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -93074,6 +93083,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.Accessibility.AXNodeId, ignored: bool, ?ignoredReasons: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Accessibility.AXProperty>, ?role: PlaywrightCore.types.protocol.Protocol_.Accessibility.AXValue, ?chromeRole: PlaywrightCore.types.protocol.Protocol_.Accessibility.AXValue, ?name: PlaywrightCore.types.protocol.Protocol_.Accessibility.AXValue, ?description: PlaywrightCore.types.protocol.Protocol_.Accessibility.AXValue, ?value: PlaywrightCore.types.protocol.Protocol_.Accessibility.AXValue, ?properties: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Accessibility.AXProperty>, ?parentId: PlaywrightCore.types.protocol.Protocol_.Accessibility.AXNodeId, ?childIds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Accessibility.AXNodeId>, ?backendDOMNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.BackendNodeId, ?frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId) : AXNode = nativeOnly
 
+                    /// <summary>
+                    /// The loadComplete event mirrors the load complete event sent by the browser to assistive
+                    /// technology when the web page has finished loading.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type loadCompletePayload =
@@ -93084,6 +93097,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (root: PlaywrightCore.types.protocol.Protocol_.Accessibility.AXNode) : loadCompletePayload = nativeOnly
 
+                    /// <summary>
+                    /// The nodesUpdated event is sent every time a previously requested node has changed the in tree.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type nodesUpdatedPayload =
@@ -93094,6 +93110,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodes: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Accessibility.AXNode>) : nodesUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Disables the accessibility domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -93104,6 +93123,10 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables the accessibility domain which causes <c>AXNodeId</c>s to remain consistent between method calls.
+                    /// This turns on accessibility for the page, which can impact performance until accessibility is disabled.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -93114,6 +93137,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Fetches the accessibility node and partial accessibility tree for this DOM node, if it exists.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getPartialAXTreeParameters =
@@ -93147,6 +93173,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodes: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Accessibility.AXNode>) : getPartialAXTreeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Fetches the entire accessibility tree for the root Document
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getFullAXTreeParameters =
@@ -93170,6 +93199,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodes: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Accessibility.AXNode>) : getFullAXTreeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Fetches the root node.
+                    /// Requires <c>enable()</c> to have been called previously.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getRootAXNodeParameters =
@@ -93188,6 +93221,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (node: PlaywrightCore.types.protocol.Protocol_.Accessibility.AXNode) : getRootAXNodeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Fetches a node and all ancestors up to and including the root.
+                    /// Requires <c>enable()</c> to have been called previously.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getAXNodeAndAncestorsParameters =
@@ -93213,6 +93250,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodes: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Accessibility.AXNode>) : getAXNodeAndAncestorsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Fetches a particular accessibility node by AXNodeId.
+                    /// Requires <c>enable()</c> to have been called previously.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getChildAXNodesParameters =
@@ -93232,6 +93273,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodes: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Accessibility.AXNode>) : getChildAXNodesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Query a DOM node's accessibility subtree for accessible name and role.
+                    /// This command computes the name and role for all nodes in the subtree, including those that are
+                    /// ignored for accessibility, and returns those that match the specified name and role. If no DOM
+                    /// node is specified, or the DOM node does not exist, the command returns an error. If neither
+                    /// <c>accessibleName</c> or <c>role</c> is specified, it returns all the accessibility nodes in the subtree.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type queryAXTreeParameters =
@@ -93341,6 +93389,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (viewportAdDensityByArea: float, averageViewportAdDensityByArea: float, viewportAdCount: float, averageViewportAdCount: float, totalAdCpuTime: float, totalAdNetworkBytes: float, updateAdFrames: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Ads.AdFrameData>, removeAdFrames: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.FrameId>) : AdMetrics = nativeOnly
 
+                    /// <summary>
+                    /// Retrieves ad metrics for the current page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getAdMetricsParameters =
@@ -93531,6 +93582,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (offset: string, easing: string) : KeyframeStyle = nativeOnly
 
+                    /// <summary>
+                    /// Event for when an animation has been cancelled.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type animationCanceledPayload =
@@ -93541,6 +93595,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (id: string) : animationCanceledPayload = nativeOnly
 
+                    /// <summary>
+                    /// Event for each animation that has been created.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type animationCreatedPayload =
@@ -93551,6 +93608,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (id: string) : animationCreatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Event for animation that has been started.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type animationStartedPayload =
@@ -93561,6 +93621,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (animation: PlaywrightCore.types.protocol.Protocol_.Animation.Animation) : animationStartedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Event for animation that has been updated.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type animationUpdatedPayload =
@@ -93571,6 +93634,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (animation: PlaywrightCore.types.protocol.Protocol_.Animation.Animation) : animationUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Disables animation domain notifications.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -93581,6 +93647,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables animation domain notifications.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -93591,6 +93660,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns the current time of the an animation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getCurrentTimeParameters =
@@ -93611,6 +93683,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (currentTime: float) : getCurrentTimeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Gets the playback rate of the document timeline.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getPlaybackRateParameters =
@@ -93626,6 +93701,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (playbackRate: float) : getPlaybackRateReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Releases a set of animations to no longer be manipulated.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type releaseAnimationsParameters =
@@ -93641,6 +93719,9 @@ module PlaywrightCore =
                     type releaseAnimationsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Gets the remote object of the Animation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type resolveAnimationParameters =
@@ -93661,6 +93742,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (remoteObject: PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject) : resolveAnimationReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Seek a set of animations to a particular time within each animation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type seekAnimationsParameters =
@@ -93680,6 +93764,9 @@ module PlaywrightCore =
                     type seekAnimationsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets the paused state of a set of animations.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setPausedParameters =
@@ -93699,6 +93786,9 @@ module PlaywrightCore =
                     type setPausedReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets the playback rate of the document timeline.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setPlaybackRateParameters =
@@ -93714,6 +93804,9 @@ module PlaywrightCore =
                     type setPlaybackRateReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets the timing of an animation node.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setTimingParameters =
@@ -94848,6 +94941,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (issue: PlaywrightCore.types.protocol.Protocol_.Audits.InspectorIssue) : issueAddedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Returns the response body and size if it were re-encoded with the specified settings. Only
+                    /// applies to images.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getEncodedResponseParameters =
@@ -94888,6 +94985,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (originalSize: float, encodedSize: float, ?body: PlaywrightCore.binary) : getEncodedResponseReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Disables issues domain, prevents further issues from being reported to the client.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -94898,6 +94998,10 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables issues domain, sends the issues collected so far to the client by means of the
+                    /// <c>issueAdded</c> event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -94908,6 +95012,10 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Runs the form issues check for the target page. Found issues are reported
+                    /// using Audits.issueAdded event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type checkFormsIssuesParameters =
@@ -95056,6 +95164,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (htmlType: string, id: string, name: string, value: string, autofillType: string, fillingStrategy: PlaywrightCore.types.protocol.Protocol_.Autofill.FillingStrategy, frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, fieldId: PlaywrightCore.types.protocol.Protocol_.DOM.BackendNodeId) : FilledField = nativeOnly
 
+                    /// <summary>
+                    /// Emitted when an address form is filled.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addressFormFilledPayload =
@@ -95071,6 +95182,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (filledFields: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Autofill.FilledField>, addressUi: PlaywrightCore.types.protocol.Protocol_.Autofill.AddressUI) : addressFormFilledPayload = nativeOnly
 
+                    /// <summary>
+                    /// Trigger autofill on a form identified by the fieldId.
+                    /// If the field and related form cannot be autofilled, returns an error.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type triggerParameters =
@@ -95098,6 +95213,9 @@ module PlaywrightCore =
                     type triggerReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Set addresses so that developers can verify their forms implementation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setAddressesParameters =
@@ -95110,6 +95228,9 @@ module PlaywrightCore =
                     type setAddressesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables autofill domain notifications.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -95120,6 +95241,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables autofill domain notifications.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -95191,6 +95315,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (timestamp: PlaywrightCore.types.protocol.Protocol_.Network.TimeSinceEpoch, origin: string, serviceWorkerRegistrationId: PlaywrightCore.types.protocol.Protocol_.ServiceWorker.RegistrationID, service: PlaywrightCore.types.protocol.Protocol_.BackgroundService.ServiceName, eventName: string, instanceId: string, eventMetadata: ResizeArray<PlaywrightCore.types.protocol.Protocol_.BackgroundService.EventMetadata>, storageKey: string) : BackgroundServiceEvent = nativeOnly
 
+                    /// <summary>
+                    /// Called when the recording state for the service has been updated.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type recordingStateChangedPayload =
@@ -95199,6 +95326,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (isRecording: bool, service: PlaywrightCore.types.protocol.Protocol_.BackgroundService.ServiceName) : recordingStateChangedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Called with all existing backgroundServiceEvents when enabled, and all new
+                    /// events afterwards if enabled and recording.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type backgroundServiceEventReceivedPayload =
@@ -95206,6 +95337,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (backgroundServiceEvent: PlaywrightCore.types.protocol.Protocol_.BackgroundService.BackgroundServiceEvent) : backgroundServiceEventReceivedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Enables event updates for the service.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type startObservingParameters =
@@ -95218,6 +95352,9 @@ module PlaywrightCore =
                     type startObservingReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables event updates for the service.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type stopObservingParameters =
@@ -95230,6 +95367,9 @@ module PlaywrightCore =
                     type stopObservingReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Set the recording state for the service.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setRecordingParameters =
@@ -95243,6 +95383,9 @@ module PlaywrightCore =
                     type setRecordingReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears all stored data for the service.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearEventsParameters =
@@ -95364,6 +95507,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?broadcast: bool, ?read: bool, ?writeWithoutResponse: bool, ?write: bool, ?notify: bool, ?indicate: bool, ?authenticatedSignedWrites: bool, ?extendedProperties: bool) : CharacteristicProperties = nativeOnly
 
+                    /// <summary>
+                    /// Event for when a GATT operation of |type| to the peripheral with |address|
+                    /// happened.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type gattOperationReceivedPayload =
@@ -95372,6 +95519,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (address: string, ``type``: PlaywrightCore.types.protocol.Protocol_.BluetoothEmulation.GATTOperationType) : gattOperationReceivedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Event for when a characteristic operation of |type| to the characteristic
+                    /// respresented by |characteristicId| happened. |data| and |writeType| is
+                    /// expected to exist when |type| is write.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type characteristicOperationReceivedPayload =
@@ -95382,6 +95534,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (characteristicId: string, ``type``: PlaywrightCore.types.protocol.Protocol_.BluetoothEmulation.CharacteristicOperationType, ?data: PlaywrightCore.binary, ?writeType: PlaywrightCore.types.protocol.Protocol_.BluetoothEmulation.CharacteristicWriteType) : characteristicOperationReceivedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Event for when a descriptor operation of |type| to the descriptor
+                    /// respresented by |descriptorId| happened. |data| is expected to exist when
+                    /// |type| is write.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type descriptorOperationReceivedPayload =
@@ -95391,6 +95548,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (descriptorId: string, ``type``: PlaywrightCore.types.protocol.Protocol_.BluetoothEmulation.DescriptorOperationType, ?data: PlaywrightCore.binary) : descriptorOperationReceivedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Enable the BluetoothEmulation domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -95410,6 +95570,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Set the state of the simulated central.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setSimulatedCentralStateParameters =
@@ -95425,6 +95588,9 @@ module PlaywrightCore =
                     type setSimulatedCentralStateReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disable the BluetoothEmulation domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -95435,6 +95601,10 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Simulates a peripheral with |address|, |name| and |knownServiceUuids|
+                    /// that has already been connected to the system.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type simulatePreconnectedPeripheralParameters =
@@ -95450,6 +95620,10 @@ module PlaywrightCore =
                     type simulatePreconnectedPeripheralReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Simulates an advertisement packet described in |entry| being received by
+                    /// the central.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type simulateAdvertisementParameters =
@@ -95462,6 +95636,11 @@ module PlaywrightCore =
                     type simulateAdvertisementReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Simulates the response code from the peripheral with |address| for a
+                    /// GATT operation of |type|. The |code| value follows the HCI Error Codes from
+                    /// Bluetooth Core Specification Vol 2 Part D 1.3 List Of Error Codes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type simulateGATTOperationResponseParameters =
@@ -95476,6 +95655,13 @@ module PlaywrightCore =
                     type simulateGATTOperationResponseReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Simulates the response from the characteristic with |characteristicId| for a
+                    /// characteristic operation of |type|. The |code| value follows the Error
+                    /// Codes from Bluetooth Core Specification Vol 3 Part F 3.4.1.1 Error Response.
+                    /// The |data| is expected to exist when simulating a successful read operation
+                    /// response.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type simulateCharacteristicOperationResponseParameters =
@@ -95491,6 +95677,13 @@ module PlaywrightCore =
                     type simulateCharacteristicOperationResponseReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Simulates the response from the descriptor with |descriptorId| for a
+                    /// descriptor operation of |type|. The |code| value follows the Error
+                    /// Codes from Bluetooth Core Specification Vol 3 Part F 3.4.1.1 Error Response.
+                    /// The |data| is expected to exist when simulating a successful read operation
+                    /// response.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type simulateDescriptorOperationResponseParameters =
@@ -95506,6 +95699,9 @@ module PlaywrightCore =
                     type simulateDescriptorOperationResponseReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Adds a service with |serviceUuid| to the peripheral with |address|.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addServiceParameters =
@@ -95524,6 +95720,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (serviceId: string) : addServiceReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Removes the service respresented by |serviceId| from the simulated central.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeServiceParameters =
@@ -95536,6 +95735,10 @@ module PlaywrightCore =
                     type removeServiceReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Adds a characteristic with |characteristicUuid| and |properties| to the
+                    /// service represented by |serviceId|.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addCharacteristicParameters =
@@ -95555,6 +95758,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (characteristicId: string) : addCharacteristicReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Removes the characteristic respresented by |characteristicId| from the
+                    /// simulated central.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeCharacteristicParameters =
@@ -95567,6 +95774,10 @@ module PlaywrightCore =
                     type removeCharacteristicReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Adds a descriptor with |descriptorUuid| to the characteristic respresented
+                    /// by |characteristicId|.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addDescriptorParameters =
@@ -95585,6 +95796,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (descriptorId: string) : addDescriptorReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Removes the descriptor with |descriptorId| from the simulated central.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeDescriptorParameters =
@@ -95597,6 +95811,9 @@ module PlaywrightCore =
                     type removeDescriptorReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Simulates a GATT disconnection from the peripheral with |address|.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type simulateGATTDisconnectionParameters =
@@ -95793,6 +96010,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (name: string, sum: float, count: float, buckets: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Browser.Bucket>) : Histogram = nativeOnly
 
+                    /// <summary>
+                    /// Fired when page is about to start a download.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type downloadWillBeginPayload =
@@ -95815,6 +96035,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, guid: string, url: string, suggestedFilename: string) : downloadWillBeginPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when download makes progress. Last call has |done| == true.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type downloadProgressPayload =
@@ -95843,6 +96066,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (guid: string, totalBytes: float, receivedBytes: float, state: PlaywrightCore.types.protocol.Protocol_.Browser.downloadProgressPayload.state, ?filePath: string) : downloadProgressPayload = nativeOnly
 
+                    /// <summary>
+                    /// Set permission settings for given embedding and embedded origins.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setPermissionParameters =
@@ -95876,6 +96102,10 @@ module PlaywrightCore =
                     type setPermissionReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Grant specific permissions to the given origin and reject all others. Deprecated. Use
+                    /// setPermission instead.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type grantPermissionsParameters =
@@ -95896,6 +96126,9 @@ module PlaywrightCore =
                     type grantPermissionsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Reset all permission management for all origins.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type resetPermissionsParameters =
@@ -95911,6 +96144,9 @@ module PlaywrightCore =
                     type resetPermissionsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Set the behavior when downloading a file.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDownloadBehaviorParameters =
@@ -95941,6 +96177,9 @@ module PlaywrightCore =
                     type setDownloadBehaviorReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Cancel a download if in progress
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type cancelDownloadParameters =
@@ -95960,6 +96199,9 @@ module PlaywrightCore =
                     type cancelDownloadReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Close browser gracefully.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type closeParameters =
@@ -95970,6 +96212,9 @@ module PlaywrightCore =
                     type closeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Crashes browser on the main thread.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type crashParameters =
@@ -95980,6 +96225,9 @@ module PlaywrightCore =
                     type crashReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Crashes GPU process.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type crashGpuProcessParameters =
@@ -95990,6 +96238,9 @@ module PlaywrightCore =
                     type crashGpuProcessReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns version information.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getVersionParameters =
@@ -96021,6 +96272,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (protocolVersion: string, product: string, revision: string, userAgent: string, jsVersion: string) : getVersionReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the command line switches for the browser process if, and only if
+                    /// --enable-automation is on the commandline.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getBrowserCommandLineParameters =
@@ -96036,6 +96291,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (arguments: ResizeArray<string>) : getBrowserCommandLineReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Get Chrome histograms.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getHistogramsParameters =
@@ -96062,6 +96320,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (histograms: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Browser.Histogram>) : getHistogramsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Get a Chrome histogram by name.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getHistogramParameters =
@@ -96086,6 +96347,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (histogram: PlaywrightCore.types.protocol.Protocol_.Browser.Histogram) : getHistogramReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Get position and size of the browser window.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getWindowBoundsParameters =
@@ -96107,6 +96371,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (bounds: PlaywrightCore.types.protocol.Protocol_.Browser.Bounds) : getWindowBoundsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Get the browser window that contains the devtools target.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getWindowForTargetParameters =
@@ -96132,6 +96399,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (windowId: PlaywrightCore.types.protocol.Protocol_.Browser.WindowID, bounds: PlaywrightCore.types.protocol.Protocol_.Browser.Bounds) : getWindowForTargetReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Set position and/or size of the browser window.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setWindowBoundsParameters =
@@ -96152,6 +96422,9 @@ module PlaywrightCore =
                     type setWindowBoundsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Set size of the browser contents resizing browser window as necessary.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setContentsSizeParameters =
@@ -96177,6 +96450,9 @@ module PlaywrightCore =
                     type setContentsSizeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Set dock tile details, platform-specific.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDockTileParameters =
@@ -96193,6 +96469,9 @@ module PlaywrightCore =
                     type setDockTileReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Invoke custom browser commands used by telemetry.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type executeBrowserCommandParameters =
@@ -96205,6 +96484,10 @@ module PlaywrightCore =
                     type executeBrowserCommandReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Allows a site to use privacy sandbox features that require enrollment
+                    /// without the site actually being enrolled. Only supported on page targets.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addPrivacySandboxEnrollmentOverrideParameters =
@@ -97416,6 +97699,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (styleSheetId: PlaywrightCore.types.protocol.Protocol_.DOM.StyleSheetId, range: PlaywrightCore.types.protocol.Protocol_.CSS.SourceRange, text: string) : StyleDeclarationEdit = nativeOnly
 
+                    /// <summary>
+                    /// Fires whenever a web font is updated.  A non-empty font parameter indicates a successfully loaded
+                    /// web font.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type fontsUpdatedPayload =
@@ -97433,6 +97720,9 @@ module PlaywrightCore =
                     type mediaQueryResultChangedPayload =
                         unit
 
+                    /// <summary>
+                    /// Fired whenever an active document stylesheet is added.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type styleSheetAddedPayload =
@@ -97443,6 +97733,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (header: PlaywrightCore.types.protocol.Protocol_.CSS.CSSStyleSheetHeader) : styleSheetAddedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired whenever a stylesheet is changed as a result of the client operation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type styleSheetChangedPayload =
@@ -97450,6 +97743,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (styleSheetId: PlaywrightCore.types.protocol.Protocol_.DOM.StyleSheetId) : styleSheetChangedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired whenever an active document stylesheet is removed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type styleSheetRemovedPayload =
@@ -97470,6 +97766,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : computedStyleUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Inserts a new rule with the given <c>ruleText</c> in a stylesheet with given <c>styleSheetId</c>, at the
+                    /// position specified by <c>location</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addRuleParameters =
@@ -97504,6 +97804,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (rule: PlaywrightCore.types.protocol.Protocol_.CSS.CSSRule) : addRuleReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns all class names from specified stylesheet.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type collectClassNamesParameters =
@@ -97521,6 +97824,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (classNames: ResizeArray<string>) : collectClassNamesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Creates a new special "via-inspector" stylesheet in the frame with given <c>frameId</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type createStyleSheetParameters =
@@ -97548,6 +97854,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (styleSheetId: PlaywrightCore.types.protocol.Protocol_.DOM.StyleSheetId) : createStyleSheetReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Disables the CSS agent for the given page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -97558,6 +97867,10 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables the CSS agent for the given page. Clients should not assume that the CSS agent has been
+                    /// enabled until the result of this command is received.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -97568,6 +97881,10 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Ensures that the given node will have specified pseudo-classes whenever its style is computed by
+                    /// the browser.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type forcePseudoStateParameters =
@@ -97587,6 +97904,9 @@ module PlaywrightCore =
                     type forcePseudoStateReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Ensures that the given node is in its starting-style state.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type forceStartingStyleParameters =
@@ -97639,6 +97959,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?backgroundColors: ResizeArray<string>, ?computedFontSize: string, ?computedFontWeight: string) : getBackgroundColorsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the computed style for a DOM node identified by <c>nodeId</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getComputedStyleForNodeParameters =
@@ -97661,6 +97984,19 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (computedStyle: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.CSSComputedStyleProperty>, extraFields: PlaywrightCore.types.protocol.Protocol_.CSS.ComputedStyleExtraFields) : getComputedStyleForNodeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Resolve the specified values in the context of the provided element.
+                    /// For example, a value of '1em' is evaluated according to the computed
+                    /// 'font-size' of the element and a value 'calc(1px + 2px)' will be
+                    /// resolved to '3px'.
+                    /// If the <c>propertyName</c> was specified the <c>values</c> are resolved as if
+                    /// they were property's declaration. If a value cannot be parsed according
+                    /// to the provided property syntax, the value is parsed using combined
+                    /// syntax as if null <c>propertyName</c> was provided. If the value cannot be
+                    /// resolved even then, return the provided value without any changes.
+                    /// Note: this function currently does not resolve CSS random() function,
+                    /// it returns unmodified random() function parts.`
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type resolveValuesParameters =
@@ -97710,6 +98046,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (longhandProperties: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.CSSProperty>) : getLonghandPropertiesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the styles defined inline (explicitly in the "style" attribute and implicitly, using DOM
+                    /// attributes) for a DOM node identified by <c>nodeId</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getInlineStylesForNodeParameters =
@@ -97731,6 +98071,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?inlineStyle: PlaywrightCore.types.protocol.Protocol_.CSS.CSSStyle, ?attributesStyle: PlaywrightCore.types.protocol.Protocol_.CSS.CSSStyle) : getInlineStylesForNodeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the styles coming from animations & transitions
+                    /// including the animation & transition styles coming from inheritance chain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getAnimatedStylesForNodeParameters =
@@ -97757,6 +98101,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?animationStyles: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.CSSAnimationStyle>, ?transitionsStyle: PlaywrightCore.types.protocol.Protocol_.CSS.CSSStyle, ?inherited: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.InheritedAnimatedStyleEntry>) : getAnimatedStylesForNodeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns requested styles for a DOM node identified by <c>nodeId</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getMatchedStylesForNodeParameters =
@@ -97827,6 +98174,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?inlineStyle: PlaywrightCore.types.protocol.Protocol_.CSS.CSSStyle, ?attributesStyle: PlaywrightCore.types.protocol.Protocol_.CSS.CSSStyle, ?matchedCSSRules: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.RuleMatch>, ?pseudoElements: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.PseudoElementMatches>, ?inherited: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.InheritedStyleEntry>, ?inheritedPseudoElements: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.InheritedPseudoElementMatches>, ?cssKeyframesRules: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.CSSKeyframesRule>, ?cssPositionTryRules: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.CSSPositionTryRule>, ?activePositionFallbackIndex: float, ?cssPropertyRules: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.CSSPropertyRule>, ?cssPropertyRegistrations: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.CSSPropertyRegistration>, ?cssAtRules: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.CSSAtRule>, ?parentLayoutNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, ?cssFunctionRules: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.CSSFunctionRule>) : getMatchedStylesForNodeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the values of the default UA-defined environment variables used in env()
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getEnvironmentVariablesParameters =
@@ -97839,6 +98189,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (environmentVariables: PlaywrightCore.types.protocol.Protocol_.CSS.getEnvironmentVariablesReturnValue.environmentVariables) : getEnvironmentVariablesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns all media queries parsed by the rendering engine.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getMediaQueriesParameters =
@@ -97851,6 +98204,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (medias: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.CSSMedia>) : getMediaQueriesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Requests information about platform fonts which we used to render child TextNodes in the given
+                    /// node.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getPlatformFontsForNodeParameters =
@@ -97868,6 +98225,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (fonts: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.PlatformFontUsage>) : getPlatformFontsForNodeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the current textual content for a stylesheet.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getStyleSheetTextParameters =
@@ -97885,6 +98245,12 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (text: string) : getStyleSheetTextReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns all layers parsed by the rendering engine for the tree scope of a node.
+                    /// Given a DOM element identified by nodeId, getLayersForNode returns the root
+                    /// layer for the nearest ancestor document or shadow root. The layer root contains
+                    /// the full layer tree for the tree scope and their ordering.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getLayersForNodeParameters =
@@ -97899,6 +98265,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (rootLayer: PlaywrightCore.types.protocol.Protocol_.CSS.CSSLayerData) : getLayersForNodeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Given a CSS selector text and a style sheet ID, getLocationForSelector
+                    /// returns an array of locations of the CSS selector in the style sheet.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getLocationForSelectorParameters =
@@ -97914,6 +98284,14 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (ranges: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.SourceRange>) : getLocationForSelectorReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Starts tracking the given node for the computed style updates
+                    /// and whenever the computed style is updated for node, it queues
+                    /// a <c>computedStyleUpdated</c> event with throttling.
+                    /// There can only be 1 node tracked for computed style updates
+                    /// so passing a new node id removes tracking from the previous node.
+                    /// Pass <c>undefined</c> to disable tracking.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type trackComputedStyleUpdatesForNodeParameters =
@@ -97926,6 +98304,14 @@ module PlaywrightCore =
                     type trackComputedStyleUpdatesForNodeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Starts tracking the given computed styles for updates. The specified array of properties
+                    /// replaces the one previously specified. Pass empty array to disable tracking.
+                    /// Use takeComputedStyleUpdates to retrieve the list of nodes that had properties modified.
+                    /// The changes to computed style properties are only tracked for nodes pushed to the front-end
+                    /// by the DOM agent. If no changes to the tracked properties occur after the node has been pushed
+                    /// to the front-end, no updates will be issued for the node.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type trackComputedStyleUpdatesParameters =
@@ -97938,6 +98324,9 @@ module PlaywrightCore =
                     type trackComputedStyleUpdatesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Polls the next batch of computed style updates.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type takeComputedStyleUpdatesParameters =
@@ -97953,6 +98342,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeIds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.NodeId>) : takeComputedStyleUpdatesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Find a rule with the given active property for the given node and set the new value for this
+                    /// property
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setEffectivePropertyValueForNodeParameters =
@@ -97970,6 +98363,9 @@ module PlaywrightCore =
                     type setEffectivePropertyValueForNodeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Modifies the property rule property name.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setPropertyRulePropertyNameParameters =
@@ -97989,6 +98385,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (propertyName: PlaywrightCore.types.protocol.Protocol_.CSS.Value) : setPropertyRulePropertyNameReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Modifies the keyframe rule key text.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setKeyframeKeyParameters =
@@ -98008,6 +98407,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (keyText: PlaywrightCore.types.protocol.Protocol_.CSS.Value) : setKeyframeKeyReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Modifies the rule selector.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setMediaTextParameters =
@@ -98027,6 +98429,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (media: PlaywrightCore.types.protocol.Protocol_.CSS.CSSMedia) : setMediaTextReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Modifies the expression of a container query.
+                    /// Deprecated. Use setContainerQueryConditionText instead.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setContainerQueryTextParameters =
@@ -98065,6 +98471,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (containerQuery: PlaywrightCore.types.protocol.Protocol_.CSS.CSSContainerQuery) : setContainerQueryConditionTextReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Modifies the expression of a supports at-rule.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setSupportsTextParameters =
@@ -98084,6 +98493,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (supports: PlaywrightCore.types.protocol.Protocol_.CSS.CSSSupports) : setSupportsTextReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Modifies the expression of a navigation at-rule.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setNavigationTextParameters =
@@ -98103,6 +98515,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (navigation: PlaywrightCore.types.protocol.Protocol_.CSS.CSSNavigation) : setNavigationTextReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Modifies the expression of a scope at-rule.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setScopeTextParameters =
@@ -98122,6 +98537,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (scope: PlaywrightCore.types.protocol.Protocol_.CSS.CSSScope) : setScopeTextReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Modifies the rule selector.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setRuleSelectorParameters =
@@ -98141,6 +98559,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (selectorList: PlaywrightCore.types.protocol.Protocol_.CSS.SelectorList) : setRuleSelectorReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Sets the new stylesheet text.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setStyleSheetTextParameters =
@@ -98159,6 +98580,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?sourceMapURL: string) : setStyleSheetTextReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Applies specified style edits one after another in the given order.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setStyleTextsParameters =
@@ -98182,6 +98606,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (styles: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.CSSStyle>) : setStyleTextsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Enables the selector recording.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type startRuleUsageTrackingParameters =
@@ -98192,6 +98619,10 @@ module PlaywrightCore =
                     type startRuleUsageTrackingReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Stop tracking rule usage and return the list of rules that were used since last call to
+                    /// <c>takeCoverageDelta</c> (or since start of coverage instrumentation).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type stopRuleUsageTrackingParameters =
@@ -98204,6 +98635,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (ruleUsage: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.RuleUsage>) : stopRuleUsageTrackingReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Obtain list of rules that became used since last call to this method (or since start of coverage
+                    /// instrumentation).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type takeCoverageDeltaParameters =
@@ -98220,6 +98655,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (coverage: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.RuleUsage>, timestamp: float) : takeCoverageDeltaReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Enables/disables rendering of local CSS fonts (enabled by default).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setLocalFontsEnabledParameters =
@@ -98272,6 +98710,8 @@ module PlaywrightCore =
                         type environmentVariables =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : environmentVariables = nativeOnly
 
                 module CacheStorage =
 
@@ -98382,6 +98822,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (body: PlaywrightCore.binary) : CachedResponse = nativeOnly
 
+                    /// <summary>
+                    /// Deletes a cache.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type deleteCacheParameters =
@@ -98397,6 +98840,9 @@ module PlaywrightCore =
                     type deleteCacheReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Deletes a cache entry.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type deleteEntryParameters =
@@ -98416,6 +98862,9 @@ module PlaywrightCore =
                     type deleteEntryReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Requests cache names.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestCacheNamesParameters =
@@ -98445,6 +98894,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (caches: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CacheStorage.Cache>) : requestCacheNamesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Fetches cache entry.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestCachedResponseParameters =
@@ -98473,6 +98925,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (response: PlaywrightCore.types.protocol.Protocol_.CacheStorage.CachedResponse) : requestCachedResponseReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Requests data from cache.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestEntriesParameters =
@@ -98525,6 +98980,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (name: string, id: string, ?session: string) : Sink = nativeOnly
 
+                    /// <summary>
+                    /// This is fired whenever the list of available sinks changes. A sink is a
+                    /// device or a software surface that you can cast to.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type sinksUpdatedPayload =
@@ -98532,6 +98991,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (sinks: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Cast.Sink>) : sinksUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// This is fired whenever the outstanding issue/error message changes.
+                    /// |issueMessage| is empty if there is no issue.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type issueUpdatedPayload =
@@ -98539,6 +99002,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (issueMessage: string) : issueUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Starts observing for sinks that can be used for tab mirroring, and if set,
+                    /// sinks compatible with |presentationUrl| as well. When sinks are found, a
+                    /// |sinksUpdated| event is fired.
+                    /// Also starts observing for issue messages. When an issue is added or removed,
+                    /// an |issueUpdated| event is fired.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -98551,6 +99021,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Stops observing for sinks and issues.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -98561,6 +99034,10 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets a sink to be used when the web page requests the browser to choose a
+                    /// sink via Presentation API, Remote Playback API, or Cast SDK.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setSinkToUseParameters =
@@ -98573,6 +99050,9 @@ module PlaywrightCore =
                     type setSinkToUseReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Starts mirroring the desktop to the sink.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type startDesktopMirroringParameters =
@@ -98585,6 +99065,9 @@ module PlaywrightCore =
                     type startDesktopMirroringReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Starts mirroring the tab to the sink.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type startTabMirroringParameters =
@@ -98597,6 +99080,9 @@ module PlaywrightCore =
                     type startTabMirroringReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Stops the active Cast session on the sink.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type stopCastingParameters =
@@ -98626,6 +99112,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (key: string, value: string, frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId) : CrashReportContextEntry = nativeOnly
 
+                    /// <summary>
+                    /// Returns all entries in the CrashReportContext across all frames in the page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getEntriesParameters =
@@ -99035,6 +99524,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (name: string, value: string) : CSSComputedStyleProperty = nativeOnly
 
+                    /// <summary>
+                    /// Fired when <c>Element</c>'s attribute is modified.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type attributeModifiedPayload =
@@ -99053,6 +99545,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, name: string, value: string) : attributeModifiedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when <c>Element</c>'s adoptedStyleSheets are modified.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type adoptedStyleSheetsModifiedPayload =
@@ -99067,6 +99562,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, adoptedStyleSheets: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.StyleSheetId>) : adoptedStyleSheetsModifiedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when <c>Element</c>'s attribute is removed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type attributeRemovedPayload =
@@ -99081,6 +99579,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, name: string) : attributeRemovedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Mirrors <c>DOMCharacterDataModified</c> event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type characterDataModifiedPayload =
@@ -99095,6 +99596,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, characterData: string) : characterDataModifiedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when <c>Container</c>'s child node count has changed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type childNodeCountUpdatedPayload =
@@ -99109,6 +99613,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, childNodeCount: float) : childNodeCountUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Mirrors <c>DOMNodeInserted</c> event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type childNodeInsertedPayload =
@@ -99127,6 +99634,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (parentNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, previousNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, node: PlaywrightCore.types.protocol.Protocol_.DOM.Node) : childNodeInsertedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Mirrors <c>DOMNodeRemoved</c> event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type childNodeRemovedPayload =
@@ -99141,6 +99651,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (parentNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : childNodeRemovedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Called when distribution is changed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type distributedNodesUpdatedPayload =
@@ -99161,6 +99674,9 @@ module PlaywrightCore =
                     type documentUpdatedPayload =
                         unit
 
+                    /// <summary>
+                    /// Fired when <c>Element</c>'s inline style is modified via a CSS property modification.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type inlineStyleInvalidatedPayload =
@@ -99171,6 +99687,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeIds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.NodeId>) : inlineStyleInvalidatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Called when a pseudo element is added to an element.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type pseudoElementAddedPayload =
@@ -99191,6 +99710,9 @@ module PlaywrightCore =
                     type topLayerElementsUpdatedPayload =
                         unit
 
+                    /// <summary>
+                    /// Fired when a node's scrollability state changes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type scrollableFlagUpdatedPayload =
@@ -99205,6 +99727,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, isScrollable: bool) : scrollableFlagUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when a node's ad related state changes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type adRelatedStateUpdatedPayload =
@@ -99219,6 +99744,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, ?adProvenance: PlaywrightCore.types.protocol.Protocol_.Network.AdProvenance) : adRelatedStateUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when a node's starting styles changes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type affectedByStartingStylesFlagUpdatedPayload =
@@ -99233,6 +99761,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, affectedByStartingStyles: bool) : affectedByStartingStylesFlagUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Called when a pseudo element is removed from an element.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type pseudoElementRemovedPayload =
@@ -99247,6 +99778,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (parentId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, pseudoElementId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : pseudoElementRemovedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when backend wants to provide client with the missing DOM structure. This happens upon
+                    /// most of the calls requesting node ids.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setChildNodesPayload =
@@ -99261,6 +99796,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (parentId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, nodes: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.Node>) : setChildNodesPayload = nativeOnly
 
+                    /// <summary>
+                    /// Called when shadow root is popped from the element.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type shadowRootPoppedPayload =
@@ -99275,6 +99813,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (hostId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, rootId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : shadowRootPoppedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Called when shadow root is pushed into the element.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type shadowRootPushedPayload =
@@ -99289,6 +99830,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (hostId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, root: PlaywrightCore.types.protocol.Protocol_.DOM.Node) : shadowRootPushedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Collects class names for the node with given id and all of it's child nodes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type collectClassNamesFromSubtreeParameters =
@@ -99309,6 +99853,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (classNames: ResizeArray<string>) : collectClassNamesFromSubtreeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Creates a deep copy of the specified node and places it into the target container before the
+                    /// given anchor.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type copyToParameters =
@@ -99338,6 +99886,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : copyToReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Describes node given its id, does not require domain to be enabled. Does not start tracking any
+                    /// objects, can be used for automation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type describeNodeParameters =
@@ -99376,6 +99928,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (node: PlaywrightCore.types.protocol.Protocol_.DOM.Node) : describeNodeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Scrolls the specified rect of the given node into view if not already visible.
+                    /// Note: exactly one between nodeId, backendNodeId and objectId should be passed
+                    /// to identify the node.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type scrollIntoViewIfNeededParameters =
@@ -99404,6 +99961,9 @@ module PlaywrightCore =
                     type scrollIntoViewIfNeededReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables DOM agent for the given page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -99414,6 +99974,10 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Discards search results from the session with the given id. <c>getSearchResults</c> should no longer
+                    /// be called for that search.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type discardSearchResultsParameters =
@@ -99429,6 +99993,9 @@ module PlaywrightCore =
                     type discardSearchResultsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables DOM agent for the given page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -99444,6 +100011,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Focuses the given element.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type focusParameters =
@@ -99467,6 +100037,9 @@ module PlaywrightCore =
                     type focusReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns attributes for the specified node.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getAttributesParameters =
@@ -99487,6 +100060,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (attributes: ResizeArray<string>) : getAttributesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns boxes for the given node.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getBoxModelParameters =
@@ -99515,6 +100091,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (model: PlaywrightCore.types.protocol.Protocol_.DOM.BoxModel) : getBoxModelReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns quads that describe node position on the page. This method
+                    /// might return multiple quads for inline nodes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getContentQuadsParameters =
@@ -99543,6 +100123,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (quads: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.Quad>) : getContentQuadsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the root DOM node (and optionally the subtree) to the caller.
+                    /// Implicitly enables the DOM domain events for the current target.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getDocumentParameters =
@@ -99569,6 +100153,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (root: PlaywrightCore.types.protocol.Protocol_.DOM.Node) : getDocumentReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the root DOM node (and optionally the subtree) to the caller.
+                    /// Deprecated, as it is not designed to work well with the rest of the DOM agent.
+                    /// Use DOMSnapshot.captureSnapshot instead.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getFlattenedDocumentParameters =
@@ -99595,6 +100184,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodes: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.Node>) : getFlattenedDocumentReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Finds nodes with a given computed style in a subtree.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getNodesForSubtreeByStyleParameters =
@@ -99624,6 +100216,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeIds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.NodeId>) : getNodesForSubtreeByStyleReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns node id at given location. Depending on whether DOM domain is enabled, nodeId is
+                    /// either returned or not.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getNodeForLocationParameters =
@@ -99664,6 +100260,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (backendNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.BackendNodeId, frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, ?nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : getNodeForLocationReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns node's HTML markup.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getOuterHTMLParameters =
@@ -99696,6 +100295,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (outerHTML: string) : getOuterHTMLReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the id of the nearest ancestor that is a relayout boundary.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getRelayoutBoundaryParameters =
@@ -99716,6 +100318,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : getRelayoutBoundaryReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns search results from given <c>fromIndex</c> to given <c>toIndex</c> from the search with the given
+                    /// identifier.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getSearchResultsParameters =
@@ -99744,6 +100350,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeIds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.NodeId>) : getSearchResultsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Hides any highlight.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type hideHighlightParameters =
@@ -99754,6 +100363,9 @@ module PlaywrightCore =
                     type hideHighlightReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Highlights DOM node.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type highlightNodeParameters =
@@ -99764,6 +100376,9 @@ module PlaywrightCore =
                     type highlightNodeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Highlights given rectangle.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type highlightRectParameters =
@@ -99774,6 +100389,9 @@ module PlaywrightCore =
                     type highlightRectReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Marks last undoable state.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type markUndoableStateParameters =
@@ -99784,6 +100402,9 @@ module PlaywrightCore =
                     type markUndoableStateReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Moves node into the new container, places it before the given anchor.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type moveToParameters =
@@ -99813,6 +100434,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : moveToReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Searches for a given string in the DOM tree. Use <c>getSearchResults</c> to access search results or
+                    /// <c>cancelSearch</c> to end this search session.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type performSearchParameters =
@@ -99841,6 +100466,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (searchId: string, resultCount: float) : performSearchReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Requests that the node is sent to the caller given its path. // FIXME, use XPath
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type pushNodeByPathToFrontendParameters =
@@ -99861,6 +100489,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : pushNodeByPathToFrontendReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Requests that a batch of nodes is sent to the caller given their backend node ids.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type pushNodesByBackendIdsToFrontendParameters =
@@ -99882,6 +100513,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeIds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.NodeId>) : pushNodesByBackendIdsToFrontendReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Executes <c>querySelector</c> on a given node.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type querySelectorParameters =
@@ -99906,6 +100540,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : querySelectorReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Executes <c>querySelectorAll</c> on a given node.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type querySelectorAllParameters =
@@ -99930,6 +100567,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeIds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.NodeId>) : querySelectorAllReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns NodeIds of current top layer elements.
+                    /// Top layer is rendered closest to the user within a viewport, therefore its elements always
+                    /// appear on top of all other content.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getTopLayerElementsParameters =
@@ -99945,6 +100587,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeIds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.NodeId>) : getTopLayerElementsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the NodeId of the matched element according to certain relations.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getElementByRelationParameters =
@@ -99969,6 +100614,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : getElementByRelationReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Re-does the last undone action.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type redoParameters =
@@ -99979,6 +100627,9 @@ module PlaywrightCore =
                     type redoReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Removes attribute with given name from an element with given id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeAttributeParameters =
@@ -99998,6 +100649,9 @@ module PlaywrightCore =
                     type removeAttributeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Removes node with given id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeNodeParameters =
@@ -100013,6 +100667,11 @@ module PlaywrightCore =
                     type removeNodeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Requests that children of the node with given id are returned to the caller in form of
+                    /// <c>setChildNodes</c> events where not only immediate children are retrieved, but all children down to
+                    /// the specified depth.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestChildNodesParameters =
@@ -100038,6 +100697,11 @@ module PlaywrightCore =
                     type requestChildNodesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Requests that the node is sent to the caller given the JavaScript node object reference. All
+                    /// nodes that form the path from the node to the root are also sent to the client as a series of
+                    /// <c>setChildNodes</c> notifications.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestNodeParameters =
@@ -100058,6 +100722,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : requestNodeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Resolves the JavaScript node object for a given NodeId or BackendNodeId.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type resolveNodeParameters =
@@ -100090,6 +100757,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (``object``: PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject) : resolveNodeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Sets attribute for an element with given id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setAttributeValueParameters =
@@ -100113,6 +100783,10 @@ module PlaywrightCore =
                     type setAttributeValueReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets attributes on element with given id. This method is useful when user edits some existing
+                    /// attribute value and types in several attribute name/value pairs.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setAttributesAsTextParameters =
@@ -100137,6 +100811,9 @@ module PlaywrightCore =
                     type setAttributesAsTextReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets files for the given file input element.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setFileInputFilesParameters =
@@ -100164,6 +100841,9 @@ module PlaywrightCore =
                     type setFileInputFilesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets if stack traces should be captured for Nodes. See <c>Node.getNodeStackTraces</c>. Default is disabled.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setNodeStackTracesEnabledParameters =
@@ -100179,6 +100859,9 @@ module PlaywrightCore =
                     type setNodeStackTracesEnabledReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Gets stack traces associated with a Node. As of now, only provides stack trace for Node creation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getNodeStackTracesParameters =
@@ -100199,6 +100882,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?creation: PlaywrightCore.types.protocol.Protocol_.Runtime.StackTrace) : getNodeStackTracesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns file information for the given
+                    /// File wrapper.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getFileInfoParameters =
@@ -100216,6 +100903,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (path: string) : getFileInfoReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns list of detached nodes
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getDetachedDomNodesParameters =
@@ -100231,6 +100921,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (detachedNodes: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.DetachedElementInfo>) : getDetachedDomNodesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Enables console to refer to the node with given id via $x (see Command Line API for more details
+                    /// $x functions).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setInspectedNodeParameters =
@@ -100246,6 +100940,9 @@ module PlaywrightCore =
                     type setInspectedNodeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets node name for a node with given id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setNodeNameParameters =
@@ -100270,6 +100967,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : setNodeNameReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Sets node value for a node with given id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setNodeValueParameters =
@@ -100289,6 +100989,9 @@ module PlaywrightCore =
                     type setNodeValueReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets node HTML markup, returns new node id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setOuterHTMLParameters =
@@ -100308,6 +101011,9 @@ module PlaywrightCore =
                     type setOuterHTMLReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Undoes the last performed action.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type undoParameters =
@@ -100318,6 +101024,9 @@ module PlaywrightCore =
                     type undoReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns iframe node that owns iframe with the given domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getFrameOwnerParameters =
@@ -100339,6 +101048,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (backendNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.BackendNodeId, ?nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : getFrameOwnerReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the query container of the given node based on container query
+                    /// conditions: containerName, physical and logical axes, and whether it queries
+                    /// scroll-state or anchored elements. If no axes are provided and
+                    /// queriesScrollState is false, the style container is returned, which is the
+                    /// direct parent or the closest element with a matching container-name.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getContainerForNodeParameters =
@@ -100361,6 +101077,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : getContainerForNodeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the descendants of a container query container that have
+                    /// container queries against this container.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getQueryingDescendantsForContainerParameters =
@@ -100381,6 +101101,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeIds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.NodeId>) : getQueryingDescendantsForContainerReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the target anchor element of the given anchor query according to
+                    /// https://www.w3.org/TR/css-anchor-position-1/#target.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getAnchorElementParameters =
@@ -100408,6 +101132,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : getAnchorElementReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// When enabling, this API force-opens the popover identified by nodeId
+                    /// and keeps it open until disabled.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type forceShowPopoverParameters =
@@ -100440,6 +101168,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeIds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.NodeId>) : forceShowPopoverReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// When enabling, this API forces an element to gain interest in its target,
+                    /// keeping interest active until disabled.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type forceShowInterestParameters =
@@ -100540,6 +101272,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (``type``: string, useCapture: bool, passive: bool, once: bool, scriptId: PlaywrightCore.types.protocol.Protocol_.Runtime.ScriptId, lineNumber: float, columnNumber: float, ?handler: PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject, ?originalHandler: PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject, ?backendNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.BackendNodeId) : EventListener = nativeOnly
 
+                    /// <summary>
+                    /// Returns event listeners of the given object.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getEventListenersParameters =
@@ -100570,6 +101305,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (listeners: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMDebugger.EventListener>) : getEventListenersReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Removes DOM breakpoint that was set using <c>setDOMBreakpoint</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeDOMBreakpointParameters =
@@ -100589,6 +101327,9 @@ module PlaywrightCore =
                     type removeDOMBreakpointReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Removes breakpoint on particular DOM event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeEventListenerBreakpointParameters =
@@ -100608,6 +101349,9 @@ module PlaywrightCore =
                     type removeEventListenerBreakpointReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Removes breakpoint on particular native event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeInstrumentationBreakpointParameters =
@@ -100623,6 +101367,9 @@ module PlaywrightCore =
                     type removeInstrumentationBreakpointReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Removes breakpoint from XMLHttpRequest.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeXHRBreakpointParameters =
@@ -100638,6 +101385,9 @@ module PlaywrightCore =
                     type removeXHRBreakpointReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets breakpoint on particular CSP violations.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setBreakOnCSPViolationParameters =
@@ -100653,6 +101403,9 @@ module PlaywrightCore =
                     type setBreakOnCSPViolationReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets breakpoint on particular operation with DOM.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDOMBreakpointParameters =
@@ -100672,6 +101425,9 @@ module PlaywrightCore =
                     type setDOMBreakpointReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets breakpoint on particular DOM event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setEventListenerBreakpointParameters =
@@ -100692,6 +101448,9 @@ module PlaywrightCore =
                     type setEventListenerBreakpointReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets breakpoint on particular native event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setInstrumentationBreakpointParameters =
@@ -100707,6 +101466,9 @@ module PlaywrightCore =
                     type setInstrumentationBreakpointReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets breakpoint on XMLHttpRequest.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setXHRBreakpointParameters =
@@ -101214,6 +101976,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (layoutIndex: ResizeArray<float>, bounds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMSnapshot.Rectangle>, start: ResizeArray<float>, length: ResizeArray<float>) : TextBoxSnapshot = nativeOnly
 
+                    /// <summary>
+                    /// Disables DOM snapshot agent for the given page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -101224,6 +101989,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables DOM snapshot agent for the given page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -101234,6 +102002,12 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns a document snapshot, including the full DOM tree of the root node (including iframes,
+                    /// template contents, and imported documents) in a flattened array, as well as layout and
+                    /// white-listed computed style information for the nodes. Shadow DOM in the returned DOM tree is
+                    /// flattened.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getSnapshotParameters =
@@ -101274,6 +102048,12 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (domNodes: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMSnapshot.DOMNode>, layoutTreeNodes: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMSnapshot.LayoutTreeNode>, computedStyles: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMSnapshot.ComputedStyle>) : getSnapshotReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns a document snapshot, including the full DOM tree of the root node (including iframes,
+                    /// template contents, and imported documents) in a flattened array, as well as layout and
+                    /// white-listed computed style information for the nodes. Shadow DOM in the returned DOM tree is
+                    /// flattened.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type captureSnapshotParameters =
@@ -101396,6 +102176,9 @@ module PlaywrightCore =
                     type clearReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables storage tracking, prevents storage events from being sent to the client.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -101406,6 +102189,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables storage tracking, storage events will now be delivered to the client.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -101485,6 +102271,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (id: PlaywrightCore.types.protocol.Protocol_.DeviceAccess.DeviceId, name: string) : PromptDevice = nativeOnly
 
+                    /// <summary>
+                    /// A device request opened a user prompt to select a device. Respond with the
+                    /// selectPrompt or cancelPrompt command.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type deviceRequestPromptedPayload =
@@ -101493,6 +102283,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (id: PlaywrightCore.types.protocol.Protocol_.DeviceAccess.RequestId, devices: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DeviceAccess.PromptDevice>) : deviceRequestPromptedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Enable events in this domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -101503,6 +102296,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disable events in this domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -101513,6 +102309,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Select a device in response to a DeviceAccess.deviceRequestPrompted event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type selectPromptParameters =
@@ -101526,6 +102325,9 @@ module PlaywrightCore =
                     type selectPromptReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Cancel a prompt in response to a DeviceAccess.deviceRequestPrompted event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type cancelPromptParameters =
@@ -101540,6 +102342,9 @@ module PlaywrightCore =
 
                 module DeviceOrientation =
 
+                    /// <summary>
+                    /// Clears the overridden Device Orientation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearDeviceOrientationOverrideParameters =
@@ -101550,6 +102355,9 @@ module PlaywrightCore =
                     type clearDeviceOrientationOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Overrides the Device Orientation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDeviceOrientationOverrideParameters =
@@ -101583,6 +102391,10 @@ module PlaywrightCore =
                         | wait
                         | clear
 
+                    /// <summary>
+                    /// Sets the behavior of the virtual wallet for digital credential requests
+                    /// issued from this frame.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setVirtualWalletBehaviorParameters =
@@ -101619,6 +102431,8 @@ module PlaywrightCore =
                         type response =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : response = nativeOnly
 
                 module Emulation =
 
@@ -101953,6 +102767,11 @@ module PlaywrightCore =
                     type virtualTimeBudgetExpiredPayload =
                         unit
 
+                    /// <summary>
+                    /// Fired when a page calls screen.orientation.lock() or screen.orientation.unlock()
+                    /// while device emulation is enabled. This allows the DevTools frontend to update the
+                    /// emulated device orientation accordingly.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type screenOrientationLockChangedPayload =
@@ -101967,6 +102786,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (locked: bool, ?orientation: PlaywrightCore.types.protocol.Protocol_.Emulation.ScreenOrientation) : screenOrientationLockChangedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Tells whether emulation is supported.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type canEmulateParameters =
@@ -101982,6 +102804,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: bool) : canEmulateReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Clears the overridden device metrics.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearDeviceMetricsOverrideParameters =
@@ -101992,6 +102817,9 @@ module PlaywrightCore =
                     type clearDeviceMetricsOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears the overridden Geolocation Position and Error.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearGeolocationOverrideParameters =
@@ -102002,6 +102830,9 @@ module PlaywrightCore =
                     type clearGeolocationOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Requests that page scale factor is reset to initial values.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type resetPageScaleFactorParameters =
@@ -102012,6 +102843,9 @@ module PlaywrightCore =
                     type resetPageScaleFactorReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables or disables simulating a focused and active page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setFocusEmulationEnabledParameters =
@@ -102027,6 +102861,9 @@ module PlaywrightCore =
                     type setFocusEmulationEnabledReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Automatically render all web contents using a dark theme.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setAutoDarkModeOverrideParameters =
@@ -102043,6 +102880,9 @@ module PlaywrightCore =
                     type setAutoDarkModeOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables CPU throttling to emulate slow CPUs.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setCPUThrottlingRateParameters =
@@ -102058,6 +102898,10 @@ module PlaywrightCore =
                     type setCPUThrottlingRateReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets or clears an override of the default background color of the frame. This override is used
+                    /// if the content does not specify one.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDefaultBackgroundColorOverrideParameters =
@@ -102074,6 +102918,10 @@ module PlaywrightCore =
                     type setDefaultBackgroundColorOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Overrides the values for env(safe-area-inset-*) and env(safe-area-max-inset-*). Unset values will cause the
+                    /// respective variables to be undefined, even if previously overridden.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setSafeAreaInsetsOverrideParameters =
@@ -102086,6 +102934,14 @@ module PlaywrightCore =
                     type setSafeAreaInsetsOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Overrides virtual keyboard geometry in CSS pixels, relative to the top-level viewport. The
+                    /// provided rect is used for navigator.virtualKeyboard.boundingRect, geometrychange events, and
+                    /// env(keyboard-inset-*) values on the inspected frame. The override applies independently of
+                    /// navigator.virtualKeyboard.overlaysContent so clients can preview overlay geometry without
+                    /// mutating page state. Values are rounded to the nearest CSS pixel. Omitting the rect clears the
+                    /// override.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setVirtualKeyboardGeometryOverrideParameters =
@@ -102098,6 +102954,11 @@ module PlaywrightCore =
                     type setVirtualKeyboardGeometryOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Overrides the values of device screen dimensions (window.screen.width, window.screen.height,
+                    /// window.innerWidth, window.innerHeight, and "device-width"/"device-height"-related CSS media
+                    /// query results).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDeviceMetricsOverrideParameters =
@@ -102183,6 +103044,10 @@ module PlaywrightCore =
                     type setDeviceMetricsOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Start reporting the given posture value to the Device Posture API.
+                    /// This override can also be set in setDeviceMetricsOverride().
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDevicePostureOverrideParameters =
@@ -102195,6 +103060,12 @@ module PlaywrightCore =
                     type setDevicePostureOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears a device posture override set with either setDeviceMetricsOverride()
+                    /// or setDevicePostureOverride() and starts using posture information from the
+                    /// platform again.
+                    /// Does nothing if no override is set.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearDevicePostureOverrideParameters =
@@ -102205,6 +103076,10 @@ module PlaywrightCore =
                     type clearDevicePostureOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Start using the given display features to pupulate the Viewport Segments API.
+                    /// This override can also be set in setDeviceMetricsOverride().
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDisplayFeaturesOverrideParameters =
@@ -102217,6 +103092,12 @@ module PlaywrightCore =
                     type setDisplayFeaturesOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears the display features override set with either setDeviceMetricsOverride()
+                    /// or setDisplayFeaturesOverride() and starts using display features from the
+                    /// platform again.
+                    /// Does nothing if no override is set.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearDisplayFeaturesOverrideParameters =
@@ -102276,6 +103157,9 @@ module PlaywrightCore =
                     type setEmitTouchEventsForMouseReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Emulates the given media type or media feature for CSS media queries.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setEmulatedMediaParameters =
@@ -102295,6 +103179,9 @@ module PlaywrightCore =
                     type setEmulatedMediaReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Emulates the given vision deficiency.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setEmulatedVisionDeficiencyParameters =
@@ -102311,6 +103198,9 @@ module PlaywrightCore =
                     type setEmulatedVisionDeficiencyReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Emulates the given OS text scale.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setEmulatedOSTextScaleParameters =
@@ -102323,6 +103213,10 @@ module PlaywrightCore =
                     type setEmulatedOSTextScaleReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Overrides the Geolocation Position or Error. Omitting latitude, longitude or
+                    /// accuracy emulates position unavailable.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setGeolocationOverrideParameters =
@@ -102376,6 +103270,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestedSamplingFrequency: float) : getOverriddenSensorInformationReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Overrides a platform sensor of a given type. If |enabled| is true, calls to
+                    /// Sensor.start() will use a virtual sensor as backend rather than fetching
+                    /// data from a real hardware sensor. Otherwise, existing virtual
+                    /// sensor-backend Sensor objects will fire an error event and new calls to
+                    /// Sensor.start() will attempt to use a real sensor instead.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setSensorOverrideEnabledParameters =
@@ -102390,6 +103291,10 @@ module PlaywrightCore =
                     type setSensorOverrideEnabledReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Updates the sensor readings reported by a sensor type previously overridden
+                    /// by setSensorOverrideEnabled.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setSensorOverrideReadingsParameters =
@@ -102403,6 +103308,12 @@ module PlaywrightCore =
                     type setSensorOverrideReadingsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Overrides a pressure source of a given type, as used by the Compute
+                    /// Pressure API, so that updates to PressureObserver.observe() are provided
+                    /// via setPressureStateOverride instead of being retrieved from
+                    /// platform-provided telemetry data.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setPressureSourceOverrideEnabledParameters =
@@ -102417,6 +103328,11 @@ module PlaywrightCore =
                     type setPressureSourceOverrideEnabledReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Provides a given pressure state that will be processed and eventually be
+                    /// delivered to PressureObserver users. |source| must have been previously
+                    /// overridden by setPressureSourceOverrideEnabled.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setPressureStateOverrideParameters =
@@ -102430,6 +103346,9 @@ module PlaywrightCore =
                     type setPressureStateOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Overrides the Idle state.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setIdleOverrideParameters =
@@ -102449,6 +103368,9 @@ module PlaywrightCore =
                     type setIdleOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears Idle state overrides.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearIdleOverrideParameters =
@@ -102459,6 +103381,9 @@ module PlaywrightCore =
                     type clearIdleOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Overrides value returned by the javascript navigator object.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setNavigatorOverridesParameters =
@@ -102474,6 +103399,9 @@ module PlaywrightCore =
                     type setNavigatorOverridesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets a specified page scale factor.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setPageScaleFactorParameters =
@@ -102489,6 +103417,9 @@ module PlaywrightCore =
                     type setPageScaleFactorReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Switches script execution in the page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setScriptExecutionDisabledParameters =
@@ -102504,6 +103435,9 @@ module PlaywrightCore =
                     type setScriptExecutionDisabledReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables touch on platforms which do not support them.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setTouchEmulationEnabledParameters =
@@ -102523,6 +103457,10 @@ module PlaywrightCore =
                     type setTouchEmulationEnabledReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Turns on virtual time for all frames (replacing real-time with a synthetic time source) and sets
+                    /// the current virtual time policy.  Note this supersedes any previous time budget.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setVirtualTimePolicyParameters =
@@ -102554,6 +103492,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (virtualTimeTicksBase: float) : setVirtualTimePolicyReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Overrides default host system locale with the specified one.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setLocaleOverrideParameters =
@@ -102570,6 +103511,9 @@ module PlaywrightCore =
                     type setLocaleOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Overrides default host system timezone with the specified one.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setTimezoneOverrideParameters =
@@ -102587,6 +103531,11 @@ module PlaywrightCore =
                     type setTimezoneOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Resizes the frame/viewport of the page. Note that this does not affect the frame's container
+                    /// (e.g. browser window). Can be used to produce screenshots of the specified size. Not supported
+                    /// on Android.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setVisibleSizeParameters =
@@ -102621,6 +103570,9 @@ module PlaywrightCore =
                     type setDisabledImageTypesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Override the value of navigator.connection.saveData
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDataSaverOverrideParameters =
@@ -102651,6 +103603,9 @@ module PlaywrightCore =
                     type setHardwareConcurrencyOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Overrides the value of navigator.cpuPerformance
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setCPUPerformanceOverrideParameters =
@@ -102666,6 +103621,10 @@ module PlaywrightCore =
                     type setCPUPerformanceOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Allows overriding user agent with the given string.
+                    /// <c>userAgentMetadata</c> must be set for Client Hint headers to be sent.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setUserAgentOverrideParameters =
@@ -102693,6 +103652,9 @@ module PlaywrightCore =
                     type setUserAgentOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Allows overriding the automation flag.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setAutomationOverrideParameters =
@@ -102708,6 +103670,10 @@ module PlaywrightCore =
                     type setAutomationOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Allows overriding the difference between the small and large viewport sizes, which determine the
+                    /// value of the <c>svh</c> and <c>lvh</c> unit, respectively. Only supported for top-level frames.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setSmallViewportHeightDifferenceOverrideParameters =
@@ -102724,6 +103690,10 @@ module PlaywrightCore =
                     type setSmallViewportHeightDifferenceOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns device's screen configuration. In headful mode, the physical screens configuration is returned,
+                    /// whereas in headless mode, a virtual headless screen configuration is provided instead.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getScreenInfosParameters =
@@ -102736,6 +103706,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (screenInfos: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Emulation.ScreenInfo>) : getScreenInfosReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Add a new screen to the device. Only supported in headless mode.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addScreenParameters =
@@ -102789,6 +103762,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (screenInfo: PlaywrightCore.types.protocol.Protocol_.Emulation.ScreenInfo) : addScreenReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Updates specified screen parameters. Only supported in headless mode.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type updateScreenParameters =
@@ -102846,6 +103822,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (screenInfo: PlaywrightCore.types.protocol.Protocol_.Emulation.ScreenInfo) : updateScreenReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Remove screen from the device. Only supported in headless mode.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeScreenParameters =
@@ -102858,6 +103837,12 @@ module PlaywrightCore =
                     type removeScreenReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Set primary screen. Only supported in headless mode.
+                    /// Note that this changes the coordinate system origin to the top-left
+                    /// of the new primary screen, updating the bounds and work areas
+                    /// of all existing screens accordingly.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setPrimaryScreenParameters =
@@ -102938,6 +103923,9 @@ module PlaywrightCore =
 
                 module EventBreakpoints =
 
+                    /// <summary>
+                    /// Sets breakpoint on particular native event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setInstrumentationBreakpointParameters =
@@ -102953,6 +103941,9 @@ module PlaywrightCore =
                     type setInstrumentationBreakpointReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Removes breakpoint on particular native event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeInstrumentationBreakpointParameters =
@@ -102968,6 +103959,9 @@ module PlaywrightCore =
                     type removeInstrumentationBreakpointReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Removes all breakpoints
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -103017,6 +104011,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (id: string, name: string, version: string, path: string, enabled: bool) : ExtensionInfo = nativeOnly
 
+                    /// <summary>
+                    /// Runs an extension default action.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type triggerActionParameters =
@@ -103036,6 +104033,11 @@ module PlaywrightCore =
                     type triggerActionReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Installs an unpacked extension from the filesystem similar to
+                    /// --load-extension CLI flags. Returns extension ID once the extension
+                    /// has been installed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type loadUnpackedParameters =
@@ -103060,6 +104062,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (id: string) : loadUnpackedReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Gets a list of all unpacked extensions.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getExtensionsParameters =
@@ -103072,6 +104077,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (extensions: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Extensions.ExtensionInfo>) : getExtensionsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Uninstalls an unpacked extension (others not supported) from the profile.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type uninstallParameters =
@@ -103087,6 +104095,10 @@ module PlaywrightCore =
                     type uninstallReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Gets data from extension storage in the given <c>storageArea</c>. If <c>keys</c> is
+                    /// specified, these are used to filter the result.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getStorageItemsParameters =
@@ -103112,6 +104124,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (data: PlaywrightCore.types.protocol.Protocol_.Extensions.getStorageItemsReturnValue.data) : getStorageItemsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Removes <c>keys</c> from extension storage in the given <c>storageArea</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeStorageItemsParameters =
@@ -103135,6 +104150,9 @@ module PlaywrightCore =
                     type removeStorageItemsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears extension storage in the given <c>storageArea</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearStorageItemsParameters =
@@ -103154,6 +104172,10 @@ module PlaywrightCore =
                     type clearStorageItemsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets <c>values</c> in extension storage in the given <c>storageArea</c>. The provided <c>values</c>
+                    /// will be merged with existing values in the storage area.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setStorageItemsParameters =
@@ -103184,6 +104206,8 @@ module PlaywrightCore =
                         type data =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : data = nativeOnly
 
                     module setStorageItemsParameters =
 
@@ -103192,6 +104216,8 @@ module PlaywrightCore =
                         type values =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : values = nativeOnly
 
                 module FedCm =
 
@@ -103259,6 +104285,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (dialogId: string, dialogType: PlaywrightCore.types.protocol.Protocol_.FedCm.DialogType, accounts: ResizeArray<PlaywrightCore.types.protocol.Protocol_.FedCm.Account>, title: string, ?subtitle: string) : dialogShownPayload = nativeOnly
 
+                    /// <summary>
+                    /// Triggered when a dialog is closed, either by user action, JS abort,
+                    /// or a command below.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type dialogClosedPayload =
@@ -103346,6 +104376,10 @@ module PlaywrightCore =
                     type dismissDialogReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Resets the cooldown time, if any, to allow the next FedCM call to show
+                    /// a dialog even if one was recently dismissed by the user.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type resetCooldownParameters =
@@ -103452,6 +104486,19 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (response: PlaywrightCore.types.protocol.Protocol_.Fetch.AuthChallengeResponse.response, ?username: string, ?password: string) : AuthChallengeResponse = nativeOnly
 
+                    /// <summary>
+                    /// Issued when the domain is enabled and the request URL matches the
+                    /// specified filter. The request is paused until the client responds
+                    /// with one of continueRequest, failRequest or fulfillRequest.
+                    /// The stage of the request can be determined by presence of responseErrorReason
+                    /// and responseStatusCode -- the request is at the response stage if either
+                    /// of these fields is present and in the request stage otherwise.
+                    /// Redirect responses and subsequent requests are reported similarly to regular
+                    /// responses and requests. Redirect responses may be distinguished by the value
+                    /// of <c>responseStatusCode</c> (which is one of 301, 302, 303, 307, 308) along with
+                    /// presence of the <c>location</c> header. Requests resulting from a redirect will
+                    /// have <c>redirectedRequestId</c> field set.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestPausedPayload =
@@ -103500,6 +104547,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Fetch.RequestId, request: PlaywrightCore.types.protocol.Protocol_.Network.Request, frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, resourceType: PlaywrightCore.types.protocol.Protocol_.Network.ResourceType, ?responseErrorReason: PlaywrightCore.types.protocol.Protocol_.Network.ErrorReason, ?responseStatusCode: float, ?responseStatusText: string, ?responseHeaders: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Fetch.HeaderEntry>, ?networkId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, ?redirectedRequestId: PlaywrightCore.types.protocol.Protocol_.Fetch.RequestId) : requestPausedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Issued when the domain is enabled with handleAuthRequests set to true.
+                    /// The request is paused until client responds with continueWithAuth.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type authRequiredPayload =
@@ -103528,6 +104579,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Fetch.RequestId, request: PlaywrightCore.types.protocol.Protocol_.Network.Request, frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, resourceType: PlaywrightCore.types.protocol.Protocol_.Network.ResourceType, authChallenge: PlaywrightCore.types.protocol.Protocol_.Fetch.AuthChallenge) : authRequiredPayload = nativeOnly
 
+                    /// <summary>
+                    /// Disables the fetch domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -103538,6 +104592,10 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables issuing of requestPaused events. A request will be paused until client
+                    /// calls one of failRequest, fulfillRequest or continueRequest/continueWithAuth.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -103560,6 +104618,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Causes the request to fail with specified reason.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type failRequestParameters =
@@ -103579,6 +104640,9 @@ module PlaywrightCore =
                     type failRequestReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Provides response to the request.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type fulfillRequestParameters =
@@ -103620,6 +104684,9 @@ module PlaywrightCore =
                     type fulfillRequestReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Continues the request, optionally modifying some of its parameters.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type continueRequestParameters =
@@ -103657,6 +104724,9 @@ module PlaywrightCore =
                     type continueRequestReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Continues a request supplying authChallengeResponse following authRequired event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type continueWithAuthParameters =
@@ -103676,6 +104746,11 @@ module PlaywrightCore =
                     type continueWithAuthReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Continues loading of the paused response, optionally modifying the
+                    /// response headers. If either responseCode or headers are modified, all of them
+                    /// must be present.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type continueResponseParameters =
@@ -103711,6 +104786,18 @@ module PlaywrightCore =
                     type continueResponseReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Causes the body of the response to be received from the server and
+                    /// returned as a single string. May only be issued for a request that
+                    /// is paused in the Response stage and is mutually exclusive with
+                    /// takeResponseBodyForInterceptionAsStream. Calling other methods that
+                    /// affect the request or disabling fetch domain before body is received
+                    /// results in an undefined behavior.
+                    /// Note that the response body is not available for redirects. Requests
+                    /// paused in the _redirect received_ state may be differentiated by
+                    /// <c>responseCode</c> and presence of <c>location</c> response header, see
+                    /// comments to <c>requestPaused</c> for details.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getResponseBodyParameters =
@@ -103735,6 +104822,18 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (body: string, base64Encoded: bool) : getResponseBodyReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns a handle to the stream representing the response body.
+                    /// The request must be paused in the HeadersReceived stage.
+                    /// Note that after this command the request can't be continued
+                    /// as is -- client either needs to cancel it or to provide the
+                    /// response body.
+                    /// The stream only supports sequential read, IO.read will fail if the position
+                    /// is specified.
+                    /// This method is mutually exclusive with getResponseBody.
+                    /// Calling other methods that affect the request or disabling fetch
+                    /// domain before body is received results in an undefined behavior.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type takeResponseBodyAsStreamParameters =
@@ -103854,6 +104953,12 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?format: PlaywrightCore.types.protocol.Protocol_.HeadlessExperimental.ScreenshotParams.format, ?quality: float, ?optimizeForSpeed: bool) : ScreenshotParams = nativeOnly
 
+                    /// <summary>
+                    /// Sends a BeginFrame to the target and returns when the frame was completed. Optionally captures a
+                    /// screenshot from the resulting frame. Requires that the target was created with enabled
+                    /// BeginFrameControl. Designed for use with --run-all-compositor-stages-before-draw, see also
+                    /// https://goo.gle/chrome-headless-rendering for more background.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type beginFrameParameters =
@@ -103897,6 +105002,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (hasDamage: bool, ?screenshotData: PlaywrightCore.binary) : beginFrameReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Disables headless events for the target.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -103907,6 +105015,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables headless events for the target.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -103935,6 +105046,9 @@ module PlaywrightCore =
                     type StreamHandle =
                         string
 
+                    /// <summary>
+                    /// Close the stream, discard any temporary backing storage.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type closeParameters =
@@ -103950,6 +105064,9 @@ module PlaywrightCore =
                     type closeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Read a chunk of the stream
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type readParameters =
@@ -103987,6 +105104,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (data: string, eof: bool, ?base64Encoded: bool) : readReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Return UUID of Blob object specified by a remote object id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type resolveBlobParameters =
@@ -104177,6 +105297,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (``type``: PlaywrightCore.types.protocol.Protocol_.IndexedDB.KeyPath.``type``, ?string: string, ?array: ResizeArray<string>) : KeyPath = nativeOnly
 
+                    /// <summary>
+                    /// Clears all entries from an object store.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearObjectStoreParameters =
@@ -104209,6 +105332,9 @@ module PlaywrightCore =
                     type clearObjectStoreReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Deletes a database.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type deleteDatabaseParameters =
@@ -104237,6 +105363,9 @@ module PlaywrightCore =
                     type deleteDatabaseReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Delete a range of entries from an object store
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type deleteObjectStoreEntriesParameters =
@@ -104267,6 +105396,9 @@ module PlaywrightCore =
                     type deleteObjectStoreEntriesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables events from backend.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -104277,6 +105409,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables events from backend.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -104287,6 +105422,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Requests data from object store or index.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestDataParameters =
@@ -104344,6 +105482,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (objectStoreDataEntries: ResizeArray<PlaywrightCore.types.protocol.Protocol_.IndexedDB.DataEntry>, hasMore: bool) : requestDataReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Gets metadata of an object store.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getMetadataParameters =
@@ -104387,6 +105528,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (entriesCount: float, keyGeneratorValue: float) : getMetadataReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Requests database with given name in given frame.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestDatabaseParameters =
@@ -104420,6 +105564,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (databaseWithObjectStores: PlaywrightCore.types.protocol.Protocol_.IndexedDB.DatabaseWithObjectStores) : requestDatabaseReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Requests database names for given security origin.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestDatabaseNamesParameters =
@@ -104583,6 +105730,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (items: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Input.DragDataItem>, dragOperationsMask: float, ?files: ResizeArray<string>) : DragData = nativeOnly
 
+                    /// <summary>
+                    /// Emitted only when <c>Input.setInterceptDrags</c> is enabled. Use this data with <c>Input.dispatchDragEvent</c> to
+                    /// restore normal drag and drop behavior.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type dragInterceptedPayload =
@@ -104590,6 +105741,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (data: PlaywrightCore.types.protocol.Protocol_.Input.DragData) : dragInterceptedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Dispatches a drag event into the page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type dispatchDragEventParameters =
@@ -104620,6 +105774,9 @@ module PlaywrightCore =
                     type dispatchDragEventReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Dispatches a key event to the page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type dispatchKeyEventParameters =
@@ -104698,6 +105855,10 @@ module PlaywrightCore =
                     type dispatchKeyEventReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// This method emulates inserting text that doesn't come from a key press,
+                    /// for example an emoji keyboard or an IME.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type insertTextParameters =
@@ -104713,6 +105874,11 @@ module PlaywrightCore =
                     type insertTextReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// This method sets the current candidate text for IME.
+                    /// Use imeCommitComposition to commit the final text.
+                    /// Use imeSetComposition with empty string as text to cancel composition.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type imeSetCompositionParameters =
@@ -104744,6 +105910,9 @@ module PlaywrightCore =
                     type imeSetCompositionReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Dispatches a mouse event to the page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type dispatchMouseEventParameters =
@@ -104822,6 +105991,9 @@ module PlaywrightCore =
                     type dispatchMouseEventReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Dispatches a touch event to the page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type dispatchTouchEventParameters =
@@ -104853,6 +106025,9 @@ module PlaywrightCore =
                     type dispatchTouchEventReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Cancels any active dragging in the page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type cancelDraggingParameters =
@@ -104863,6 +106038,9 @@ module PlaywrightCore =
                     type cancelDraggingReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Emulates touch event from the mouse event parameters.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type emulateTouchFromMouseEventParameters =
@@ -104911,6 +106089,9 @@ module PlaywrightCore =
                     type emulateTouchFromMouseEventReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Ignores input events (useful while auditing page).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setIgnoreInputEventsParameters =
@@ -104926,6 +106107,10 @@ module PlaywrightCore =
                     type setIgnoreInputEventsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Prevents default drag and drop behavior and instead emits <c>Input.dragIntercepted</c> events.
+                    /// Drag and drop behavior can be directly controlled via <c>Input.dispatchDragEvent</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setInterceptDragsParameters =
@@ -104938,6 +106123,9 @@ module PlaywrightCore =
                     type setInterceptDragsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Synthesizes a pinch gesture over a time period by issuing appropriate touch events.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type synthesizePinchGestureParameters =
@@ -104970,6 +106158,9 @@ module PlaywrightCore =
                     type synthesizePinchGestureReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Synthesizes a scroll gesture over a time period by issuing appropriate touch events.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type synthesizeScrollGestureParameters =
@@ -105032,6 +106223,9 @@ module PlaywrightCore =
                     type synthesizeScrollGestureReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Synthesizes a tap gesture over a time period by issuing appropriate touch events.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type synthesizeTapGestureParameters =
@@ -105122,6 +106316,9 @@ module PlaywrightCore =
 
                 module Inspector =
 
+                    /// <summary>
+                    /// Fired when remote debugging connection is about to be terminated. Contains detach reason.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type detachedPayload =
@@ -105150,6 +106347,9 @@ module PlaywrightCore =
                     type workerScriptLoadedPayload =
                         unit
 
+                    /// <summary>
+                    /// Disables inspector domain notifications.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -105160,6 +106360,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables inspector domain notifications.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -105351,6 +106554,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?layers: ResizeArray<PlaywrightCore.types.protocol.Protocol_.LayerTree.Layer>) : layerTreeDidChangePayload = nativeOnly
 
+                    /// <summary>
+                    /// Provides the reasons why the given layer was composited.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type compositingReasonsParameters =
@@ -105375,6 +106581,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (compositingReasons: ResizeArray<string>, compositingReasonIds: ResizeArray<string>) : compositingReasonsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Disables compositing tree inspection.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -105385,6 +106594,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables compositing tree inspection.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -105395,6 +106607,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns the snapshot identifier.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type loadSnapshotParameters =
@@ -105415,6 +106630,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (snapshotId: PlaywrightCore.types.protocol.Protocol_.LayerTree.SnapshotId) : loadSnapshotReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the layer snapshot identifier.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type makeSnapshotParameters =
@@ -105467,6 +106685,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (timings: ResizeArray<PlaywrightCore.types.protocol.Protocol_.LayerTree.PaintProfile>) : profileSnapshotReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Releases layer snapshot captured by the back-end.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type releaseSnapshotParameters =
@@ -105482,6 +106703,9 @@ module PlaywrightCore =
                     type releaseSnapshotReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Replays the layer snapshot and returns the resulting bitmap.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type replaySnapshotParameters =
@@ -105514,6 +106738,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (dataURL: string) : replaySnapshotReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Replays the layer snapshot and returns canvas log.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type snapshotCommandLogParameters =
@@ -105552,6 +106779,8 @@ module PlaywrightCore =
                             type Item =
                                 [<EmitIndexer>]
                                 abstract member Item: key: string -> string with get, set
+                                [<Emit("Object.fromEntries($0)")>]
+                                static member Create (entries: seq<string * string>) : Item = nativeOnly
 
                 module Log =
 
@@ -105622,6 +106851,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (name: PlaywrightCore.types.protocol.Protocol_.Log.ViolationSetting.name, threshold: float) : ViolationSetting = nativeOnly
 
+                    /// <summary>
+                    /// Issued when new message was logged.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type entryAddedPayload =
@@ -105632,6 +106864,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (entry: PlaywrightCore.types.protocol.Protocol_.Log.LogEntry) : entryAddedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Clears the log.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearParameters =
@@ -105642,6 +106877,9 @@ module PlaywrightCore =
                     type clearReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables log domain, prevents further log entries from being reported to the client.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -105652,6 +106890,10 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables log domain, sends the entries collected so far to the client by means of the
+                    /// <c>entryAdded</c> notification.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -105662,6 +106904,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// start violation reporting.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type startViolationsReportParameters =
@@ -105677,6 +106922,9 @@ module PlaywrightCore =
                     type startViolationsReportReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Stop violation reporting.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type stopViolationsReportParameters =
@@ -105831,6 +107079,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (playerId: PlaywrightCore.types.protocol.Protocol_.Media.PlayerId, ?domNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.BackendNodeId) : Player = nativeOnly
 
+                    /// <summary>
+                    /// This can be called multiple times, and can be used to set / override /
+                    /// remove player properties. A null propValue indicates removal.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type playerPropertiesChangedPayload =
@@ -105839,6 +107091,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (playerId: PlaywrightCore.types.protocol.Protocol_.Media.PlayerId, properties: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.PlayerProperty>) : playerPropertiesChangedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Send events as a list, allowing them to be batched on the browser for less
+                    /// congestion. If batched, events must ALWAYS be in chronological order.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type playerEventsAddedPayload =
@@ -105847,6 +107103,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (playerId: PlaywrightCore.types.protocol.Protocol_.Media.PlayerId, events: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.PlayerEvent>) : playerEventsAddedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Send a list of any messages that need to be delivered.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type playerMessagesLoggedPayload =
@@ -105855,6 +107114,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (playerId: PlaywrightCore.types.protocol.Protocol_.Media.PlayerId, messages: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.PlayerMessage>) : playerMessagesLoggedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Send a list of any errors that need to be delivered.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type playerErrorsRaisedPayload =
@@ -105863,6 +107125,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (playerId: PlaywrightCore.types.protocol.Protocol_.Media.PlayerId, errors: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.PlayerError>) : playerErrorsRaisedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Called whenever a player is created, or when a new agent joins and receives
+                    /// a list of active players. If an agent is restored, it will receive one
+                    /// event for each active player.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type playerCreatedPayload =
@@ -105870,6 +107137,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (player: PlaywrightCore.types.protocol.Protocol_.Media.Player) : playerCreatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Enables the Media domain
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -105880,6 +107150,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables the Media domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -105907,6 +107180,8 @@ module PlaywrightCore =
                         type data =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : data = nativeOnly
 
                 module Memory =
 
@@ -105992,6 +107267,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (name: string, count: float) : DOMCounter = nativeOnly
 
+                    /// <summary>
+                    /// Retruns current DOM object counters.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getDOMCountersParameters =
@@ -106006,6 +107284,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (documents: float, nodes: float, jsEventListeners: float) : getDOMCountersReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Retruns DOM object counters after preparing renderer for leak detection.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getDOMCountersForLeakDetectionParameters =
@@ -106021,6 +107302,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (counters: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Memory.DOMCounter>) : getDOMCountersForLeakDetectionReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Prepares for leak detection by terminating workers, stopping spellcheckers,
+                    /// dropping non-essential internal caches, running garbage collections, etc.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type prepareForLeakDetectionParameters =
@@ -106031,6 +107316,9 @@ module PlaywrightCore =
                     type prepareForLeakDetectionReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Simulate OomIntervention by purging V8 memory.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type forciblyPurgeJavaScriptMemoryParameters =
@@ -106041,6 +107329,9 @@ module PlaywrightCore =
                     type forciblyPurgeJavaScriptMemoryReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enable/disable suppressing memory pressure notifications in all processes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setPressureNotificationsSuppressedParameters =
@@ -106056,6 +107347,9 @@ module PlaywrightCore =
                     type setPressureNotificationsSuppressedReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Simulate a memory pressure notification in all processes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type simulatePressureNotificationParameters =
@@ -106071,6 +107365,9 @@ module PlaywrightCore =
                     type simulatePressureNotificationReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Start collecting native memory profile.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type startSamplingParameters =
@@ -106090,6 +107387,9 @@ module PlaywrightCore =
                     type startSamplingReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Stop collecting native memory profile.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type stopSamplingParameters =
@@ -106100,6 +107400,10 @@ module PlaywrightCore =
                     type stopSamplingReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Retrieve native memory allocations profile
+                    /// collected since renderer process startup.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getAllTimeSamplingProfileParameters =
@@ -106112,6 +107416,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (profile: PlaywrightCore.types.protocol.Protocol_.Memory.SamplingProfile) : getAllTimeSamplingProfileReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Retrieve native memory allocations profile
+                    /// collected since browser process startup.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getBrowserSamplingProfileParameters =
@@ -106124,6 +107432,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (profile: PlaywrightCore.types.protocol.Protocol_.Memory.SamplingProfile) : getBrowserSamplingProfileReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Retrieve native memory allocations profile collected since last
+                    /// <c>startSampling</c> call.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getSamplingProfileParameters =
@@ -106205,11 +107517,16 @@ module PlaywrightCore =
                     type MonotonicTime =
                         float
 
+                    /// <summary>
+                    /// Request / response headers as keys / values of JSON object.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type Headers =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> string with get, set
+                        [<Emit("Object.fromEntries($0)")>]
+                        static member Create (entries: seq<string * string>) : Headers = nativeOnly
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
@@ -108161,6 +109478,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (disableCache: bool, includeCredentials: bool) : LoadNetworkResourceOptions = nativeOnly
 
+                    /// <summary>
+                    /// Fired when data chunk was received over the network.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type dataReceivedPayload =
@@ -108187,6 +109507,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, dataLength: float, encodedDataLength: float, ?data: PlaywrightCore.binary) : dataReceivedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when EventSource message is received.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type eventSourceMessageReceivedPayload =
@@ -108213,6 +109536,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, eventName: string, eventId: string, data: string) : eventSourceMessageReceivedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when HTTP request has failed to load.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type loadingFailedPayload =
@@ -108247,6 +109573,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, ``type``: PlaywrightCore.types.protocol.Protocol_.Network.ResourceType, errorText: string, ?canceled: bool, ?blockedReason: PlaywrightCore.types.protocol.Protocol_.Network.BlockedReason, ?corsErrorStatus: PlaywrightCore.types.protocol.Protocol_.Network.CorsErrorStatus) : loadingFailedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when HTTP request has finished loading.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type loadingFinishedPayload =
@@ -108265,6 +109594,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, encodedDataLength: float) : loadingFinishedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired if request ended up loading from cache.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestServedFromCachePayload =
@@ -108275,6 +109607,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId) : requestServedFromCachePayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when page is about to send HTTP request.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestWillBeSentPayload =
@@ -108335,6 +109670,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, loaderId: PlaywrightCore.types.protocol.Protocol_.Network.LoaderId, documentURL: string, request: PlaywrightCore.types.protocol.Protocol_.Network.Request, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, wallTime: PlaywrightCore.types.protocol.Protocol_.Network.TimeSinceEpoch, initiator: PlaywrightCore.types.protocol.Protocol_.Network.Initiator, redirectHasExtraInfo: bool, ?redirectResponse: PlaywrightCore.types.protocol.Protocol_.Network.Response, ?``type``: PlaywrightCore.types.protocol.Protocol_.Network.ResourceType, ?frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, ?hasUserGesture: bool, ?renderBlockingBehavior: PlaywrightCore.types.protocol.Protocol_.Network.RenderBlockingBehavior) : requestWillBeSentPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when resource loading priority is changed
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type resourceChangedPriorityPayload =
@@ -108353,6 +109691,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, newPriority: PlaywrightCore.types.protocol.Protocol_.Network.ResourcePriority, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : resourceChangedPriorityPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when a signed exchange was received over the network
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type signedExchangeReceivedPayload =
@@ -108367,6 +109708,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, info: PlaywrightCore.types.protocol.Protocol_.Network.SignedExchangeInfo) : signedExchangeReceivedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when HTTP response is available.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type responseReceivedPayload =
@@ -108402,6 +109746,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, loaderId: PlaywrightCore.types.protocol.Protocol_.Network.LoaderId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, ``type``: PlaywrightCore.types.protocol.Protocol_.Network.ResourceType, response: PlaywrightCore.types.protocol.Protocol_.Network.Response, hasExtraInfo: bool, ?frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId) : responseReceivedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when WebSocket is closed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type webSocketClosedPayload =
@@ -108416,6 +109763,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : webSocketClosedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired upon WebSocket creation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type webSocketCreatedPayload =
@@ -108434,6 +109784,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, url: string, ?initiator: PlaywrightCore.types.protocol.Protocol_.Network.Initiator) : webSocketCreatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when WebSocket message error occurs.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type webSocketFrameErrorPayload =
@@ -108452,6 +109805,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, errorMessage: string) : webSocketFrameErrorPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when WebSocket message is received.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type webSocketFrameReceivedPayload =
@@ -108470,6 +109826,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, response: PlaywrightCore.types.protocol.Protocol_.Network.WebSocketFrame) : webSocketFrameReceivedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when WebSocket message is sent.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type webSocketFrameSentPayload =
@@ -108488,6 +109847,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, response: PlaywrightCore.types.protocol.Protocol_.Network.WebSocketFrame) : webSocketFrameSentPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when WebSocket handshake response becomes available.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type webSocketHandshakeResponseReceivedPayload =
@@ -108506,6 +109868,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, response: PlaywrightCore.types.protocol.Protocol_.Network.WebSocketResponse) : webSocketHandshakeResponseReceivedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when WebSocket is about to initiate handshake.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type webSocketWillSendHandshakeRequestPayload =
@@ -108528,6 +109893,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, wallTime: PlaywrightCore.types.protocol.Protocol_.Network.TimeSinceEpoch, request: PlaywrightCore.types.protocol.Protocol_.Network.WebSocketRequest) : webSocketWillSendHandshakeRequestPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired upon WebTransport creation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type webTransportCreatedPayload =
@@ -108550,6 +109918,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (transportId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, url: string, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, ?initiator: PlaywrightCore.types.protocol.Protocol_.Network.Initiator) : webTransportCreatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when WebTransport handshake is finished.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type webTransportConnectionEstablishedPayload =
@@ -108564,6 +109935,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (transportId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : webTransportConnectionEstablishedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when WebTransport is disposed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type webTransportClosedPayload =
@@ -108578,6 +109952,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (transportId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : webTransportClosedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired upon direct_socket.TCPSocket creation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type directTCPSocketCreatedPayload =
@@ -108593,6 +109970,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, remoteAddr: string, remotePort: float, options: PlaywrightCore.types.protocol.Protocol_.Network.DirectTCPSocketOptions, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, ?initiator: PlaywrightCore.types.protocol.Protocol_.Network.Initiator) : directTCPSocketCreatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when direct_socket.TCPSocket connection is opened.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type directTCPSocketOpenedPayload =
@@ -108611,6 +109991,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, remoteAddr: string, remotePort: float, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, ?localAddr: string, ?localPort: float) : directTCPSocketOpenedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when direct_socket.TCPSocket is aborted.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type directTCPSocketAbortedPayload =
@@ -108620,6 +110003,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, errorMessage: PlaywrightCore.types.protocol.Protocol_.Network.ErrorReason, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : directTCPSocketAbortedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when direct_socket.TCPSocket is closed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type directTCPSocketClosedPayload =
@@ -108628,6 +110014,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : directTCPSocketClosedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when data is sent to tcp direct socket stream.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type directTCPSocketChunkSentPayload =
@@ -108637,6 +110026,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, data: PlaywrightCore.binary, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : directTCPSocketChunkSentPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when data is received from tcp direct socket stream.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type directTCPSocketChunkReceivedPayload =
@@ -108662,6 +110054,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, IPAddress: string) : directUDPSocketLeftMulticastGroupPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired upon direct_socket.UDPSocket creation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type directUDPSocketCreatedPayload =
@@ -108672,6 +110067,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, options: PlaywrightCore.types.protocol.Protocol_.Network.DirectUDPSocketOptions, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, ?initiator: PlaywrightCore.types.protocol.Protocol_.Network.Initiator) : directUDPSocketCreatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when direct_socket.UDPSocket connection is opened.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type directUDPSocketOpenedPayload =
@@ -108690,6 +110088,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, localAddr: string, localPort: float, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime, ?remoteAddr: string, ?remotePort: float) : directUDPSocketOpenedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when direct_socket.UDPSocket is aborted.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type directUDPSocketAbortedPayload =
@@ -108699,6 +110100,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, errorMessage: PlaywrightCore.types.protocol.Protocol_.Network.ErrorReason, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : directUDPSocketAbortedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when direct_socket.UDPSocket is closed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type directUDPSocketClosedPayload =
@@ -108707,6 +110111,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : directUDPSocketClosedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when message is sent to udp direct socket stream.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type directUDPSocketChunkSentPayload =
@@ -108716,6 +110123,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, message: PlaywrightCore.types.protocol.Protocol_.Network.DirectUDPMessage, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : directUDPSocketChunkSentPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when message is received from udp direct socket stream.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type directUDPSocketChunkReceivedPayload =
@@ -108725,6 +110135,12 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, message: PlaywrightCore.types.protocol.Protocol_.Network.DirectUDPMessage, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : directUDPSocketChunkReceivedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when additional information about a requestWillBeSent event is available from the
+                    /// network stack. Not every requestWillBeSent event will have an additional
+                    /// requestWillBeSentExtraInfo fired for it, and there is no guarantee whether requestWillBeSent
+                    /// or requestWillBeSentExtraInfo will be fired first for the same request.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestWillBeSentExtraInfoPayload =
@@ -108765,6 +110181,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, associatedCookies: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.AssociatedCookie>, headers: PlaywrightCore.types.protocol.Protocol_.Network.Headers, connectTiming: PlaywrightCore.types.protocol.Protocol_.Network.ConnectTiming, ?deviceBoundSessionUsages: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.DeviceBoundSessionWithUsage>, ?clientSecurityState: PlaywrightCore.types.protocol.Protocol_.Network.ClientSecurityState, ?siteHasCookieInOtherPartition: bool, ?appliedNetworkConditionsId: string) : requestWillBeSentExtraInfoPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when additional information about a responseReceived event is available from the network
+                    /// stack. Not every responseReceived event will have an additional responseReceivedExtraInfo for
+                    /// it, and responseReceivedExtraInfo may be fired before or after responseReceived.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type responseReceivedExtraInfoPayload =
@@ -108818,6 +110239,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, blockedCookies: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.BlockedSetCookieWithReason>, headers: PlaywrightCore.types.protocol.Protocol_.Network.Headers, resourceIPAddressSpace: PlaywrightCore.types.protocol.Protocol_.Network.IPAddressSpace, statusCode: float, ?headersText: string, ?cookiePartitionKey: PlaywrightCore.types.protocol.Protocol_.Network.CookiePartitionKey, ?cookiePartitionKeyOpaque: bool, ?exemptedCookies: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.ExemptedSetCookieWithReason>) : responseReceivedExtraInfoPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when 103 Early Hints headers is received in addition to the common response.
+                    /// Not every responseReceived event will have an responseReceivedEarlyHints fired.
+                    /// Only one responseReceivedEarlyHints may be fired for eached responseReceived event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type responseReceivedEarlyHintsPayload =
@@ -108835,6 +110261,12 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId, headers: PlaywrightCore.types.protocol.Protocol_.Network.Headers) : responseReceivedEarlyHintsPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired exactly once for each Trust Token operation. Depending on
+                    /// the type of the operation and whether the operation succeeded or
+                    /// failed, the event is fired before the corresponding request was sent
+                    /// or after the response was received.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type trustTokenOperationDonePayload =
@@ -108868,6 +110300,10 @@ module PlaywrightCore =
                     type policyUpdatedPayload =
                         unit
 
+                    /// <summary>
+                    /// Is sent whenever a new report is added.
+                    /// And after 'enableReportingApi' for all existing reports.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type reportingApiReportAddedPayload =
@@ -108893,6 +110329,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (origin: string, endpoints: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.ReportingApiEndpoint>) : reportingApiEndpointsChangedForOriginPayload = nativeOnly
 
+                    /// <summary>
+                    /// Triggered when the initial set of device bound sessions is added.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type deviceBoundSessionsAddedPayload =
@@ -108903,6 +110342,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (sessions: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.DeviceBoundSession>) : deviceBoundSessionsAddedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Triggered when a device bound session event occurs.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type deviceBoundSessionEventOccurredPayload =
@@ -108933,6 +110375,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (eventId: PlaywrightCore.types.protocol.Protocol_.Network.DeviceBoundSessionEventId, site: string, succeeded: bool, ?sessionId: string, ?creationEventDetails: PlaywrightCore.types.protocol.Protocol_.Network.CreationEventDetails, ?refreshEventDetails: PlaywrightCore.types.protocol.Protocol_.Network.RefreshEventDetails, ?terminationEventDetails: PlaywrightCore.types.protocol.Protocol_.Network.TerminationEventDetails, ?challengeEventDetails: PlaywrightCore.types.protocol.Protocol_.Network.ChallengeEventDetails) : deviceBoundSessionEventOccurredPayload = nativeOnly
 
+                    /// <summary>
+                    /// Tells whether clearing browser cache is supported.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type canClearBrowserCacheParameters =
@@ -108948,6 +110393,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: bool) : canClearBrowserCacheReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Tells whether clearing browser cookies is supported.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type canClearBrowserCookiesParameters =
@@ -108963,6 +110411,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: bool) : canClearBrowserCookiesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Tells whether emulation of network conditions is supported.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type canEmulateNetworkConditionsParameters =
@@ -108978,6 +110429,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: bool) : canEmulateNetworkConditionsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Clears browser cache.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearBrowserCacheParameters =
@@ -108988,6 +110442,9 @@ module PlaywrightCore =
                     type clearBrowserCacheReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears browser cookies.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearBrowserCookiesParameters =
@@ -108998,6 +110455,9 @@ module PlaywrightCore =
                     type clearBrowserCookiesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Deletes browser cookies with matching name and url or domain/path/partitionKey pair.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type deleteCookiesParameters =
@@ -109031,6 +110491,9 @@ module PlaywrightCore =
                     type deleteCookiesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables network tracking, prevents network events from being sent to the client.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -109041,6 +110504,10 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Activates emulation of network conditions. This command is deprecated in favor of the emulateNetworkConditionsByRule
+                    /// and overrideNetworkState commands, which can be used together to the same effect.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type emulateNetworkConditionsParameters =
@@ -109084,6 +110551,11 @@ module PlaywrightCore =
                     type emulateNetworkConditionsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Activates emulation of network conditions for individual requests using URL match patterns. Unlike the deprecated
+                    /// Network.emulateNetworkConditions this method does not affect <c>navigator</c> state. Use Network.overrideNetworkState to
+                    /// explicitly modify <c>navigator</c> behavior.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type emulateNetworkConditionsByRuleParameters =
@@ -109116,6 +110588,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (ruleIds: ResizeArray<string>) : emulateNetworkConditionsByRuleReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Override the state of navigator.onLine and navigator.connection.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type overrideNetworkStateParameters =
@@ -109147,6 +110622,9 @@ module PlaywrightCore =
                     type overrideNetworkStateReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables network tracking, network events will now be delivered to the client.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -109184,6 +110662,11 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Configures storing response bodies outside of renderer, so that these survive
+                    /// a cross-process navigation.
+                    /// If maxTotalBufferSize is not set, durable messages are disabled.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type configureDurableMessagesParameters =
@@ -109203,6 +110686,11 @@ module PlaywrightCore =
                     type configureDurableMessagesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns all browser cookies. Depending on the backend support, will return detailed cookie
+                    /// information in the <c>cookies</c> field.
+                    /// Deprecated. Use Storage.getCookies instead.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getAllCookiesParameters =
@@ -109218,6 +110706,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (cookies: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.Cookie>) : getAllCookiesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the DER-encoded certificate.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getCertificateParameters =
@@ -109235,6 +110726,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (tableNames: ResizeArray<string>) : getCertificateReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns all browser cookies for the current URL. Depending on the backend support, will return
+                    /// detailed cookie information in the <c>cookies</c> field.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getCookiesParameters =
@@ -109257,6 +110752,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (cookies: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.Cookie>) : getCookiesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns content served for the given request.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getResponseBodyParameters =
@@ -109281,6 +110779,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (body: string, base64Encoded: bool) : getResponseBodyReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns post data sent with the request. Returns an error when no data was sent with the request.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getRequestPostDataParameters =
@@ -109305,6 +110806,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (postData: string, base64Encoded: bool) : getRequestPostDataReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// This method sends a new XMLHttpRequest which is identical to the original one. The following
+                    /// parameters should be identical: method, url, async, request body, extra headers, withCredentials
+                    /// attribute, user, password.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type replayXHRParameters =
@@ -109320,6 +110826,9 @@ module PlaywrightCore =
                     type replayXHRReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Searches for given string in response content.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type searchInResponseBodyParameters =
@@ -109352,6 +110861,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.SearchMatch>) : searchInResponseBodyReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Blocks URLs from loading.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setBlockedURLsParameters =
@@ -109372,6 +110884,9 @@ module PlaywrightCore =
                     type setBlockedURLsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Toggles ignoring of service worker for each request.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setBypassServiceWorkerParameters =
@@ -109387,6 +110902,9 @@ module PlaywrightCore =
                     type setBypassServiceWorkerReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Toggles ignoring cache for each request. If <c>true</c>, cache will not be used.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setCacheDisabledParameters =
@@ -109402,6 +110920,9 @@ module PlaywrightCore =
                     type setCacheDisabledReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets a cookie with the given cookie data; may overwrite equivalent cookies if they exist.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setCookieParameters =
@@ -109473,6 +110994,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (success: bool) : setCookieReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Sets given cookies.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setCookiesParameters =
@@ -109488,6 +111012,9 @@ module PlaywrightCore =
                     type setCookiesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Specifies whether to always send extra HTTP headers with the requests from this page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setExtraHTTPHeadersParameters =
@@ -109503,6 +111030,9 @@ module PlaywrightCore =
                     type setExtraHTTPHeadersReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Specifies whether to attach a page script stack id in requests
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setAttachDebugStackParameters =
@@ -109518,6 +111048,9 @@ module PlaywrightCore =
                     type setAttachDebugStackReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Allows overriding user agent with the given string.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setUserAgentOverrideParameters =
@@ -109545,6 +111078,10 @@ module PlaywrightCore =
                     type setUserAgentOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables streaming of the response for the given requestId.
+                    /// If enabled, the dataReceived event contains the data that was received during streaming.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type streamResourceContentParameters =
@@ -109565,6 +111102,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (bufferedData: PlaywrightCore.binary) : streamResourceContentReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns information about the COEP/COOP isolation status.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getSecurityIsolationStatusParameters =
@@ -109582,6 +111122,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (status: PlaywrightCore.types.protocol.Protocol_.Network.SecurityIsolationStatus) : getSecurityIsolationStatusReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Enables tracking for the Reporting API, events generated by the Reporting API will now be delivered to the client.
+                    /// Enabling triggers 'reportingApiReportAdded' for all existing reports.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableReportingApiParameters =
@@ -109597,6 +111141,9 @@ module PlaywrightCore =
                     type enableReportingApiReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets up tracking device bound sessions and fetching of initial set of sessions.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableDeviceBoundSessionsParameters =
@@ -109612,6 +111159,9 @@ module PlaywrightCore =
                     type enableDeviceBoundSessionsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Deletes a device bound session.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type deleteDeviceBoundSessionParameters =
@@ -109624,6 +111174,9 @@ module PlaywrightCore =
                     type deleteDeviceBoundSessionReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Fetches the schemeful site for a specific origin.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type fetchSchemefulSiteParameters =
@@ -109644,6 +111197,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (schemefulSite: string) : fetchSchemefulSiteReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Fetches the resource and returns the content.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type loadNetworkResourceParameters =
@@ -109670,6 +111226,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (resource: PlaywrightCore.types.protocol.Protocol_.Network.LoadNetworkResourcePageResult) : loadNetworkResourceReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Sets Controls for third-party cookie access
+                    /// Page reload is required before the new cookie behavior will be observed
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setCookieControlsParameters =
@@ -109744,6 +111304,8 @@ module PlaywrightCore =
                         type body =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : body = nativeOnly
 
                     module DeviceBoundSessionWithUsage =
 
@@ -110372,6 +111934,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId, ?backendNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.BackendNodeId) : InspectedElementAnchorConfig = nativeOnly
 
+                    /// <summary>
+                    /// Fired when the node should be inspected. This happens after call to <c>setInspectMode</c> or when
+                    /// user manually inspects an element.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type inspectNodeRequestedPayload =
@@ -110382,6 +111948,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (backendNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.BackendNodeId) : inspectNodeRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when the node should be highlighted. This happens after call to <c>setInspectMode</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type nodeHighlightRequestedPayload =
@@ -110389,6 +111958,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (nodeId: PlaywrightCore.types.protocol.Protocol_.DOM.NodeId) : nodeHighlightRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when user asks to capture screenshot of some area on the page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type screenshotRequestedPayload =
@@ -110399,6 +111971,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (viewport: PlaywrightCore.types.protocol.Protocol_.Page.Viewport) : screenshotRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when user asks to show the Inspect panel.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type inspectPanelShowRequestedPayload =
@@ -110409,6 +111984,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (backendNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.BackendNodeId) : inspectPanelShowRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when user asks to restore the Inspected Element floating window.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type inspectedElementWindowRestoredPayload =
@@ -110425,6 +112003,9 @@ module PlaywrightCore =
                     type inspectModeCanceledPayload =
                         unit
 
+                    /// <summary>
+                    /// Disables domain notifications.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -110435,6 +112016,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables domain notifications.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -110445,6 +112029,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// For testing.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getHighlightObjectForTestParameters =
@@ -110481,6 +112068,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (highlight: PlaywrightCore.types.protocol.Protocol_.Overlay.getHighlightObjectForTestReturnValue.highlight) : getHighlightObjectForTestReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// For Persistent Grid testing.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getGridHighlightObjectsForTestParameters =
@@ -110501,6 +112091,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (highlights: PlaywrightCore.types.protocol.Protocol_.Overlay.getGridHighlightObjectsForTestReturnValue.highlights) : getGridHighlightObjectsForTestReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// For Source Order Viewer testing.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getSourceOrderHighlightObjectForTestParameters =
@@ -110521,6 +112114,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (highlight: PlaywrightCore.types.protocol.Protocol_.Overlay.getSourceOrderHighlightObjectForTestReturnValue.highlight) : getSourceOrderHighlightObjectForTestReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Hides any highlight.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type hideHighlightParameters =
@@ -110531,6 +112127,12 @@ module PlaywrightCore =
                     type hideHighlightReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Highlights owner element of the frame with given id.
+                    /// Deprecated: Doesn't work reliably and cannot be fixed due to process
+                    /// separation (the owner node might be in a different process). Determine
+                    /// the owner node in the client and use highlightNode.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type highlightFrameParameters =
@@ -110554,6 +112156,10 @@ module PlaywrightCore =
                     type highlightFrameReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Highlights DOM node with given id or with the given JavaScript object wrapper. Either nodeId or
+                    /// objectId must be specified.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type highlightNodeParameters =
@@ -110585,6 +112191,9 @@ module PlaywrightCore =
                     type highlightNodeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Highlights given quad. Coordinates are absolute with respect to the main frame viewport.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type highlightQuadParameters =
@@ -110608,6 +112217,12 @@ module PlaywrightCore =
                     type highlightQuadReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Highlights given rectangle. Coordinates are absolute with respect to the main frame viewport.
+                    /// Issue: the method does not handle device pixel ratio (DPR) correctly.
+                    /// The coordinates currently have to be adjusted by the client
+                    /// if DPR is not 1 (see crbug.com/437807128).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type highlightRectParameters =
@@ -110643,6 +112258,10 @@ module PlaywrightCore =
                     type highlightRectReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Highlights the source order of the children of the DOM node with given id or with the given
+                    /// JavaScript object wrapper. Either nodeId or objectId must be specified.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type highlightSourceOrderParameters =
@@ -110670,6 +112289,10 @@ module PlaywrightCore =
                     type highlightSourceOrderReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enters the 'inspect' mode. In this mode, elements that user is hovering over are highlighted.
+                    /// Backend then generates 'inspectNodeRequested' event upon element selection.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setInspectModeParameters =
@@ -110690,6 +112313,9 @@ module PlaywrightCore =
                     type setInspectModeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Highlights owner element of all frames detected to be ads.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowAdHighlightsParameters =
@@ -110720,6 +112346,9 @@ module PlaywrightCore =
                     type setPausedInDebuggerMessageReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Requests that backend shows debug borders on layers
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowDebugBordersParameters =
@@ -110735,6 +112364,9 @@ module PlaywrightCore =
                     type setShowDebugBordersReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Requests that backend shows the FPS counter
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowFPSCounterParameters =
@@ -110750,6 +112382,9 @@ module PlaywrightCore =
                     type setShowFPSCounterReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Highlight multiple elements with the CSS Grid overlay.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowGridOverlaysParameters =
@@ -110825,6 +112460,9 @@ module PlaywrightCore =
                     type setShowInspectedElementAnchorReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Requests that backend shows paint rectangles
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowPaintRectsParameters =
@@ -110840,6 +112478,9 @@ module PlaywrightCore =
                     type setShowPaintRectsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Requests that backend shows layout shift regions
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowLayoutShiftRegionsParameters =
@@ -110855,6 +112496,9 @@ module PlaywrightCore =
                     type setShowLayoutShiftRegionsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Requests that backend shows scroll bottleneck rects
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowScrollBottleneckRectsParameters =
@@ -110870,6 +112514,9 @@ module PlaywrightCore =
                     type setShowScrollBottleneckRectsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Deprecated, no longer has any effect.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowHitTestBordersParameters =
@@ -110885,6 +112532,9 @@ module PlaywrightCore =
                     type setShowHitTestBordersReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Deprecated, no longer has any effect.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowWebVitalsParameters =
@@ -110897,6 +112547,9 @@ module PlaywrightCore =
                     type setShowWebVitalsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Paints viewport size upon main frame resize.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowViewportSizeOnResizeParameters =
@@ -110912,6 +112565,9 @@ module PlaywrightCore =
                     type setShowViewportSizeOnResizeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Add a dual screen device hinge
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowHingeParameters =
@@ -110927,6 +112583,9 @@ module PlaywrightCore =
                     type setShowHingeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Add a display cutout overlay.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowDisplayCutoutParameters =
@@ -110942,6 +112601,9 @@ module PlaywrightCore =
                     type setShowDisplayCutoutReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Show elements in isolation mode with overlays.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowIsolatedElementsParameters =
@@ -110957,6 +112619,9 @@ module PlaywrightCore =
                     type setShowIsolatedElementsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Show Window Controls Overlay for PWA
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setShowWindowControlsOverlayParameters =
@@ -110987,6 +112652,8 @@ module PlaywrightCore =
                         type highlight =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : highlight = nativeOnly
 
                     module getGridHighlightObjectsForTestReturnValue =
 
@@ -110995,6 +112662,8 @@ module PlaywrightCore =
                         type highlights =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : highlights = nativeOnly
 
                     module getSourceOrderHighlightObjectForTestReturnValue =
 
@@ -111003,6 +112672,8 @@ module PlaywrightCore =
                         type highlight =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : highlight = nativeOnly
 
                 module PWA =
 
@@ -111037,6 +112708,9 @@ module PlaywrightCore =
                         | standalone
                         | browser
 
+                    /// <summary>
+                    /// Returns the following OS state for the given manifest id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getOsAppStateParameters =
@@ -111057,6 +112731,34 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (badgeCount: float, fileHandlers: ResizeArray<PlaywrightCore.types.protocol.Protocol_.PWA.FileHandler>) : getOsAppStateReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Installs the given manifest identity, optionally using the given installUrlOrBundleUrl
+                    ///
+                    /// IWA-specific install description:
+                    /// manifestId corresponds to isolated-app:// + web_package::SignedWebBundleId
+                    ///
+                    /// File installation mode:
+                    /// The installUrlOrBundleUrl can be either file:// or http(s):// pointing
+                    /// to a signed web bundle (.swbn). In this case SignedWebBundleId must correspond to
+                    /// The .swbn file's signing key.
+                    ///
+                    /// Dev proxy installation mode:
+                    /// installUrlOrBundleUrl must be http(s):// that serves dev mode IWA.
+                    /// web_package::SignedWebBundleId must be of type dev proxy.
+                    ///
+                    /// The advantage of dev proxy mode is that all changes to IWA
+                    /// automatically will be reflected in the running app without
+                    /// reinstallation.
+                    ///
+                    /// To generate bundle id for proxy mode:
+                    /// 1. Generate 32 random bytes.
+                    /// 2. Add a specific suffix at the end following the documentation
+                    /// https://github.com/WICG/isolated-web-apps/blob/main/Scheme.md#suffix
+                    /// 3. Encode the entire sequence using Base32 without padding.
+                    ///
+                    /// If Chrome is not in IWA dev
+                    /// mode, the installation will fail, regardless of the state of the allowlist.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type installParameters =
@@ -111074,6 +112776,9 @@ module PlaywrightCore =
                     type installReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Uninstalls the given manifest_id and closes any opened app windows.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type uninstallParameters =
@@ -111086,6 +112791,11 @@ module PlaywrightCore =
                     type uninstallReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Launches the installed web app, or an url in the same web app instead of the
+                    /// default start url if it is provided. Returns a page Target.TargetID which
+                    /// can be used to attach to via Target.attachToTarget or similar APIs.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type launchParameters =
@@ -111104,6 +112814,21 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (targetId: PlaywrightCore.types.protocol.Protocol_.Target.TargetID) : launchReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Opens one or more local files from an installed web app identified by its
+                    /// manifestId. The web app needs to have file handlers registered to process
+                    /// the files. The API returns one or more page Target.TargetIDs which can be
+                    /// used to attach to via Target.attachToTarget or similar APIs.
+                    /// If some files in the parameters cannot be handled by the web app, they will
+                    /// be ignored. If none of the files can be handled, this API returns an error.
+                    /// If no files are provided as the parameter, this API also returns an error.
+                    ///
+                    /// According to the definition of the file handlers in the manifest file, one
+                    /// Target.TargetID may represent a page handling one or more files. The order
+                    /// of the returned Target.TargetIDs is not guaranteed.
+                    ///
+                    /// TODO(crbug.com/339454034): Check the existences of the input files.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type launchFilesInAppParameters =
@@ -111122,6 +112847,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (targetIds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.TargetID>) : launchFilesInAppReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Opens the current page in its web app identified by the manifest id, needs
+                    /// to be called on a page target. This function returns immediately without
+                    /// waiting for the app to finish loading.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type openCurrentPageInAppParameters =
@@ -111134,6 +112864,17 @@ module PlaywrightCore =
                     type openCurrentPageInAppReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Changes user settings of the web app identified by its manifestId. If the
+                    /// app was not installed, this command returns an error. Unset parameters will
+                    /// be ignored; unrecognized values will cause an error.
+                    ///
+                    /// Unlike the ones defined in the manifest files of the web apps, these
+                    /// settings are provided by the browser and controlled by the users, they
+                    /// impact the way the browser handling the web apps.
+                    ///
+                    /// See the comment of each parameter.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type changeAppUserSettingsParameters =
@@ -112357,6 +114098,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : domContentEventFiredPayload = nativeOnly
 
+                    /// <summary>
+                    /// Emitted only when <c>page.interceptFileChooser</c> is enabled.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type fileChooserOpenedPayload =
@@ -112375,6 +114119,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, mode: PlaywrightCore.types.protocol.Protocol_.Page.fileChooserOpenedPayload.mode, ?backendNodeId: PlaywrightCore.types.protocol.Protocol_.DOM.BackendNodeId) : fileChooserOpenedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when frame has been attached to its parent.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type frameAttachedPayload =
@@ -112393,6 +114140,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, parentFrameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, ?stack: PlaywrightCore.types.protocol.Protocol_.Runtime.StackTrace) : frameAttachedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when frame no longer has a scheduled navigation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type frameClearedScheduledNavigationPayload =
@@ -112403,6 +114153,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId) : frameClearedScheduledNavigationPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when frame has been detached from its parent.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type frameDetachedPayload =
@@ -112414,6 +114167,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, reason: PlaywrightCore.types.protocol.Protocol_.Page.frameDetachedPayload.reason) : frameDetachedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired before frame subtree is detached. Emitted before any frame of the
+                    /// subtree is actually detached.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type frameSubtreeWillBeDetachedPayload =
@@ -112424,6 +114181,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId) : frameSubtreeWillBeDetachedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired once navigation of the frame has completed. Frame is now associated with the new loader.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type frameNavigatedPayload =
@@ -112435,6 +114195,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frame: PlaywrightCore.types.protocol.Protocol_.Page.Frame, ``type``: PlaywrightCore.types.protocol.Protocol_.Page.NavigationType) : frameNavigatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when opening document to write to.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type documentOpenedPayload =
@@ -112448,6 +114211,15 @@ module PlaywrightCore =
                     type frameResizedPayload =
                         unit
 
+                    /// <summary>
+                    /// Fired when a navigation starts. This event is fired for both
+                    /// renderer-initiated and browser-initiated navigations. For renderer-initiated
+                    /// navigations, the event is fired after <c>frameRequestedNavigation</c>.
+                    /// Navigation may still be cancelled after the event is issued. Multiple events
+                    /// can be fired for a single navigation, for example, when a same-document
+                    /// navigation becomes a cross-document navigation (such as in the case of a
+                    /// frameset).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type frameStartedNavigatingPayload =
@@ -112470,6 +114242,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, url: string, loaderId: PlaywrightCore.types.protocol.Protocol_.Network.LoaderId, navigationType: PlaywrightCore.types.protocol.Protocol_.Page.frameStartedNavigatingPayload.navigationType) : frameStartedNavigatingPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when a renderer-initiated navigation is requested.
+                    /// Navigation may still be cancelled after the event is issued.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type frameRequestedNavigationPayload =
@@ -112492,6 +114268,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, reason: PlaywrightCore.types.protocol.Protocol_.Page.ClientNavigationReason, url: string, disposition: PlaywrightCore.types.protocol.Protocol_.Page.ClientNavigationDisposition) : frameRequestedNavigationPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when frame schedules a potential navigation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type frameScheduledNavigationPayload =
@@ -112515,6 +114294,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, delay: float, reason: PlaywrightCore.types.protocol.Protocol_.Page.ClientNavigationReason, url: string) : frameScheduledNavigationPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when frame has started loading.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type frameStartedLoadingPayload =
@@ -112525,6 +114307,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId) : frameStartedLoadingPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when frame has stopped loading.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type frameStoppedLoadingPayload =
@@ -112535,6 +114320,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId) : frameStoppedLoadingPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when page is about to start a download.
+                    /// Deprecated. Use Browser.downloadWillBegin instead.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type downloadWillBeginPayload =
@@ -112557,6 +114346,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, guid: string, url: string, suggestedFilename: string) : downloadWillBeginPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when download makes progress. Last call has |done| == true.
+                    /// Deprecated. Use Browser.downloadProgress instead.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type downloadProgressPayload =
@@ -112591,6 +114384,10 @@ module PlaywrightCore =
                     type interstitialShownPayload =
                         unit
 
+                    /// <summary>
+                    /// Fired when a JavaScript initiated dialog (alert, confirm, prompt, or onbeforeunload) has been
+                    /// closed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type javascriptDialogClosedPayload =
@@ -112609,6 +114406,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, result: bool, userInput: string) : javascriptDialogClosedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when a JavaScript initiated dialog (alert, confirm, prompt, or onbeforeunload) is about to
+                    /// open.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type javascriptDialogOpeningPayload =
@@ -112641,6 +114442,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (url: string, frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, message: string, ``type``: PlaywrightCore.types.protocol.Protocol_.Page.DialogType, hasBrowserHandler: bool, ?defaultPrompt: string) : javascriptDialogOpeningPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired for lifecycle events (navigation, load, paint, etc) in the current
+                    /// target (including local frames).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type lifecycleEventPayload =
@@ -112657,6 +114462,12 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, loaderId: PlaywrightCore.types.protocol.Protocol_.Network.LoaderId, name: string, timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : lifecycleEventPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired for failed bfcache history navigations if BackForwardCache feature is enabled. Do
+                    /// not assume any ordering with the Page.frameNavigated event. This event is fired only for
+                    /// main-frame history navigation where the document changes (non-same-document navigations),
+                    /// when bfcache navigation fails.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type backForwardCacheNotUsedPayload =
@@ -112686,6 +114497,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (timestamp: PlaywrightCore.types.protocol.Protocol_.Network.MonotonicTime) : loadEventFiredPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when same-document navigation happens, e.g. due to history API usage or anchor navigation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type navigatedWithinDocumentPayload =
@@ -112704,6 +114518,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, url: string, navigationType: PlaywrightCore.types.protocol.Protocol_.Page.navigatedWithinDocumentPayload.navigationType) : navigatedWithinDocumentPayload = nativeOnly
 
+                    /// <summary>
+                    /// Compressed image data requested by the <c>startScreencast</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type screencastFramePayload =
@@ -112722,6 +114539,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (data: PlaywrightCore.binary, metadata: PlaywrightCore.types.protocol.Protocol_.Page.ScreencastFrameMetadata, sessionId: float) : screencastFramePayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when the page with currently enabled screencast was shown or hidden `.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type screencastVisibilityChangedPayload =
@@ -112732,6 +114552,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (visible: bool) : screencastVisibilityChangedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when a new window is going to be opened, via window.open(), link click, form submission,
+                    /// etc.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type windowOpenPayload =
@@ -112754,6 +114578,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (url: string, windowName: string, windowFeatures: ResizeArray<string>, userGesture: bool) : windowOpenPayload = nativeOnly
 
+                    /// <summary>
+                    /// Issued for every compilation cache generated.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type compilationCacheProducedPayload =
@@ -112765,6 +114592,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (url: string, data: PlaywrightCore.binary) : compilationCacheProducedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Deprecated, please use addScriptToEvaluateOnNewDocument instead.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addScriptToEvaluateOnLoadParameters =
@@ -112782,6 +114612,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Page.ScriptIdentifier) : addScriptToEvaluateOnLoadReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Evaluates given script in every frame upon creation (before loading frame's scripts).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addScriptToEvaluateOnNewDocumentParameters =
@@ -112815,6 +114648,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (identifier: PlaywrightCore.types.protocol.Protocol_.Page.ScriptIdentifier) : addScriptToEvaluateOnNewDocumentReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Brings page to front (activates tab).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type bringToFrontParameters =
@@ -112825,6 +114661,9 @@ module PlaywrightCore =
                     type bringToFrontReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Capture page screenshot.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type captureScreenshotParameters =
@@ -112865,6 +114704,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (data: PlaywrightCore.binary) : captureScreenshotReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns a snapshot of the page as a string. For MHTML format, the serialization includes
+                    /// iframes, shadow DOM, external resources, and element-inline styles.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type captureSnapshotParameters =
@@ -112885,6 +114728,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (data: string) : captureSnapshotReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Clears the overridden device metrics.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearDeviceMetricsOverrideParameters =
@@ -112895,6 +114741,9 @@ module PlaywrightCore =
                     type clearDeviceMetricsOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears the overridden Device Orientation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearDeviceOrientationOverrideParameters =
@@ -112905,6 +114754,9 @@ module PlaywrightCore =
                     type clearDeviceOrientationOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears the overridden Geolocation Position and Error.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearGeolocationOverrideParameters =
@@ -112915,6 +114767,9 @@ module PlaywrightCore =
                     type clearGeolocationOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Creates an isolated world for the given frame.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type createIsolatedWorldParameters =
@@ -112953,6 +114808,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (executionContextId: PlaywrightCore.types.protocol.Protocol_.Runtime.ExecutionContextId) : createIsolatedWorldReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Deletes browser cookie with given name, domain and path.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type deleteCookieParameters =
@@ -112972,6 +114830,9 @@ module PlaywrightCore =
                     type deleteCookieReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables page domain notifications.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -112982,6 +114843,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables page domain notifications.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -112998,6 +114862,13 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Gets the processed manifest for this current document.
+                    /// This API always waits for the manifest to be loaded.
+                    /// If manifestId is provided, and it does not match the manifest of the
+                    /// current document, this API errors out.
+                    /// If there is not a loaded page, this API errors out immediately.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getAppManifestParameters =
@@ -113037,6 +114908,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (installabilityErrors: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.InstallabilityError>) : getInstallabilityErrorsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Deprecated because it's not guaranteed that the returned icon is in fact the one used for PWA installation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getManifestIconsParameters =
@@ -113049,6 +114923,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?primaryIcon: PlaywrightCore.binary) : getManifestIconsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the unique (PWA) app id.
+                    /// Only returns values if the feature flag 'WebAppEnableManifestId' is enabled
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getAppIdParameters =
@@ -113089,6 +114967,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?adScriptAncestry: PlaywrightCore.types.protocol.Protocol_.Network.AdAncestry) : getAdScriptAncestryReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns present frame tree structure.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getFrameTreeParameters =
@@ -113104,6 +114985,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameTree: PlaywrightCore.types.protocol.Protocol_.Page.FrameTree) : getFrameTreeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns metrics relating to the layouting of the page, such as viewport bounds/scale.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getLayoutMetricsParameters =
@@ -113139,6 +115023,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (layoutViewport: PlaywrightCore.types.protocol.Protocol_.Page.LayoutViewport, visualViewport: PlaywrightCore.types.protocol.Protocol_.Page.VisualViewport, contentSize: PlaywrightCore.types.protocol.Protocol_.DOM.Rect, cssLayoutViewport: PlaywrightCore.types.protocol.Protocol_.Page.LayoutViewport, cssVisualViewport: PlaywrightCore.types.protocol.Protocol_.Page.VisualViewport, cssContentSize: PlaywrightCore.types.protocol.Protocol_.DOM.Rect) : getLayoutMetricsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns navigation history for the current page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getNavigationHistoryParameters =
@@ -113158,6 +115045,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (currentIndex: float, entries: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.NavigationEntry>) : getNavigationHistoryReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Resets navigation history for the current page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type resetNavigationHistoryParameters =
@@ -113168,6 +115058,9 @@ module PlaywrightCore =
                     type resetNavigationHistoryReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns content of the given resource.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getResourceContentParameters =
@@ -113196,6 +115089,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (content: string, base64Encoded: bool) : getResourceContentReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns present frame / resource tree structure.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getResourceTreeParameters =
@@ -113211,6 +115107,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameTree: PlaywrightCore.types.protocol.Protocol_.Page.FrameResourceTree) : getResourceTreeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Accepts or dismisses a JavaScript initiated dialog (alert, confirm, prompt, or onbeforeunload).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type handleJavaScriptDialogParameters =
@@ -113231,6 +115130,9 @@ module PlaywrightCore =
                     type handleJavaScriptDialogReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Navigates current page to the given URL.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type navigateParameters =
@@ -113280,6 +115182,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, ?loaderId: PlaywrightCore.types.protocol.Protocol_.Network.LoaderId, ?errorText: string, ?isDownload: bool) : navigateReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Navigates current page to the given history entry.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type navigateToHistoryEntryParameters =
@@ -113295,6 +115200,9 @@ module PlaywrightCore =
                     type navigateToHistoryEntryReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Print page as PDF.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type printToPDFParameters =
@@ -113399,6 +115307,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (data: PlaywrightCore.binary, ?stream: PlaywrightCore.types.protocol.Protocol_.IO.StreamHandle) : printToPDFReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Reloads given page optionally ignoring the cache.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type reloadParameters =
@@ -113425,6 +115336,9 @@ module PlaywrightCore =
                     type reloadReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Deprecated, please use removeScriptToEvaluateOnNewDocument instead.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeScriptToEvaluateOnLoadParameters =
@@ -113437,6 +115351,9 @@ module PlaywrightCore =
                     type removeScriptToEvaluateOnLoadReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Removes given script from the list.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeScriptToEvaluateOnNewDocumentParameters =
@@ -113449,6 +115366,9 @@ module PlaywrightCore =
                     type removeScriptToEvaluateOnNewDocumentReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Acknowledges that a screencast frame has been received by the frontend.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type screencastFrameAckParameters =
@@ -113464,6 +115384,9 @@ module PlaywrightCore =
                     type screencastFrameAckReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Searches for given string in resource content.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type searchInResourceParameters =
@@ -113500,6 +115423,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.SearchMatch>) : searchInResourceReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Enable Chrome's experimental ad filter on all sites.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setAdBlockingEnabledParameters =
@@ -113515,6 +115441,9 @@ module PlaywrightCore =
                     type setAdBlockingEnabledReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enable page Content Security Policy by-passing.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setBypassCSPParameters =
@@ -113530,6 +115459,9 @@ module PlaywrightCore =
                     type setBypassCSPReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Get Permissions Policy state on given frame.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getPermissionsPolicyStateParameters =
@@ -113544,6 +115476,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (states: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.PermissionsPolicyFeatureState>) : getPermissionsPolicyStateReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Get Origin Trials on given frame.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getOriginTrialsParameters =
@@ -113558,6 +115493,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (originTrials: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.OriginTrial>) : getOriginTrialsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Overrides the values of device screen dimensions (window.screen.width, window.screen.height,
+                    /// window.innerWidth, window.innerHeight, and "device-width"/"device-height"-related CSS media
+                    /// query results).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDeviceMetricsOverrideParameters =
@@ -113618,6 +115558,9 @@ module PlaywrightCore =
                     type setDeviceMetricsOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Overrides the Device Orientation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDeviceOrientationOverrideParameters =
@@ -113641,6 +115584,9 @@ module PlaywrightCore =
                     type setDeviceOrientationOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Set generic font families.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setFontFamiliesParameters =
@@ -113660,6 +115606,9 @@ module PlaywrightCore =
                     type setFontFamiliesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Set default font sizes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setFontSizesParameters =
@@ -113675,6 +115624,9 @@ module PlaywrightCore =
                     type setFontSizesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets given markup as the document's HTML.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDocumentContentParameters =
@@ -113694,6 +115646,9 @@ module PlaywrightCore =
                     type setDocumentContentReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Set the behavior when downloading a file.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDownloadBehaviorParameters =
@@ -113714,6 +115669,10 @@ module PlaywrightCore =
                     type setDownloadBehaviorReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Overrides the Geolocation Position or Error. Omitting any of the parameters emulates position
+                    /// unavailable.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setGeolocationOverrideParameters =
@@ -113737,6 +115696,9 @@ module PlaywrightCore =
                     type setGeolocationOverrideReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Controls whether page will emit lifecycle events.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setLifecycleEventsEnabledParameters =
@@ -113752,6 +115714,9 @@ module PlaywrightCore =
                     type setLifecycleEventsEnabledReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Toggles mouse event-based touch event emulation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setTouchEmulationEnabledParameters =
@@ -113771,6 +115736,9 @@ module PlaywrightCore =
                     type setTouchEmulationEnabledReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Starts sending each frame using the <c>screencastFrame</c> event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type startScreencastParameters =
@@ -113802,6 +115770,9 @@ module PlaywrightCore =
                     type startScreencastReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Starts screencast video recording.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type startScreenRecordingParameters =
@@ -113831,6 +115802,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (stream: PlaywrightCore.types.protocol.Protocol_.IO.StreamHandle) : startScreenRecordingReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Stops screencast video recording.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type stopScreenRecordingParameters =
@@ -113846,6 +115820,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (stream: PlaywrightCore.types.protocol.Protocol_.IO.StreamHandle) : stopScreenRecordingReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Force the page stop all navigations and pending resource fetches.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type stopLoadingParameters =
@@ -113856,6 +115833,9 @@ module PlaywrightCore =
                     type stopLoadingReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Crashes renderer on the IO thread, generates minidumps.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type crashParameters =
@@ -113866,6 +115846,9 @@ module PlaywrightCore =
                     type crashReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Tries to close page, running its beforeunload hooks, if any.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type closeParameters =
@@ -113876,6 +115859,11 @@ module PlaywrightCore =
                     type closeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Tries to update the web lifecycle state of the page.
+                    /// It will transition the page to the given state according to:
+                    /// https://github.com/WICG/web-lifecycle/
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setWebLifecycleStateParameters =
@@ -113891,6 +115879,9 @@ module PlaywrightCore =
                     type setWebLifecycleStateReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Stops sending each frame in the <c>screencastFrame</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type stopScreencastParameters =
@@ -113901,6 +115892,14 @@ module PlaywrightCore =
                     type stopScreencastReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Requests backend to produce compilation cache for the specified scripts.
+                    /// <c>scripts</c> are appended to the list of scripts for which the cache
+                    /// would be produced. The list may be reset during page navigation.
+                    /// When script with a matching URL is encountered, the cache is optionally
+                    /// produced upon backend discretion, based on internal heuristics.
+                    /// See also: <c>Page.compilationCacheProduced</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type produceCompilationCacheParameters =
@@ -113913,6 +115912,10 @@ module PlaywrightCore =
                     type produceCompilationCacheReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Seeds compilation cache for given url. Compilation cache does not survive
+                    /// cross-process navigation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addCompilationCacheParameters =
@@ -113929,6 +115932,9 @@ module PlaywrightCore =
                     type addCompilationCacheReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears seeded compilation cache.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearCompilationCacheParameters =
@@ -113939,6 +115945,10 @@ module PlaywrightCore =
                     type clearCompilationCacheReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets the Secure Payment Confirmation transaction mode.
+                    /// https://w3c.github.io/secure-payment-confirmation/#sctn-automation-set-spc-transaction-mode
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setSPCTransactionModeParameters =
@@ -113951,6 +115961,10 @@ module PlaywrightCore =
                     type setSPCTransactionModeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Extensions for Custom Handlers API:
+                    /// https://html.spec.whatwg.org/multipage/system-state.html#rph-automation
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setRPHRegistrationModeParameters =
@@ -113963,6 +115977,9 @@ module PlaywrightCore =
                     type setRPHRegistrationModeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Generates a report for testing.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type generateTestReportParameters =
@@ -113982,6 +115999,9 @@ module PlaywrightCore =
                     type generateTestReportReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Pauses page execution. Can be resumed using generic Runtime.runIfWaitingForDebugger.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type waitForDebuggerParameters =
@@ -113992,6 +116012,11 @@ module PlaywrightCore =
                     type waitForDebuggerReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Intercept file chooser requests and transfer control to protocol clients.
+                    /// When file chooser interception is enabled, native file chooser dialog is not shown.
+                    /// Instead, a protocol event <c>Page.fileChooserOpened</c> is emitted.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setInterceptFileChooserDialogParameters =
@@ -114010,6 +116035,15 @@ module PlaywrightCore =
                     type setInterceptFileChooserDialogReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enable/disable prerendering manually.
+                    ///
+                    /// This command is a short-term solution for https://crbug.com/1440085.
+                    /// See https://docs.google.com/document/d/12HVmFxYj5Jc-eJr5OmWsa2bqTJsbgGLKI6ZIyx0_wpA
+                    /// for more details.
+                    ///
+                    /// TODO(https://crbug.com/1440085): Remove this once Puppeteer supports tab targets.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setPrerenderingAllowedParameters =
@@ -114022,6 +116056,10 @@ module PlaywrightCore =
                     type setPrerenderingAllowedReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Get the annotated page content for the main frame.
+                    /// This is an experimental command that is subject to change.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getAnnotatedPageContentParameters =
@@ -114181,6 +116219,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (name: string, value: float) : Metric = nativeOnly
 
+                    /// <summary>
+                    /// Current values of the metrics.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type metricsPayload =
@@ -114195,6 +116236,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (metrics: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Performance.Metric>, title: string) : metricsPayload = nativeOnly
 
+                    /// <summary>
+                    /// Disable collecting and reporting metrics.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -114205,6 +116249,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enable collecting and reporting metrics.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -114220,6 +116267,11 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets time domain to use for collecting and reporting duration metrics.
+                    /// Note that this must be called before enabling metrics collection. Calling
+                    /// this method while metrics collection is enabled returns an error.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setTimeDomainParameters =
@@ -114235,6 +116287,9 @@ module PlaywrightCore =
                     type setTimeDomainReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Retrieve current values of run-time metrics.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getMetricsParameters =
@@ -114346,6 +116401,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, ``type``: string, name: string, time: PlaywrightCore.types.protocol.Protocol_.Network.TimeSinceEpoch, ?duration: float, ?lcpDetails: PlaywrightCore.types.protocol.Protocol_.PerformanceTimeline.LargestContentfulPaint, ?layoutShiftDetails: PlaywrightCore.types.protocol.Protocol_.PerformanceTimeline.LayoutShift) : TimelineEvent = nativeOnly
 
+                    /// <summary>
+                    /// Sent when a performance timeline event is added. See reportPerformanceTimeline method.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type timelineEventAddedPayload =
@@ -114353,6 +116411,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (event: PlaywrightCore.types.protocol.Protocol_.PerformanceTimeline.TimelineEvent) : timelineEventAddedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Previously buffered events would be reported before method returns.
+                    /// See also: timelineEventAdded
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -114643,6 +116705,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (headerName: string, ?initialValue: string, ?activationValue: string) : PrerenderMismatchedHeaders = nativeOnly
 
+                    /// <summary>
+                    /// Upsert. Currently, it is only emitted when a rule set added.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type ruleSetUpdatedPayload =
@@ -114657,6 +116722,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (id: PlaywrightCore.types.protocol.Protocol_.Preload.RuleSetId) : ruleSetRemovedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when a preload enabled state is updated.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type preloadEnabledStateUpdatedPayload =
@@ -114668,6 +116736,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (disabledByPreference: bool, disabledByDataSaver: bool, disabledByBatterySaver: bool, disabledByHoldbackPrefetchSpeculationRules: bool, disabledByHoldbackPrerenderSpeculationRules: bool) : preloadEnabledStateUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when a prefetch attempt is updated.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type prefetchStatusUpdatedPayload =
@@ -114684,6 +116755,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (key: PlaywrightCore.types.protocol.Protocol_.Preload.PreloadingAttemptKey, pipelineId: PlaywrightCore.types.protocol.Protocol_.Preload.PreloadPipelineId, initiatingFrameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, prefetchUrl: string, status: PlaywrightCore.types.protocol.Protocol_.Preload.PreloadingStatus, prefetchStatus: PlaywrightCore.types.protocol.Protocol_.Preload.PrefetchStatus, requestId: PlaywrightCore.types.protocol.Protocol_.Network.RequestId) : prefetchStatusUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when a prerender attempt is updated.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type prerenderStatusUpdatedPayload =
@@ -114700,6 +116774,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (key: PlaywrightCore.types.protocol.Protocol_.Preload.PreloadingAttemptKey, pipelineId: PlaywrightCore.types.protocol.Protocol_.Preload.PreloadPipelineId, status: PlaywrightCore.types.protocol.Protocol_.Preload.PreloadingStatus, ?prerenderStatus: PlaywrightCore.types.protocol.Protocol_.Preload.PrerenderFinalStatus, ?disallowedMojoInterface: string, ?mismatchedHeaders: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.PrerenderMismatchedHeaders>) : prerenderStatusUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Send a list of sources for all preloading attempts in a document.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type preloadingAttemptSourcesUpdatedPayload =
@@ -114959,6 +117036,12 @@ module PlaywrightCore =
                         | ``continue``
                         | cancel
 
+                    /// <summary>
+                    /// There is a certificate error. If overriding certificate errors is enabled, then it should be
+                    /// handled with the <c>handleCertificateError</c> command. Note: this event does not fire if the
+                    /// certificate error has been allowed internally. Only one client per target should override
+                    /// certificate errors at the same time.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type certificateErrorPayload =
@@ -114977,6 +117060,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (eventId: float, errorType: string, requestURL: string) : certificateErrorPayload = nativeOnly
 
+                    /// <summary>
+                    /// The security state of the page changed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type visibleSecurityStateChangedPayload =
@@ -114987,6 +117073,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (visibleSecurityState: PlaywrightCore.types.protocol.Protocol_.Security.VisibleSecurityState) : visibleSecurityStateChangedPayload = nativeOnly
 
+                    /// <summary>
+                    /// The security state of the page changed. No longer being sent.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type securityStateChangedPayload =
@@ -115014,6 +117103,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (securityState: PlaywrightCore.types.protocol.Protocol_.Security.SecurityState, schemeIsCryptographic: bool, explanations: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Security.SecurityStateExplanation>, insecureContentStatus: PlaywrightCore.types.protocol.Protocol_.Security.InsecureContentStatus, ?summary: string) : securityStateChangedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Disables tracking security state changes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -115024,6 +117116,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables tracking security state changes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -115034,6 +117129,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enable/disable whether all certificate errors should be ignored.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setIgnoreCertificateErrorsParameters =
@@ -115049,6 +117147,9 @@ module PlaywrightCore =
                     type setIgnoreCertificateErrorsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Handles a certificate error that fired a certificateError event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type handleCertificateErrorParameters =
@@ -115068,6 +117169,10 @@ module PlaywrightCore =
                     type handleCertificateErrorReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enable/disable overriding certificate errors. If enabled, all certificate error events need to
+                    /// be handled by the DevTools client and should be answered with <c>handleCertificateError</c> commands.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setOverrideCertificateErrorsParameters =
@@ -115446,6 +117551,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (reader: string, eventState: PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.ReaderStateFlags, eventCount: float, atr: PlaywrightCore.binary) : ReaderStateOut = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardEstablishContext| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gaa1b8970169fd4883a6dc4a8f43f19b67
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardestablishcontext
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type establishContextRequestedPayload =
@@ -115453,6 +117565,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string) : establishContextRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardReleaseContext| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga6aabcba7744c5c9419fdd6404f73a934
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardreleasecontext
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type releaseContextRequestedPayload =
@@ -115461,6 +117580,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, contextId: float) : releaseContextRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardListReaders| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga93b07815789b3cf2629d439ecf20f0d9
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardlistreadersa
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type listReadersRequestedPayload =
@@ -115469,6 +117595,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, contextId: float) : listReadersRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardGetStatusChange| is called. Timeout is specified in milliseconds.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga33247d5d1257d59e55647c3bb717db24
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardgetstatuschangea
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getStatusChangeRequestedPayload =
@@ -115482,6 +117615,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, contextId: float, readerStates: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.ReaderStateIn>, ?timeout: float) : getStatusChangeRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardCancel| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gaacbbc0c6d6c0cbbeb4f4debf6fbeeee6
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardcancel
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type cancelRequestedPayload =
@@ -115490,6 +117630,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, contextId: float) : cancelRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardConnect| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga4e515829752e0a8dbc4d630696a8d6a5
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardconnecta
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type connectRequestedPayload =
@@ -115501,6 +117648,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, contextId: float, reader: string, shareMode: PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.ShareMode, preferredProtocols: PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.ProtocolSet) : connectRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardDisconnect| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga4be198045c73ec0deb79e66c0ca1738a
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scarddisconnect
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disconnectRequestedPayload =
@@ -115510,6 +117664,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, handle: float, disposition: PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.Disposition) : disconnectRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardTransmit| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga9a2d77242a271310269065e64633ab99
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardtransmit
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type transmitRequestedPayload =
@@ -115520,6 +117681,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, handle: float, data: PlaywrightCore.binary, ?protocol: PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.Protocol) : transmitRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardControl| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gac3454d4657110fd7f753b2d3d8f4e32f
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardcontrol
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type controlRequestedPayload =
@@ -115530,6 +117698,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, handle: float, controlCode: float, data: PlaywrightCore.binary) : controlRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardGetAttrib| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gaacfec51917255b7a25b94c5104961602
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardgetattrib
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getAttribRequestedPayload =
@@ -115539,6 +117714,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, handle: float, attribId: float) : getAttribRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardSetAttrib| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga060f0038a4ddfd5dd2b8fadf3c3a2e4f
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardsetattrib
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setAttribRequestedPayload =
@@ -115549,6 +117731,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, handle: float, attribId: float, data: PlaywrightCore.binary) : setAttribRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardStatus| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gae49c3c894ad7ac12a5b896bde70d0382
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardstatusa
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type statusRequestedPayload =
@@ -115557,6 +117746,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, handle: float) : statusRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardBeginTransaction| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gaddb835dce01a0da1d6ca02d33ee7d861
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardbegintransaction
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type beginTransactionRequestedPayload =
@@ -115565,6 +117761,13 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, handle: float) : beginTransactionRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when |SCardEndTransaction| is called.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gae8742473b404363e5c587f570d7e2f3b
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardendtransaction
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type endTransactionRequestedPayload =
@@ -115574,6 +117777,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (requestId: string, handle: float, disposition: PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.Disposition) : endTransactionRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Enables the |SmartCardEmulation| domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -115584,6 +117790,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables the |SmartCardEmulation| domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -115594,6 +117803,13 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Reports the successful result of a |SCardEstablishContext| call.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gaa1b8970169fd4883a6dc4a8f43f19b67
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardestablishcontext
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type reportEstablishContextResultParameters =
@@ -115607,6 +117823,13 @@ module PlaywrightCore =
                     type reportEstablishContextResultReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Reports the successful result of a |SCardReleaseContext| call.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga6aabcba7744c5c9419fdd6404f73a934
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardreleasecontext
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type reportReleaseContextResultParameters =
@@ -115619,6 +117842,13 @@ module PlaywrightCore =
                     type reportReleaseContextResultReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Reports the successful result of a |SCardListReaders| call.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga93b07815789b3cf2629d439ecf20f0d9
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardlistreadersa
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type reportListReadersResultParameters =
@@ -115632,6 +117862,13 @@ module PlaywrightCore =
                     type reportListReadersResultReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Reports the successful result of a |SCardGetStatusChange| call.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga33247d5d1257d59e55647c3bb717db24
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardgetstatuschangea
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type reportGetStatusChangeResultParameters =
@@ -115645,6 +117882,14 @@ module PlaywrightCore =
                     type reportGetStatusChangeResultReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Reports the result of a |SCardBeginTransaction| call.
+                    /// On success, this creates a new transaction object.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gaddb835dce01a0da1d6ca02d33ee7d861
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardbegintransaction
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type reportBeginTransactionResultParameters =
@@ -115658,6 +117903,27 @@ module PlaywrightCore =
                     type reportBeginTransactionResultReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Reports the successful result of a call that returns only a result code.
+                    /// Used for: |SCardCancel|, |SCardDisconnect|, |SCardSetAttrib|, |SCardEndTransaction|.
+                    ///
+                    /// This maps to:
+                    /// 1. SCardCancel
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gaacbbc0c6d6c0cbbeb4f4debf6fbeeee6
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardcancel
+                    ///
+                    /// 2. SCardDisconnect
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga4be198045c73ec0deb79e66c0ca1738a
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scarddisconnect
+                    ///
+                    /// 3. SCardSetAttrib
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga060f0038a4ddfd5dd2b8fadf3c3a2e4f
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardsetattrib
+                    ///
+                    /// 4. SCardEndTransaction
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gae8742473b404363e5c587f570d7e2f3b
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardendtransaction
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type reportPlainResultParameters =
@@ -115670,6 +117936,13 @@ module PlaywrightCore =
                     type reportPlainResultReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Reports the successful result of a |SCardConnect| call.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga4e515829752e0a8dbc4d630696a8d6a5
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardconnecta
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type reportConnectResultParameters =
@@ -115684,6 +117957,23 @@ module PlaywrightCore =
                     type reportConnectResultReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Reports the successful result of a call that sends back data on success.
+                    /// Used for |SCardTransmit|, |SCardControl|, and |SCardGetAttrib|.
+                    ///
+                    /// This maps to:
+                    /// 1. SCardTransmit
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#ga9a2d77242a271310269065e64633ab99
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardtransmit
+                    ///
+                    /// 2. SCardControl
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gac3454d4657110fd7f753b2d3d8f4e32f
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardcontrol
+                    ///
+                    /// 3. SCardGetAttrib
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gaacfec51917255b7a25b94c5104961602
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardgetattrib
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type reportDataResultParameters =
@@ -115697,6 +117987,13 @@ module PlaywrightCore =
                     type reportDataResultReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Reports the successful result of a |SCardStatus| call.
+                    ///
+                    /// This maps to:
+                    /// PC/SC Lite: https://pcsclite.apdu.fr/api/group__API.html#gae49c3c894ad7ac12a5b896bde70d0382
+                    /// Microsoft: https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardstatusa
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type reportStatusResultParameters =
@@ -115713,6 +118010,9 @@ module PlaywrightCore =
                     type reportStatusResultReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Reports an error result for the given request.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type reportErrorParameters =
@@ -116054,6 +118354,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (primarySites: ResizeArray<string>, associatedSites: ResizeArray<string>, serviceSites: ResizeArray<string>) : RelatedWebsiteSet = nativeOnly
 
+                    /// <summary>
+                    /// A cache's contents have been modified.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type cacheStorageContentUpdatedPayload =
@@ -116076,6 +118379,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (origin: string, storageKey: string, bucketId: string, cacheName: string) : cacheStorageContentUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// A cache has been added/deleted.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type cacheStorageListUpdatedPayload =
@@ -116094,6 +118400,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (origin: string, storageKey: string, bucketId: string) : cacheStorageListUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// The origin's IndexedDB object store has been modified.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type indexedDBContentUpdatedPayload =
@@ -116120,6 +118429,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (origin: string, storageKey: string, bucketId: string, databaseName: string, objectStoreName: string) : indexedDBContentUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// The origin's IndexedDB database list has been modified.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type indexedDBListUpdatedPayload =
@@ -116138,6 +118450,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (origin: string, storageKey: string, bucketId: string) : indexedDBListUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Shared storage was accessed by the associated page.
+                    /// The following parameters are included in all events.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type sharedStorageAccessedPayload =
@@ -116173,6 +118489,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (accessTime: PlaywrightCore.types.protocol.Protocol_.Network.TimeSinceEpoch, scope: PlaywrightCore.types.protocol.Protocol_.Storage.SharedStorageAccessScope, ``method``: PlaywrightCore.types.protocol.Protocol_.Storage.SharedStorageAccessMethod, mainFrameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, ownerOrigin: string, ownerSite: string, ``params``: PlaywrightCore.types.protocol.Protocol_.Storage.SharedStorageAccessParams) : sharedStorageAccessedPayload = nativeOnly
 
+                    /// <summary>
+                    /// A shared storage run or selectURL operation finished its execution.
+                    /// The following parameters are included in all events.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type sharedStorageWorkletOperationExecutionFinishedPayload =
@@ -116223,6 +118543,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (bucketId: string) : storageBucketDeletedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Returns a storage key given a frame id.
+                    /// Deprecated. Please use Storage.getStorageKey instead.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getStorageKeyForFrameParameters =
@@ -116237,6 +118561,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (storageKey: PlaywrightCore.types.protocol.Protocol_.Storage.SerializedStorageKey) : getStorageKeyForFrameReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns storage key for the given frame. If no frame ID is provided,
+                    /// the storage key of the target executing this command is returned.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getStorageKeyParameters =
@@ -116251,6 +118579,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (storageKey: PlaywrightCore.types.protocol.Protocol_.Storage.SerializedStorageKey) : getStorageKeyReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Clears storage for origin.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearDataForOriginParameters =
@@ -116270,6 +118601,9 @@ module PlaywrightCore =
                     type clearDataForOriginReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears storage for storage key.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearDataForStorageKeyParameters =
@@ -116289,6 +118623,9 @@ module PlaywrightCore =
                     type clearDataForStorageKeyReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns all browser cookies.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getCookiesParameters =
@@ -116309,6 +118646,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (cookies: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.Cookie>) : getCookiesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Sets given cookies.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setCookiesParameters =
@@ -116328,6 +118668,9 @@ module PlaywrightCore =
                     type setCookiesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears cookies.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearCookiesParameters =
@@ -116343,6 +118686,9 @@ module PlaywrightCore =
                     type clearCookiesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns usage and quota in bytes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getUsageAndQuotaParameters =
@@ -116375,6 +118721,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (usage: float, quota: float, overrideActive: bool, usageBreakdown: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.UsageForType>) : getUsageAndQuotaReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Override quota for the specified origin
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type overrideQuotaForOriginParameters =
@@ -116400,6 +118749,9 @@ module PlaywrightCore =
                     type overrideQuotaForOriginReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Registers origin to be notified when an update occurs to its cache storage list.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type trackCacheStorageForOriginParameters =
@@ -116415,6 +118767,9 @@ module PlaywrightCore =
                     type trackCacheStorageForOriginReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Registers storage key to be notified when an update occurs to its cache storage list.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type trackCacheStorageForStorageKeyParameters =
@@ -116430,6 +118785,9 @@ module PlaywrightCore =
                     type trackCacheStorageForStorageKeyReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Registers origin to be notified when an update occurs to its IndexedDB.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type trackIndexedDBForOriginParameters =
@@ -116445,6 +118803,9 @@ module PlaywrightCore =
                     type trackIndexedDBForOriginReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Registers storage key to be notified when an update occurs to its IndexedDB.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type trackIndexedDBForStorageKeyParameters =
@@ -116460,6 +118821,9 @@ module PlaywrightCore =
                     type trackIndexedDBForStorageKeyReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Unregisters origin from receiving notifications for cache storage.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type untrackCacheStorageForOriginParameters =
@@ -116475,6 +118839,9 @@ module PlaywrightCore =
                     type untrackCacheStorageForOriginReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Unregisters storage key from receiving notifications for cache storage.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type untrackCacheStorageForStorageKeyParameters =
@@ -116490,6 +118857,9 @@ module PlaywrightCore =
                     type untrackCacheStorageForStorageKeyReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Unregisters origin from receiving notifications for IndexedDB.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type untrackIndexedDBForOriginParameters =
@@ -116505,6 +118875,9 @@ module PlaywrightCore =
                     type untrackIndexedDBForOriginReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Unregisters storage key from receiving notifications for IndexedDB.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type untrackIndexedDBForStorageKeyParameters =
@@ -116520,6 +118893,10 @@ module PlaywrightCore =
                     type untrackIndexedDBForStorageKeyReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns the number of stored Trust Tokens per issuer for the
+                    /// current browsing context.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getTrustTokensParameters =
@@ -116532,6 +118909,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (tokens: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.TrustTokens>) : getTrustTokensReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Removes all Trust Tokens issued by the provided issuerOrigin.
+                    /// Leaves other stored data, including the issuer's Redemption Records, intact.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearTrustTokensParameters =
@@ -116549,6 +118930,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (didDeleteTokens: bool) : clearTrustTokensReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Gets metadata for an origin's shared storage.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getSharedStorageMetadataParameters =
@@ -116563,6 +118947,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (metadata: PlaywrightCore.types.protocol.Protocol_.Storage.SharedStorageMetadata) : getSharedStorageMetadataReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Gets the entries in an given origin's shared storage.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getSharedStorageEntriesParameters =
@@ -116577,6 +118964,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (entries: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.SharedStorageEntry>) : getSharedStorageEntriesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Sets entry with <c>key</c> and <c>value</c> for a given origin's shared storage.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setSharedStorageEntryParameters =
@@ -116596,6 +118986,9 @@ module PlaywrightCore =
                     type setSharedStorageEntryReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Deletes entry for <c>key</c> (if it exists) for a given origin's shared storage.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type deleteSharedStorageEntryParameters =
@@ -116609,6 +119002,9 @@ module PlaywrightCore =
                     type deleteSharedStorageEntryReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears all entries for a given origin's shared storage.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearSharedStorageEntriesParameters =
@@ -116621,6 +119017,9 @@ module PlaywrightCore =
                     type clearSharedStorageEntriesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Resets the budget for <c>ownerOrigin</c> by clearing all budget withdrawals.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type resetSharedStorageBudgetParameters =
@@ -116633,6 +119032,9 @@ module PlaywrightCore =
                     type resetSharedStorageBudgetReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables/disables issuing of sharedStorageAccessed events.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setSharedStorageTrackingParameters =
@@ -116645,6 +119047,9 @@ module PlaywrightCore =
                     type setSharedStorageTrackingReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Set tracking for a storage key's buckets.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setStorageBucketTrackingParameters =
@@ -116658,6 +119063,9 @@ module PlaywrightCore =
                     type setStorageBucketTrackingReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Deletes the Storage Bucket with the given storage key and bucket name.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type deleteStorageBucketParameters =
@@ -116670,6 +119078,9 @@ module PlaywrightCore =
                     type deleteStorageBucketReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Deletes state for sites identified as potential bounce trackers, immediately.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type runBounceTrackingMitigationsParameters =
@@ -116682,6 +119093,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (deletedSites: ResizeArray<string>) : runBounceTrackingMitigationsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the effective Related Website Sets in use by this profile for the browser
+                    /// session. The effective Related Website Sets will not change during a browser session.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getRelatedWebsiteSetsParameters =
@@ -116870,6 +119285,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (``type``: string, id: float, cpuTime: float) : ProcessInfo = nativeOnly
 
+                    /// <summary>
+                    /// Returns information about the system.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getInfoParameters =
@@ -116900,6 +119318,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (gpu: PlaywrightCore.types.protocol.Protocol_.SystemInfo.GPUInfo, modelName: string, modelVersion: string, commandLine: string) : getInfoReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns information about the feature state.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getFeatureStateParameters =
@@ -116914,6 +119335,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (featureEnabled: bool) : getFeatureStateReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns information about all running processes.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getProcessInfoParameters =
@@ -116936,12 +119360,16 @@ module PlaywrightCore =
                         type auxAttributes =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : auxAttributes = nativeOnly
 
                         [<AllowNullLiteral>]
                         [<Interface>]
                         type featureStatus =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : featureStatus = nativeOnly
 
                 module Target =
 
@@ -117047,6 +119475,9 @@ module PlaywrightCore =
                         | maximized
                         | fullscreen
 
+                    /// <summary>
+                    /// Issued when attached to target because of auto-attach or <c>attachToTarget</c> command.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type attachedToTargetPayload =
@@ -117059,6 +119490,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (sessionId: PlaywrightCore.types.protocol.Protocol_.Target.SessionID, targetInfo: PlaywrightCore.types.protocol.Protocol_.Target.TargetInfo, waitingForDebugger: bool) : attachedToTargetPayload = nativeOnly
 
+                    /// <summary>
+                    /// Issued when detached from target for any reason (including <c>detachFromTarget</c> command). Can be
+                    /// issued multiple times per target if multiple sessions have been attached to it.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type detachedFromTargetPayload =
@@ -117073,6 +119508,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (sessionId: PlaywrightCore.types.protocol.Protocol_.Target.SessionID, ?targetId: PlaywrightCore.types.protocol.Protocol_.Target.TargetID) : detachedFromTargetPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies about a new protocol message received from the session (as reported in
+                    /// <c>attachedToTarget</c> event).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type receivedMessageFromTargetPayload =
@@ -117088,6 +119527,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (sessionId: PlaywrightCore.types.protocol.Protocol_.Target.SessionID, message: string, ?targetId: PlaywrightCore.types.protocol.Protocol_.Target.TargetID) : receivedMessageFromTargetPayload = nativeOnly
 
+                    /// <summary>
+                    /// Issued when a possible inspection target is created.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type targetCreatedPayload =
@@ -117095,6 +119537,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (targetInfo: PlaywrightCore.types.protocol.Protocol_.Target.TargetInfo) : targetCreatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Issued when a target is destroyed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type targetDestroyedPayload =
@@ -117102,6 +119547,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (targetId: PlaywrightCore.types.protocol.Protocol_.Target.TargetID) : targetDestroyedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Issued when a target has crashed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type targetCrashedPayload =
@@ -117117,6 +119565,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (targetId: PlaywrightCore.types.protocol.Protocol_.Target.TargetID, status: string, errorCode: float) : targetCrashedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Issued when some information about a target has changed. This only happens between
+                    /// <c>targetCreated</c> and <c>targetDestroyed</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type targetInfoChangedPayload =
@@ -117124,6 +119576,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (targetInfo: PlaywrightCore.types.protocol.Protocol_.Target.TargetInfo) : targetInfoChangedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Activates (focuses) the target.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type activateTargetParameters =
@@ -117136,6 +119591,9 @@ module PlaywrightCore =
                     type activateTargetReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Attaches to the target with given id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type attachToTargetParameters =
@@ -117159,6 +119617,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (sessionId: PlaywrightCore.types.protocol.Protocol_.Target.SessionID) : attachToTargetReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Attaches to the browser target, only uses flat sessionId mode.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type attachToBrowserTargetParameters =
@@ -117174,6 +119635,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (sessionId: PlaywrightCore.types.protocol.Protocol_.Target.SessionID) : attachToBrowserTargetReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Closes the target. If the target is a page that gets closed too.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type closeTargetParameters =
@@ -117191,6 +119655,16 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (success: bool) : closeTargetReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Inject object to the target's main frame that provides a communication
+                    /// channel with browser target.
+                    ///
+                    /// Injected object will be available as <c>window[bindingName]</c>.
+                    ///
+                    /// The object has the following API:
+                    /// - <c>binding.send(json)</c> - a method to send messages over the remote debugging protocol
+                    /// - <c>binding.onmessage = json => handleMessage(json)</c> - a callback that will be called for the protocol notifications and command responses.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type exposeDevToolsProtocolParameters =
@@ -117211,6 +119685,10 @@ module PlaywrightCore =
                     type exposeDevToolsProtocolReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Creates a new empty BrowserContext. Similar to an incognito profile but you can have more than
+                    /// one.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type createBrowserContextParameters =
@@ -117244,6 +119722,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (browserContextId: PlaywrightCore.types.protocol.Protocol_.Browser.BrowserContextID) : createBrowserContextReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns all browser contexts created with <c>Target.createBrowserContext</c> method.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getBrowserContextsParameters =
@@ -117263,6 +119744,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (browserContextIds: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Browser.BrowserContextID>, ?defaultBrowserContextId: PlaywrightCore.types.protocol.Protocol_.Browser.BrowserContextID) : getBrowserContextsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Creates a new page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type createTargetParameters =
@@ -117340,6 +119824,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (targetId: PlaywrightCore.types.protocol.Protocol_.Target.TargetID) : createTargetReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Detaches session with given id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type detachFromTargetParameters =
@@ -117359,6 +119846,10 @@ module PlaywrightCore =
                     type detachFromTargetReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Deletes a BrowserContext. All the belonging pages will be closed without calling their
+                    /// beforeunload hooks.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disposeBrowserContextParameters =
@@ -117371,6 +119862,9 @@ module PlaywrightCore =
                     type disposeBrowserContextReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns information about a target.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getTargetInfoParameters =
@@ -117385,6 +119879,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (targetInfo: PlaywrightCore.types.protocol.Protocol_.Target.TargetInfo) : getTargetInfoReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Retrieves a list of available targets.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getTargetsParameters =
@@ -117407,6 +119904,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (targetInfos: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.TargetInfo>) : getTargetsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Sends protocol message over session with given id.
+                    /// Consider using flat mode instead; see commands attachToTarget, setAutoAttach,
+                    /// and crbug.com/991325.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type sendMessageToTargetParameters =
@@ -117427,6 +119929,16 @@ module PlaywrightCore =
                     type sendMessageToTargetReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Controls whether to automatically attach to new targets which are considered
+                    /// to be directly related to this one (for example, iframes or workers).
+                    /// When turned on, attaches to all existing related targets as well. When turned off,
+                    /// automatically detaches from all currently attached targets.
+                    /// This also clears all targets added by <c>autoAttachRelated</c> from the list of targets to watch
+                    /// for creation of related targets.
+                    /// You might want to call this recursively for auto-attached targets to attach
+                    /// to all available targets.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setAutoAttachParameters =
@@ -117457,6 +119969,13 @@ module PlaywrightCore =
                     type setAutoAttachReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Adds the specified target to the list of targets that will be monitored for any related target
+                    /// creation (such as child frames, child workers and new versions of service worker) and reported
+                    /// through <c>attachedToTarget</c>. The specified target is also auto-attached.
+                    /// This cancels the effect of any previous <c>setAutoAttach</c> and is also cancelled by subsequent
+                    /// <c>setAutoAttach</c>. Only available at the Browser target.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type autoAttachRelatedParameters =
@@ -117478,6 +119997,10 @@ module PlaywrightCore =
                     type autoAttachRelatedReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Controls whether to discover available targets and notify via
+                    /// <c>targetCreated/targetInfoChanged/targetDestroyed</c> events.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setDiscoverTargetsParameters =
@@ -117498,6 +120021,10 @@ module PlaywrightCore =
                     type setDiscoverTargetsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables target discovery for the specified locations, when <c>setDiscoverTargets</c> was set to
+                    /// <c>true</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setRemoteLocationsParameters =
@@ -117513,6 +120040,10 @@ module PlaywrightCore =
                     type setRemoteLocationsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Gets the targetId of the DevTools page target opened for the given target
+                    /// (if any).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getDevToolsTargetParameters =
@@ -117533,6 +120064,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?targetId: PlaywrightCore.types.protocol.Protocol_.Target.TargetID) : getDevToolsTargetReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Opens a DevTools window for the target.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type openDevToolsParameters =
@@ -117566,9 +120100,14 @@ module PlaywrightCore =
                         type embedderData =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : embedderData = nativeOnly
 
                 module Tethering =
 
+                    /// <summary>
+                    /// Informs that port was successfully bound and got a specified connection id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type acceptedPayload =
@@ -117583,6 +120122,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (port: float, connectionId: string) : acceptedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Request browser port binding.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type bindParameters =
@@ -117598,6 +120140,9 @@ module PlaywrightCore =
                     type bindReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Request browser port unbinding.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type unbindParameters =
@@ -117615,11 +120160,16 @@ module PlaywrightCore =
 
                 module Tracing =
 
+                    /// <summary>
+                    /// Configuration for memory dump. Used only when "memory-infra" category is enabled.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type MemoryDumpConfig =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> string with get, set
+                        [<Emit("Object.fromEntries($0)")>]
+                        static member Create (entries: seq<string * string>) : MemoryDumpConfig = nativeOnly
 
                     [<AllowNullLiteral>]
                     [<Interface>]
@@ -117710,6 +120260,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?percentFull: float, ?eventCount: float, ?value: float) : bufferUsagePayload = nativeOnly
 
+                    /// <summary>
+                    /// Contains a bucket of collected trace events. When tracing is stopped collected events will be
+                    /// sent as a sequence of dataCollected events followed by tracingComplete event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type dataCollectedPayload =
@@ -117717,6 +120271,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (value: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Tracing.dataCollectedPayload.value.Item>) : dataCollectedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Signals that tracing is stopped and there is no trace buffers pending flush, all data were
+                    /// delivered via dataCollected events.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type tracingCompletePayload =
@@ -117740,6 +120298,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (dataLossOccurred: bool, ?stream: PlaywrightCore.types.protocol.Protocol_.IO.StreamHandle, ?traceFormat: PlaywrightCore.types.protocol.Protocol_.Tracing.StreamFormat, ?streamCompression: PlaywrightCore.types.protocol.Protocol_.Tracing.StreamCompression) : tracingCompletePayload = nativeOnly
 
+                    /// <summary>
+                    /// Stop trace events collection.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type endParameters =
@@ -117750,6 +120311,9 @@ module PlaywrightCore =
                     type endReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Gets supported tracing categories.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getCategoriesParameters =
@@ -117765,6 +120329,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (categories: ResizeArray<string>) : getCategoriesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Return a descriptor for all available tracing categories.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getTrackEventDescriptorParameters =
@@ -117780,6 +120347,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (descriptor: PlaywrightCore.binary) : getTrackEventDescriptorReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Record a clock sync marker in the trace.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type recordClockSyncMarkerParameters =
@@ -117795,6 +120365,9 @@ module PlaywrightCore =
                     type recordClockSyncMarkerReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Request a global memory dump.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type requestMemoryDumpParameters =
@@ -117823,6 +120396,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (dumpGuid: string, success: bool) : requestMemoryDumpReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Start trace events collection.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type startParameters =
@@ -117906,6 +120482,8 @@ module PlaywrightCore =
                             type Item =
                                 [<EmitIndexer>]
                                 abstract member Item: key: string -> string with get, set
+                                [<Emit("Object.fromEntries($0)")>]
+                                static member Create (entries: seq<string * string>) : Item = nativeOnly
 
                     module startParameters =
 
@@ -118066,6 +120644,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (paramId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, nodeId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, contextId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, paramType: PlaywrightCore.types.protocol.Protocol_.WebAudio.ParamType, rate: PlaywrightCore.types.protocol.Protocol_.WebAudio.AutomationRate, defaultValue: float, minValue: float, maxValue: float) : AudioParam = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that a new BaseAudioContext has been created.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type contextCreatedPayload =
@@ -118073,6 +120654,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (context: PlaywrightCore.types.protocol.Protocol_.WebAudio.BaseAudioContext) : contextCreatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that an existing BaseAudioContext will be destroyed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type contextWillBeDestroyedPayload =
@@ -118080,6 +120664,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (contextId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId) : contextWillBeDestroyedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that existing BaseAudioContext has changed some properties (id stays the same)..
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type contextChangedPayload =
@@ -118087,6 +120674,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (context: PlaywrightCore.types.protocol.Protocol_.WebAudio.BaseAudioContext) : contextChangedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that the construction of an AudioListener has finished.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type audioListenerCreatedPayload =
@@ -118094,6 +120684,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (listener: PlaywrightCore.types.protocol.Protocol_.WebAudio.AudioListener) : audioListenerCreatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that a new AudioListener has been created.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type audioListenerWillBeDestroyedPayload =
@@ -118102,6 +120695,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (contextId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, listenerId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId) : audioListenerWillBeDestroyedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that a new AudioNode has been created.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type audioNodeCreatedPayload =
@@ -118109,6 +120705,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (node: PlaywrightCore.types.protocol.Protocol_.WebAudio.AudioNode) : audioNodeCreatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that an existing AudioNode has been destroyed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type audioNodeWillBeDestroyedPayload =
@@ -118117,6 +120716,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (contextId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, nodeId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId) : audioNodeWillBeDestroyedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that a new AudioParam has been created.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type audioParamCreatedPayload =
@@ -118124,6 +120726,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (param: PlaywrightCore.types.protocol.Protocol_.WebAudio.AudioParam) : audioParamCreatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that an existing AudioParam has been destroyed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type audioParamWillBeDestroyedPayload =
@@ -118133,6 +120738,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (contextId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, nodeId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, paramId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId) : audioParamWillBeDestroyedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that two AudioNodes are connected.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type nodesConnectedPayload =
@@ -118144,6 +120752,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (contextId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, sourceId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, destinationId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, ?sourceOutputIndex: float, ?destinationInputIndex: float) : nodesConnectedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that AudioNodes are disconnected. The destination can be null, and it means all the outgoing connections from the source are disconnected.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type nodesDisconnectedPayload =
@@ -118155,6 +120766,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (contextId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, sourceId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, destinationId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, ?sourceOutputIndex: float, ?destinationInputIndex: float) : nodesDisconnectedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that an AudioNode is connected to an AudioParam.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type nodeParamConnectedPayload =
@@ -118165,6 +120779,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (contextId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, sourceId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, destinationId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, ?sourceOutputIndex: float) : nodeParamConnectedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Notifies that an AudioNode is disconnected to an AudioParam.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type nodeParamDisconnectedPayload =
@@ -118175,6 +120792,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (contextId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, sourceId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, destinationId: PlaywrightCore.types.protocol.Protocol_.WebAudio.GraphObjectId, ?sourceOutputIndex: float) : nodeParamDisconnectedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Enables the WebAudio domain and starts sending context lifetime events.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -118185,6 +120805,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables the WebAudio domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -118195,6 +120818,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Fetch the realtime data from the registered contexts.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getRealtimeDataParameters =
@@ -118392,6 +121018,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (credentialId: PlaywrightCore.binary, isResidentCredential: bool, privateKey: PlaywrightCore.binary, signCount: float, ?rpId: string, ?userHandle: PlaywrightCore.binary, ?largeBlob: PlaywrightCore.binary, ?backupEligibility: bool, ?backupState: bool, ?userName: string, ?userDisplayName: string, ?cmtgKeys: ResizeArray<PlaywrightCore.binary>, ?activeCmtgKeyIndex: float, ?generateCmtgKeyOnNextOperation: bool) : Credential = nativeOnly
 
+                    /// <summary>
+                    /// Triggered when a credential is added to an authenticator.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type credentialAddedPayload =
@@ -118400,6 +121029,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (authenticatorId: PlaywrightCore.types.protocol.Protocol_.WebAuthn.AuthenticatorId, credential: PlaywrightCore.types.protocol.Protocol_.WebAuthn.Credential) : credentialAddedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Triggered when a credential is deleted, e.g. through
+                    /// PublicKeyCredential.signalUnknownCredential().
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type credentialDeletedPayload =
@@ -118408,6 +121041,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (authenticatorId: PlaywrightCore.types.protocol.Protocol_.WebAuthn.AuthenticatorId, credentialId: PlaywrightCore.binary) : credentialDeletedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Triggered when a credential is updated, e.g. through
+                    /// PublicKeyCredential.signalCurrentUserDetails().
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type credentialUpdatedPayload =
@@ -118416,6 +121053,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (authenticatorId: PlaywrightCore.types.protocol.Protocol_.WebAuthn.AuthenticatorId, credential: PlaywrightCore.types.protocol.Protocol_.WebAuthn.Credential) : credentialUpdatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Triggered when a credential is used in a webauthn assertion.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type credentialAssertedPayload =
@@ -118424,6 +121064,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (authenticatorId: PlaywrightCore.types.protocol.Protocol_.WebAuthn.AuthenticatorId, credential: PlaywrightCore.types.protocol.Protocol_.WebAuthn.Credential) : credentialAssertedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Enable the WebAuthn domain and start intercepting credential storage and
+                    /// retrieval with a virtual authenticator.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -118443,6 +121087,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disable the WebAuthn domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -118453,6 +121100,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Creates and adds a virtual authenticator.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addVirtualAuthenticatorParameters =
@@ -118467,6 +121117,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (authenticatorId: PlaywrightCore.types.protocol.Protocol_.WebAuthn.AuthenticatorId) : addVirtualAuthenticatorReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Resets parameters isBogusSignature, isBadUV, isBadUP to false if they are not present.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setResponseOverrideBitsParameters =
@@ -118494,6 +121147,9 @@ module PlaywrightCore =
                     type setResponseOverrideBitsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Removes the given authenticator.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeVirtualAuthenticatorParameters =
@@ -118506,6 +121162,9 @@ module PlaywrightCore =
                     type removeVirtualAuthenticatorReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Adds the credential to the specified authenticator.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addCredentialParameters =
@@ -118519,6 +121178,10 @@ module PlaywrightCore =
                     type addCredentialReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Returns a single credential stored in the given virtual authenticator that
+                    /// matches the credential ID.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getCredentialParameters =
@@ -118534,6 +121197,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (credential: PlaywrightCore.types.protocol.Protocol_.WebAuthn.Credential) : getCredentialReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns all the credentials stored in the given virtual authenticator.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getCredentialsParameters =
@@ -118548,6 +121214,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (credentials: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAuthn.Credential>) : getCredentialsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Removes a credential from the authenticator.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeCredentialParameters =
@@ -118561,6 +121230,9 @@ module PlaywrightCore =
                     type removeCredentialReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Clears all the credentials from the specified device.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearCredentialsParameters =
@@ -118573,6 +121245,10 @@ module PlaywrightCore =
                     type clearCredentialsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets whether User Verification succeeds or fails for an authenticator.
+                    /// The default is true.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setUserVerifiedParameters =
@@ -118586,6 +121262,10 @@ module PlaywrightCore =
                     type setUserVerifiedReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets whether tests of user presence will succeed immediately (if true) or fail to resolve (if false) for an authenticator.
+                    /// The default is true.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setAutomaticPresenceSimulationParameters =
@@ -118599,6 +121279,10 @@ module PlaywrightCore =
                     type setAutomaticPresenceSimulationReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Allows setting credential properties.
+                    /// https://w3c.github.io/webauthn/#sctn-automation-set-credential-properties
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setCredentialPropertiesParameters =
@@ -118707,6 +121391,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (name: string, frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId) : RemovedTool = nativeOnly
 
+                    /// <summary>
+                    /// Event fired when new tools are added.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type toolsAddedPayload =
@@ -118717,6 +121404,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (tools: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebMCP.Tool>) : toolsAddedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Event fired when tools are removed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type toolsRemovedPayload =
@@ -118727,6 +121417,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (tools: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebMCP.RemovedTool>) : toolsRemovedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Event fired when a tool invocation starts.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type toolInvokedPayload =
@@ -118749,6 +121442,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (toolName: string, frameId: PlaywrightCore.types.protocol.Protocol_.Page.FrameId, invocationId: string, input: string) : toolInvokedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Event fired when a tool invocation completes or fails.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type toolRespondedPayload =
@@ -118776,6 +121472,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (invocationId: string, status: PlaywrightCore.types.protocol.Protocol_.WebMCP.InvocationStatus, ?output: obj, ?errorText: string, ?``exception``: PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject) : toolRespondedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Enables the WebMCP domain, allowing events to be sent. Enabling the domain will trigger a toolsAdded event for
+                    /// all currently registered tools.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -118786,6 +121486,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables the WebMCP domain.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -118796,6 +121499,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Invokes a registered tool.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type invokeToolParameters =
@@ -118824,6 +121530,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (invocationId: string) : invokeToolReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Cancels a pending tool invocation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type cancelInvocationParameters =
@@ -118846,6 +121555,8 @@ module PlaywrightCore =
                         type inputSchema =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : inputSchema = nativeOnly
 
                     module invokeToolParameters =
 
@@ -118854,6 +121565,8 @@ module PlaywrightCore =
                         type input =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : input = nativeOnly
 
                 module Console =
 
@@ -118890,6 +121603,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (source: PlaywrightCore.types.protocol.Protocol_.Console.ConsoleMessage.source, level: PlaywrightCore.types.protocol.Protocol_.Console.ConsoleMessage.level, text: string, ?url: string, ?line: float, ?column: float) : ConsoleMessage = nativeOnly
 
+                    /// <summary>
+                    /// Issued when new console message is added.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type messageAddedPayload =
@@ -118900,6 +121616,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (message: PlaywrightCore.types.protocol.Protocol_.Console.ConsoleMessage) : messageAddedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Does nothing.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type clearMessagesParameters =
@@ -118910,6 +121629,9 @@ module PlaywrightCore =
                     type clearMessagesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables console domain, prevents further console messages from being reported to the client.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -118920,6 +121642,10 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables console domain, sends the messages collected so far to the client by means of the
+                    /// <c>messageAdded</c> notification.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -119179,6 +121905,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (breakpointId: PlaywrightCore.types.protocol.Protocol_.Debugger.BreakpointId, location: PlaywrightCore.types.protocol.Protocol_.Debugger.Location) : ResolvedBreakpoint = nativeOnly
 
+                    /// <summary>
+                    /// Fired when breakpoint is resolved to an actual script and location.
+                    /// Deprecated in favor of <c>resolvedBreakpoints</c> in the <c>scriptParsed</c> event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type breakpointResolvedPayload =
@@ -119193,6 +121923,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (breakpointId: PlaywrightCore.types.protocol.Protocol_.Debugger.BreakpointId, location: PlaywrightCore.types.protocol.Protocol_.Debugger.Location) : breakpointResolvedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when the virtual machine stopped on breakpoint or exception or any other stop criteria.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type pausedPayload =
@@ -119233,6 +121966,9 @@ module PlaywrightCore =
                     type resumedPayload =
                         unit
 
+                    /// <summary>
+                    /// Fired when virtual machine fails to parse the script.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type scriptFailedToParsePayload =
@@ -119311,6 +122047,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (scriptId: PlaywrightCore.types.protocol.Protocol_.Runtime.ScriptId, url: string, startLine: float, startColumn: float, endLine: float, endColumn: float, executionContextId: PlaywrightCore.types.protocol.Protocol_.Runtime.ExecutionContextId, hash: string, buildId: string, ?executionContextAuxData: PlaywrightCore.types.protocol.Protocol_.Debugger.scriptFailedToParsePayload.executionContextAuxData, ?sourceMapURL: string, ?hasSourceURL: bool, ?isModule: bool, ?length: float, ?stackTrace: PlaywrightCore.types.protocol.Protocol_.Runtime.StackTrace, ?codeOffset: float, ?scriptLanguage: PlaywrightCore.types.protocol.Protocol_.Debugger.ScriptLanguage, ?embedderName: string) : scriptFailedToParsePayload = nativeOnly
 
+                    /// <summary>
+                    /// Fired when virtual machine parses script. This event is also fired for all known and uncollected
+                    /// scripts upon enabling debugger.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type scriptParsedPayload =
@@ -119403,6 +122143,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (scriptId: PlaywrightCore.types.protocol.Protocol_.Runtime.ScriptId, url: string, startLine: float, startColumn: float, endLine: float, endColumn: float, executionContextId: PlaywrightCore.types.protocol.Protocol_.Runtime.ExecutionContextId, hash: string, buildId: string, ?executionContextAuxData: PlaywrightCore.types.protocol.Protocol_.Debugger.scriptParsedPayload.executionContextAuxData, ?isLiveEdit: bool, ?sourceMapURL: string, ?hasSourceURL: bool, ?isModule: bool, ?length: float, ?stackTrace: PlaywrightCore.types.protocol.Protocol_.Runtime.StackTrace, ?codeOffset: float, ?scriptLanguage: PlaywrightCore.types.protocol.Protocol_.Debugger.ScriptLanguage, ?debugSymbols: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.DebugSymbols>, ?embedderName: string, ?resolvedBreakpoints: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.ResolvedBreakpoint>) : scriptParsedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Continues execution until specific location is reached.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type continueToLocationParameters =
@@ -119419,6 +122162,9 @@ module PlaywrightCore =
                     type continueToLocationReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Disables debugger for given page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -119429,6 +122175,10 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables debugger for the given page. Clients should not assume that the debugging has been
+                    /// enabled until the result for this command is received.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -119450,6 +122200,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (debuggerId: PlaywrightCore.types.protocol.Protocol_.Runtime.UniqueDebuggerId) : enableReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Evaluates expression on a given call frame.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type evaluateOnCallFrameParameters =
@@ -119513,6 +122266,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject, ?exceptionDetails: PlaywrightCore.types.protocol.Protocol_.Runtime.ExceptionDetails) : evaluateOnCallFrameReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns possible locations for breakpoint. scriptId in start and end range locations should be
+                    /// the same.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getPossibleBreakpointsParameters =
@@ -119542,6 +122299,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (locations: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.BreakLocation>) : getPossibleBreakpointsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns source for the script with given id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getScriptSourceParameters =
@@ -119600,6 +122360,12 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (totalNumberOfLines: float, functionBodyOffsets: ResizeArray<float>, chunk: PlaywrightCore.types.protocol.Protocol_.Debugger.WasmDisassemblyChunk, ?streamId: string) : disassembleWasmModuleReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Disassemble the next chunk of lines for the module corresponding to the
+                    /// stream. If disassembly is complete, this API will invalidate the streamId
+                    /// and return an empty chunk. Any subsequent calls for the now invalid stream
+                    /// will return errors.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type nextWasmDisassemblyChunkParameters =
@@ -119617,6 +122383,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (chunk: PlaywrightCore.types.protocol.Protocol_.Debugger.WasmDisassemblyChunk) : nextWasmDisassemblyChunkReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// This command is deprecated. Use getScriptSource instead.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getWasmBytecodeParameters =
@@ -119637,6 +122406,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (bytecode: PlaywrightCore.binary) : getWasmBytecodeReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns stack trace with given <c>stackTraceId</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getStackTraceParameters =
@@ -119651,6 +122423,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (stackTrace: PlaywrightCore.types.protocol.Protocol_.Runtime.StackTrace) : getStackTraceReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Stops on the next JavaScript statement.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type pauseParameters =
@@ -119676,6 +122451,9 @@ module PlaywrightCore =
                     type pauseOnAsyncCallReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Removes JavaScript breakpoint.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeBreakpointParameters =
@@ -119688,6 +122466,21 @@ module PlaywrightCore =
                     type removeBreakpointReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Restarts particular call frame from the beginning. The old, deprecated
+                    /// behavior of <c>restartFrame</c> is to stay paused and allow further CDP commands
+                    /// after a restart was scheduled. This can cause problems with restarting, so
+                    /// we now continue execution immediatly after it has been scheduled until we
+                    /// reach the beginning of the restarted frame.
+                    ///
+                    /// To stay back-wards compatible, <c>restartFrame</c> now expects a <c>mode</c>
+                    /// parameter to be present. If the <c>mode</c> parameter is missing, <c>restartFrame</c>
+                    /// errors out.
+                    ///
+                    /// The various return values are deprecated and <c>callFrames</c> is always empty.
+                    /// Use the call frames from the <c>Debugger#paused</c> events instead, that fires
+                    /// once V8 pauses at the beginning of the restarted function.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type restartFrameParameters =
@@ -119721,6 +122514,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (callFrames: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.CallFrame>, ?asyncStackTrace: PlaywrightCore.types.protocol.Protocol_.Runtime.StackTrace, ?asyncStackTraceId: PlaywrightCore.types.protocol.Protocol_.Runtime.StackTraceId) : restartFrameReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Resumes JavaScript execution.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type resumeParameters =
@@ -119740,6 +122536,9 @@ module PlaywrightCore =
                     type resumeReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Searches for given string in script content.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type searchInContentParameters =
@@ -119772,6 +122571,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.SearchMatch>) : searchInContentReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Enables or disables async call stacks tracking.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setAsyncCallStackDepthParameters =
@@ -119788,6 +122590,11 @@ module PlaywrightCore =
                     type setAsyncCallStackDepthReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Replace previous blackbox execution contexts with passed ones. Forces backend to skip
+                    /// stepping/pausing in scripts in these execution contexts. VM will try to leave blackboxed script by
+                    /// performing 'step in' several times, finally resorting to 'step out' if unsuccessful.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setBlackboxExecutionContextsParameters =
@@ -119803,6 +122610,11 @@ module PlaywrightCore =
                     type setBlackboxExecutionContextsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Replace previous blackbox patterns with passed ones. Forces backend to skip stepping/pausing in
+                    /// scripts with url matching one of the patterns. VM will try to leave blackboxed script by
+                    /// performing 'step in' several times, finally resorting to 'step out' if unsuccessful.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setBlackboxPatternsParameters =
@@ -119822,6 +122634,12 @@ module PlaywrightCore =
                     type setBlackboxPatternsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Makes backend skip steps in the script in blackboxed ranges. VM will try leave blacklisted
+                    /// scripts by performing 'step in' several times, finally resorting to 'step out' if unsuccessful.
+                    /// Positions array contains positions where blackbox state is changed. First interval isn't
+                    /// blackboxed. Array should be sorted.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setBlackboxedRangesParameters =
@@ -119838,6 +122656,9 @@ module PlaywrightCore =
                     type setBlackboxedRangesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Sets JavaScript breakpoint at a given location.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setBreakpointParameters =
@@ -119867,6 +122688,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (breakpointId: PlaywrightCore.types.protocol.Protocol_.Debugger.BreakpointId, actualLocation: PlaywrightCore.types.protocol.Protocol_.Debugger.Location) : setBreakpointReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Sets instrumentation breakpoint.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setInstrumentationBreakpointParameters =
@@ -119887,6 +122711,12 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (breakpointId: PlaywrightCore.types.protocol.Protocol_.Debugger.BreakpointId) : setInstrumentationBreakpointReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Sets JavaScript breakpoint at given location specified either by URL or URL regex. Once this
+                    /// command is issued, all existing parsed scripts will have breakpoints resolved and returned in
+                    /// <c>locations</c> property. Further matching script parsing will result in subsequent
+                    /// <c>breakpointResolved</c> events issued. This logical breakpoint will survive page reloads.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setBreakpointByUrlParameters =
@@ -119933,6 +122763,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (breakpointId: PlaywrightCore.types.protocol.Protocol_.Debugger.BreakpointId, locations: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.Location>) : setBreakpointByUrlReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Sets JavaScript breakpoint before each call to the given function.
+                    /// If another function was created from the same source as a given one,
+                    /// calling it will also trigger the breakpoint.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setBreakpointOnFunctionCallParameters =
@@ -119958,6 +122793,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (breakpointId: PlaywrightCore.types.protocol.Protocol_.Debugger.BreakpointId) : setBreakpointOnFunctionCallReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Activates / deactivates all breakpoints on the page.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setBreakpointsActiveParameters =
@@ -119973,6 +122811,10 @@ module PlaywrightCore =
                     type setBreakpointsActiveReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Defines pause on exceptions state. Can be set to stop on all exceptions, uncaught exceptions,
+                    /// or caught exceptions, no exceptions. Initial pause on exceptions state is <c>none</c>.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setPauseOnExceptionsParameters =
@@ -119988,6 +122830,9 @@ module PlaywrightCore =
                     type setPauseOnExceptionsReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Changes return value in top frame. Available only at return break position.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setReturnValueParameters =
@@ -120003,6 +122848,9 @@ module PlaywrightCore =
                     type setReturnValueReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Live edit is no longer supported and this command always fails with a "no longer available" error.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setScriptSourceParameters =
@@ -120059,6 +122907,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (status: PlaywrightCore.types.protocol.Protocol_.Debugger.setScriptSourceReturnValue.status, ?callFrames: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.CallFrame>, ?stackChanged: bool, ?asyncStackTrace: PlaywrightCore.types.protocol.Protocol_.Runtime.StackTrace, ?asyncStackTraceId: PlaywrightCore.types.protocol.Protocol_.Runtime.StackTraceId, ?exceptionDetails: PlaywrightCore.types.protocol.Protocol_.Runtime.ExceptionDetails) : setScriptSourceReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Makes page not interrupt on any pauses (breakpoint, exception, dom exception etc).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setSkipAllPausesParameters =
@@ -120074,6 +122925,10 @@ module PlaywrightCore =
                     type setSkipAllPausesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Changes value of variable in a callframe. Object-based scopes are not supported and must be
+                    /// mutated manually.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setVariableValueParameters =
@@ -120102,6 +122957,9 @@ module PlaywrightCore =
                     type setVariableValueReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Steps into the function call.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type stepIntoParameters =
@@ -120122,6 +122980,9 @@ module PlaywrightCore =
                     type stepIntoReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Steps out of the function call.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type stepOutParameters =
@@ -120132,6 +122993,9 @@ module PlaywrightCore =
                     type stepOutReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Steps over the statement.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type stepOverParameters =
@@ -120205,6 +123069,8 @@ module PlaywrightCore =
                         type data =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : data = nativeOnly
 
                     module scriptFailedToParsePayload =
 
@@ -120213,6 +123079,8 @@ module PlaywrightCore =
                         type executionContextAuxData =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : executionContextAuxData = nativeOnly
 
                     module scriptParsedPayload =
 
@@ -120221,6 +123089,8 @@ module PlaywrightCore =
                         type executionContextAuxData =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : executionContextAuxData = nativeOnly
 
                     module continueToLocationParameters =
 
@@ -120332,6 +123202,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (chunk: string) : addHeapSnapshotChunkPayload = nativeOnly
 
+                    /// <summary>
+                    /// If heap objects tracking has been started then backend may send update for one or more fragments
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type heapStatsUpdatePayload =
@@ -120344,6 +123217,11 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (statsUpdate: ResizeArray<float>) : heapStatsUpdatePayload = nativeOnly
 
+                    /// <summary>
+                    /// If heap objects tracking has been started then backend regularly sends a current value for last
+                    /// seen object id and corresponding timestamp. If the were changes in the heap since last event
+                    /// then one or more heapStatsUpdate events will be sent before a new lastSeenObjectId event.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type lastSeenObjectIdPayload =
@@ -120364,6 +123242,10 @@ module PlaywrightCore =
                     type resetProfilesPayload =
                         unit
 
+                    /// <summary>
+                    /// Enables console to refer to the node with given id via $x (see Command Line API for more details
+                    /// $x functions).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addInspectedHeapObjectParameters =
@@ -120750,6 +123632,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (id: string, location: PlaywrightCore.types.protocol.Protocol_.Debugger.Location, profile: PlaywrightCore.types.protocol.Protocol_.Profiler.Profile, ?title: string) : consoleProfileFinishedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Sent when new profile recording is started using console.profile() call.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type consoleProfileStartedPayload =
@@ -120765,6 +123650,12 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (id: string, location: PlaywrightCore.types.protocol.Protocol_.Debugger.Location, ?title: string) : consoleProfileStartedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Reports coverage delta since the last poll (either from an event like this, or from
+                    /// <c>takePreciseCoverage</c> for the current isolate. May only be sent if precise code
+                    /// coverage has been started. This event can be trigged by the embedder to, for example,
+                    /// trigger collection of coverage data immediately at a certain point in time.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type preciseCoverageDeltaUpdatePayload =
@@ -120803,6 +123694,10 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Collect coverage data for the current isolate. The coverage data may be incomplete due to
+                    /// garbage collection.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getBestEffortCoverageParameters =
@@ -120818,6 +123713,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Profiler.ScriptCoverage>) : getBestEffortCoverageReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Changes CPU profiler sampling interval. Must be called before CPU profiles recording started.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setSamplingIntervalParameters =
@@ -120843,6 +123741,11 @@ module PlaywrightCore =
                     type startReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enable precise code coverage. Coverage data for JavaScript executed before enabling precise code
+                    /// coverage may be incomplete. Enabling prevents running optimized code and resets execution
+                    /// counters.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type startPreciseCoverageParameters =
@@ -120886,6 +123789,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (profile: PlaywrightCore.types.protocol.Protocol_.Profiler.Profile) : stopReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Disable precise code coverage. Disabling releases unnecessary execution count records and allows
+                    /// executing optimized code.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type stopPreciseCoverageParameters =
@@ -120896,6 +123803,10 @@ module PlaywrightCore =
                     type stopPreciseCoverageReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Collect coverage data for the current isolate, and resets execution counters. Precise code
+                    /// coverage needs to have started.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type takePreciseCoverageParameters =
@@ -121407,6 +124318,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (id: string, ?debuggerId: PlaywrightCore.types.protocol.Protocol_.Runtime.UniqueDebuggerId) : StackTraceId = nativeOnly
 
+                    /// <summary>
+                    /// Notification is issued every time when binding is called.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type bindingCalledPayload =
@@ -121419,6 +124333,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (name: string, payload: string, executionContextId: PlaywrightCore.types.protocol.Protocol_.Runtime.ExecutionContextId) : bindingCalledPayload = nativeOnly
 
+                    /// <summary>
+                    /// Issued when console API was called.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type consoleAPICalledPayload =
@@ -121453,6 +124370,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (``type``: PlaywrightCore.types.protocol.Protocol_.Runtime.consoleAPICalledPayload.``type``, args: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject>, executionContextId: PlaywrightCore.types.protocol.Protocol_.Runtime.ExecutionContextId, timestamp: PlaywrightCore.types.protocol.Protocol_.Runtime.Timestamp, ?stackTrace: PlaywrightCore.types.protocol.Protocol_.Runtime.StackTrace, ?context: string) : consoleAPICalledPayload = nativeOnly
 
+                    /// <summary>
+                    /// Issued when unhandled exception was revoked.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type exceptionRevokedPayload =
@@ -121467,6 +124387,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (reason: string, exceptionId: float) : exceptionRevokedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Issued when exception was thrown and unhandled.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type exceptionThrownPayload =
@@ -121478,6 +124401,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (timestamp: PlaywrightCore.types.protocol.Protocol_.Runtime.Timestamp, exceptionDetails: PlaywrightCore.types.protocol.Protocol_.Runtime.ExceptionDetails) : exceptionThrownPayload = nativeOnly
 
+                    /// <summary>
+                    /// Issued when new execution context is created.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type executionContextCreatedPayload =
@@ -121488,6 +124414,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (context: PlaywrightCore.types.protocol.Protocol_.Runtime.ExecutionContextDescription) : executionContextCreatedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Issued when execution context is destroyed.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type executionContextDestroyedPayload =
@@ -121508,6 +124437,10 @@ module PlaywrightCore =
                     type executionContextsClearedPayload =
                         unit
 
+                    /// <summary>
+                    /// Issued when object should be inspected (for example, as a result of inspect() command line API
+                    /// call).
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type inspectRequestedPayload =
@@ -121520,6 +124453,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (``object``: PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject, hints: PlaywrightCore.types.protocol.Protocol_.Runtime.inspectRequestedPayload.hints, ?executionContextId: PlaywrightCore.types.protocol.Protocol_.Runtime.ExecutionContextId) : inspectRequestedPayload = nativeOnly
 
+                    /// <summary>
+                    /// Add handler to promise with given promise object id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type awaitPromiseParameters =
@@ -121552,6 +124488,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject, ?exceptionDetails: PlaywrightCore.types.protocol.Protocol_.Runtime.ExceptionDetails) : awaitPromiseReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Calls function with given declaration on the given object. Object group of the result is
+                    /// inherited from the target object.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type callFunctionOnParameters =
@@ -121637,6 +124577,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject, ?exceptionDetails: PlaywrightCore.types.protocol.Protocol_.Runtime.ExceptionDetails) : callFunctionOnReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Compiles expression.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type compileScriptParameters =
@@ -121674,6 +124617,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?scriptId: PlaywrightCore.types.protocol.Protocol_.Runtime.ScriptId, ?exceptionDetails: PlaywrightCore.types.protocol.Protocol_.Runtime.ExceptionDetails) : compileScriptReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Disables reporting of execution contexts creation.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type disableParameters =
@@ -121684,6 +124630,9 @@ module PlaywrightCore =
                     type disableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Discards collected exceptions and console API calls.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type discardConsoleEntriesParameters =
@@ -121694,6 +124643,11 @@ module PlaywrightCore =
                     type discardConsoleEntriesReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Enables reporting of execution contexts creation by means of <c>executionContextCreated</c> event.
+                    /// When the reporting gets enabled the event will be sent immediately for each existing execution
+                    /// context.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type enableParameters =
@@ -121704,6 +124658,9 @@ module PlaywrightCore =
                     type enableReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Evaluates expression on global object.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type evaluateParameters =
@@ -121806,6 +124763,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject, ?exceptionDetails: PlaywrightCore.types.protocol.Protocol_.Runtime.ExceptionDetails) : evaluateReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the isolate id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getIsolateIdParameters =
@@ -121821,6 +124781,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (id: string) : getIsolateIdReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns the JavaScript heap usage.
+                    /// It is the total usage of the corresponding isolate not scoped to a particular Runtime.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getHeapUsageParameters =
@@ -121848,6 +124812,10 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (usedSize: float, totalSize: float, embedderHeapUsedSize: float, backingStorageSize: float) : getHeapUsageReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns properties of a given object. Object group of the result is inherited from the target
+                    /// object.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getPropertiesParameters =
@@ -121898,6 +124866,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.PropertyDescriptor>, ?internalProperties: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.InternalPropertyDescriptor>, ?privateProperties: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.PrivatePropertyDescriptor>, ?exceptionDetails: PlaywrightCore.types.protocol.Protocol_.Runtime.ExceptionDetails) : getPropertiesReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Returns all let, const and class variables from global scope.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type globalLexicalScopeNamesParameters =
@@ -121939,6 +124910,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (objects: PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject) : queryObjectsReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Releases remote object with given id.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type releaseObjectParameters =
@@ -121954,6 +124928,9 @@ module PlaywrightCore =
                     type releaseObjectReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Releases all remote objects that belong to a given group.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type releaseObjectGroupParameters =
@@ -121969,6 +124946,9 @@ module PlaywrightCore =
                     type releaseObjectGroupReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Tells inspected instance to run if it was waiting for debugger to attach.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type runIfWaitingForDebuggerParameters =
@@ -121979,6 +124959,9 @@ module PlaywrightCore =
                     type runIfWaitingForDebuggerReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Runs script with given id in a given context.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type runScriptParameters =
@@ -122034,6 +125017,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (result: PlaywrightCore.types.protocol.Protocol_.Runtime.RemoteObject, ?exceptionDetails: PlaywrightCore.types.protocol.Protocol_.Runtime.ExceptionDetails) : runScriptReturnValue = nativeOnly
 
+                    /// <summary>
+                    /// Enables or disables async call stacks tracking.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type setAsyncCallStackDepthParameters =
@@ -122074,6 +125060,10 @@ module PlaywrightCore =
                     type setMaxCallStackSizeToCaptureReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// Terminate current or next JavaScript execution.
+                    /// Will cancel the termination when the outer-most script execution ends.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type terminateExecutionParameters =
@@ -122084,6 +125074,14 @@ module PlaywrightCore =
                     type terminateExecutionReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// If executionContextId is empty, adds binding with the given name on the
+                    /// global objects of all inspected contexts, including those created later,
+                    /// bindings survive reloads.
+                    /// Binding function takes exactly one argument, this argument should be string,
+                    /// in case of any other input, function throws an exception.
+                    /// Each binding function call produces Runtime.bindingCalled notification.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type addBindingParameters =
@@ -122114,6 +125112,10 @@ module PlaywrightCore =
                     type addBindingReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// This method does not remove binding function from global object but
+                    /// unsubscribes current runtime agent from Runtime.bindingCalled notifications.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type removeBindingParameters =
@@ -122126,6 +125128,13 @@ module PlaywrightCore =
                     type removeBindingReturnValue =
                         interface end
 
+                    /// <summary>
+                    /// This method tries to lookup and populate exception details for a
+                    /// JavaScript Error object.
+                    /// Note that the stackTrace portion of the resulting exceptionDetails will
+                    /// only be populated if the Runtime domain was enabled at the time when the
+                    /// Error was thrown.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getExceptionDetailsParameters =
@@ -122157,6 +125166,8 @@ module PlaywrightCore =
                         type additionalParameters =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : additionalParameters = nativeOnly
 
                     module DeepSerializedValue =
 
@@ -122310,6 +125321,8 @@ module PlaywrightCore =
                         type auxData =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : auxData = nativeOnly
 
                     module ExceptionDetails =
 
@@ -122318,6 +125331,8 @@ module PlaywrightCore =
                         type exceptionMetaData =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : exceptionMetaData = nativeOnly
 
                     module consoleAPICalledPayload =
 
@@ -122350,6 +125365,8 @@ module PlaywrightCore =
                         type hints =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> string with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * string>) : hints = nativeOnly
 
                 module Schema =
 
@@ -122370,6 +125387,9 @@ module PlaywrightCore =
                         [<ParamObject; Emit("$0")>]
                         static member Create (name: string, version: string) : Domain = nativeOnly
 
+                    /// <summary>
+                    /// Returns supported domains.
+                    /// </summary>
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type getDomainsParameters =
@@ -122627,8 +125647,241 @@ module PlaywrightCore =
                 [<AllowNullLiteral>]
                 [<Interface>]
                 type EventMap =
+                    abstract member Accessibility_loadComplete: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Accessibility.loadCompletePayload> with get, set
+                    abstract member Accessibility_nodesUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Accessibility.nodesUpdatedPayload> with get, set
+                    abstract member Animation_animationCanceled: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Animation.animationCanceledPayload> with get, set
+                    abstract member Animation_animationCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Animation.animationCreatedPayload> with get, set
+                    abstract member Animation_animationStarted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Animation.animationStartedPayload> with get, set
+                    abstract member Animation_animationUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Animation.animationUpdatedPayload> with get, set
+                    abstract member Audits_issueAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Audits.issueAddedPayload> with get, set
+                    abstract member Autofill_addressFormFilled: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Autofill.addressFormFilledPayload> with get, set
+                    abstract member BackgroundService_recordingStateChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.BackgroundService.recordingStateChangedPayload> with get, set
+                    abstract member BackgroundService_backgroundServiceEventReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.BackgroundService.backgroundServiceEventReceivedPayload> with get, set
+                    abstract member BluetoothEmulation_gattOperationReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.BluetoothEmulation.gattOperationReceivedPayload> with get, set
+                    abstract member BluetoothEmulation_characteristicOperationReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.BluetoothEmulation.characteristicOperationReceivedPayload> with get, set
+                    abstract member BluetoothEmulation_descriptorOperationReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.BluetoothEmulation.descriptorOperationReceivedPayload> with get, set
+                    abstract member Browser_downloadWillBegin: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Browser.downloadWillBeginPayload> with get, set
+                    abstract member Browser_downloadProgress: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Browser.downloadProgressPayload> with get, set
+                    abstract member CSS_fontsUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.fontsUpdatedPayload> with get, set
+                    abstract member CSS_mediaQueryResultChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.mediaQueryResultChangedPayload> with get, set
+                    abstract member CSS_styleSheetAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.styleSheetAddedPayload> with get, set
+                    abstract member CSS_styleSheetChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.styleSheetChangedPayload> with get, set
+                    abstract member CSS_styleSheetRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.styleSheetRemovedPayload> with get, set
+                    abstract member CSS_computedStyleUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.computedStyleUpdatedPayload> with get, set
+                    abstract member Cast_sinksUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Cast.sinksUpdatedPayload> with get, set
+                    abstract member Cast_issueUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Cast.issueUpdatedPayload> with get, set
+                    abstract member DOM_attributeModified: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.attributeModifiedPayload> with get, set
+                    abstract member DOM_adoptedStyleSheetsModified: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.adoptedStyleSheetsModifiedPayload> with get, set
+                    abstract member DOM_attributeRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.attributeRemovedPayload> with get, set
+                    abstract member DOM_characterDataModified: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.characterDataModifiedPayload> with get, set
+                    abstract member DOM_childNodeCountUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.childNodeCountUpdatedPayload> with get, set
+                    abstract member DOM_childNodeInserted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.childNodeInsertedPayload> with get, set
+                    abstract member DOM_childNodeRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.childNodeRemovedPayload> with get, set
+                    abstract member DOM_distributedNodesUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.distributedNodesUpdatedPayload> with get, set
+                    abstract member DOM_documentUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.documentUpdatedPayload> with get, set
+                    abstract member DOM_inlineStyleInvalidated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.inlineStyleInvalidatedPayload> with get, set
+                    abstract member DOM_pseudoElementAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.pseudoElementAddedPayload> with get, set
+                    abstract member DOM_topLayerElementsUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.topLayerElementsUpdatedPayload> with get, set
+                    abstract member DOM_scrollableFlagUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.scrollableFlagUpdatedPayload> with get, set
+                    abstract member DOM_adRelatedStateUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.adRelatedStateUpdatedPayload> with get, set
+                    abstract member DOM_affectedByStartingStylesFlagUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.affectedByStartingStylesFlagUpdatedPayload> with get, set
+                    abstract member DOM_pseudoElementRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.pseudoElementRemovedPayload> with get, set
+                    abstract member DOM_setChildNodes: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.setChildNodesPayload> with get, set
+                    abstract member DOM_shadowRootPopped: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.shadowRootPoppedPayload> with get, set
+                    abstract member DOM_shadowRootPushed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.shadowRootPushedPayload> with get, set
+                    abstract member DOMStorage_domStorageItemAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMStorage.domStorageItemAddedPayload> with get, set
+                    abstract member DOMStorage_domStorageItemRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMStorage.domStorageItemRemovedPayload> with get, set
+                    abstract member DOMStorage_domStorageItemUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMStorage.domStorageItemUpdatedPayload> with get, set
+                    abstract member DOMStorage_domStorageItemsCleared: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMStorage.domStorageItemsClearedPayload> with get, set
+                    abstract member DeviceAccess_deviceRequestPrompted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DeviceAccess.deviceRequestPromptedPayload> with get, set
+                    abstract member Emulation_virtualTimeBudgetExpired: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Emulation.virtualTimeBudgetExpiredPayload> with get, set
+                    abstract member Emulation_screenOrientationLockChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Emulation.screenOrientationLockChangedPayload> with get, set
+                    abstract member FedCm_dialogShown: ResizeArray<PlaywrightCore.types.protocol.Protocol_.FedCm.dialogShownPayload> with get, set
+                    abstract member FedCm_dialogClosed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.FedCm.dialogClosedPayload> with get, set
+                    abstract member Fetch_requestPaused: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Fetch.requestPausedPayload> with get, set
+                    abstract member Fetch_authRequired: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Fetch.authRequiredPayload> with get, set
+                    abstract member Input_dragIntercepted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Input.dragInterceptedPayload> with get, set
+                    abstract member Inspector_detached: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Inspector.detachedPayload> with get, set
+                    abstract member Inspector_targetCrashed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Inspector.targetCrashedPayload> with get, set
+                    abstract member Inspector_targetReloadedAfterCrash: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Inspector.targetReloadedAfterCrashPayload> with get, set
+                    abstract member Inspector_workerScriptLoaded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Inspector.workerScriptLoadedPayload> with get, set
+                    abstract member LayerTree_layerPainted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.LayerTree.layerPaintedPayload> with get, set
+                    abstract member LayerTree_layerTreeDidChange: ResizeArray<PlaywrightCore.types.protocol.Protocol_.LayerTree.layerTreeDidChangePayload> with get, set
+                    abstract member Log_entryAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Log.entryAddedPayload> with get, set
+                    abstract member Media_playerPropertiesChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.playerPropertiesChangedPayload> with get, set
+                    abstract member Media_playerEventsAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.playerEventsAddedPayload> with get, set
+                    abstract member Media_playerMessagesLogged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.playerMessagesLoggedPayload> with get, set
+                    abstract member Media_playerErrorsRaised: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.playerErrorsRaisedPayload> with get, set
+                    abstract member Media_playerCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.playerCreatedPayload> with get, set
+                    abstract member Network_dataReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.dataReceivedPayload> with get, set
+                    abstract member Network_eventSourceMessageReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.eventSourceMessageReceivedPayload> with get, set
+                    abstract member Network_loadingFailed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.loadingFailedPayload> with get, set
+                    abstract member Network_loadingFinished: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.loadingFinishedPayload> with get, set
+                    abstract member Network_requestServedFromCache: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.requestServedFromCachePayload> with get, set
+                    abstract member Network_requestWillBeSent: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.requestWillBeSentPayload> with get, set
+                    abstract member Network_resourceChangedPriority: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.resourceChangedPriorityPayload> with get, set
+                    abstract member Network_signedExchangeReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.signedExchangeReceivedPayload> with get, set
+                    abstract member Network_responseReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.responseReceivedPayload> with get, set
+                    abstract member Network_webSocketClosed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketClosedPayload> with get, set
+                    abstract member Network_webSocketCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketCreatedPayload> with get, set
+                    abstract member Network_webSocketFrameError: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketFrameErrorPayload> with get, set
+                    abstract member Network_webSocketFrameReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketFrameReceivedPayload> with get, set
+                    abstract member Network_webSocketFrameSent: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketFrameSentPayload> with get, set
+                    abstract member Network_webSocketHandshakeResponseReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketHandshakeResponseReceivedPayload> with get, set
+                    abstract member Network_webSocketWillSendHandshakeRequest: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketWillSendHandshakeRequestPayload> with get, set
+                    abstract member Network_webTransportCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webTransportCreatedPayload> with get, set
+                    abstract member Network_webTransportConnectionEstablished: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webTransportConnectionEstablishedPayload> with get, set
+                    abstract member Network_webTransportClosed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webTransportClosedPayload> with get, set
+                    abstract member Network_directTCPSocketCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directTCPSocketCreatedPayload> with get, set
+                    abstract member Network_directTCPSocketOpened: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directTCPSocketOpenedPayload> with get, set
+                    abstract member Network_directTCPSocketAborted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directTCPSocketAbortedPayload> with get, set
+                    abstract member Network_directTCPSocketClosed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directTCPSocketClosedPayload> with get, set
+                    abstract member Network_directTCPSocketChunkSent: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directTCPSocketChunkSentPayload> with get, set
+                    abstract member Network_directTCPSocketChunkReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directTCPSocketChunkReceivedPayload> with get, set
+                    abstract member Network_directUDPSocketJoinedMulticastGroup: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketJoinedMulticastGroupPayload> with get, set
+                    abstract member Network_directUDPSocketLeftMulticastGroup: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketLeftMulticastGroupPayload> with get, set
+                    abstract member Network_directUDPSocketCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketCreatedPayload> with get, set
+                    abstract member Network_directUDPSocketOpened: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketOpenedPayload> with get, set
+                    abstract member Network_directUDPSocketAborted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketAbortedPayload> with get, set
+                    abstract member Network_directUDPSocketClosed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketClosedPayload> with get, set
+                    abstract member Network_directUDPSocketChunkSent: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketChunkSentPayload> with get, set
+                    abstract member Network_directUDPSocketChunkReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketChunkReceivedPayload> with get, set
+                    abstract member Network_requestWillBeSentExtraInfo: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.requestWillBeSentExtraInfoPayload> with get, set
+                    abstract member Network_responseReceivedExtraInfo: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.responseReceivedExtraInfoPayload> with get, set
+                    abstract member Network_responseReceivedEarlyHints: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.responseReceivedEarlyHintsPayload> with get, set
+                    abstract member Network_trustTokenOperationDone: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.trustTokenOperationDonePayload> with get, set
+                    abstract member Network_policyUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.policyUpdatedPayload> with get, set
+                    abstract member Network_reportingApiReportAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.reportingApiReportAddedPayload> with get, set
+                    abstract member Network_reportingApiReportUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.reportingApiReportUpdatedPayload> with get, set
+                    abstract member Network_reportingApiEndpointsChangedForOrigin: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.reportingApiEndpointsChangedForOriginPayload> with get, set
+                    abstract member Network_deviceBoundSessionsAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.deviceBoundSessionsAddedPayload> with get, set
+                    abstract member Network_deviceBoundSessionEventOccurred: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.deviceBoundSessionEventOccurredPayload> with get, set
+                    abstract member Overlay_inspectNodeRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Overlay.inspectNodeRequestedPayload> with get, set
+                    abstract member Overlay_nodeHighlightRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Overlay.nodeHighlightRequestedPayload> with get, set
+                    abstract member Overlay_screenshotRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Overlay.screenshotRequestedPayload> with get, set
+                    abstract member Overlay_inspectPanelShowRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Overlay.inspectPanelShowRequestedPayload> with get, set
+                    abstract member Overlay_inspectedElementWindowRestored: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Overlay.inspectedElementWindowRestoredPayload> with get, set
+                    abstract member Overlay_inspectModeCanceled: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Overlay.inspectModeCanceledPayload> with get, set
+                    abstract member Page_domContentEventFired: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.domContentEventFiredPayload> with get, set
+                    abstract member Page_fileChooserOpened: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.fileChooserOpenedPayload> with get, set
+                    abstract member Page_frameAttached: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameAttachedPayload> with get, set
+                    abstract member Page_frameClearedScheduledNavigation: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameClearedScheduledNavigationPayload> with get, set
+                    abstract member Page_frameDetached: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameDetachedPayload> with get, set
+                    abstract member Page_frameSubtreeWillBeDetached: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameSubtreeWillBeDetachedPayload> with get, set
+                    abstract member Page_frameNavigated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameNavigatedPayload> with get, set
+                    abstract member Page_documentOpened: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.documentOpenedPayload> with get, set
+                    abstract member Page_frameResized: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameResizedPayload> with get, set
+                    abstract member Page_frameStartedNavigating: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameStartedNavigatingPayload> with get, set
+                    abstract member Page_frameRequestedNavigation: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameRequestedNavigationPayload> with get, set
+                    abstract member Page_frameScheduledNavigation: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameScheduledNavigationPayload> with get, set
+                    abstract member Page_frameStartedLoading: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameStartedLoadingPayload> with get, set
+                    abstract member Page_frameStoppedLoading: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameStoppedLoadingPayload> with get, set
+                    abstract member Page_downloadWillBegin: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.downloadWillBeginPayload> with get, set
+                    abstract member Page_downloadProgress: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.downloadProgressPayload> with get, set
+                    abstract member Page_interstitialHidden: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.interstitialHiddenPayload> with get, set
+                    abstract member Page_interstitialShown: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.interstitialShownPayload> with get, set
+                    abstract member Page_javascriptDialogClosed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.javascriptDialogClosedPayload> with get, set
+                    abstract member Page_javascriptDialogOpening: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.javascriptDialogOpeningPayload> with get, set
+                    abstract member Page_lifecycleEvent: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.lifecycleEventPayload> with get, set
+                    abstract member Page_backForwardCacheNotUsed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.backForwardCacheNotUsedPayload> with get, set
+                    abstract member Page_loadEventFired: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.loadEventFiredPayload> with get, set
+                    abstract member Page_navigatedWithinDocument: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.navigatedWithinDocumentPayload> with get, set
+                    abstract member Page_screencastFrame: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.screencastFramePayload> with get, set
+                    abstract member Page_screencastVisibilityChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.screencastVisibilityChangedPayload> with get, set
+                    abstract member Page_windowOpen: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.windowOpenPayload> with get, set
+                    abstract member Page_compilationCacheProduced: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.compilationCacheProducedPayload> with get, set
+                    abstract member Performance_metrics: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Performance.metricsPayload> with get, set
+                    abstract member PerformanceTimeline_timelineEventAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.PerformanceTimeline.timelineEventAddedPayload> with get, set
+                    abstract member Preload_ruleSetUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.ruleSetUpdatedPayload> with get, set
+                    abstract member Preload_ruleSetRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.ruleSetRemovedPayload> with get, set
+                    abstract member Preload_preloadEnabledStateUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.preloadEnabledStateUpdatedPayload> with get, set
+                    abstract member Preload_prefetchStatusUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.prefetchStatusUpdatedPayload> with get, set
+                    abstract member Preload_prerenderStatusUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.prerenderStatusUpdatedPayload> with get, set
+                    abstract member Preload_preloadingAttemptSourcesUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.preloadingAttemptSourcesUpdatedPayload> with get, set
+                    abstract member Security_certificateError: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Security.certificateErrorPayload> with get, set
+                    abstract member Security_visibleSecurityStateChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Security.visibleSecurityStateChangedPayload> with get, set
+                    abstract member Security_securityStateChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Security.securityStateChangedPayload> with get, set
+                    abstract member ServiceWorker_workerErrorReported: ResizeArray<PlaywrightCore.types.protocol.Protocol_.ServiceWorker.workerErrorReportedPayload> with get, set
+                    abstract member ServiceWorker_workerRegistrationUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.ServiceWorker.workerRegistrationUpdatedPayload> with get, set
+                    abstract member ServiceWorker_workerVersionUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.ServiceWorker.workerVersionUpdatedPayload> with get, set
+                    abstract member SmartCardEmulation_establishContextRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.establishContextRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_releaseContextRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.releaseContextRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_listReadersRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.listReadersRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_getStatusChangeRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.getStatusChangeRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_cancelRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.cancelRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_connectRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.connectRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_disconnectRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.disconnectRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_transmitRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.transmitRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_controlRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.controlRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_getAttribRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.getAttribRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_setAttribRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.setAttribRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_statusRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.statusRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_beginTransactionRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.beginTransactionRequestedPayload> with get, set
+                    abstract member SmartCardEmulation_endTransactionRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.endTransactionRequestedPayload> with get, set
+                    abstract member Storage_cacheStorageContentUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.cacheStorageContentUpdatedPayload> with get, set
+                    abstract member Storage_cacheStorageListUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.cacheStorageListUpdatedPayload> with get, set
+                    abstract member Storage_indexedDBContentUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.indexedDBContentUpdatedPayload> with get, set
+                    abstract member Storage_indexedDBListUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.indexedDBListUpdatedPayload> with get, set
+                    abstract member Storage_sharedStorageAccessed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.sharedStorageAccessedPayload> with get, set
+                    abstract member Storage_sharedStorageWorkletOperationExecutionFinished: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.sharedStorageWorkletOperationExecutionFinishedPayload> with get, set
+                    abstract member Storage_storageBucketCreatedOrUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.storageBucketCreatedOrUpdatedPayload> with get, set
+                    abstract member Storage_storageBucketDeleted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.storageBucketDeletedPayload> with get, set
+                    abstract member Target_attachedToTarget: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.attachedToTargetPayload> with get, set
+                    abstract member Target_detachedFromTarget: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.detachedFromTargetPayload> with get, set
+                    abstract member Target_receivedMessageFromTarget: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.receivedMessageFromTargetPayload> with get, set
+                    abstract member Target_targetCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.targetCreatedPayload> with get, set
+                    abstract member Target_targetDestroyed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.targetDestroyedPayload> with get, set
+                    abstract member Target_targetCrashed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.targetCrashedPayload> with get, set
+                    abstract member Target_targetInfoChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.targetInfoChangedPayload> with get, set
+                    abstract member Tethering_accepted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Tethering.acceptedPayload> with get, set
+                    abstract member Tracing_bufferUsage: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Tracing.bufferUsagePayload> with get, set
+                    abstract member Tracing_dataCollected: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Tracing.dataCollectedPayload> with get, set
+                    abstract member Tracing_tracingComplete: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Tracing.tracingCompletePayload> with get, set
+                    abstract member WebAudio_contextCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.contextCreatedPayload> with get, set
+                    abstract member WebAudio_contextWillBeDestroyed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.contextWillBeDestroyedPayload> with get, set
+                    abstract member WebAudio_contextChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.contextChangedPayload> with get, set
+                    abstract member WebAudio_audioListenerCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.audioListenerCreatedPayload> with get, set
+                    abstract member WebAudio_audioListenerWillBeDestroyed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.audioListenerWillBeDestroyedPayload> with get, set
+                    abstract member WebAudio_audioNodeCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.audioNodeCreatedPayload> with get, set
+                    abstract member WebAudio_audioNodeWillBeDestroyed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.audioNodeWillBeDestroyedPayload> with get, set
+                    abstract member WebAudio_audioParamCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.audioParamCreatedPayload> with get, set
+                    abstract member WebAudio_audioParamWillBeDestroyed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.audioParamWillBeDestroyedPayload> with get, set
+                    abstract member WebAudio_nodesConnected: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.nodesConnectedPayload> with get, set
+                    abstract member WebAudio_nodesDisconnected: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.nodesDisconnectedPayload> with get, set
+                    abstract member WebAudio_nodeParamConnected: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.nodeParamConnectedPayload> with get, set
+                    abstract member WebAudio_nodeParamDisconnected: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.nodeParamDisconnectedPayload> with get, set
+                    abstract member WebAuthn_credentialAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAuthn.credentialAddedPayload> with get, set
+                    abstract member WebAuthn_credentialDeleted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAuthn.credentialDeletedPayload> with get, set
+                    abstract member WebAuthn_credentialUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAuthn.credentialUpdatedPayload> with get, set
+                    abstract member WebAuthn_credentialAsserted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAuthn.credentialAssertedPayload> with get, set
+                    abstract member WebMCP_toolsAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebMCP.toolsAddedPayload> with get, set
+                    abstract member WebMCP_toolsRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebMCP.toolsRemovedPayload> with get, set
+                    abstract member WebMCP_toolInvoked: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebMCP.toolInvokedPayload> with get, set
+                    abstract member WebMCP_toolResponded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebMCP.toolRespondedPayload> with get, set
+                    abstract member Console_messageAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Console.messageAddedPayload> with get, set
+                    abstract member Debugger_breakpointResolved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.breakpointResolvedPayload> with get, set
+                    abstract member Debugger_paused: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.pausedPayload> with get, set
+                    abstract member Debugger_resumed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.resumedPayload> with get, set
+                    abstract member Debugger_scriptFailedToParse: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.scriptFailedToParsePayload> with get, set
+                    abstract member Debugger_scriptParsed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.scriptParsedPayload> with get, set
+                    abstract member HeapProfiler_addHeapSnapshotChunk: ResizeArray<PlaywrightCore.types.protocol.Protocol_.HeapProfiler.addHeapSnapshotChunkPayload> with get, set
+                    abstract member HeapProfiler_heapStatsUpdate: ResizeArray<PlaywrightCore.types.protocol.Protocol_.HeapProfiler.heapStatsUpdatePayload> with get, set
+                    abstract member HeapProfiler_lastSeenObjectId: ResizeArray<PlaywrightCore.types.protocol.Protocol_.HeapProfiler.lastSeenObjectIdPayload> with get, set
+                    abstract member HeapProfiler_reportHeapSnapshotProgress: ResizeArray<PlaywrightCore.types.protocol.Protocol_.HeapProfiler.reportHeapSnapshotProgressPayload> with get, set
+                    abstract member HeapProfiler_resetProfiles: ResizeArray<PlaywrightCore.types.protocol.Protocol_.HeapProfiler.resetProfilesPayload> with get, set
+                    abstract member Profiler_consoleProfileFinished: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Profiler.consoleProfileFinishedPayload> with get, set
+                    abstract member Profiler_consoleProfileStarted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Profiler.consoleProfileStartedPayload> with get, set
+                    abstract member Profiler_preciseCoverageDeltaUpdate: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Profiler.preciseCoverageDeltaUpdatePayload> with get, set
+                    abstract member Runtime_bindingCalled: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.bindingCalledPayload> with get, set
+                    abstract member Runtime_consoleAPICalled: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.consoleAPICalledPayload> with get, set
+                    abstract member Runtime_exceptionRevoked: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.exceptionRevokedPayload> with get, set
+                    abstract member Runtime_exceptionThrown: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.exceptionThrownPayload> with get, set
+                    abstract member Runtime_executionContextCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.executionContextCreatedPayload> with get, set
+                    abstract member Runtime_executionContextDestroyed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.executionContextDestroyedPayload> with get, set
+                    abstract member Runtime_executionContextsCleared: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.executionContextsClearedPayload> with get, set
+                    abstract member Runtime_inspectRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.inspectRequestedPayload> with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create () : EventMap = nativeOnly
+                    static member Create (Accessibility_loadComplete: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Accessibility.loadCompletePayload>, Accessibility_nodesUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Accessibility.nodesUpdatedPayload>, Animation_animationCanceled: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Animation.animationCanceledPayload>, Animation_animationCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Animation.animationCreatedPayload>, Animation_animationStarted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Animation.animationStartedPayload>, Animation_animationUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Animation.animationUpdatedPayload>, Audits_issueAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Audits.issueAddedPayload>, Autofill_addressFormFilled: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Autofill.addressFormFilledPayload>, BackgroundService_recordingStateChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.BackgroundService.recordingStateChangedPayload>, BackgroundService_backgroundServiceEventReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.BackgroundService.backgroundServiceEventReceivedPayload>, BluetoothEmulation_gattOperationReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.BluetoothEmulation.gattOperationReceivedPayload>, BluetoothEmulation_characteristicOperationReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.BluetoothEmulation.characteristicOperationReceivedPayload>, BluetoothEmulation_descriptorOperationReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.BluetoothEmulation.descriptorOperationReceivedPayload>, Browser_downloadWillBegin: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Browser.downloadWillBeginPayload>, Browser_downloadProgress: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Browser.downloadProgressPayload>, CSS_fontsUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.fontsUpdatedPayload>, CSS_mediaQueryResultChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.mediaQueryResultChangedPayload>, CSS_styleSheetAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.styleSheetAddedPayload>, CSS_styleSheetChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.styleSheetChangedPayload>, CSS_styleSheetRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.styleSheetRemovedPayload>, CSS_computedStyleUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.CSS.computedStyleUpdatedPayload>, Cast_sinksUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Cast.sinksUpdatedPayload>, Cast_issueUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Cast.issueUpdatedPayload>, DOM_attributeModified: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.attributeModifiedPayload>, DOM_adoptedStyleSheetsModified: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.adoptedStyleSheetsModifiedPayload>, DOM_attributeRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.attributeRemovedPayload>, DOM_characterDataModified: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.characterDataModifiedPayload>, DOM_childNodeCountUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.childNodeCountUpdatedPayload>, DOM_childNodeInserted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.childNodeInsertedPayload>, DOM_childNodeRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.childNodeRemovedPayload>, DOM_distributedNodesUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.distributedNodesUpdatedPayload>, DOM_documentUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.documentUpdatedPayload>, DOM_inlineStyleInvalidated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.inlineStyleInvalidatedPayload>, DOM_pseudoElementAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.pseudoElementAddedPayload>, DOM_topLayerElementsUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.topLayerElementsUpdatedPayload>, DOM_scrollableFlagUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.scrollableFlagUpdatedPayload>, DOM_adRelatedStateUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.adRelatedStateUpdatedPayload>, DOM_affectedByStartingStylesFlagUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.affectedByStartingStylesFlagUpdatedPayload>, DOM_pseudoElementRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.pseudoElementRemovedPayload>, DOM_setChildNodes: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.setChildNodesPayload>, DOM_shadowRootPopped: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.shadowRootPoppedPayload>, DOM_shadowRootPushed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOM.shadowRootPushedPayload>, DOMStorage_domStorageItemAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMStorage.domStorageItemAddedPayload>, DOMStorage_domStorageItemRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMStorage.domStorageItemRemovedPayload>, DOMStorage_domStorageItemUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMStorage.domStorageItemUpdatedPayload>, DOMStorage_domStorageItemsCleared: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DOMStorage.domStorageItemsClearedPayload>, DeviceAccess_deviceRequestPrompted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.DeviceAccess.deviceRequestPromptedPayload>, Emulation_virtualTimeBudgetExpired: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Emulation.virtualTimeBudgetExpiredPayload>, Emulation_screenOrientationLockChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Emulation.screenOrientationLockChangedPayload>, FedCm_dialogShown: ResizeArray<PlaywrightCore.types.protocol.Protocol_.FedCm.dialogShownPayload>, FedCm_dialogClosed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.FedCm.dialogClosedPayload>, Fetch_requestPaused: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Fetch.requestPausedPayload>, Fetch_authRequired: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Fetch.authRequiredPayload>, Input_dragIntercepted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Input.dragInterceptedPayload>, Inspector_detached: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Inspector.detachedPayload>, Inspector_targetCrashed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Inspector.targetCrashedPayload>, Inspector_targetReloadedAfterCrash: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Inspector.targetReloadedAfterCrashPayload>, Inspector_workerScriptLoaded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Inspector.workerScriptLoadedPayload>, LayerTree_layerPainted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.LayerTree.layerPaintedPayload>, LayerTree_layerTreeDidChange: ResizeArray<PlaywrightCore.types.protocol.Protocol_.LayerTree.layerTreeDidChangePayload>, Log_entryAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Log.entryAddedPayload>, Media_playerPropertiesChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.playerPropertiesChangedPayload>, Media_playerEventsAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.playerEventsAddedPayload>, Media_playerMessagesLogged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.playerMessagesLoggedPayload>, Media_playerErrorsRaised: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.playerErrorsRaisedPayload>, Media_playerCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Media.playerCreatedPayload>, Network_dataReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.dataReceivedPayload>, Network_eventSourceMessageReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.eventSourceMessageReceivedPayload>, Network_loadingFailed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.loadingFailedPayload>, Network_loadingFinished: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.loadingFinishedPayload>, Network_requestServedFromCache: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.requestServedFromCachePayload>, Network_requestWillBeSent: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.requestWillBeSentPayload>, Network_resourceChangedPriority: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.resourceChangedPriorityPayload>, Network_signedExchangeReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.signedExchangeReceivedPayload>, Network_responseReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.responseReceivedPayload>, Network_webSocketClosed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketClosedPayload>, Network_webSocketCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketCreatedPayload>, Network_webSocketFrameError: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketFrameErrorPayload>, Network_webSocketFrameReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketFrameReceivedPayload>, Network_webSocketFrameSent: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketFrameSentPayload>, Network_webSocketHandshakeResponseReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketHandshakeResponseReceivedPayload>, Network_webSocketWillSendHandshakeRequest: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webSocketWillSendHandshakeRequestPayload>, Network_webTransportCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webTransportCreatedPayload>, Network_webTransportConnectionEstablished: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webTransportConnectionEstablishedPayload>, Network_webTransportClosed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.webTransportClosedPayload>, Network_directTCPSocketCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directTCPSocketCreatedPayload>, Network_directTCPSocketOpened: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directTCPSocketOpenedPayload>, Network_directTCPSocketAborted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directTCPSocketAbortedPayload>, Network_directTCPSocketClosed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directTCPSocketClosedPayload>, Network_directTCPSocketChunkSent: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directTCPSocketChunkSentPayload>, Network_directTCPSocketChunkReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directTCPSocketChunkReceivedPayload>, Network_directUDPSocketJoinedMulticastGroup: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketJoinedMulticastGroupPayload>, Network_directUDPSocketLeftMulticastGroup: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketLeftMulticastGroupPayload>, Network_directUDPSocketCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketCreatedPayload>, Network_directUDPSocketOpened: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketOpenedPayload>, Network_directUDPSocketAborted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketAbortedPayload>, Network_directUDPSocketClosed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketClosedPayload>, Network_directUDPSocketChunkSent: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketChunkSentPayload>, Network_directUDPSocketChunkReceived: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.directUDPSocketChunkReceivedPayload>, Network_requestWillBeSentExtraInfo: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.requestWillBeSentExtraInfoPayload>, Network_responseReceivedExtraInfo: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.responseReceivedExtraInfoPayload>, Network_responseReceivedEarlyHints: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.responseReceivedEarlyHintsPayload>, Network_trustTokenOperationDone: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.trustTokenOperationDonePayload>, Network_policyUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.policyUpdatedPayload>, Network_reportingApiReportAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.reportingApiReportAddedPayload>, Network_reportingApiReportUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.reportingApiReportUpdatedPayload>, Network_reportingApiEndpointsChangedForOrigin: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.reportingApiEndpointsChangedForOriginPayload>, Network_deviceBoundSessionsAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.deviceBoundSessionsAddedPayload>, Network_deviceBoundSessionEventOccurred: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Network.deviceBoundSessionEventOccurredPayload>, Overlay_inspectNodeRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Overlay.inspectNodeRequestedPayload>, Overlay_nodeHighlightRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Overlay.nodeHighlightRequestedPayload>, Overlay_screenshotRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Overlay.screenshotRequestedPayload>, Overlay_inspectPanelShowRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Overlay.inspectPanelShowRequestedPayload>, Overlay_inspectedElementWindowRestored: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Overlay.inspectedElementWindowRestoredPayload>, Overlay_inspectModeCanceled: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Overlay.inspectModeCanceledPayload>, Page_domContentEventFired: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.domContentEventFiredPayload>, Page_fileChooserOpened: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.fileChooserOpenedPayload>, Page_frameAttached: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameAttachedPayload>, Page_frameClearedScheduledNavigation: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameClearedScheduledNavigationPayload>, Page_frameDetached: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameDetachedPayload>, Page_frameSubtreeWillBeDetached: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameSubtreeWillBeDetachedPayload>, Page_frameNavigated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameNavigatedPayload>, Page_documentOpened: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.documentOpenedPayload>, Page_frameResized: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameResizedPayload>, Page_frameStartedNavigating: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameStartedNavigatingPayload>, Page_frameRequestedNavigation: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameRequestedNavigationPayload>, Page_frameScheduledNavigation: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameScheduledNavigationPayload>, Page_frameStartedLoading: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameStartedLoadingPayload>, Page_frameStoppedLoading: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.frameStoppedLoadingPayload>, Page_downloadWillBegin: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.downloadWillBeginPayload>, Page_downloadProgress: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.downloadProgressPayload>, Page_interstitialHidden: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.interstitialHiddenPayload>, Page_interstitialShown: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.interstitialShownPayload>, Page_javascriptDialogClosed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.javascriptDialogClosedPayload>, Page_javascriptDialogOpening: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.javascriptDialogOpeningPayload>, Page_lifecycleEvent: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.lifecycleEventPayload>, Page_backForwardCacheNotUsed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.backForwardCacheNotUsedPayload>, Page_loadEventFired: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.loadEventFiredPayload>, Page_navigatedWithinDocument: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.navigatedWithinDocumentPayload>, Page_screencastFrame: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.screencastFramePayload>, Page_screencastVisibilityChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.screencastVisibilityChangedPayload>, Page_windowOpen: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.windowOpenPayload>, Page_compilationCacheProduced: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Page.compilationCacheProducedPayload>, Performance_metrics: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Performance.metricsPayload>, PerformanceTimeline_timelineEventAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.PerformanceTimeline.timelineEventAddedPayload>, Preload_ruleSetUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.ruleSetUpdatedPayload>, Preload_ruleSetRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.ruleSetRemovedPayload>, Preload_preloadEnabledStateUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.preloadEnabledStateUpdatedPayload>, Preload_prefetchStatusUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.prefetchStatusUpdatedPayload>, Preload_prerenderStatusUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.prerenderStatusUpdatedPayload>, Preload_preloadingAttemptSourcesUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Preload.preloadingAttemptSourcesUpdatedPayload>, Security_certificateError: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Security.certificateErrorPayload>, Security_visibleSecurityStateChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Security.visibleSecurityStateChangedPayload>, Security_securityStateChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Security.securityStateChangedPayload>, ServiceWorker_workerErrorReported: ResizeArray<PlaywrightCore.types.protocol.Protocol_.ServiceWorker.workerErrorReportedPayload>, ServiceWorker_workerRegistrationUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.ServiceWorker.workerRegistrationUpdatedPayload>, ServiceWorker_workerVersionUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.ServiceWorker.workerVersionUpdatedPayload>, SmartCardEmulation_establishContextRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.establishContextRequestedPayload>, SmartCardEmulation_releaseContextRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.releaseContextRequestedPayload>, SmartCardEmulation_listReadersRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.listReadersRequestedPayload>, SmartCardEmulation_getStatusChangeRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.getStatusChangeRequestedPayload>, SmartCardEmulation_cancelRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.cancelRequestedPayload>, SmartCardEmulation_connectRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.connectRequestedPayload>, SmartCardEmulation_disconnectRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.disconnectRequestedPayload>, SmartCardEmulation_transmitRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.transmitRequestedPayload>, SmartCardEmulation_controlRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.controlRequestedPayload>, SmartCardEmulation_getAttribRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.getAttribRequestedPayload>, SmartCardEmulation_setAttribRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.setAttribRequestedPayload>, SmartCardEmulation_statusRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.statusRequestedPayload>, SmartCardEmulation_beginTransactionRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.beginTransactionRequestedPayload>, SmartCardEmulation_endTransactionRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.SmartCardEmulation.endTransactionRequestedPayload>, Storage_cacheStorageContentUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.cacheStorageContentUpdatedPayload>, Storage_cacheStorageListUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.cacheStorageListUpdatedPayload>, Storage_indexedDBContentUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.indexedDBContentUpdatedPayload>, Storage_indexedDBListUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.indexedDBListUpdatedPayload>, Storage_sharedStorageAccessed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.sharedStorageAccessedPayload>, Storage_sharedStorageWorkletOperationExecutionFinished: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.sharedStorageWorkletOperationExecutionFinishedPayload>, Storage_storageBucketCreatedOrUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.storageBucketCreatedOrUpdatedPayload>, Storage_storageBucketDeleted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Storage.storageBucketDeletedPayload>, Target_attachedToTarget: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.attachedToTargetPayload>, Target_detachedFromTarget: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.detachedFromTargetPayload>, Target_receivedMessageFromTarget: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.receivedMessageFromTargetPayload>, Target_targetCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.targetCreatedPayload>, Target_targetDestroyed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.targetDestroyedPayload>, Target_targetCrashed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.targetCrashedPayload>, Target_targetInfoChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Target.targetInfoChangedPayload>, Tethering_accepted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Tethering.acceptedPayload>, Tracing_bufferUsage: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Tracing.bufferUsagePayload>, Tracing_dataCollected: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Tracing.dataCollectedPayload>, Tracing_tracingComplete: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Tracing.tracingCompletePayload>, WebAudio_contextCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.contextCreatedPayload>, WebAudio_contextWillBeDestroyed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.contextWillBeDestroyedPayload>, WebAudio_contextChanged: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.contextChangedPayload>, WebAudio_audioListenerCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.audioListenerCreatedPayload>, WebAudio_audioListenerWillBeDestroyed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.audioListenerWillBeDestroyedPayload>, WebAudio_audioNodeCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.audioNodeCreatedPayload>, WebAudio_audioNodeWillBeDestroyed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.audioNodeWillBeDestroyedPayload>, WebAudio_audioParamCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.audioParamCreatedPayload>, WebAudio_audioParamWillBeDestroyed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.audioParamWillBeDestroyedPayload>, WebAudio_nodesConnected: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.nodesConnectedPayload>, WebAudio_nodesDisconnected: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.nodesDisconnectedPayload>, WebAudio_nodeParamConnected: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.nodeParamConnectedPayload>, WebAudio_nodeParamDisconnected: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAudio.nodeParamDisconnectedPayload>, WebAuthn_credentialAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAuthn.credentialAddedPayload>, WebAuthn_credentialDeleted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAuthn.credentialDeletedPayload>, WebAuthn_credentialUpdated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAuthn.credentialUpdatedPayload>, WebAuthn_credentialAsserted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebAuthn.credentialAssertedPayload>, WebMCP_toolsAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebMCP.toolsAddedPayload>, WebMCP_toolsRemoved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebMCP.toolsRemovedPayload>, WebMCP_toolInvoked: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebMCP.toolInvokedPayload>, WebMCP_toolResponded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.WebMCP.toolRespondedPayload>, Console_messageAdded: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Console.messageAddedPayload>, Debugger_breakpointResolved: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.breakpointResolvedPayload>, Debugger_paused: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.pausedPayload>, Debugger_resumed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.resumedPayload>, Debugger_scriptFailedToParse: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.scriptFailedToParsePayload>, Debugger_scriptParsed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Debugger.scriptParsedPayload>, HeapProfiler_addHeapSnapshotChunk: ResizeArray<PlaywrightCore.types.protocol.Protocol_.HeapProfiler.addHeapSnapshotChunkPayload>, HeapProfiler_heapStatsUpdate: ResizeArray<PlaywrightCore.types.protocol.Protocol_.HeapProfiler.heapStatsUpdatePayload>, HeapProfiler_lastSeenObjectId: ResizeArray<PlaywrightCore.types.protocol.Protocol_.HeapProfiler.lastSeenObjectIdPayload>, HeapProfiler_reportHeapSnapshotProgress: ResizeArray<PlaywrightCore.types.protocol.Protocol_.HeapProfiler.reportHeapSnapshotProgressPayload>, HeapProfiler_resetProfiles: ResizeArray<PlaywrightCore.types.protocol.Protocol_.HeapProfiler.resetProfilesPayload>, Profiler_consoleProfileFinished: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Profiler.consoleProfileFinishedPayload>, Profiler_consoleProfileStarted: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Profiler.consoleProfileStartedPayload>, Profiler_preciseCoverageDeltaUpdate: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Profiler.preciseCoverageDeltaUpdatePayload>, Runtime_bindingCalled: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.bindingCalledPayload>, Runtime_consoleAPICalled: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.consoleAPICalledPayload>, Runtime_exceptionRevoked: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.exceptionRevokedPayload>, Runtime_exceptionThrown: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.exceptionThrownPayload>, Runtime_executionContextCreated: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.executionContextCreatedPayload>, Runtime_executionContextDestroyed: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.executionContextDestroyedPayload>, Runtime_executionContextsCleared: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.executionContextsClearedPayload>, Runtime_inspectRequested: ResizeArray<PlaywrightCore.types.protocol.Protocol_.Runtime.inspectRequestedPayload>) : EventMap = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -128143,6 +131396,8 @@ module PlaywrightCore =
             type headers =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> string with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * string>) : headers = nativeOnly
 
         module setInputFiles =
 
@@ -131088,6 +134343,8 @@ module PlaywrightCore =
             type headers =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> string with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * string>) : headers = nativeOnly
 
         module setGeolocation =
 
@@ -131588,6 +134845,8 @@ module PlaywrightCore =
                 type metadata =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> obj with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * obj>) : metadata = nativeOnly
 
         module close =
 
@@ -131798,23 +135057,7 @@ module PlaywrightCore =
                 /// </summary>
                 abstract member viewport: Browser.newPage.options.viewport option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<Browser.newPage.options.clientCertificates>, ?colorScheme: Browser.newPage.options.colorScheme, ?contrast: Browser.newPage.options.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: Browser.newPage.options.extraHTTPHeaders, ?forcedColors: Browser.newPage.options.forcedColors, ?geolocation: Browser.newPage.options.geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: Browser.newPage.options.proxy, ?recordHar: Browser.newPage.options.recordHar, ?recordVideo: Browser.newPage.options.recordVideo, ?reducedMotion: Browser.newPage.options.reducedMotion, ?screen: Browser.newPage.options.screen, ?serviceWorkers: Browser.newPage.options.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: Browser.newPage.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (storageState: string, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<Browser.newPage.options.clientCertificates>, ?colorScheme: Browser.newPage.options.colorScheme, ?contrast: Browser.newPage.options.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: Browser.newPage.options.extraHTTPHeaders, ?forcedColors: Browser.newPage.options.forcedColors, ?geolocation: Browser.newPage.options.geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: Browser.newPage.options.proxy, ?recordHar: Browser.newPage.options.recordHar, ?recordVideo: Browser.newPage.options.recordVideo, ?reducedMotion: Browser.newPage.options.reducedMotion, ?screen: Browser.newPage.options.screen, ?serviceWorkers: Browser.newPage.options.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: Browser.newPage.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (storageState: Browser.newPage.options.storageState.U2.Case2, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<Browser.newPage.options.clientCertificates>, ?colorScheme: Browser.newPage.options.colorScheme, ?contrast: Browser.newPage.options.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: Browser.newPage.options.extraHTTPHeaders, ?forcedColors: Browser.newPage.options.forcedColors, ?geolocation: Browser.newPage.options.geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: Browser.newPage.options.proxy, ?recordHar: Browser.newPage.options.recordHar, ?recordVideo: Browser.newPage.options.recordVideo, ?reducedMotion: Browser.newPage.options.reducedMotion, ?screen: Browser.newPage.options.screen, ?serviceWorkers: Browser.newPage.options.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: Browser.newPage.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (httpCredentials: Browser.newPage.options.httpCredentials.U2.Case1, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<Browser.newPage.options.clientCertificates>, ?colorScheme: Browser.newPage.options.colorScheme, ?contrast: Browser.newPage.options.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: Browser.newPage.options.extraHTTPHeaders, ?forcedColors: Browser.newPage.options.forcedColors, ?geolocation: Browser.newPage.options.geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: Browser.newPage.options.proxy, ?recordHar: Browser.newPage.options.recordHar, ?recordVideo: Browser.newPage.options.recordVideo, ?reducedMotion: Browser.newPage.options.reducedMotion, ?screen: Browser.newPage.options.screen, ?serviceWorkers: Browser.newPage.options.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: Browser.newPage.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (httpCredentials: Browser.newPage.options.httpCredentials.U2.Case1, storageState: string, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<Browser.newPage.options.clientCertificates>, ?colorScheme: Browser.newPage.options.colorScheme, ?contrast: Browser.newPage.options.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: Browser.newPage.options.extraHTTPHeaders, ?forcedColors: Browser.newPage.options.forcedColors, ?geolocation: Browser.newPage.options.geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: Browser.newPage.options.proxy, ?recordHar: Browser.newPage.options.recordHar, ?recordVideo: Browser.newPage.options.recordVideo, ?reducedMotion: Browser.newPage.options.reducedMotion, ?screen: Browser.newPage.options.screen, ?serviceWorkers: Browser.newPage.options.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: Browser.newPage.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (httpCredentials: Browser.newPage.options.httpCredentials.U2.Case1, storageState: Browser.newPage.options.storageState.U2.Case2, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<Browser.newPage.options.clientCertificates>, ?colorScheme: Browser.newPage.options.colorScheme, ?contrast: Browser.newPage.options.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: Browser.newPage.options.extraHTTPHeaders, ?forcedColors: Browser.newPage.options.forcedColors, ?geolocation: Browser.newPage.options.geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: Browser.newPage.options.proxy, ?recordHar: Browser.newPage.options.recordHar, ?recordVideo: Browser.newPage.options.recordVideo, ?reducedMotion: Browser.newPage.options.reducedMotion, ?screen: Browser.newPage.options.screen, ?serviceWorkers: Browser.newPage.options.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: Browser.newPage.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (httpCredentials: ResizeArray<Browser.newPage.options.httpCredentials.U2.Case2>, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<Browser.newPage.options.clientCertificates>, ?colorScheme: Browser.newPage.options.colorScheme, ?contrast: Browser.newPage.options.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: Browser.newPage.options.extraHTTPHeaders, ?forcedColors: Browser.newPage.options.forcedColors, ?geolocation: Browser.newPage.options.geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: Browser.newPage.options.proxy, ?recordHar: Browser.newPage.options.recordHar, ?recordVideo: Browser.newPage.options.recordVideo, ?reducedMotion: Browser.newPage.options.reducedMotion, ?screen: Browser.newPage.options.screen, ?serviceWorkers: Browser.newPage.options.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: Browser.newPage.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (httpCredentials: ResizeArray<Browser.newPage.options.httpCredentials.U2.Case2>, storageState: string, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<Browser.newPage.options.clientCertificates>, ?colorScheme: Browser.newPage.options.colorScheme, ?contrast: Browser.newPage.options.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: Browser.newPage.options.extraHTTPHeaders, ?forcedColors: Browser.newPage.options.forcedColors, ?geolocation: Browser.newPage.options.geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: Browser.newPage.options.proxy, ?recordHar: Browser.newPage.options.recordHar, ?recordVideo: Browser.newPage.options.recordVideo, ?reducedMotion: Browser.newPage.options.reducedMotion, ?screen: Browser.newPage.options.screen, ?serviceWorkers: Browser.newPage.options.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: Browser.newPage.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (httpCredentials: ResizeArray<Browser.newPage.options.httpCredentials.U2.Case2>, storageState: Browser.newPage.options.storageState.U2.Case2, ?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<Browser.newPage.options.clientCertificates>, ?colorScheme: Browser.newPage.options.colorScheme, ?contrast: Browser.newPage.options.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: Browser.newPage.options.extraHTTPHeaders, ?forcedColors: Browser.newPage.options.forcedColors, ?geolocation: Browser.newPage.options.geolocation, ?hasTouch: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: Browser.newPage.options.proxy, ?recordHar: Browser.newPage.options.recordHar, ?recordVideo: Browser.newPage.options.recordVideo, ?reducedMotion: Browser.newPage.options.reducedMotion, ?screen: Browser.newPage.options.screen, ?serviceWorkers: Browser.newPage.options.serviceWorkers, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: Browser.newPage.options.viewport) : options = nativeOnly
+                static member Create (?acceptDownloads: bool, ?baseURL: string, ?bypassCSP: bool, ?clientCertificates: ResizeArray<Browser.newPage.options.clientCertificates>, ?colorScheme: Browser.newPage.options.colorScheme, ?contrast: Browser.newPage.options.contrast, ?deviceScaleFactor: float, ?extraHTTPHeaders: Browser.newPage.options.extraHTTPHeaders, ?forcedColors: Browser.newPage.options.forcedColors, ?geolocation: Browser.newPage.options.geolocation, ?hasTouch: bool, ?httpCredentials: U2<Browser.newPage.options.httpCredentials.U2.Case1, ResizeArray<Browser.newPage.options.httpCredentials.U2.Case2>>, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: Browser.newPage.options.proxy, ?recordHar: Browser.newPage.options.recordHar, ?recordVideo: Browser.newPage.options.recordVideo, ?reducedMotion: Browser.newPage.options.reducedMotion, ?screen: Browser.newPage.options.screen, ?serviceWorkers: Browser.newPage.options.serviceWorkers, ?storageState: U2<string, Browser.newPage.options.storageState.U2.Case2>, ?strictSelectors: bool, ?timezoneId: string, ?userAgent: string, ?viewport: Browser.newPage.options.viewport) : options = nativeOnly
 
             module options =
 
@@ -131874,6 +135117,8 @@ module PlaywrightCore =
                 type extraHTTPHeaders =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : extraHTTPHeaders = nativeOnly
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
@@ -132317,6 +135562,8 @@ module PlaywrightCore =
         type headers =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : headers = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -133630,6 +136877,8 @@ module PlaywrightCore =
                         type Case2 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U2<string, float> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U2<string, float>>) : Case2 = nativeOnly
 
         module ariaSnapshot =
 
@@ -134257,6 +137506,8 @@ module PlaywrightCore =
                 type data =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : data = nativeOnly
 
                 module files =
 
@@ -135627,6 +138878,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
         module connect =
 
@@ -135673,6 +138926,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
         module launchPersistentContext =
 
@@ -135951,23 +139206,7 @@ module PlaywrightCore =
                 /// </summary>
                 abstract member viewport: BrowserType.launchPersistentContext.options.viewport option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?acceptDownloads: bool, ?args: ResizeArray<string>, ?artifactsDir: string, ?baseURL: string, ?bypassCSP: bool, ?channel: string, ?chromiumSandbox: bool, ?clientCertificates: ResizeArray<BrowserType.launchPersistentContext.options.clientCertificates>, ?colorScheme: BrowserType.launchPersistentContext.options.colorScheme, ?contrast: BrowserType.launchPersistentContext.options.contrast, ?deviceScaleFactor: float, ?downloadsPath: string, ?env: BrowserType.launchPersistentContext.options.env, ?executablePath: string, ?extraHTTPHeaders: BrowserType.launchPersistentContext.options.extraHTTPHeaders, ?firefoxUserPrefs: BrowserType.launchPersistentContext.options.firefoxUserPrefs, ?forcedColors: BrowserType.launchPersistentContext.options.forcedColors, ?geolocation: BrowserType.launchPersistentContext.options.geolocation, ?handleSIGHUP: bool, ?handleSIGINT: bool, ?handleSIGTERM: bool, ?hasTouch: bool, ?headless: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserType.launchPersistentContext.options.proxy, ?recordHar: BrowserType.launchPersistentContext.options.recordHar, ?recordVideo: BrowserType.launchPersistentContext.options.recordVideo, ?reducedMotion: BrowserType.launchPersistentContext.options.reducedMotion, ?screen: BrowserType.launchPersistentContext.options.screen, ?serviceWorkers: BrowserType.launchPersistentContext.options.serviceWorkers, ?slowMo: float, ?strictSelectors: bool, ?timeout: float, ?timezoneId: string, ?tracesDir: string, ?userAgent: string, ?viewport: BrowserType.launchPersistentContext.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (ignoreDefaultArgs: bool, ?acceptDownloads: bool, ?args: ResizeArray<string>, ?artifactsDir: string, ?baseURL: string, ?bypassCSP: bool, ?channel: string, ?chromiumSandbox: bool, ?clientCertificates: ResizeArray<BrowserType.launchPersistentContext.options.clientCertificates>, ?colorScheme: BrowserType.launchPersistentContext.options.colorScheme, ?contrast: BrowserType.launchPersistentContext.options.contrast, ?deviceScaleFactor: float, ?downloadsPath: string, ?env: BrowserType.launchPersistentContext.options.env, ?executablePath: string, ?extraHTTPHeaders: BrowserType.launchPersistentContext.options.extraHTTPHeaders, ?firefoxUserPrefs: BrowserType.launchPersistentContext.options.firefoxUserPrefs, ?forcedColors: BrowserType.launchPersistentContext.options.forcedColors, ?geolocation: BrowserType.launchPersistentContext.options.geolocation, ?handleSIGHUP: bool, ?handleSIGINT: bool, ?handleSIGTERM: bool, ?hasTouch: bool, ?headless: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserType.launchPersistentContext.options.proxy, ?recordHar: BrowserType.launchPersistentContext.options.recordHar, ?recordVideo: BrowserType.launchPersistentContext.options.recordVideo, ?reducedMotion: BrowserType.launchPersistentContext.options.reducedMotion, ?screen: BrowserType.launchPersistentContext.options.screen, ?serviceWorkers: BrowserType.launchPersistentContext.options.serviceWorkers, ?slowMo: float, ?strictSelectors: bool, ?timeout: float, ?timezoneId: string, ?tracesDir: string, ?userAgent: string, ?viewport: BrowserType.launchPersistentContext.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (ignoreDefaultArgs: ResizeArray<string>, ?acceptDownloads: bool, ?args: ResizeArray<string>, ?artifactsDir: string, ?baseURL: string, ?bypassCSP: bool, ?channel: string, ?chromiumSandbox: bool, ?clientCertificates: ResizeArray<BrowserType.launchPersistentContext.options.clientCertificates>, ?colorScheme: BrowserType.launchPersistentContext.options.colorScheme, ?contrast: BrowserType.launchPersistentContext.options.contrast, ?deviceScaleFactor: float, ?downloadsPath: string, ?env: BrowserType.launchPersistentContext.options.env, ?executablePath: string, ?extraHTTPHeaders: BrowserType.launchPersistentContext.options.extraHTTPHeaders, ?firefoxUserPrefs: BrowserType.launchPersistentContext.options.firefoxUserPrefs, ?forcedColors: BrowserType.launchPersistentContext.options.forcedColors, ?geolocation: BrowserType.launchPersistentContext.options.geolocation, ?handleSIGHUP: bool, ?handleSIGINT: bool, ?handleSIGTERM: bool, ?hasTouch: bool, ?headless: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserType.launchPersistentContext.options.proxy, ?recordHar: BrowserType.launchPersistentContext.options.recordHar, ?recordVideo: BrowserType.launchPersistentContext.options.recordVideo, ?reducedMotion: BrowserType.launchPersistentContext.options.reducedMotion, ?screen: BrowserType.launchPersistentContext.options.screen, ?serviceWorkers: BrowserType.launchPersistentContext.options.serviceWorkers, ?slowMo: float, ?strictSelectors: bool, ?timeout: float, ?timezoneId: string, ?tracesDir: string, ?userAgent: string, ?viewport: BrowserType.launchPersistentContext.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (httpCredentials: BrowserType.launchPersistentContext.options.httpCredentials.U2.Case1, ?acceptDownloads: bool, ?args: ResizeArray<string>, ?artifactsDir: string, ?baseURL: string, ?bypassCSP: bool, ?channel: string, ?chromiumSandbox: bool, ?clientCertificates: ResizeArray<BrowserType.launchPersistentContext.options.clientCertificates>, ?colorScheme: BrowserType.launchPersistentContext.options.colorScheme, ?contrast: BrowserType.launchPersistentContext.options.contrast, ?deviceScaleFactor: float, ?downloadsPath: string, ?env: BrowserType.launchPersistentContext.options.env, ?executablePath: string, ?extraHTTPHeaders: BrowserType.launchPersistentContext.options.extraHTTPHeaders, ?firefoxUserPrefs: BrowserType.launchPersistentContext.options.firefoxUserPrefs, ?forcedColors: BrowserType.launchPersistentContext.options.forcedColors, ?geolocation: BrowserType.launchPersistentContext.options.geolocation, ?handleSIGHUP: bool, ?handleSIGINT: bool, ?handleSIGTERM: bool, ?hasTouch: bool, ?headless: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserType.launchPersistentContext.options.proxy, ?recordHar: BrowserType.launchPersistentContext.options.recordHar, ?recordVideo: BrowserType.launchPersistentContext.options.recordVideo, ?reducedMotion: BrowserType.launchPersistentContext.options.reducedMotion, ?screen: BrowserType.launchPersistentContext.options.screen, ?serviceWorkers: BrowserType.launchPersistentContext.options.serviceWorkers, ?slowMo: float, ?strictSelectors: bool, ?timeout: float, ?timezoneId: string, ?tracesDir: string, ?userAgent: string, ?viewport: BrowserType.launchPersistentContext.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (httpCredentials: BrowserType.launchPersistentContext.options.httpCredentials.U2.Case1, ignoreDefaultArgs: bool, ?acceptDownloads: bool, ?args: ResizeArray<string>, ?artifactsDir: string, ?baseURL: string, ?bypassCSP: bool, ?channel: string, ?chromiumSandbox: bool, ?clientCertificates: ResizeArray<BrowserType.launchPersistentContext.options.clientCertificates>, ?colorScheme: BrowserType.launchPersistentContext.options.colorScheme, ?contrast: BrowserType.launchPersistentContext.options.contrast, ?deviceScaleFactor: float, ?downloadsPath: string, ?env: BrowserType.launchPersistentContext.options.env, ?executablePath: string, ?extraHTTPHeaders: BrowserType.launchPersistentContext.options.extraHTTPHeaders, ?firefoxUserPrefs: BrowserType.launchPersistentContext.options.firefoxUserPrefs, ?forcedColors: BrowserType.launchPersistentContext.options.forcedColors, ?geolocation: BrowserType.launchPersistentContext.options.geolocation, ?handleSIGHUP: bool, ?handleSIGINT: bool, ?handleSIGTERM: bool, ?hasTouch: bool, ?headless: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserType.launchPersistentContext.options.proxy, ?recordHar: BrowserType.launchPersistentContext.options.recordHar, ?recordVideo: BrowserType.launchPersistentContext.options.recordVideo, ?reducedMotion: BrowserType.launchPersistentContext.options.reducedMotion, ?screen: BrowserType.launchPersistentContext.options.screen, ?serviceWorkers: BrowserType.launchPersistentContext.options.serviceWorkers, ?slowMo: float, ?strictSelectors: bool, ?timeout: float, ?timezoneId: string, ?tracesDir: string, ?userAgent: string, ?viewport: BrowserType.launchPersistentContext.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (httpCredentials: BrowserType.launchPersistentContext.options.httpCredentials.U2.Case1, ignoreDefaultArgs: ResizeArray<string>, ?acceptDownloads: bool, ?args: ResizeArray<string>, ?artifactsDir: string, ?baseURL: string, ?bypassCSP: bool, ?channel: string, ?chromiumSandbox: bool, ?clientCertificates: ResizeArray<BrowserType.launchPersistentContext.options.clientCertificates>, ?colorScheme: BrowserType.launchPersistentContext.options.colorScheme, ?contrast: BrowserType.launchPersistentContext.options.contrast, ?deviceScaleFactor: float, ?downloadsPath: string, ?env: BrowserType.launchPersistentContext.options.env, ?executablePath: string, ?extraHTTPHeaders: BrowserType.launchPersistentContext.options.extraHTTPHeaders, ?firefoxUserPrefs: BrowserType.launchPersistentContext.options.firefoxUserPrefs, ?forcedColors: BrowserType.launchPersistentContext.options.forcedColors, ?geolocation: BrowserType.launchPersistentContext.options.geolocation, ?handleSIGHUP: bool, ?handleSIGINT: bool, ?handleSIGTERM: bool, ?hasTouch: bool, ?headless: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserType.launchPersistentContext.options.proxy, ?recordHar: BrowserType.launchPersistentContext.options.recordHar, ?recordVideo: BrowserType.launchPersistentContext.options.recordVideo, ?reducedMotion: BrowserType.launchPersistentContext.options.reducedMotion, ?screen: BrowserType.launchPersistentContext.options.screen, ?serviceWorkers: BrowserType.launchPersistentContext.options.serviceWorkers, ?slowMo: float, ?strictSelectors: bool, ?timeout: float, ?timezoneId: string, ?tracesDir: string, ?userAgent: string, ?viewport: BrowserType.launchPersistentContext.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (httpCredentials: ResizeArray<BrowserType.launchPersistentContext.options.httpCredentials.U2.Case2>, ?acceptDownloads: bool, ?args: ResizeArray<string>, ?artifactsDir: string, ?baseURL: string, ?bypassCSP: bool, ?channel: string, ?chromiumSandbox: bool, ?clientCertificates: ResizeArray<BrowserType.launchPersistentContext.options.clientCertificates>, ?colorScheme: BrowserType.launchPersistentContext.options.colorScheme, ?contrast: BrowserType.launchPersistentContext.options.contrast, ?deviceScaleFactor: float, ?downloadsPath: string, ?env: BrowserType.launchPersistentContext.options.env, ?executablePath: string, ?extraHTTPHeaders: BrowserType.launchPersistentContext.options.extraHTTPHeaders, ?firefoxUserPrefs: BrowserType.launchPersistentContext.options.firefoxUserPrefs, ?forcedColors: BrowserType.launchPersistentContext.options.forcedColors, ?geolocation: BrowserType.launchPersistentContext.options.geolocation, ?handleSIGHUP: bool, ?handleSIGINT: bool, ?handleSIGTERM: bool, ?hasTouch: bool, ?headless: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserType.launchPersistentContext.options.proxy, ?recordHar: BrowserType.launchPersistentContext.options.recordHar, ?recordVideo: BrowserType.launchPersistentContext.options.recordVideo, ?reducedMotion: BrowserType.launchPersistentContext.options.reducedMotion, ?screen: BrowserType.launchPersistentContext.options.screen, ?serviceWorkers: BrowserType.launchPersistentContext.options.serviceWorkers, ?slowMo: float, ?strictSelectors: bool, ?timeout: float, ?timezoneId: string, ?tracesDir: string, ?userAgent: string, ?viewport: BrowserType.launchPersistentContext.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (httpCredentials: ResizeArray<BrowserType.launchPersistentContext.options.httpCredentials.U2.Case2>, ignoreDefaultArgs: bool, ?acceptDownloads: bool, ?args: ResizeArray<string>, ?artifactsDir: string, ?baseURL: string, ?bypassCSP: bool, ?channel: string, ?chromiumSandbox: bool, ?clientCertificates: ResizeArray<BrowserType.launchPersistentContext.options.clientCertificates>, ?colorScheme: BrowserType.launchPersistentContext.options.colorScheme, ?contrast: BrowserType.launchPersistentContext.options.contrast, ?deviceScaleFactor: float, ?downloadsPath: string, ?env: BrowserType.launchPersistentContext.options.env, ?executablePath: string, ?extraHTTPHeaders: BrowserType.launchPersistentContext.options.extraHTTPHeaders, ?firefoxUserPrefs: BrowserType.launchPersistentContext.options.firefoxUserPrefs, ?forcedColors: BrowserType.launchPersistentContext.options.forcedColors, ?geolocation: BrowserType.launchPersistentContext.options.geolocation, ?handleSIGHUP: bool, ?handleSIGINT: bool, ?handleSIGTERM: bool, ?hasTouch: bool, ?headless: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserType.launchPersistentContext.options.proxy, ?recordHar: BrowserType.launchPersistentContext.options.recordHar, ?recordVideo: BrowserType.launchPersistentContext.options.recordVideo, ?reducedMotion: BrowserType.launchPersistentContext.options.reducedMotion, ?screen: BrowserType.launchPersistentContext.options.screen, ?serviceWorkers: BrowserType.launchPersistentContext.options.serviceWorkers, ?slowMo: float, ?strictSelectors: bool, ?timeout: float, ?timezoneId: string, ?tracesDir: string, ?userAgent: string, ?viewport: BrowserType.launchPersistentContext.options.viewport) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (httpCredentials: ResizeArray<BrowserType.launchPersistentContext.options.httpCredentials.U2.Case2>, ignoreDefaultArgs: ResizeArray<string>, ?acceptDownloads: bool, ?args: ResizeArray<string>, ?artifactsDir: string, ?baseURL: string, ?bypassCSP: bool, ?channel: string, ?chromiumSandbox: bool, ?clientCertificates: ResizeArray<BrowserType.launchPersistentContext.options.clientCertificates>, ?colorScheme: BrowserType.launchPersistentContext.options.colorScheme, ?contrast: BrowserType.launchPersistentContext.options.contrast, ?deviceScaleFactor: float, ?downloadsPath: string, ?env: BrowserType.launchPersistentContext.options.env, ?executablePath: string, ?extraHTTPHeaders: BrowserType.launchPersistentContext.options.extraHTTPHeaders, ?firefoxUserPrefs: BrowserType.launchPersistentContext.options.firefoxUserPrefs, ?forcedColors: BrowserType.launchPersistentContext.options.forcedColors, ?geolocation: BrowserType.launchPersistentContext.options.geolocation, ?handleSIGHUP: bool, ?handleSIGINT: bool, ?handleSIGTERM: bool, ?hasTouch: bool, ?headless: bool, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserType.launchPersistentContext.options.proxy, ?recordHar: BrowserType.launchPersistentContext.options.recordHar, ?recordVideo: BrowserType.launchPersistentContext.options.recordVideo, ?reducedMotion: BrowserType.launchPersistentContext.options.reducedMotion, ?screen: BrowserType.launchPersistentContext.options.screen, ?serviceWorkers: BrowserType.launchPersistentContext.options.serviceWorkers, ?slowMo: float, ?strictSelectors: bool, ?timeout: float, ?timezoneId: string, ?tracesDir: string, ?userAgent: string, ?viewport: BrowserType.launchPersistentContext.options.viewport) : options = nativeOnly
+                static member Create (?acceptDownloads: bool, ?args: ResizeArray<string>, ?artifactsDir: string, ?baseURL: string, ?bypassCSP: bool, ?channel: string, ?chromiumSandbox: bool, ?clientCertificates: ResizeArray<BrowserType.launchPersistentContext.options.clientCertificates>, ?colorScheme: BrowserType.launchPersistentContext.options.colorScheme, ?contrast: BrowserType.launchPersistentContext.options.contrast, ?deviceScaleFactor: float, ?downloadsPath: string, ?env: BrowserType.launchPersistentContext.options.env, ?executablePath: string, ?extraHTTPHeaders: BrowserType.launchPersistentContext.options.extraHTTPHeaders, ?firefoxUserPrefs: BrowserType.launchPersistentContext.options.firefoxUserPrefs, ?forcedColors: BrowserType.launchPersistentContext.options.forcedColors, ?geolocation: BrowserType.launchPersistentContext.options.geolocation, ?handleSIGHUP: bool, ?handleSIGINT: bool, ?handleSIGTERM: bool, ?hasTouch: bool, ?headless: bool, ?httpCredentials: U2<BrowserType.launchPersistentContext.options.httpCredentials.U2.Case1, ResizeArray<BrowserType.launchPersistentContext.options.httpCredentials.U2.Case2>>, ?ignoreDefaultArgs: U2<bool, ResizeArray<string>>, ?ignoreHTTPSErrors: bool, ?isMobile: bool, ?javaScriptEnabled: bool, ?locale: string, ?logger: PlaywrightCore.Logger, ?offline: bool, ?permissions: ResizeArray<string>, ?proxy: BrowserType.launchPersistentContext.options.proxy, ?recordHar: BrowserType.launchPersistentContext.options.recordHar, ?recordVideo: BrowserType.launchPersistentContext.options.recordVideo, ?reducedMotion: BrowserType.launchPersistentContext.options.reducedMotion, ?screen: BrowserType.launchPersistentContext.options.screen, ?serviceWorkers: BrowserType.launchPersistentContext.options.serviceWorkers, ?slowMo: float, ?strictSelectors: bool, ?timeout: float, ?timezoneId: string, ?tracesDir: string, ?userAgent: string, ?viewport: BrowserType.launchPersistentContext.options.viewport) : options = nativeOnly
 
             module options =
 
@@ -136027,18 +139266,24 @@ module PlaywrightCore =
                 type env =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string option with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : env = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
                 type extraHTTPHeaders =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : extraHTTPHeaders = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
                 type firefoxUserPrefs =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> U3<string, float, bool> with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * U3<string, float, bool>>) : firefoxUserPrefs = nativeOnly
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
@@ -136445,12 +139690,16 @@ module PlaywrightCore =
                 type env =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string option with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : env = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
                 type firefoxUserPrefs =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> U3<string, float, bool> with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * U3<string, float, bool>>) : firefoxUserPrefs = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -136971,6 +140220,8 @@ module PlaywrightCore =
                 type extraHTTPHeaders =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : extraHTTPHeaders = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -137200,6 +140451,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
                 module form =
 
@@ -137210,6 +140463,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
                 module multipart =
 
@@ -137220,6 +140475,8 @@ module PlaywrightCore =
                         type Case2 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.delete.options.multipart.U2.Case2.Item.U5.Case5> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.delete.options.multipart.U2.Case2.Item.U5.Case5>>) : Case2 = nativeOnly
 
                         module Case2 =
 
@@ -137254,6 +140511,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
         module dispose =
 
@@ -137349,6 +140608,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
                 module form =
 
@@ -137359,6 +140620,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
                 module multipart =
 
@@ -137369,6 +140632,8 @@ module PlaywrightCore =
                         type Case2 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.fetch.options.multipart.U2.Case2.Item.U5.Case5> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.fetch.options.multipart.U2.Case2.Item.U5.Case5>>) : Case2 = nativeOnly
 
                         module Case2 =
 
@@ -137403,6 +140668,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
         module get =
 
@@ -137481,6 +140748,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
                 module form =
 
@@ -137491,6 +140760,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
                 module multipart =
 
@@ -137501,6 +140772,8 @@ module PlaywrightCore =
                         type Case2 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.get.options.multipart.U2.Case2.Item.U5.Case5> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.get.options.multipart.U2.Case2.Item.U5.Case5>>) : Case2 = nativeOnly
 
                         module Case2 =
 
@@ -137535,6 +140808,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
         module head =
 
@@ -137613,6 +140888,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
                 module form =
 
@@ -137623,6 +140900,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
                 module multipart =
 
@@ -137633,6 +140912,8 @@ module PlaywrightCore =
                         type Case2 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.head.options.multipart.U2.Case2.Item.U5.Case5> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.head.options.multipart.U2.Case2.Item.U5.Case5>>) : Case2 = nativeOnly
 
                         module Case2 =
 
@@ -137667,6 +140948,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
         module patch =
 
@@ -137745,6 +141028,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
                 module form =
 
@@ -137755,6 +141040,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
                 module multipart =
 
@@ -137765,6 +141052,8 @@ module PlaywrightCore =
                         type Case2 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.patch.options.multipart.U2.Case2.Item.U5.Case5> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.patch.options.multipart.U2.Case2.Item.U5.Case5>>) : Case2 = nativeOnly
 
                         module Case2 =
 
@@ -137799,6 +141088,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
         module post =
 
@@ -137877,6 +141168,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
                 module form =
 
@@ -137887,6 +141180,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
                 module multipart =
 
@@ -137897,6 +141192,8 @@ module PlaywrightCore =
                         type Case2 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.post.options.multipart.U2.Case2.Item.U5.Case5> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.post.options.multipart.U2.Case2.Item.U5.Case5>>) : Case2 = nativeOnly
 
                         module Case2 =
 
@@ -137931,6 +141228,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
         module put =
 
@@ -138009,6 +141308,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
                 module form =
 
@@ -138019,6 +141320,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
                 module multipart =
 
@@ -138029,6 +141332,8 @@ module PlaywrightCore =
                         type Case2 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.put.options.multipart.U2.Case2.Item.U5.Case5> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U5<string, float, bool, Glutinum.Node.fs.ReadStream, APIRequestContext.put.options.multipart.U2.Case2.Item.U5.Case5>>) : Case2 = nativeOnly
 
                         module Case2 =
 
@@ -138063,6 +141368,8 @@ module PlaywrightCore =
                         type Case1 =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> U3<string, float, bool> with get, set
+                            [<Emit("Object.fromEntries($0)")>]
+                            static member Create (entries: seq<string * U3<string, float, bool>>) : Case1 = nativeOnly
 
         module storageState =
 
@@ -138949,6 +142256,8 @@ module PlaywrightCore =
         type allHeaders =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : allHeaders = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -138965,6 +142274,8 @@ module PlaywrightCore =
         type headers =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : headers = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -139062,12 +142373,16 @@ module PlaywrightCore =
         type allHeaders =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : allHeaders = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
         type headers =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : headers = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -139161,6 +142476,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
         module fallback =
 
@@ -139200,6 +142517,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
         module fetch =
 
@@ -139264,6 +142583,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
         module fulfill =
 
@@ -139314,6 +142635,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
     module Selectors =
 
@@ -140009,12 +143332,16 @@ module PlaywrightCore =
                 type env =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : env = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
                 type extraHTTPHeaders =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : extraHTTPHeaders = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -140257,6 +143584,8 @@ module PlaywrightCore =
                 type headers =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : headers = nativeOnly
 
         module devices =
 
@@ -140612,6 +143941,8 @@ module PlaywrightCore =
                 type extraHTTPHeaders =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create (entries: seq<string * string>) : extraHTTPHeaders = nativeOnly
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
@@ -141189,12 +144520,16 @@ module PlaywrightCore =
         type env =
             [<EmitIndexer>]
             abstract member Item: key: string -> string option with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : env = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
         type firefoxUserPrefs =
             [<EmitIndexer>]
             abstract member Item: key: string -> U3<string, float, bool> with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * U3<string, float, bool>>) : firefoxUserPrefs = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -141304,6 +144639,8 @@ module PlaywrightCore =
         type extraHTTPHeaders =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : extraHTTPHeaders = nativeOnly
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]

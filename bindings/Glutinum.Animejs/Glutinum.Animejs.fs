@@ -122,7 +122,7 @@ module Animejs =
         [<Import("engine", "animejs")>]
         static member inline engine: Animejs.dist.modules.engine.engine.Engine = nativeOnly
         [<Import("scrollContainers", "animejs")>]
-        static member inline scrollContainers: obj = nativeOnly
+        static member inline scrollContainers: JS.Map<obj, obj> = nativeOnly
         [<Import("onScroll", "animejs")>]
         static member onScroll (?parameters: Animejs.ScrollObserverParams) : Animejs.ScrollObserver = nativeOnly
         [<Import("createLayout", "animejs")>]
@@ -194,21 +194,21 @@ module Animejs =
         [<Import("createTimer", "animejs")>]
         static member createTimer (?parameters: Animejs.TimerParams) : Animejs.Timer = nativeOnly
         [<Import("roundPad", "animejs")>]
-        static member inline roundPad: obj = nativeOnly
+        static member inline roundPad: Animejs.ChainedRoundPad = nativeOnly
         [<Import("padStart", "animejs")>]
-        static member inline padStart: obj = nativeOnly
+        static member inline padStart: Animejs.ChainedPadStart = nativeOnly
         [<Import("padEnd", "animejs")>]
-        static member inline padEnd: obj = nativeOnly
+        static member inline padEnd: Animejs.ChainedPadEnd = nativeOnly
         [<Import("wrap", "animejs")>]
-        static member inline wrap: obj = nativeOnly
+        static member inline wrap: Animejs.ChainedWrap = nativeOnly
         [<Import("mapRange", "animejs")>]
-        static member inline mapRange: obj = nativeOnly
+        static member inline mapRange: Animejs.ChainedMapRange = nativeOnly
         [<Import("degToRad", "animejs")>]
-        static member inline degToRad: obj = nativeOnly
+        static member inline degToRad: Animejs.ChainedDegToRad = nativeOnly
         [<Import("radToDeg", "animejs")>]
-        static member inline radToDeg: obj = nativeOnly
+        static member inline radToDeg: Animejs.ChainedRadToDeg = nativeOnly
         [<Import("damp", "animejs")>]
-        static member inline damp: obj = nativeOnly
+        static member inline damp: Animejs.ChainedDamp = nativeOnly
         /// <summary>
         /// Generates a random number between min and max (inclusive) with optional decimal precision
         /// </summary>
@@ -881,7 +881,7 @@ module Animejs =
     /// /**
     /// </summary>
     type AnimeJSWindow =
-        obj option
+        Glutinum.Web.Window option
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -1214,10 +1214,10 @@ module Animejs =
         abstract member swapAtParams: Animejs.LayoutStateParams with get, set
         abstract member enterFromParams: Animejs.LayoutStateParams with get, set
         abstract member leaveToParams: Animejs.LayoutStateParams with get, set
-        abstract member properties: obj with get, set
-        abstract member recordedProperties: obj with get, set
-        abstract member pendingRemoval: obj with get, set
-        abstract member transitionMuteStore: obj with get, set
+        abstract member properties: JS.Set<string> with get, set
+        abstract member recordedProperties: JS.Set<string> with get, set
+        abstract member pendingRemoval: JS.WeakSet<Animejs.DOMTarget> with get, set
+        abstract member transitionMuteStore: JS.Map<Animejs.DOMTarget, string option> with get, set
         abstract member oldState: Animejs.dist.modules.layout.layout.LayoutSnapshot with get, set
         abstract member newState: Animejs.dist.modules.layout.layout.LayoutSnapshot with get, set
         abstract member timeline: Animejs.Timeline with get, set
@@ -2868,23 +2868,7 @@ module Animejs =
         abstract member _prev: Animejs.Tween with get, set
         abstract member _next: Animejs.Tween with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (id: float, parent: Animejs.JSAnimation, property: string, target: Glutinum.Web.HTMLElement, _value: string, _ease: Animejs.EasingFunction, _fromNumbers: ResizeArray<float>, _toNumbers: ResizeArray<float>, _strings: ResizeArray<string>, _fromNumber: float, _toNumber: float, _numbers: ResizeArray<float>, _number: float, _unit: string, _modifier: Animejs.TweenModifier, _currentTime: float, _delay: float, _updateDuration: float, _startTime: float, _changeDuration: float, _absoluteStartTime: float, _absoluteUpdateStartTime: float, _absoluteEndTime: float, _hasFromValue: float, _tweenType: Animejs.dist.modules.core.consts.tweenTypes, _valueType: Animejs.dist.modules.core.consts.valueTypes, _composition: float, _isOverlapped: float, _isOverridden: float, _renderTransforms: float, _inlineValue: string, _prevRep: Animejs.Tween, _nextRep: Animejs.Tween, _prevAdd: Animejs.Tween, _nextAdd: Animejs.Tween, _prev: Animejs.Tween, _next: Animejs.Tween, ?_toFunc: Action, ?_fromFunc: Action, ?_setter: Tween._setter) : Tween = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (id: float, parent: Animejs.JSAnimation, property: string, target: Glutinum.Web.HTMLElement, _value: float, _ease: Animejs.EasingFunction, _fromNumbers: ResizeArray<float>, _toNumbers: ResizeArray<float>, _strings: ResizeArray<string>, _fromNumber: float, _toNumber: float, _numbers: ResizeArray<float>, _number: float, _unit: string, _modifier: Animejs.TweenModifier, _currentTime: float, _delay: float, _updateDuration: float, _startTime: float, _changeDuration: float, _absoluteStartTime: float, _absoluteUpdateStartTime: float, _absoluteEndTime: float, _hasFromValue: float, _tweenType: Animejs.dist.modules.core.consts.tweenTypes, _valueType: Animejs.dist.modules.core.consts.valueTypes, _composition: float, _isOverlapped: float, _isOverridden: float, _renderTransforms: float, _inlineValue: string, _prevRep: Animejs.Tween, _nextRep: Animejs.Tween, _prevAdd: Animejs.Tween, _nextAdd: Animejs.Tween, _prev: Animejs.Tween, _next: Animejs.Tween, ?_toFunc: Action, ?_fromFunc: Action, ?_setter: Tween._setter) : Tween = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (id: float, parent: Animejs.JSAnimation, property: string, target: Glutinum.Web.HTMLElement, _value: obj, _ease: Animejs.EasingFunction, _fromNumbers: ResizeArray<float>, _toNumbers: ResizeArray<float>, _strings: ResizeArray<string>, _fromNumber: float, _toNumber: float, _numbers: ResizeArray<float>, _number: float, _unit: string, _modifier: Animejs.TweenModifier, _currentTime: float, _delay: float, _updateDuration: float, _startTime: float, _changeDuration: float, _absoluteStartTime: float, _absoluteUpdateStartTime: float, _absoluteEndTime: float, _hasFromValue: float, _tweenType: Animejs.dist.modules.core.consts.tweenTypes, _valueType: Animejs.dist.modules.core.consts.valueTypes, _composition: float, _isOverlapped: float, _isOverridden: float, _renderTransforms: float, _inlineValue: string, _prevRep: Animejs.Tween, _nextRep: Animejs.Tween, _prevAdd: Animejs.Tween, _nextAdd: Animejs.Tween, _prev: Animejs.Tween, _next: Animejs.Tween, ?_toFunc: Action, ?_fromFunc: Action, ?_setter: Tween._setter) : Tween = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (id: float, parent: Animejs.JSAnimation, property: string, target: Glutinum.Web.SVGElement, _value: string, _ease: Animejs.EasingFunction, _fromNumbers: ResizeArray<float>, _toNumbers: ResizeArray<float>, _strings: ResizeArray<string>, _fromNumber: float, _toNumber: float, _numbers: ResizeArray<float>, _number: float, _unit: string, _modifier: Animejs.TweenModifier, _currentTime: float, _delay: float, _updateDuration: float, _startTime: float, _changeDuration: float, _absoluteStartTime: float, _absoluteUpdateStartTime: float, _absoluteEndTime: float, _hasFromValue: float, _tweenType: Animejs.dist.modules.core.consts.tweenTypes, _valueType: Animejs.dist.modules.core.consts.valueTypes, _composition: float, _isOverlapped: float, _isOverridden: float, _renderTransforms: float, _inlineValue: string, _prevRep: Animejs.Tween, _nextRep: Animejs.Tween, _prevAdd: Animejs.Tween, _nextAdd: Animejs.Tween, _prev: Animejs.Tween, _next: Animejs.Tween, ?_toFunc: Action, ?_fromFunc: Action, ?_setter: Tween._setter) : Tween = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (id: float, parent: Animejs.JSAnimation, property: string, target: Glutinum.Web.SVGElement, _value: float, _ease: Animejs.EasingFunction, _fromNumbers: ResizeArray<float>, _toNumbers: ResizeArray<float>, _strings: ResizeArray<string>, _fromNumber: float, _toNumber: float, _numbers: ResizeArray<float>, _number: float, _unit: string, _modifier: Animejs.TweenModifier, _currentTime: float, _delay: float, _updateDuration: float, _startTime: float, _changeDuration: float, _absoluteStartTime: float, _absoluteUpdateStartTime: float, _absoluteEndTime: float, _hasFromValue: float, _tweenType: Animejs.dist.modules.core.consts.tweenTypes, _valueType: Animejs.dist.modules.core.consts.valueTypes, _composition: float, _isOverlapped: float, _isOverridden: float, _renderTransforms: float, _inlineValue: string, _prevRep: Animejs.Tween, _nextRep: Animejs.Tween, _prevAdd: Animejs.Tween, _nextAdd: Animejs.Tween, _prev: Animejs.Tween, _next: Animejs.Tween, ?_toFunc: Action, ?_fromFunc: Action, ?_setter: Tween._setter) : Tween = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (id: float, parent: Animejs.JSAnimation, property: string, target: Glutinum.Web.SVGElement, _value: obj, _ease: Animejs.EasingFunction, _fromNumbers: ResizeArray<float>, _toNumbers: ResizeArray<float>, _strings: ResizeArray<string>, _fromNumber: float, _toNumber: float, _numbers: ResizeArray<float>, _number: float, _unit: string, _modifier: Animejs.TweenModifier, _currentTime: float, _delay: float, _updateDuration: float, _startTime: float, _changeDuration: float, _absoluteStartTime: float, _absoluteUpdateStartTime: float, _absoluteEndTime: float, _hasFromValue: float, _tweenType: Animejs.dist.modules.core.consts.tweenTypes, _valueType: Animejs.dist.modules.core.consts.valueTypes, _composition: float, _isOverlapped: float, _isOverridden: float, _renderTransforms: float, _inlineValue: string, _prevRep: Animejs.Tween, _nextRep: Animejs.Tween, _prevAdd: Animejs.Tween, _nextAdd: Animejs.Tween, _prev: Animejs.Tween, _next: Animejs.Tween, ?_toFunc: Action, ?_fromFunc: Action, ?_setter: Tween._setter) : Tween = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (id: float, parent: Animejs.JSAnimation, property: string, target: Animejs.JSTarget, _value: string, _ease: Animejs.EasingFunction, _fromNumbers: ResizeArray<float>, _toNumbers: ResizeArray<float>, _strings: ResizeArray<string>, _fromNumber: float, _toNumber: float, _numbers: ResizeArray<float>, _number: float, _unit: string, _modifier: Animejs.TweenModifier, _currentTime: float, _delay: float, _updateDuration: float, _startTime: float, _changeDuration: float, _absoluteStartTime: float, _absoluteUpdateStartTime: float, _absoluteEndTime: float, _hasFromValue: float, _tweenType: Animejs.dist.modules.core.consts.tweenTypes, _valueType: Animejs.dist.modules.core.consts.valueTypes, _composition: float, _isOverlapped: float, _isOverridden: float, _renderTransforms: float, _inlineValue: string, _prevRep: Animejs.Tween, _nextRep: Animejs.Tween, _prevAdd: Animejs.Tween, _nextAdd: Animejs.Tween, _prev: Animejs.Tween, _next: Animejs.Tween, ?_toFunc: Action, ?_fromFunc: Action, ?_setter: Tween._setter) : Tween = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (id: float, parent: Animejs.JSAnimation, property: string, target: Animejs.JSTarget, _value: float, _ease: Animejs.EasingFunction, _fromNumbers: ResizeArray<float>, _toNumbers: ResizeArray<float>, _strings: ResizeArray<string>, _fromNumber: float, _toNumber: float, _numbers: ResizeArray<float>, _number: float, _unit: string, _modifier: Animejs.TweenModifier, _currentTime: float, _delay: float, _updateDuration: float, _startTime: float, _changeDuration: float, _absoluteStartTime: float, _absoluteUpdateStartTime: float, _absoluteEndTime: float, _hasFromValue: float, _tweenType: Animejs.dist.modules.core.consts.tweenTypes, _valueType: Animejs.dist.modules.core.consts.valueTypes, _composition: float, _isOverlapped: float, _isOverridden: float, _renderTransforms: float, _inlineValue: string, _prevRep: Animejs.Tween, _nextRep: Animejs.Tween, _prevAdd: Animejs.Tween, _nextAdd: Animejs.Tween, _prev: Animejs.Tween, _next: Animejs.Tween, ?_toFunc: Action, ?_fromFunc: Action, ?_setter: Tween._setter) : Tween = nativeOnly
-        [<ParamObject; Emit("$0")>]
-        static member Create (id: float, parent: Animejs.JSAnimation, property: string, target: Animejs.JSTarget, _value: obj, _ease: Animejs.EasingFunction, _fromNumbers: ResizeArray<float>, _toNumbers: ResizeArray<float>, _strings: ResizeArray<string>, _fromNumber: float, _toNumber: float, _numbers: ResizeArray<float>, _number: float, _unit: string, _modifier: Animejs.TweenModifier, _currentTime: float, _delay: float, _updateDuration: float, _startTime: float, _changeDuration: float, _absoluteStartTime: float, _absoluteUpdateStartTime: float, _absoluteEndTime: float, _hasFromValue: float, _tweenType: Animejs.dist.modules.core.consts.tweenTypes, _valueType: Animejs.dist.modules.core.consts.valueTypes, _composition: float, _isOverlapped: float, _isOverridden: float, _renderTransforms: float, _inlineValue: string, _prevRep: Animejs.Tween, _nextRep: Animejs.Tween, _prevAdd: Animejs.Tween, _nextAdd: Animejs.Tween, _prev: Animejs.Tween, _next: Animejs.Tween, ?_toFunc: Action, ?_fromFunc: Action, ?_setter: Tween._setter) : Tween = nativeOnly
+        static member Create (id: float, parent: Animejs.JSAnimation, property: string, target: Animejs.Target, _value: U3<string, float, obj>, _ease: Animejs.EasingFunction, _fromNumbers: ResizeArray<float>, _toNumbers: ResizeArray<float>, _strings: ResizeArray<string>, _fromNumber: float, _toNumber: float, _numbers: ResizeArray<float>, _number: float, _unit: string, _modifier: Animejs.TweenModifier, _currentTime: float, _delay: float, _updateDuration: float, _startTime: float, _changeDuration: float, _absoluteStartTime: float, _absoluteUpdateStartTime: float, _absoluteEndTime: float, _hasFromValue: float, _tweenType: Animejs.dist.modules.core.consts.tweenTypes, _valueType: Animejs.dist.modules.core.consts.valueTypes, _composition: float, _isOverlapped: float, _isOverridden: float, _renderTransforms: float, _inlineValue: string, _prevRep: Animejs.Tween, _nextRep: Animejs.Tween, _prevAdd: Animejs.Tween, _nextAdd: Animejs.Tween, _prev: Animejs.Tween, _next: Animejs.Tween, ?_toFunc: Action, ?_fromFunc: Action, ?_setter: Tween._setter) : Tween = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2931,10 +2915,10 @@ module Animejs =
         abstract member Item: key: string -> Animejs.TweenPropertySiblings with get, set
 
     type TweenReplaceLookups =
-        obj
+        JS.WeakMap<Animejs.Target, Animejs.TweenLookups>
 
     type TweenAdditiveLookups =
-        obj
+        JS.Map<Animejs.Target, Animejs.TweenLookups>
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -3204,10 +3188,6 @@ module Animejs =
         | Case1 of float
         | Case2 of string
         | Case3 of string
-        | Case4 of string
-        | Case5 of string
-        | Case6 of string
-        | Case7 of string
 
         [<Emit("$0")>]
         static member op_Implicit(value: float) : TimelinePosition = nativeOnly
@@ -3232,22 +3212,6 @@ module Animejs =
         /// Unchecked, the value as <c>Case3</c> whatever case it holds
         [<Emit("$0")>]
         member _.AsCase3: string = nativeOnly
-
-        /// Unchecked, the value as <c>Case4</c> whatever case it holds
-        [<Emit("$0")>]
-        member _.AsCase4: string = nativeOnly
-
-        /// Unchecked, the value as <c>Case5</c> whatever case it holds
-        [<Emit("$0")>]
-        member _.AsCase5: string = nativeOnly
-
-        /// Unchecked, the value as <c>Case6</c> whatever case it holds
-        [<Emit("$0")>]
-        member _.AsCase6: string = nativeOnly
-
-        /// Unchecked, the value as <c>Case7</c> whatever case it holds
-        [<Emit("$0")>]
-        member _.AsCase7: string = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -4317,68 +4281,14 @@ module Animejs =
                     type tweenTypes =
                         float
 
-                    module tweenTypes_ =
-
-                        [<AbstractClass>]
-                        [<Erase>]
-                        type Exports =
-                            [<Emit("$0.OBJECT")>]
-                            abstract member OBJECT: float
-                            [<Emit("$0.ATTRIBUTE")>]
-                            abstract member ATTRIBUTE: float
-                            [<Emit("$0.CSS")>]
-                            abstract member CSS: float
-                            [<Emit("$0.TRANSFORM")>]
-                            abstract member TRANSFORM: float
-                            [<Emit("$0.CSS_VAR")>]
-                            abstract member CSS_VAR: float
-
                     type valueTypes =
                         float
-
-                    module valueTypes_ =
-
-                        [<AbstractClass>]
-                        [<Erase>]
-                        type Exports =
-                            [<Emit("$0.NUMBER")>]
-                            abstract member NUMBER: float
-                            [<Emit("$0.UNIT")>]
-                            abstract member UNIT: float
-                            [<Emit("$0.COLOR")>]
-                            abstract member COLOR: float
-                            [<Emit("$0.COMPLEX")>]
-                            abstract member COMPLEX: float
 
                     type tickModes =
                         float
 
-                    module tickModes_ =
-
-                        [<AbstractClass>]
-                        [<Erase>]
-                        type Exports =
-                            [<Emit("$0.NONE")>]
-                            abstract member NONE: float
-                            [<Emit("$0.AUTO")>]
-                            abstract member AUTO: float
-                            [<Emit("$0.FORCE")>]
-                            abstract member FORCE: float
-
                     type compositionTypes =
                         float
-
-                    module compositionTypes_ =
-
-                        [<AbstractClass>]
-                        [<Erase>]
-                        type Exports =
-                            [<Emit("$0.replace")>]
-                            abstract member replace: float
-                            [<Emit("$0.none")>]
-                            abstract member none: float
-                            [<Emit("$0.blend")>]
-                            abstract member blend: float
 
                 module globals =
 
@@ -4395,8 +4305,6 @@ module Animejs =
                         [<AbstractClass>]
                         [<Erase>]
                         type Exports =
-                            [<Emit("$0.current")>]
-                            abstract member current: Animejs.Scope
                             [<Emit("$0.root")>]
                             abstract member root: Glutinum.Web.Document option
 
@@ -4415,16 +4323,6 @@ module Animejs =
                             abstract member tickThreshold: float
                             [<Emit("$0.editor")>]
                             abstract member editor: Animejs.EditorGlobals option
-
-                    module globalVersions_ =
-
-                        [<AbstractClass>]
-                        [<Erase>]
-                        type Exports =
-                            [<Emit("$0.version")>]
-                            abstract member version: string
-                            [<Emit("$0.engine")>]
-                            abstract member engine: obj
 
                 module Exports =
 
@@ -4705,8 +4603,8 @@ module Animejs =
                     type LayoutSnapshot =
                         abstract member layout: Animejs.AutoLayout with get, set
                         abstract member rootNode: Animejs.LayoutNode option with get, set
-                        abstract member rootNodes: obj with get, set
-                        abstract member nodes: obj with get, set
+                        abstract member rootNodes: JS.Set<Animejs.LayoutNode> with get, set
+                        abstract member nodes: JS.Map<string, Animejs.LayoutNode> with get, set
                         abstract member scrollX: float with get, set
                         abstract member scrollY: float with get, set
                         abstract member revert: unit -> LayoutSnapshot
@@ -4767,14 +4665,14 @@ module Animejs =
                         /// <param name="candidates">
                         ///
                         /// </param>
-                        abstract member ensureDetachedNode: ``$el``: Glutinum.Web.HTMLElement * candidates: obj -> Animejs.LayoutNode option
+                        abstract member ensureDetachedNode: ``$el``: Glutinum.Web.HTMLElement * candidates: JS.Set<Animejs.DOMTarget> -> Animejs.LayoutNode option
                         /// <param name="$el">
                         ///
                         /// </param>
                         /// <param name="candidates">
                         ///
                         /// </param>
-                        abstract member ensureDetachedNode: ``$el``: Glutinum.Web.SVGElement * candidates: obj -> Animejs.LayoutNode option
+                        abstract member ensureDetachedNode: ``$el``: Glutinum.Web.SVGElement * candidates: JS.Set<Animejs.DOMTarget> -> Animejs.LayoutNode option
                         abstract member record: unit -> LayoutSnapshot
 
             module utils =
@@ -4785,13 +4683,13 @@ module Animejs =
                     [<Erase>]
                     type Exports =
                         [<Import("snap", "animejs")>]
-                        static member inline snap: obj = nativeOnly
+                        static member inline snap: Animejs.ChainedSnap = nativeOnly
                         [<Import("clamp", "animejs")>]
-                        static member inline clamp: obj = nativeOnly
+                        static member inline clamp: Animejs.ChainedClamp = nativeOnly
                         [<Import("round", "animejs")>]
-                        static member inline round: obj = nativeOnly
+                        static member inline round: Animejs.ChainedRound = nativeOnly
                         [<Import("lerp", "animejs")>]
-                        static member inline lerp: obj = nativeOnly
+                        static member inline lerp: Animejs.ChainedLerp = nativeOnly
 
                 module number =
 
@@ -5418,7 +5316,7 @@ module Animejs =
             [<Import("onScroll", "animejs/events")>]
             static member onScroll (?parameters: Animejs.ScrollObserverParams) : Animejs.ScrollObserver = nativeOnly
             [<Import("scrollContainers", "animejs/events")>]
-            static member inline scrollContainers: obj = nativeOnly
+            static member inline scrollContainers: JS.Map<obj, obj> = nativeOnly
             /// <param name="parameters">
             ///
             /// </param>
@@ -5691,29 +5589,29 @@ module Animejs =
         [<Erase>]
         type Exports =
             [<Import("roundPad", "animejs/utils")>]
-            static member inline roundPad: obj = nativeOnly
+            static member inline roundPad: Animejs.ChainedRoundPad = nativeOnly
             [<Import("padStart", "animejs/utils")>]
-            static member inline padStart: obj = nativeOnly
+            static member inline padStart: Animejs.ChainedPadStart = nativeOnly
             [<Import("padEnd", "animejs/utils")>]
-            static member inline padEnd: obj = nativeOnly
+            static member inline padEnd: Animejs.ChainedPadEnd = nativeOnly
             [<Import("wrap", "animejs/utils")>]
-            static member inline wrap: obj = nativeOnly
+            static member inline wrap: Animejs.ChainedWrap = nativeOnly
             [<Import("mapRange", "animejs/utils")>]
-            static member inline mapRange: obj = nativeOnly
+            static member inline mapRange: Animejs.ChainedMapRange = nativeOnly
             [<Import("degToRad", "animejs/utils")>]
-            static member inline degToRad: obj = nativeOnly
+            static member inline degToRad: Animejs.ChainedDegToRad = nativeOnly
             [<Import("radToDeg", "animejs/utils")>]
-            static member inline radToDeg: obj = nativeOnly
+            static member inline radToDeg: Animejs.ChainedRadToDeg = nativeOnly
             [<Import("snap", "animejs/utils")>]
-            static member inline snap: obj = nativeOnly
+            static member inline snap: Animejs.ChainedSnap = nativeOnly
             [<Import("clamp", "animejs/utils")>]
-            static member inline clamp: obj = nativeOnly
+            static member inline clamp: Animejs.ChainedClamp = nativeOnly
             [<Import("round", "animejs/utils")>]
-            static member inline round: obj = nativeOnly
+            static member inline round: Animejs.ChainedRound = nativeOnly
             [<Import("lerp", "animejs/utils")>]
-            static member inline lerp: obj = nativeOnly
+            static member inline lerp: Animejs.ChainedLerp = nativeOnly
             [<Import("damp", "animejs/utils")>]
-            static member inline damp: obj = nativeOnly
+            static member inline damp: Animejs.ChainedDamp = nativeOnly
             [<Import("createSeededRandom", "animejs/utils")>]
             static member createSeededRandom (?seed: float, ?seededMin: float, ?seededMax: float, ?seededDecimalLength: float) : Animejs.RandomNumberGenerator = nativeOnly
             [<Import("randomPick", "animejs/utils")>]
