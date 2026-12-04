@@ -31,21 +31,21 @@
       },
       "Glutinum.Node": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.11, )",
-        "resolved": "1.0.0-beta.11",
-        "contentHash": "tfqR/wKrFAU8+6Jk5zwlSgXlWKG48qyHPm4wGHqTa2BCPObh4/vrKSbhZHJV6VVH+/IIzkE/NKe6FruTM765Jw==",
+        "requested": "[1.0.0-beta.12, )",
+        "resolved": "1.0.0-beta.12",
+        "contentHash": "3r3ljCHGrA+o1r9gzKSPd0yXxjcYNOojdE546xeTo9rLt/39IR15XsqqompCMccy+RWz0NGjoWkulcQs6IYszQ==",
         "dependencies": {
           "FSharp.Core": "10.1.301",
           "Fable.Core": "5.4.0",
-          "Glutinum.Types": "1.0.0-beta.10",
-          "Glutinum.Web": "1.0.0-beta.11"
+          "Glutinum.Types": "1.0.0-beta.11",
+          "Glutinum.Web": "1.0.0-beta.12"
         }
       },
       "Glutinum.Types": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.10, )",
-        "resolved": "1.0.0-beta.10",
-        "contentHash": "y+NWgTBK7WuoFhyvXE+zIqpsUV80OM+dVniRrJeetry7uQm4lAt9rT6eUa34S9fUYAqsN+iS/puOfnF8wgxcbg==",
+        "requested": "[1.0.0-beta.11, )",
+        "resolved": "1.0.0-beta.11",
+        "contentHash": "Gc4C8ursAn4jJmNGarO6i/qRjQPDintcILJCgegUkzbwBptU5e5t1kIGYxhPjZa3lVqsJ4OnatJ+5N9U2eDcFg==",
         "dependencies": {
           "FSharp.Core": "10.1.301",
           "Fable.Core": "5.4.0"
@@ -53,13 +53,13 @@
       },
       "Glutinum.Web": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.11, )",
-        "resolved": "1.0.0-beta.11",
-        "contentHash": "F35HPJ1/ofCC6FD8kfjkNCovWame8xRmowANjZSBa7v4rjsT36M7OUDNAbsL6SJCc7gUaAi89AZdR1AS4QQVvA==",
+        "requested": "[1.0.0-beta.12, )",
+        "resolved": "1.0.0-beta.12",
+        "contentHash": "/AFm2vsTabN4dD08POejGqqxXUrjo15PLjPFVMvvT9M3TjK/KJh1yGdmiGBA/H60SimqV6yFwEnEnowHDZ7JCQ==",
         "dependencies": {
           "FSharp.Core": "10.1.301",
           "Fable.Core": "5.4.0",
-          "Glutinum.Types": "1.0.0-beta.10"
+          "Glutinum.Types": "1.0.0-beta.11"
         }
       }
     }

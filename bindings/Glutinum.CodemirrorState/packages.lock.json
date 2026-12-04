@@ -31,9 +31,9 @@
       },
       "Glutinum.Types": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.10, )",
-        "resolved": "1.0.0-beta.10",
-        "contentHash": "y+NWgTBK7WuoFhyvXE+zIqpsUV80OM+dVniRrJeetry7uQm4lAt9rT6eUa34S9fUYAqsN+iS/puOfnF8wgxcbg==",
+        "requested": "[1.0.0-beta.11, )",
+        "resolved": "1.0.0-beta.11",
+        "contentHash": "Gc4C8ursAn4jJmNGarO6i/qRjQPDintcILJCgegUkzbwBptU5e5t1kIGYxhPjZa3lVqsJ4OnatJ+5N9U2eDcFg==",
         "dependencies": {
           "FSharp.Core": "10.1.301",
           "Fable.Core": "5.4.0"
