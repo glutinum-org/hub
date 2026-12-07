@@ -23,9 +23,9 @@
       },
       "FSharp.Core": {
         "type": "Direct",
-        "requested": "[10.1.301, )",
-        "resolved": "10.1.301",
-        "contentHash": "excLf2zM/qUB3WhRUfI0xvOOaPwcRAEdYT/BXe9eiTKySnWVuIKMQTf5+6ETy5nsb1dpLp1s2j2yAM/XcRgFMg=="
+        "requested": "[11.0.101, )",
+        "resolved": "11.0.101",
+        "contentHash": "XL1wfb0gujXAtnJfO7rYfxKgwufCiT8aOKqGoqKB83oxRAZ9+yiNWXinHO4x9StYuunTl/AH8eERc0hv7UXJVQ=="
       },
       "Scriptorium.Nib": {
         "type": "Direct",
@@ -73,11 +73,11 @@
         "type": "Project",
         "dependencies": {
           "EasyBuild.PackageReleaseNotes.Tasks": "[2.1.0, )",
-          "FSharp.Core": "[10.1.301, )",
+          "FSharp.Core": "[11.0.101, )",
           "Fable.Core": "[5.4.0, )",
           "Fable.Package.SDK": "[1.4.1, )",
-          "Glutinum.Node": "[1.0.0-beta.12, )",
-          "Glutinum.Types": "[1.0.0-beta.11, )"
+          "Glutinum.Node": "[1.0.0-beta.13, )",
+          "Glutinum.Types": "[1.0.0-beta.12, )"
         }
       },
       "EasyBuild.PackageReleaseNotes.Tasks": {
@@ -94,35 +94,35 @@
       },
       "Glutinum.Node": {
         "type": "CentralTransitive",
-        "requested": "[1.0.0-beta.12, )",
-        "resolved": "1.0.0-beta.12",
-        "contentHash": "3r3ljCHGrA+o1r9gzKSPd0yXxjcYNOojdE546xeTo9rLt/39IR15XsqqompCMccy+RWz0NGjoWkulcQs6IYszQ==",
+        "requested": "[1.0.0-beta.13, )",
+        "resolved": "1.0.0-beta.13",
+        "contentHash": "1uu+pvSUyzFbFbAnukmDgQ2iSgI6qx9N6Eco1n+v434Vlvv9KW5S7fVZHE3DRti6yDs9zpCLlk/viln2J9aXGA==",
         "dependencies": {
-          "FSharp.Core": "10.1.301",
+          "FSharp.Core": "11.0.101",
           "Fable.Core": "5.4.0",
-          "Glutinum.Types": "1.0.0-beta.11",
-          "Glutinum.Web": "1.0.0-beta.12"
+          "Glutinum.Types": "1.0.0-beta.12",
+          "Glutinum.Web": "1.0.0-beta.13"
         }
       },
       "Glutinum.Types": {
         "type": "CentralTransitive",
-        "requested": "[1.0.0-beta.11, )",
-        "resolved": "1.0.0-beta.11",
-        "contentHash": "Gc4C8ursAn4jJmNGarO6i/qRjQPDintcILJCgegUkzbwBptU5e5t1kIGYxhPjZa3lVqsJ4OnatJ+5N9U2eDcFg==",
+        "requested": "[1.0.0-beta.12, )",
+        "resolved": "1.0.0-beta.12",
+        "contentHash": "k9gxPBcq+0Bn3Dyw5yH8WNEES+DZsRaHAJx1ZkVitq6HxvQdLRuGFeWkAoo/v69O3NmCX0v+bRjIsQZRN9uLkg==",
         "dependencies": {
-          "FSharp.Core": "10.1.301",
+          "FSharp.Core": "11.0.101",
           "Fable.Core": "5.4.0"
         }
       },
       "Glutinum.Web": {
         "type": "CentralTransitive",
-        "requested": "[1.0.0-beta.12, )",
-        "resolved": "1.0.0-beta.12",
-        "contentHash": "/AFm2vsTabN4dD08POejGqqxXUrjo15PLjPFVMvvT9M3TjK/KJh1yGdmiGBA/H60SimqV6yFwEnEnowHDZ7JCQ==",
+        "requested": "[1.0.0-beta.13, )",
+        "resolved": "1.0.0-beta.13",
+        "contentHash": "v/fPWhX4u1oDX2rzWbv7ErglwjaO1ft9vy+VvW5T1CBHsYxkRE/kpHtoAhWFYJ5UabV8awhE5/LE++/plO4yyg==",
         "dependencies": {
-          "FSharp.Core": "10.1.301",
+          "FSharp.Core": "11.0.101",
           "Fable.Core": "5.4.0",
-          "Glutinum.Types": "1.0.0-beta.11"
+          "Glutinum.Types": "1.0.0-beta.12"
         }
       }
     }

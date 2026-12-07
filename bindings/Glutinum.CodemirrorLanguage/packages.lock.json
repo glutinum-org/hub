@@ -25,83 +25,83 @@
       },
       "FSharp.Core": {
         "type": "Direct",
-        "requested": "[10.1.301, )",
-        "resolved": "10.1.301",
-        "contentHash": "excLf2zM/qUB3WhRUfI0xvOOaPwcRAEdYT/BXe9eiTKySnWVuIKMQTf5+6ETy5nsb1dpLp1s2j2yAM/XcRgFMg=="
+        "requested": "[11.0.101, )",
+        "resolved": "11.0.101",
+        "contentHash": "XL1wfb0gujXAtnJfO7rYfxKgwufCiT8aOKqGoqKB83oxRAZ9+yiNWXinHO4x9StYuunTl/AH8eERc0hv7UXJVQ=="
       },
       "Glutinum.Types": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.11, )",
-        "resolved": "1.0.0-beta.11",
-        "contentHash": "Gc4C8ursAn4jJmNGarO6i/qRjQPDintcILJCgegUkzbwBptU5e5t1kIGYxhPjZa3lVqsJ4OnatJ+5N9U2eDcFg==",
+        "requested": "[1.0.0-beta.12, )",
+        "resolved": "1.0.0-beta.12",
+        "contentHash": "k9gxPBcq+0Bn3Dyw5yH8WNEES+DZsRaHAJx1ZkVitq6HxvQdLRuGFeWkAoo/v69O3NmCX0v+bRjIsQZRN9uLkg==",
         "dependencies": {
-          "FSharp.Core": "10.1.301",
+          "FSharp.Core": "11.0.101",
           "Fable.Core": "5.4.0"
         }
       },
       "Glutinum.Web": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.12, )",
-        "resolved": "1.0.0-beta.12",
-        "contentHash": "/AFm2vsTabN4dD08POejGqqxXUrjo15PLjPFVMvvT9M3TjK/KJh1yGdmiGBA/H60SimqV6yFwEnEnowHDZ7JCQ==",
+        "requested": "[1.0.0-beta.13, )",
+        "resolved": "1.0.0-beta.13",
+        "contentHash": "v/fPWhX4u1oDX2rzWbv7ErglwjaO1ft9vy+VvW5T1CBHsYxkRE/kpHtoAhWFYJ5UabV8awhE5/LE++/plO4yyg==",
         "dependencies": {
-          "FSharp.Core": "10.1.301",
+          "FSharp.Core": "11.0.101",
           "Fable.Core": "5.4.0",
-          "Glutinum.Types": "1.0.0-beta.11"
+          "Glutinum.Types": "1.0.0-beta.12"
         }
       },
       "glutinum.codemirrorstate": {
         "type": "Project",
         "dependencies": {
           "EasyBuild.PackageReleaseNotes.Tasks": "[2.1.0, )",
-          "FSharp.Core": "[10.1.301, )",
+          "FSharp.Core": "[11.0.101, )",
           "Fable.Core": "[5.4.0, )",
           "Fable.Package.SDK": "[1.4.1, )",
-          "Glutinum.Types": "[1.0.0-beta.11, )"
+          "Glutinum.Types": "[1.0.0-beta.12, )"
         }
       },
       "glutinum.codemirrorview": {
         "type": "Project",
         "dependencies": {
           "EasyBuild.PackageReleaseNotes.Tasks": "[2.1.0, )",
-          "FSharp.Core": "[10.1.301, )",
+          "FSharp.Core": "[11.0.101, )",
           "Fable.Core": "[5.4.0, )",
           "Fable.Package.SDK": "[1.4.1, )",
           "Glutinum.CodemirrorState": "[1.0.0, )",
           "Glutinum.StyleMod": "[1.0.0, )",
-          "Glutinum.Types": "[1.0.0-beta.11, )",
-          "Glutinum.Web": "[1.0.0-beta.12, )"
+          "Glutinum.Types": "[1.0.0-beta.12, )",
+          "Glutinum.Web": "[1.0.0-beta.13, )"
         }
       },
       "glutinum.lezercommon": {
         "type": "Project",
         "dependencies": {
           "EasyBuild.PackageReleaseNotes.Tasks": "[2.1.0, )",
-          "FSharp.Core": "[10.1.301, )",
+          "FSharp.Core": "[11.0.101, )",
           "Fable.Core": "[5.4.0, )",
           "Fable.Package.SDK": "[1.4.1, )",
-          "Glutinum.Types": "[1.0.0-beta.11, )"
+          "Glutinum.Types": "[1.0.0-beta.12, )"
         }
       },
       "glutinum.lezerhighlight": {
         "type": "Project",
         "dependencies": {
           "EasyBuild.PackageReleaseNotes.Tasks": "[2.1.0, )",
-          "FSharp.Core": "[10.1.301, )",
+          "FSharp.Core": "[11.0.101, )",
           "Fable.Core": "[5.4.0, )",
           "Fable.Package.SDK": "[1.4.1, )",
           "Glutinum.LezerCommon": "[1.0.0, )",
-          "Glutinum.Types": "[1.0.0-beta.11, )"
+          "Glutinum.Types": "[1.0.0-beta.12, )"
         }
       },
       "glutinum.stylemod": {
         "type": "Project",
         "dependencies": {
           "EasyBuild.PackageReleaseNotes.Tasks": "[2.1.0, )",
-          "FSharp.Core": "[10.1.301, )",
+          "FSharp.Core": "[11.0.101, )",
           "Fable.Core": "[5.4.0, )",
           "Fable.Package.SDK": "[1.4.1, )",
-          "Glutinum.Web": "[1.0.0-beta.12, )"
+          "Glutinum.Web": "[1.0.0-beta.13, )"
         }
       }
     }
