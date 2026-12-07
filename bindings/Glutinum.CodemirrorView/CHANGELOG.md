@@ -1,5 +1,5 @@
 ---
-last_commit_released: d113640b38ee75167fb31f2daa856a0b721f0482
+last_commit_released: eb179d86d3993f4307a0db1b4a5bfea7b1f015ed
 name: Glutinum.CodemirrorView
 exclude:
   - tests/
@@ -10,6 +10,14 @@ exclude:
 All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 0.4.0 - 2026-12-07
+
+### 🚀 Features
+
+* Regenerate the bindings with Glutinum 1.0.0-beta.19 (#11) ([eb179d8](https://github.com/glutinum-org/hub/commit/eb179d86d3993f4307a0db1b4a5bfea7b1f015ed))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/hub/compare/d113640b38ee75167fb31f2daa856a0b721f0482..eb179d86d3993f4307a0db1b4a5bfea7b1f015ed)</small></strong>
 
 ## 0.3.0 - 2026-12-07
 
