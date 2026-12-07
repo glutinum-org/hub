@@ -29,7 +29,7 @@ let main _ =
                     test (
                         "getRules writes the CSS of the module",
                         fun _ ->
-                            let spec = createEmpty<Exports.StyleModule.spec>
+                            let spec = createEmpty<Exports.StyleModule.Spec>
 
                             spec.[".title"] <-
                                 styleSpec [ "color", U3.Case1 "red"; "fontWeight", U3.Case2 700. ]
@@ -44,7 +44,7 @@ let main _ =
                     test (
                         "a nested selector gets its own rule",
                         fun _ ->
-                            let spec = createEmpty<Exports.StyleModule.spec>
+                            let spec = createEmpty<Exports.StyleModule.Spec>
 
                             spec.[".link"] <-
                                 styleSpec

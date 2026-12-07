@@ -25,7 +25,7 @@ module LezerCommon =
         /// tree.
         /// </summary>
         [<Import("parseMixed", "@lezer/common")>]
-        static member parseMixed (nest: Exports.parseMixed__.nest) : LezerCommon.ParseWrapper = nativeOnly
+        static member parseMixed (nest: Exports.ParseMixed.Nest) : LezerCommon.ParseWrapper = nativeOnly
         /// <summary>
         /// Construct a tree fragment. You'll usually want to use
         /// [<c>addTree</c>](#common.TreeFragment^addTree) and
@@ -40,9 +40,9 @@ module LezerCommon =
         /// Create a new node prop type.
         /// </summary>
         [<Import("NodeProp", "@lezer/common"); EmitConstructor>]
-        static member NodeProp<'T> (?config: Exports.NodeProp.config<'T>) : NodeProp<'T> = nativeOnly
+        static member NodeProp<'T> (?config: Exports.NodeProp.Config<'T>) : NodeProp<'T> = nativeOnly
         [<Import("MountedTree", "@lezer/common"); EmitConstructor>]
-        static member MountedTree (tree: LezerCommon.Tree, overlay: ResizeArray<Exports.MountedTree.overlay.Item> option, parser: LezerCommon.Parser, ?bracketed: bool) : MountedTree = nativeOnly
+        static member MountedTree (tree: LezerCommon.Tree, overlay: ResizeArray<Exports.MountedTree.Overlay.Item> option, parser: LezerCommon.Parser, ?bracketed: bool) : MountedTree = nativeOnly
         [<Import("NodeType", "@lezer/common"); EmitConstructor>]
         static member NodeType () : NodeType = nativeOnly
         /// <summary>
@@ -201,7 +201,7 @@ module LezerCommon =
         /// parser implementations must implement. Called by <c>startParse</c>,
         /// with the optional arguments resolved.
         /// </summary>
-        abstract member createParse: input: LezerCommon.Input * fragments: ResizeArray<LezerCommon.TreeFragment> * ranges: ResizeArray<Parser.createParse.ranges.Item> -> LezerCommon.PartialParse
+        abstract member createParse: input: LezerCommon.Input * fragments: ResizeArray<LezerCommon.TreeFragment> * ranges: ResizeArray<Parser.CreateParse.Ranges.Item> -> LezerCommon.PartialParse
         /// <summary>
         /// Start a parse, returning a [partial parse](#common.PartialParse)
         /// object. [<c>fragments</c>](#common.TreeFragment) can be passed in to
@@ -212,7 +212,7 @@ module LezerCommon =
         /// ranges, to parse only those ranges. The tree returned in that
         /// case will start at <c>ranges[0].from</c>.
         /// </summary>
-        abstract member startParse: input: LezerCommon.Input * ?fragments: ResizeArray<LezerCommon.TreeFragment> * ?ranges: ResizeArray<Parser.startParse.ranges.Item> -> LezerCommon.PartialParse
+        abstract member startParse: input: LezerCommon.Input * ?fragments: ResizeArray<LezerCommon.TreeFragment> * ?ranges: ResizeArray<Parser.StartParse.Ranges.Item> -> LezerCommon.PartialParse
         /// <summary>
         /// Start a parse, returning a [partial parse](#common.PartialParse)
         /// object. [<c>fragments</c>](#common.TreeFragment) can be passed in to
@@ -223,15 +223,15 @@ module LezerCommon =
         /// ranges, to parse only those ranges. The tree returned in that
         /// case will start at <c>ranges[0].from</c>.
         /// </summary>
-        abstract member startParse: input: string * ?fragments: ResizeArray<LezerCommon.TreeFragment> * ?ranges: ResizeArray<Parser.startParse.ranges.Item> -> LezerCommon.PartialParse
+        abstract member startParse: input: string * ?fragments: ResizeArray<LezerCommon.TreeFragment> * ?ranges: ResizeArray<Parser.StartParse.Ranges.Item> -> LezerCommon.PartialParse
         /// <summary>
         /// Run a full parse, returning the resulting tree.
         /// </summary>
-        abstract member parse: input: LezerCommon.Input * ?fragments: ResizeArray<LezerCommon.TreeFragment> * ?ranges: ResizeArray<Parser.parse.ranges.Item> -> LezerCommon.Tree
+        abstract member parse: input: LezerCommon.Input * ?fragments: ResizeArray<LezerCommon.TreeFragment> * ?ranges: ResizeArray<Parser.Parse.Ranges.Item> -> LezerCommon.Tree
         /// <summary>
         /// Run a full parse, returning the resulting tree.
         /// </summary>
-        abstract member parse: input: string * ?fragments: ResizeArray<LezerCommon.TreeFragment> * ?ranges: ResizeArray<Parser.parse.ranges.Item> -> LezerCommon.Tree
+        abstract member parse: input: string * ?fragments: ResizeArray<LezerCommon.TreeFragment> * ?ranges: ResizeArray<Parser.Parse.Ranges.Item> -> LezerCommon.Tree
 
     /// <summary>
     /// This is the interface parsers use to access the document. To run
@@ -269,7 +269,7 @@ module LezerCommon =
     /// additional parsing logic.
     /// </summary>
     type ParseWrapper =
-        delegate of inner: LezerCommon.PartialParse * input: LezerCommon.Input * fragments: ResizeArray<LezerCommon.TreeFragment> * ranges: ResizeArray<ParseWrapper.ranges.Item> -> LezerCommon.PartialParse
+        delegate of inner: LezerCommon.PartialParse * input: LezerCommon.Input * fragments: ResizeArray<LezerCommon.TreeFragment> * ranges: ResizeArray<ParseWrapper.Ranges.Item> -> LezerCommon.PartialParse
 
     /// <summary>
     /// Each [node type](#common.NodeType) or [individual tree](#common.Tree)
@@ -300,7 +300,7 @@ module LezerCommon =
         /// if the node type doesn't get this prop, and the prop's value if
         /// it does.
         /// </summary>
-        abstract member add: ``match``: NodeProp.add.``match``<'T> -> LezerCommon.NodePropSource
+        abstract member add: ``match``: NodeProp.Add.Match<'T> -> LezerCommon.NodePropSource
         /// <summary>
         /// This is meant to be used with
         /// [<c>NodeSet.extend</c>](#common.NodeSet.extend) or
@@ -358,9 +358,9 @@ module LezerCommon =
         /// </summary>
         [<Emit("import { NodeProp } from \"@lezer/common\";\nNodeProp.isolate{{=$0}}")>]
         static member inline isolate
-            with get () : LezerCommon.NodeProp<NodeProp.isolate__> =
+            with get () : LezerCommon.NodeProp<NodeProp.Isolate> =
                 nativeOnly
-            and set (value: LezerCommon.NodeProp<NodeProp.isolate__>) =
+            and set (value: LezerCommon.NodeProp<NodeProp.Isolate>) =
                 nativeOnly
         /// <summary>
         /// The hash of the [context](#lr.ContextTracker.constructor)
@@ -419,7 +419,7 @@ module LezerCommon =
         /// only entered by [<c>resolveInner</c>](#common.Tree.resolveInner)
         /// and [<c>enter</c>](#common.SyntaxNode.enter).
         /// </summary>
-        abstract member overlay: ReadonlyArray<MountedTree.overlay.Item> option with get
+        abstract member overlay: ReadonlyArray<MountedTree.Overlay.Item> option with get
         /// <summary>
         /// The parser used to create this subtree.
         /// </summary>
@@ -462,7 +462,7 @@ module LezerCommon =
         /// Define a node type.
         /// </summary>
         [<Emit("import { NodeType } from \"@lezer/common\";\nNodeType.define($0)")>]
-        static member inline define (spec: NodeType.define__.spec): LezerCommon.NodeType = nativeOnly
+        static member inline define (spec: NodeType.Define.Spec): LezerCommon.NodeType = nativeOnly
         /// <summary>
         /// Retrieves a node prop for this type. Will return <c>undefined</c> if
         /// the prop isn't present on this node.
@@ -513,7 +513,7 @@ module LezerCommon =
         /// multiple node names to a single value.
         /// </summary>
         [<Emit("import { NodeType } from \"@lezer/common\";\nNodeType.match($0)")>]
-        static member inline ``match`` (map: NodeType.match__.map<'T>): (LezerCommon.NodeType -> 'T option) = nativeOnly
+        static member inline ``match`` (map: NodeType.Match.Map<'T>): (LezerCommon.NodeType -> 'T option) = nativeOnly
 
     /// <summary>
     /// A node set holds a collection of node types. It is used to
@@ -604,7 +604,7 @@ module LezerCommon =
         /// at the given position and side (see
         /// [<c>moveTo</c>](#common.TreeCursor.moveTo).
         /// </summary>
-        abstract member cursorAt: pos: float * ?side: Tree.cursorAt.side * ?mode: LezerCommon.IterMode -> LezerCommon.TreeCursor
+        abstract member cursorAt: pos: float * ?side: Tree.CursorAt.Side * ?mode: LezerCommon.IterMode -> LezerCommon.TreeCursor
         /// <summary>
         /// Get a [syntax node](#common.SyntaxNode) object for the top of the
         /// tree.
@@ -621,7 +621,7 @@ module LezerCommon =
         /// [overlays](#common.MountedTree.overlay), and you often want
         /// [<c>resolveInner</c>](#common.Tree.resolveInner) instead.
         /// </summary>
-        abstract member resolve: pos: float * ?side: Tree.resolve.side -> LezerCommon.SyntaxNode
+        abstract member resolve: pos: float * ?side: Tree.Resolve.Side -> LezerCommon.SyntaxNode
         /// <summary>
         /// Like [<c>resolve</c>](#common.Tree.resolve), but will enter
         /// [overlaid](#common.MountedTree.overlay) nodes, producing a syntax node
@@ -629,7 +629,7 @@ module LezerCommon =
         /// (with parent links going through all parent structure, including
         /// the host trees).
         /// </summary>
-        abstract member resolveInner: pos: float * ?side: Tree.resolveInner.side -> LezerCommon.SyntaxNode
+        abstract member resolveInner: pos: float * ?side: Tree.ResolveInner.Side -> LezerCommon.SyntaxNode
         /// <summary>
         /// In some situations, it can be useful to iterate through all
         /// nodes around a position, including those in overlays that don't
@@ -637,7 +637,7 @@ module LezerCommon =
         /// that will produce all nodes, from small to big, around the given
         /// position.
         /// </summary>
-        abstract member resolveStack: pos: float * ?side: Tree.resolveStack.side -> LezerCommon.NodeIterator
+        abstract member resolveStack: pos: float * ?side: Tree.ResolveStack.Side -> LezerCommon.NodeIterator
         /// <summary>
         /// Iterate over the tree and its children, calling <c>enter</c> for any
         /// node that touches the <c>from</c>/<c>to</c> region (if given) before
@@ -645,7 +645,7 @@ module LezerCommon =
         /// leaving the node. When <c>enter</c> returns <c>false</c>, that node will
         /// not have its children iterated over (or <c>leave</c> called).
         /// </summary>
-        abstract member iterate: spec: Tree.iterate.spec -> unit
+        abstract member iterate: spec: Tree.Iterate.Spec -> unit
         /// <summary>
         /// Get the value of the given [node prop](#common.NodeProp) for this
         /// node. Works with both per-node and per-type props.
@@ -662,7 +662,7 @@ module LezerCommon =
         /// which may have children grouped into subtrees with type
         /// [<c>NodeType.none</c>](#common.NodeType^none).
         /// </summary>
-        abstract member balance: ?config: Tree.balance.config -> LezerCommon.Tree
+        abstract member balance: ?config: Tree.Balance.Config -> LezerCommon.Tree
         /// <summary>
         /// Build a tree from a postfix-ordered buffer of node information,
         /// or a cursor over such a buffer.
@@ -901,7 +901,7 @@ module LezerCommon =
         /// is mostly useful when looking for props, which cannot exist on
         /// buffer-allocated nodes).
         /// </summary>
-        abstract member enter: pos: float * side: SyntaxNode.enter.side * ?mode: LezerCommon.IterMode -> LezerCommon.SyntaxNode option
+        abstract member enter: pos: float * side: SyntaxNode.Enter.Side * ?mode: LezerCommon.IterMode -> LezerCommon.SyntaxNode option
         /// <summary>
         /// This node's next sibling, if any.
         /// </summary>
@@ -923,12 +923,12 @@ module LezerCommon =
         /// is 1) the given position. Will look in parent nodes if the
         /// position is outside this node.
         /// </summary>
-        abstract member resolve: pos: float * ?side: SyntaxNode.resolve.side -> LezerCommon.SyntaxNode
+        abstract member resolve: pos: float * ?side: SyntaxNode.Resolve.Side -> LezerCommon.SyntaxNode
         /// <summary>
         /// Similar to <c>resolve</c>, but enter
         /// [overlaid](#common.MountedTree.overlay) nodes.
         /// </summary>
-        abstract member resolveInner: pos: float * ?side: SyntaxNode.resolveInner.side -> LezerCommon.SyntaxNode
+        abstract member resolveInner: pos: float * ?side: SyntaxNode.ResolveInner.Side -> LezerCommon.SyntaxNode
         /// <summary>
         /// Move the position to the innermost node before <c>pos</c> that looks
         /// like it is unfinished (meaning it ends in an error node or has a
@@ -1074,7 +1074,7 @@ module LezerCommon =
         /// [mounted](#common.NodeProp^mounted) trees unless <c>overlays</c> is
         /// set to false.
         /// </summary>
-        abstract member enter: pos: float * side: TreeCursor.enter.side * ?mode: LezerCommon.IterMode -> bool
+        abstract member enter: pos: float * side: TreeCursor.Enter.Side * ?mode: LezerCommon.IterMode -> bool
         /// <summary>
         /// Move to the node's parent node, if this isn't the top node.
         /// </summary>
@@ -1107,7 +1107,7 @@ module LezerCommon =
         /// <c>side</c> is -1, it will enter nodes that end at <c>pos</c>. If it is 1,
         /// it will enter nodes that start at <c>pos</c>.
         /// </summary>
-        abstract member moveTo: pos: float * ?side: TreeCursor.moveTo.side -> TreeCursor
+        abstract member moveTo: pos: float * ?side: TreeCursor.MoveTo.Side -> TreeCursor
         /// <summary>
         /// Get a [syntax node](#common.SyntaxNode) at the cursor's current
         /// position.
@@ -1190,7 +1190,7 @@ module LezerCommon =
         /// idea to use a function here when the target node is expected to
         /// have a large, deep structure.
         /// </summary>
-        abstract member overlay: U2<ResizeArray<NestedParse.overlay.U2.Case1.Item>, (LezerCommon.SyntaxNodeRef -> U2<NestedParse.overlay.U2.Case2.U2.Case1, bool>)> option with get, set
+        abstract member overlay: U2<ResizeArray<NestedParse.Overlay.U2.Case1.Item>, (LezerCommon.SyntaxNodeRef -> U2<NestedParse.Overlay.U2.Case2.U2.Case1, bool>)> option with get, set
         /// <summary>
         /// When <c>true</c>, indicates that this nested language is surrounded
         /// by some kind of bracket token, which can be used to make
@@ -1201,27 +1201,15 @@ module LezerCommon =
         [<ParamObject; Emit("$0")>]
         static member Create (parser: LezerCommon.Parser, ?bracketed: bool) : NestedParse = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (parser: LezerCommon.Parser, overlay: ResizeArray<NestedParse.overlay.U2.Case1.Item>, ?bracketed: bool) : NestedParse = nativeOnly
+        static member Create (parser: LezerCommon.Parser, overlay: ResizeArray<NestedParse.Overlay.U2.Case1.Item>, ?bracketed: bool) : NestedParse = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (parser: LezerCommon.Parser, overlay: (LezerCommon.SyntaxNodeRef -> U2<NestedParse.overlay.U2.Case2.U2.Case1, bool>), ?bracketed: bool) : NestedParse = nativeOnly
+        static member Create (parser: LezerCommon.Parser, overlay: (LezerCommon.SyntaxNodeRef -> U2<NestedParse.Overlay.U2.Case2.U2.Case1, bool>), ?bracketed: bool) : NestedParse = nativeOnly
 
     module Parser =
 
-        module createParse =
+        module CreateParse =
 
-            module ranges =
-
-                [<AllowNullLiteral>]
-                [<Interface>]
-                type Item =
-                    abstract member from: float with get, set
-                    abstract member ``to``: float with get, set
-                    [<ParamObject; Emit("$0")>]
-                    static member Create (from: float, ``to``: float) : Item = nativeOnly
-
-        module startParse =
-
-            module ranges =
+            module Ranges =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -1231,9 +1219,21 @@ module LezerCommon =
                     [<ParamObject; Emit("$0")>]
                     static member Create (from: float, ``to``: float) : Item = nativeOnly
 
-        module parse =
+        module StartParse =
 
-            module ranges =
+            module Ranges =
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type Item =
+                    abstract member from: float with get, set
+                    abstract member ``to``: float with get, set
+                    [<ParamObject; Emit("$0")>]
+                    static member Create (from: float, ``to``: float) : Item = nativeOnly
+
+        module Parse =
+
+            module Ranges =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -1245,7 +1245,7 @@ module LezerCommon =
 
     module ParseWrapper =
 
-        module ranges =
+        module Ranges =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -1259,24 +1259,24 @@ module LezerCommon =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type isolate__ =
+        type Isolate =
             | rtl
             | ltr
             | auto
 
-        module add =
+        module Add =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type ``match``<'T> =
+            type Match<'T> =
                 [<EmitIndexer>]
                 abstract member Item: selector: string -> 'T with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * 'T>) : ``match``<'T> = nativeOnly
+                static member Create (entries: seq<string * 'T>) : Match<'T> = nativeOnly
 
     module MountedTree =
 
-        module overlay =
+        module Overlay =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -1288,11 +1288,11 @@ module LezerCommon =
 
     module NodeType =
 
-        module define__ =
+        module Define =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type spec =
+            type Spec =
                 /// <summary>
                 /// The ID of the node type. When this type is used in a
                 /// [set](#common.NodeSet), the ID must correspond to its index in
@@ -1324,129 +1324,129 @@ module LezerCommon =
                 /// </summary>
                 abstract member skipped: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: float, ?name: string, ?props: ResizeArray<U2<LezerCommon.NodeProp<obj> * obj, LezerCommon.NodePropSource>>, ?top: bool, ?error: bool, ?skipped: bool) : spec = nativeOnly
+                static member Create (id: float, ?name: string, ?props: ResizeArray<U2<LezerCommon.NodeProp<obj> * obj, LezerCommon.NodePropSource>>, ?top: bool, ?error: bool, ?skipped: bool) : Spec = nativeOnly
 
-        module match__ =
+        module Match =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type map<'T> =
+            type Map<'T> =
                 [<EmitIndexer>]
                 abstract member Item: selector: string -> 'T with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * 'T>) : map<'T> = nativeOnly
+                static member Create (entries: seq<string * 'T>) : Map<'T> = nativeOnly
 
     module Tree =
 
-        module cursorAt =
+        module CursorAt =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``0`` = 0
                 | ``1`` = 1
 
-        module resolve =
+        module Resolve =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``0`` = 0
                 | ``1`` = 1
 
-        module resolveInner =
+        module ResolveInner =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``0`` = 0
                 | ``1`` = 1
 
-        module resolveStack =
+        module ResolveStack =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``0`` = 0
                 | ``1`` = 1
 
-        module iterate =
+        module Iterate =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type spec =
+            type Spec =
                 abstract member enter: node: LezerCommon.SyntaxNodeRef -> U2<bool, unit>
                 abstract member leave: (LezerCommon.SyntaxNodeRef -> unit) option with get, set
                 abstract member from: float option with get, set
                 abstract member ``to``: float option with get, set
                 abstract member mode: LezerCommon.IterMode option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (enter: (LezerCommon.SyntaxNodeRef -> U2<bool, unit>), ?leave: (LezerCommon.SyntaxNodeRef -> unit), ?from: float, ?``to``: float, ?mode: LezerCommon.IterMode) : spec = nativeOnly
+                static member Create (enter: (LezerCommon.SyntaxNodeRef -> U2<bool, unit>), ?leave: (LezerCommon.SyntaxNodeRef -> unit), ?from: float, ?``to``: float, ?mode: LezerCommon.IterMode) : Spec = nativeOnly
 
-        module balance =
+        module Balance =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type config =
+            type Config =
                 /// <summary>
                 /// Function to create the newly balanced subtrees.
                 /// </summary>
-                abstract member makeTree: Tree.balance.config.makeTree option with get, set
+                abstract member makeTree: Tree.Balance.Config.MakeTree option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?makeTree: Tree.balance.config.makeTree) : config = nativeOnly
+                static member Create (?makeTree: Tree.Balance.Config.MakeTree) : Config = nativeOnly
 
-            module config =
+            module Config =
 
-                type makeTree =
+                type MakeTree =
                     delegate of children: ResizeArray<U2<LezerCommon.Tree, LezerCommon.TreeBuffer>> * positions: ResizeArray<float> * length: float -> LezerCommon.Tree
 
     module SyntaxNode =
 
-        module enter =
+        module Enter =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``0`` = 0
                 | ``1`` = 1
 
-        module resolve =
+        module Resolve =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``0`` = 0
                 | ``1`` = 1
 
-        module resolveInner =
+        module ResolveInner =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``0`` = 0
                 | ``1`` = 1
 
     module TreeCursor =
 
-        module enter =
+        module Enter =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``0`` = 0
                 | ``1`` = 1
 
-        module moveTo =
+        module MoveTo =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``0`` = 0
                 | ``1`` = 1
 
     module NestedParse =
 
-        module overlay =
+        module Overlay =
 
             module U2 =
 
@@ -1474,16 +1474,16 @@ module LezerCommon =
 
     module Exports =
 
-        module parseMixed__ =
+        module ParseMixed =
 
-            type nest =
+            type Nest =
                 delegate of node: LezerCommon.SyntaxNodeRef * input: LezerCommon.Input -> LezerCommon.NestedParse option
 
         module NodeProp =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type config<'T> =
+            type Config<'T> =
                 /// <summary>
                 /// The [deserialize](#common.NodeProp.deserialize) function to
                 /// use for this prop, used for example when directly providing
@@ -1497,7 +1497,7 @@ module LezerCommon =
                 /// than overwrite the old value, you can pass a function that
                 /// does the combining here.
                 /// </summary>
-                abstract member combine: Exports.NodeProp.config.combine<'T> option with get, set
+                abstract member combine: Exports.NodeProp.Config.Combine<'T> option with get, set
                 /// <summary>
                 /// By default, node props are stored in the [node
                 /// type](#common.NodeType). It can sometimes be useful to directly
@@ -1507,16 +1507,16 @@ module LezerCommon =
                 /// </summary>
                 abstract member perNode: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?deserialize: (string -> 'T), ?combine: Exports.NodeProp.config.combine<'T>, ?perNode: bool) : config<'T> = nativeOnly
+                static member Create (?deserialize: (string -> 'T), ?combine: Exports.NodeProp.Config.Combine<'T>, ?perNode: bool) : Config<'T> = nativeOnly
 
-            module config =
+            module Config =
 
-                type combine<'T> =
+                type Combine<'T> =
                     delegate of a: 'T * b: 'T -> 'T
 
         module MountedTree =
 
-            module overlay =
+            module Overlay =
 
                 [<AllowNullLiteral>]
                 [<Interface>]

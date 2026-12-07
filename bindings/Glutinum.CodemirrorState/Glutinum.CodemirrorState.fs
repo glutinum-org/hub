@@ -36,7 +36,7 @@ module CodemirrorState =
         /// provide combine functions per field to do something else.
         /// </summary>
         [<Import("combineConfig", "@codemirror/state")>]
-        static member combineConfig<'Config> (configs: ResizeArray<Exports.combineConfig__.configs.Item>, defaults: Exports.combineConfig__.defaults, ?combine: Exports.combineConfig__.combine) : 'Config = nativeOnly
+        static member combineConfig<'Config> (configs: ResizeArray<Exports.CombineConfig.Configs.Item>, defaults: Exports.CombineConfig.Defaults, ?combine: Exports.CombineConfig.Combine) : 'Config = nativeOnly
         /// <summary>
         /// Returns a next grapheme cluster break _after_ (not equal to)
         /// <c>pos</c>, if <c>forward</c> is true, or before otherwise. Returns <c>pos</c>
@@ -65,7 +65,7 @@ module CodemirrorState =
         /// The amount of positions a character takes up in a JavaScript string.
         /// </summary>
         [<Import("codePointSize", "@codemirror/state")>]
-        static member codePointSize (code: float) : Exports.codePointSize__ = nativeOnly
+        static member codePointSize (code: float) : Exports.CodePointSize = nativeOnly
         /// <summary>
         /// Count the column position at the given offset into the string,
         /// taking extending characters and tab size into account.
@@ -203,7 +203,7 @@ module CodemirrorState =
         /// from end to start. This will return lines and the breaks between
         /// them as separate strings.
         /// </summary>
-        abstract member iter: ?dir: Text.iter.dir -> CodemirrorState.TextIterator
+        abstract member iter: ?dir: Text.Iter.Dir -> CodemirrorState.TextIterator
         /// <summary>
         /// Iterate over a range of the text. When <c>from</c> > <c>to</c>, the
         /// iterator will run in reverse.
@@ -310,7 +310,7 @@ module CodemirrorState =
         /// provides the position of the range in the old document, <c>posB</c>
         /// the new position in the changed document.
         /// </summary>
-        abstract member iterGaps: f: ChangeDesc.iterGaps.f -> unit
+        abstract member iterGaps: f: ChangeDesc.IterGaps.F -> unit
         /// <summary>
         /// Iterate over the ranges changed by these changes. (See
         /// [<c>ChangeSet.iterChanges</c>](https://codemirror.net/6/docs/ref/#state.ChangeSet.iterChanges) for a
@@ -323,7 +323,7 @@ module CodemirrorState =
         /// separate for [position mapping](https://codemirror.net/6/docs/ref/#state.ChangeDesc.mapPos)) are
         /// reported separately.
         /// </summary>
-        abstract member iterChangedRanges: f: ChangeDesc.iterChangedRanges.f * ?individual: bool -> unit
+        abstract member iterChangedRanges: f: ChangeDesc.IterChangedRanges.F * ?individual: bool -> unit
         /// <summary>
         /// Get a description of the inverted form of these changes.
         /// </summary>
@@ -360,7 +360,7 @@ module CodemirrorState =
         /// changes entirely covers the range, the string <c>"cover"</c> is
         /// returned.
         /// </summary>
-        abstract member touchesRange: from: float * ?``to``: float -> ChangeDesc.touchesRange
+        abstract member touchesRange: from: float * ?``to``: float -> ChangeDesc.TouchesRange
         /// <summary>
         /// Serialize this change desc to a JSON-representable value.
         /// </summary>
@@ -468,7 +468,7 @@ module CodemirrorState =
         /// When <c>individual</c> is true, adjacent changes are reported
         /// separately.
         /// </summary>
-        abstract member iterChanges: f: ChangeSet.iterChanges.f * ?individual: bool -> unit
+        abstract member iterChanges: f: ChangeSet.IterChanges.F * ?individual: bool -> unit
         /// <summary>
         /// Get a [change description](https://codemirror.net/6/docs/ref/#state.ChangeDesc) for this change
         /// set.
@@ -553,7 +553,7 @@ module CodemirrorState =
         /// the character before its position, 1 the character after, and 0
         /// means no association.
         /// </summary>
-        abstract member assoc: SelectionRange.assoc with get
+        abstract member assoc: SelectionRange.Assoc with get
         /// <summary>
         /// A flag that, when set, makes some selection-extending commands
         /// treat the range's head and anchor as exchangeable, so that for
@@ -696,12 +696,12 @@ module CodemirrorState =
         /// <c>combine</c> function was given, comparing each element of the
         /// array with <c>===</c>.
         /// </summary>
-        abstract member compare: FacetConfig.compare<'Output> option with get, set
+        abstract member compare: FacetConfig.Compare<'Output> option with get, set
         /// <summary>
         /// How to compare input values to avoid recomputing the output
         /// value when no inputs changed. Defaults to comparing with <c>===</c>.
         /// </summary>
-        abstract member compareInput: FacetConfig.compareInput<'Input> option with get, set
+        abstract member compareInput: FacetConfig.CompareInput<'Input> option with get, set
         /// <summary>
         /// Forbids dynamic inputs to this facet.
         /// </summary>
@@ -716,11 +716,11 @@ module CodemirrorState =
         /// </summary>
         abstract member enables: U2<CodemirrorState.Extension, (CodemirrorState.Facet<'Input, 'Output> -> CodemirrorState.Extension)> option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?combine: (ResizeArray<'Input> -> 'Output), ?compare: FacetConfig.compare<'Output>, ?compareInput: FacetConfig.compareInput<'Input>, ?``static``: bool) : FacetConfig<'Input, 'Output> = nativeOnly
+        static member Create (?combine: (ResizeArray<'Input> -> 'Output), ?compare: FacetConfig.Compare<'Output>, ?compareInput: FacetConfig.CompareInput<'Input>, ?``static``: bool) : FacetConfig<'Input, 'Output> = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (enables: CodemirrorState.Extension, ?combine: (ResizeArray<'Input> -> 'Output), ?compare: FacetConfig.compare<'Output>, ?compareInput: FacetConfig.compareInput<'Input>, ?``static``: bool) : FacetConfig<'Input, 'Output> = nativeOnly
+        static member Create (enables: CodemirrorState.Extension, ?combine: (ResizeArray<'Input> -> 'Output), ?compare: FacetConfig.Compare<'Output>, ?compareInput: FacetConfig.CompareInput<'Input>, ?``static``: bool) : FacetConfig<'Input, 'Output> = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (enables: (CodemirrorState.Facet<'Input, 'Output> -> CodemirrorState.Extension), ?combine: (ResizeArray<'Input> -> 'Output), ?compare: FacetConfig.compare<'Output>, ?compareInput: FacetConfig.compareInput<'Input>, ?``static``: bool) : FacetConfig<'Input, 'Output> = nativeOnly
+        static member Create (enables: (CodemirrorState.Facet<'Input, 'Output> -> CodemirrorState.Extension), ?combine: (ResizeArray<'Input> -> 'Output), ?compare: FacetConfig.Compare<'Output>, ?compareInput: FacetConfig.CompareInput<'Input>, ?``static``: bool) : FacetConfig<'Input, 'Output> = nativeOnly
 
     /// <summary>
     /// A facet is a labeled value that is associated with an editor
@@ -850,14 +850,14 @@ module CodemirrorState =
         /// Compute a new value from the field's previous value and a
         /// [transaction](https://codemirror.net/6/docs/ref/#state.Transaction).
         /// </summary>
-        abstract member update: StateFieldSpec.update<'Value> with get, set
+        abstract member update: StateFieldSpec.Update<'Value> with get, set
         /// <summary>
         /// Compare two values of the field, returning <c>true</c> when they are
         /// the same. This is used to avoid recomputing facets that depend
         /// on the field when its value did not change. Defaults to using
         /// <c>===</c>.
         /// </summary>
-        abstract member compare: StateFieldSpec.compare<'Value> option with get, set
+        abstract member compare: StateFieldSpec.Compare<'Value> option with get, set
         /// <summary>
         /// Provide extensions based on this field. The given function will
         /// be called once with the initialized field. It will usually want
@@ -872,14 +872,14 @@ module CodemirrorState =
         /// necessary when this field is included in the argument to
         /// [<c>EditorState.toJSON</c>](https://codemirror.net/6/docs/ref/#state.EditorState.toJSON).
         /// </summary>
-        abstract member toJSON: StateFieldSpec.toJSON<'Value> option with get, set
+        abstract member toJSON: StateFieldSpec.ToJSON<'Value> option with get, set
         /// <summary>
         /// A function that deserializes the JSON representation of this
         /// field's content.
         /// </summary>
-        abstract member fromJSON: StateFieldSpec.fromJSON<'Value> option with get, set
+        abstract member fromJSON: StateFieldSpec.FromJSON<'Value> option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (create: (CodemirrorState.EditorState -> 'Value), update: StateFieldSpec.update<'Value>, ?compare: StateFieldSpec.compare<'Value>, ?provide: (CodemirrorState.StateField<'Value> -> CodemirrorState.Extension), ?toJSON: StateFieldSpec.toJSON<'Value>, ?fromJSON: StateFieldSpec.fromJSON<'Value>) : StateFieldSpec<'Value> = nativeOnly
+        static member Create (create: (CodemirrorState.EditorState -> 'Value), update: StateFieldSpec.Update<'Value>, ?compare: StateFieldSpec.Compare<'Value>, ?provide: (CodemirrorState.StateField<'Value> -> CodemirrorState.Extension), ?toJSON: StateFieldSpec.ToJSON<'Value>, ?fromJSON: StateFieldSpec.FromJSON<'Value>) : StateFieldSpec<'Value> = nativeOnly
 
     /// <summary>
     /// Fields can store additional information in an editor state, and
@@ -1018,9 +1018,9 @@ module CodemirrorState =
         /// When the function returns <c>undefined</c>, that means the mapping
         /// deletes the effect.
         /// </summary>
-        abstract member map: StateEffectSpec.map<'Value> option with get, set
+        abstract member map: StateEffectSpec.Map<'Value> option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?map: StateEffectSpec.map<'Value>) : StateEffectSpec<'Value> = nativeOnly
+        static member Create (?map: StateEffectSpec.Map<'Value>) : StateEffectSpec<'Value> = nativeOnly
 
     /// <summary>
     /// Representation of a type of state effect. Defined with
@@ -1030,7 +1030,7 @@ module CodemirrorState =
     [<Interface>]
     [<Import("StateEffectType", "@codemirror/state")>]
     type StateEffectType<'Value> =
-        abstract member map: StateEffectType.map with get
+        abstract member map: StateEffectType.Map with get
         /// <summary>
         /// Create a [state effect](https://codemirror.net/6/docs/ref/#state.StateEffect) instance of this
         /// type.
@@ -1133,7 +1133,7 @@ module CodemirrorState =
         /// Offsets in this selection should refer to the document as it is
         /// _after_ the transaction.
         /// </summary>
-        abstract member selection: U2<CodemirrorState.EditorSelection, TransactionSpec.selection.U2.Case2> option with get, set
+        abstract member selection: U2<CodemirrorState.EditorSelection, TransactionSpec.Selection.U2.Case2> option with get, set
         /// <summary>
         /// Attach [state effects](https://codemirror.net/6/docs/ref/#state.StateEffect) to this transaction.
         /// Again, when they contain positions and this same spec makes
@@ -1173,7 +1173,7 @@ module CodemirrorState =
         /// </summary>
         abstract member sequential: bool option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?changes: CodemirrorState.ChangeSpec, ?selection: U2<CodemirrorState.EditorSelection, TransactionSpec.selection.U2.Case2>, ?effects: U2<CodemirrorState.StateEffect<obj>, ResizeArray<CodemirrorState.StateEffect<obj>>>, ?annotations: U2<CodemirrorState.Annotation<obj>, ResizeArray<CodemirrorState.Annotation<obj>>>, ?userEvent: string, ?scrollIntoView: bool, ?filter: bool, ?sequential: bool) : TransactionSpec = nativeOnly
+        static member Create (?changes: CodemirrorState.ChangeSpec, ?selection: U2<CodemirrorState.EditorSelection, TransactionSpec.Selection.U2.Case2>, ?effects: U2<CodemirrorState.StateEffect<obj>, ResizeArray<CodemirrorState.StateEffect<obj>>>, ?annotations: U2<CodemirrorState.Annotation<obj>, ResizeArray<CodemirrorState.Annotation<obj>>>, ?userEvent: string, ?scrollIntoView: bool, ?filter: bool, ?sequential: bool) : TransactionSpec = nativeOnly
 
     /// <summary>
     /// Changes to the editor state are grouped into transactions.
@@ -1347,13 +1347,13 @@ module CodemirrorState =
         /// The starting selection. Defaults to a cursor at the very start
         /// of the document.
         /// </summary>
-        abstract member selection: U2<CodemirrorState.EditorSelection, EditorStateConfig.selection.U2.Case2> option with get, set
+        abstract member selection: U2<CodemirrorState.EditorSelection, EditorStateConfig.Selection.U2.Case2> option with get, set
         /// <summary>
         /// [Extension(s)](https://codemirror.net/6/docs/ref/#state.Extension) to associate with this state.
         /// </summary>
         abstract member extensions: CodemirrorState.Extension option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?doc: U2<string, CodemirrorState.Text>, ?selection: U2<CodemirrorState.EditorSelection, EditorStateConfig.selection.U2.Case2>, ?extensions: CodemirrorState.Extension) : EditorStateConfig = nativeOnly
+        static member Create (?doc: U2<string, CodemirrorState.Text>, ?selection: U2<CodemirrorState.EditorSelection, EditorStateConfig.Selection.U2.Case2>, ?extensions: CodemirrorState.Extension) : EditorStateConfig = nativeOnly
 
     /// <summary>
     /// The editor state class is a persistent (immutable) data structure.
@@ -1425,7 +1425,7 @@ module CodemirrorState =
         /// spec](https://codemirror.net/6/docs/ref/#state.TransactionSpec), which can be passed to
         /// [<c>update</c>](https://codemirror.net/6/docs/ref/#state.EditorState.update).
         /// </summary>
-        abstract member changeByRange: f: (CodemirrorState.SelectionRange -> EditorState.changeByRange.f) -> EditorState.changeByRange
+        abstract member changeByRange: f: (CodemirrorState.SelectionRange -> EditorState.ChangeByRange.F) -> EditorState.ChangeByRange
         /// <summary>
         /// Create a [change set](https://codemirror.net/6/docs/ref/#state.ChangeSet) from the given change
         /// description, taking the state's document length and line
@@ -1470,7 +1470,7 @@ module CodemirrorState =
         /// mapping property names (in the resulting object, which should
         /// not use <c>doc</c> or <c>selection</c>) to fields.
         /// </summary>
-        abstract member toJSON: ?fields: EditorState.toJSON.fields -> obj
+        abstract member toJSON: ?fields: EditorState.ToJSON.Fields -> obj
         /// <summary>
         /// Deserialize a state from its JSON representation. When custom
         /// fields should be deserialized, pass the same object you passed
@@ -1478,7 +1478,7 @@ module CodemirrorState =
         /// third argument.
         /// </summary>
         [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.fromJSON($0, $1, $2)")>]
-        static member inline fromJSON (json: obj, ?config: CodemirrorState.EditorStateConfig, ?fields: EditorState.fromJSON__.fields): CodemirrorState.EditorState = nativeOnly
+        static member inline fromJSON (json: obj, ?config: CodemirrorState.EditorStateConfig, ?fields: EditorState.FromJSON.Fields): CodemirrorState.EditorState = nativeOnly
         /// <summary>
         /// Create a new state. You'll usually only need this when
         /// initializing an editor—updated states are created by applying
@@ -1568,9 +1568,9 @@ module CodemirrorState =
         /// </summary>
         [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.phrases{{=$0}}")>]
         static member inline phrases
-            with get () : CodemirrorState.Facet<EditorState.phrases__, ReadonlyArray<EditorState.phrases__.Item>> =
+            with get () : CodemirrorState.Facet<EditorState.Phrases, ReadonlyArray<EditorState.Phrases.Item>> =
                 nativeOnly
-            and set (value: CodemirrorState.Facet<EditorState.phrases__, ReadonlyArray<EditorState.phrases__.Item>>) =
+            and set (value: CodemirrorState.Facet<EditorState.Phrases, ReadonlyArray<EditorState.Phrases.Item>>) =
                 nativeOnly
         /// <summary>
         /// Look up a translation for the given phrase (via the
@@ -1589,9 +1589,9 @@ module CodemirrorState =
         /// </summary>
         [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.languageData{{=$0}}")>]
         static member inline languageData
-            with get () : CodemirrorState.Facet<EditorState.languageData__, ReadonlyArray<EditorState.languageData__.Item>> =
+            with get () : CodemirrorState.Facet<EditorState.LanguageData, ReadonlyArray<EditorState.LanguageData.Item>> =
                 nativeOnly
-            and set (value: CodemirrorState.Facet<EditorState.languageData__, ReadonlyArray<EditorState.languageData__.Item>>) =
+            and set (value: CodemirrorState.Facet<EditorState.LanguageData, ReadonlyArray<EditorState.LanguageData.Item>>) =
                 nativeOnly
         /// <summary>
         /// Find the values for a given language data field, provided by the
@@ -1609,7 +1609,7 @@ module CodemirrorState =
         /// - [<c>"closeBrackets"</c>](https://codemirror.net/6/docs/ref/#autocomplete.CloseBracketConfig) controls
         ///   bracket closing behavior.
         /// </summary>
-        abstract member languageDataAt<'T>: name: string * pos: float * ?side: EditorState.languageDataAt.side -> ReadonlyArray<'T>
+        abstract member languageDataAt<'T>: name: string * pos: float * ?side: EditorState.LanguageDataAt.Side -> ReadonlyArray<'T>
         /// <summary>
         /// Return a function that can categorize strings (expected to
         /// represent a single [grapheme cluster](https://codemirror.net/6/docs/ref/#state.findClusterBreak))
@@ -1689,9 +1689,9 @@ module CodemirrorState =
         /// </summary>
         [<Emit("import { EditorState } from \"@codemirror/state\";\nEditorState.transactionExtender{{=$0}}")>]
         static member inline transactionExtender
-            with get () : CodemirrorState.Facet<(CodemirrorState.Transaction -> EditorState.transactionExtender__ option), ReadonlyArray<(CodemirrorState.Transaction -> EditorState.transactionExtender__.Item option)>> =
+            with get () : CodemirrorState.Facet<(CodemirrorState.Transaction -> EditorState.TransactionExtender option), ReadonlyArray<(CodemirrorState.Transaction -> EditorState.TransactionExtender.Item option)>> =
                 nativeOnly
-            and set (value: CodemirrorState.Facet<(CodemirrorState.Transaction -> EditorState.transactionExtender__ option), ReadonlyArray<(CodemirrorState.Transaction -> EditorState.transactionExtender__.Item option)>>) =
+            and set (value: CodemirrorState.Facet<(CodemirrorState.Transaction -> EditorState.TransactionExtender option), ReadonlyArray<(CodemirrorState.Transaction -> EditorState.TransactionExtender.Item option)>>) =
                 nativeOnly
 
     /// <summary>
@@ -1700,7 +1700,7 @@ module CodemirrorState =
     /// can be run and tested outside of a browser environment.
     /// </summary>
     type StateCommand =
-        StateCommand.target -> bool
+        StateCommand.Target -> bool
 
     /// <summary>
     /// Each range is associated with a value, which must inherit from
@@ -1873,7 +1873,7 @@ module CodemirrorState =
         /// Filter the ranges already in the set. Only those for which this
         /// function returns <c>true</c> are kept.
         /// </summary>
-        abstract member filter: RangeSetUpdate.filter<'T> option with get, set
+        abstract member filter: RangeSetUpdate.Filter<'T> option with get, set
         /// <summary>
         /// Can be used to limit the range on which the filter is
         /// applied. Filtering only a small range, as opposed to the entire
@@ -1885,7 +1885,7 @@ module CodemirrorState =
         /// </summary>
         abstract member filterTo: float option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?add: ResizeArray<CodemirrorState.Range<'T>>, ?sort: bool, ?filter: RangeSetUpdate.filter<'T>, ?filterFrom: float, ?filterTo: float) : RangeSetUpdate<'T> = nativeOnly
+        static member Create (?add: ResizeArray<CodemirrorState.Range<'T>>, ?sort: bool, ?filter: RangeSetUpdate.Filter<'T>, ?filterFrom: float, ?filterTo: float) : RangeSetUpdate<'T> = nativeOnly
 
     /// <summary>
     /// A range set stores a collection of [ranges](https://codemirror.net/6/docs/ref/#state.Range) in a
@@ -1921,7 +1921,7 @@ module CodemirrorState =
         /// be reported in any specific order. When the callback returns
         /// <c>false</c>, iteration stops.
         /// </summary>
-        abstract member between: from: float * ``to``: float * f: RangeSet.between.f<'T> -> unit
+        abstract member between: from: float * ``to``: float * f: RangeSet.Between.F<'T> -> unit
         /// <summary>
         /// Iterate over the ranges in this set, in order, including all
         /// ranges that end at or after <c>from</c>.
@@ -2009,10 +2009,10 @@ module CodemirrorState =
 
     module Text =
 
-        module iter =
+        module Iter =
 
             [<RequireQualifiedAccess>]
-            type dir =
+            type Dir =
                 | ``1`` = 1
                 | _MINUS_1 = -1
 
@@ -2020,19 +2020,19 @@ module CodemirrorState =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type touchesRange =
+        type TouchesRange =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | cover
 
-        module iterGaps =
+        module IterGaps =
 
-            type f =
+            type F =
                 delegate of posA: float * posB: float * length: float -> unit
 
-        module iterChangedRanges =
+        module IterChangedRanges =
 
-            type f =
+            type F =
                 delegate of fromA: float * toA: float * fromB: float * toB: float -> unit
 
     module ChangeSpec =
@@ -2054,39 +2054,39 @@ module CodemirrorState =
 
     module ChangeSet =
 
-        module iterChanges =
+        module IterChanges =
 
-            type f =
+            type F =
                 delegate of fromA: float * toA: float * fromB: float * toB: float * inserted: CodemirrorState.Text -> unit
 
     module SelectionRange =
 
         [<RequireQualifiedAccess>]
-        type assoc =
+        type Assoc =
             | _MINUS_1 = -1
             | ``0`` = 0
             | ``1`` = 1
 
     module FacetConfig =
 
-        type compare<'Output> =
+        type Compare<'Output> =
             delegate of a: 'Output * b: 'Output -> bool
 
-        type compareInput<'Input> =
+        type CompareInput<'Input> =
             delegate of a: 'Input * b: 'Input -> bool
 
     module StateFieldSpec =
 
-        type update<'Value> =
+        type Update<'Value> =
             delegate of value: 'Value * transaction: CodemirrorState.Transaction -> 'Value
 
-        type compare<'Value> =
+        type Compare<'Value> =
             delegate of a: 'Value * b: 'Value -> bool
 
-        type toJSON<'Value> =
+        type ToJSON<'Value> =
             delegate of value: 'Value * state: CodemirrorState.EditorState -> unit
 
-        type fromJSON<'Value> =
+        type FromJSON<'Value> =
             delegate of json: obj * state: CodemirrorState.EditorState -> 'Value
 
     module Extension =
@@ -2102,17 +2102,17 @@ module CodemirrorState =
 
     module StateEffectSpec =
 
-        type map<'Value> =
+        type Map<'Value> =
             delegate of value: 'Value * mapping: CodemirrorState.ChangeDesc -> 'Value option
 
     module StateEffectType =
 
-        type map =
+        type Map =
             delegate of value: obj * mapping: CodemirrorState.ChangeDesc -> obj option
 
     module TransactionSpec =
 
-        module selection =
+        module Selection =
 
             module U2 =
 
@@ -2126,7 +2126,7 @@ module CodemirrorState =
 
     module EditorStateConfig =
 
-        module selection =
+        module Selection =
 
             module U2 =
 
@@ -2142,27 +2142,27 @@ module CodemirrorState =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type changeByRange =
+        type ChangeByRange =
             abstract member changes: CodemirrorState.ChangeSet with get, set
             abstract member selection: CodemirrorState.EditorSelection with get, set
             abstract member effects: ReadonlyArray<CodemirrorState.StateEffect<obj>> with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (changes: CodemirrorState.ChangeSet, selection: CodemirrorState.EditorSelection, effects: ResizeArray<CodemirrorState.StateEffect<obj>>) : changeByRange = nativeOnly
+            static member Create (changes: CodemirrorState.ChangeSet, selection: CodemirrorState.EditorSelection, effects: ResizeArray<CodemirrorState.StateEffect<obj>>) : ChangeByRange = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type phrases__ =
+        type Phrases =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * string>) : phrases__ = nativeOnly
+            static member Create (entries: seq<string * string>) : Phrases = nativeOnly
 
-        type languageData__ =
-            delegate of state: CodemirrorState.EditorState * pos: float * side: EditorState.languageData__.side -> ResizeArray<EditorState.languageData__.ReturnType.Item>
+        type LanguageData =
+            delegate of state: CodemirrorState.EditorState * pos: float * side: EditorState.LanguageData.Side -> ResizeArray<EditorState.LanguageData.ReturnType.Item>
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type transactionExtender__ =
+        type TransactionExtender =
             /// <summary>
             /// Attach [state effects](https://codemirror.net/6/docs/ref/#state.StateEffect) to this transaction.
             /// Again, when they contain positions and this same spec makes
@@ -2175,78 +2175,78 @@ module CodemirrorState =
             /// </summary>
             abstract member annotations: U2<CodemirrorState.Annotation<obj>, ResizeArray<CodemirrorState.Annotation<obj>>> option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create () : transactionExtender__ = nativeOnly
+            static member Create () : TransactionExtender = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (annotations: CodemirrorState.Annotation<obj>) : transactionExtender__ = nativeOnly
+            static member Create (annotations: CodemirrorState.Annotation<obj>) : TransactionExtender = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (annotations: ResizeArray<CodemirrorState.Annotation<obj>>) : transactionExtender__ = nativeOnly
+            static member Create (annotations: ResizeArray<CodemirrorState.Annotation<obj>>) : TransactionExtender = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (effects: CodemirrorState.StateEffect<obj>) : transactionExtender__ = nativeOnly
+            static member Create (effects: CodemirrorState.StateEffect<obj>) : TransactionExtender = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (effects: CodemirrorState.StateEffect<obj>, annotations: CodemirrorState.Annotation<obj>) : transactionExtender__ = nativeOnly
+            static member Create (effects: CodemirrorState.StateEffect<obj>, annotations: CodemirrorState.Annotation<obj>) : TransactionExtender = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (effects: CodemirrorState.StateEffect<obj>, annotations: ResizeArray<CodemirrorState.Annotation<obj>>) : transactionExtender__ = nativeOnly
+            static member Create (effects: CodemirrorState.StateEffect<obj>, annotations: ResizeArray<CodemirrorState.Annotation<obj>>) : TransactionExtender = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (effects: ResizeArray<CodemirrorState.StateEffect<obj>>) : transactionExtender__ = nativeOnly
+            static member Create (effects: ResizeArray<CodemirrorState.StateEffect<obj>>) : TransactionExtender = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (effects: ResizeArray<CodemirrorState.StateEffect<obj>>, annotations: CodemirrorState.Annotation<obj>) : transactionExtender__ = nativeOnly
+            static member Create (effects: ResizeArray<CodemirrorState.StateEffect<obj>>, annotations: CodemirrorState.Annotation<obj>) : TransactionExtender = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (effects: ResizeArray<CodemirrorState.StateEffect<obj>>, annotations: ResizeArray<CodemirrorState.Annotation<obj>>) : transactionExtender__ = nativeOnly
+            static member Create (effects: ResizeArray<CodemirrorState.StateEffect<obj>>, annotations: ResizeArray<CodemirrorState.Annotation<obj>>) : TransactionExtender = nativeOnly
 
-        module changeByRange =
+        module ChangeByRange =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type f =
+            type F =
                 abstract member range: CodemirrorState.SelectionRange with get, set
                 abstract member changes: CodemirrorState.ChangeSpec option with get, set
                 abstract member effects: U2<CodemirrorState.StateEffect<obj>, ResizeArray<CodemirrorState.StateEffect<obj>>> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (range: CodemirrorState.SelectionRange) : f = nativeOnly
+                static member Create (range: CodemirrorState.SelectionRange) : F = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (range: CodemirrorState.SelectionRange, effects: CodemirrorState.StateEffect<obj>) : f = nativeOnly
+                static member Create (range: CodemirrorState.SelectionRange, effects: CodemirrorState.StateEffect<obj>) : F = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (range: CodemirrorState.SelectionRange, effects: ResizeArray<CodemirrorState.StateEffect<obj>>) : f = nativeOnly
+                static member Create (range: CodemirrorState.SelectionRange, effects: ResizeArray<CodemirrorState.StateEffect<obj>>) : F = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (range: CodemirrorState.SelectionRange, changes: ChangeSpec.Cases.Case1) : f = nativeOnly
+                static member Create (range: CodemirrorState.SelectionRange, changes: ChangeSpec.Cases.Case1) : F = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (range: CodemirrorState.SelectionRange, changes: ChangeSpec.Cases.Case1, effects: CodemirrorState.StateEffect<obj>) : f = nativeOnly
+                static member Create (range: CodemirrorState.SelectionRange, changes: ChangeSpec.Cases.Case1, effects: CodemirrorState.StateEffect<obj>) : F = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (range: CodemirrorState.SelectionRange, changes: ChangeSpec.Cases.Case1, effects: ResizeArray<CodemirrorState.StateEffect<obj>>) : f = nativeOnly
+                static member Create (range: CodemirrorState.SelectionRange, changes: ChangeSpec.Cases.Case1, effects: ResizeArray<CodemirrorState.StateEffect<obj>>) : F = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (range: CodemirrorState.SelectionRange, changes: CodemirrorState.ChangeSet) : f = nativeOnly
+                static member Create (range: CodemirrorState.SelectionRange, changes: CodemirrorState.ChangeSet) : F = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (range: CodemirrorState.SelectionRange, changes: CodemirrorState.ChangeSet, effects: CodemirrorState.StateEffect<obj>) : f = nativeOnly
+                static member Create (range: CodemirrorState.SelectionRange, changes: CodemirrorState.ChangeSet, effects: CodemirrorState.StateEffect<obj>) : F = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (range: CodemirrorState.SelectionRange, changes: CodemirrorState.ChangeSet, effects: ResizeArray<CodemirrorState.StateEffect<obj>>) : f = nativeOnly
+                static member Create (range: CodemirrorState.SelectionRange, changes: CodemirrorState.ChangeSet, effects: ResizeArray<CodemirrorState.StateEffect<obj>>) : F = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (range: CodemirrorState.SelectionRange, changes: ResizeArray<CodemirrorState.ChangeSpec>) : f = nativeOnly
+                static member Create (range: CodemirrorState.SelectionRange, changes: ResizeArray<CodemirrorState.ChangeSpec>) : F = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (range: CodemirrorState.SelectionRange, changes: ResizeArray<CodemirrorState.ChangeSpec>, effects: CodemirrorState.StateEffect<obj>) : f = nativeOnly
+                static member Create (range: CodemirrorState.SelectionRange, changes: ResizeArray<CodemirrorState.ChangeSpec>, effects: CodemirrorState.StateEffect<obj>) : F = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (range: CodemirrorState.SelectionRange, changes: ResizeArray<CodemirrorState.ChangeSpec>, effects: ResizeArray<CodemirrorState.StateEffect<obj>>) : f = nativeOnly
+                static member Create (range: CodemirrorState.SelectionRange, changes: ResizeArray<CodemirrorState.ChangeSpec>, effects: ResizeArray<CodemirrorState.StateEffect<obj>>) : F = nativeOnly
 
-        module toJSON =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type fields =
-                [<EmitIndexer>]
-                abstract member Item: prop: string -> CodemirrorState.StateField<obj> with get, set
-                [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * CodemirrorState.StateField<obj>>) : fields = nativeOnly
-
-        module fromJSON__ =
+        module ToJSON =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type fields =
+            type Fields =
                 [<EmitIndexer>]
                 abstract member Item: prop: string -> CodemirrorState.StateField<obj> with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * CodemirrorState.StateField<obj>>) : fields = nativeOnly
+                static member Create (entries: seq<string * CodemirrorState.StateField<obj>>) : Fields = nativeOnly
 
-        module phrases__ =
+        module FromJSON =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Fields =
+                [<EmitIndexer>]
+                abstract member Item: prop: string -> CodemirrorState.StateField<obj> with get, set
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create (entries: seq<string * CodemirrorState.StateField<obj>>) : Fields = nativeOnly
+
+        module Phrases =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -2256,16 +2256,16 @@ module CodemirrorState =
                 [<Emit("Object.fromEntries($0)")>]
                 static member Create (entries: seq<string * string>) : Item = nativeOnly
 
-        module languageData__ =
+        module LanguageData =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``0`` = 0
                 | ``1`` = 1
 
             type Item =
-                delegate of state: CodemirrorState.EditorState * pos: float * side: EditorState.languageData__.Item.side -> ResizeArray<EditorState.languageData__.Item.ReturnType.Item>
+                delegate of state: CodemirrorState.EditorState * pos: float * side: EditorState.LanguageData.Item.Side -> ResizeArray<EditorState.LanguageData.Item.ReturnType.Item>
 
             module ReturnType =
 
@@ -2280,7 +2280,7 @@ module CodemirrorState =
             module Item =
 
                 [<RequireQualifiedAccess>]
-                type side =
+                type Side =
                     | _MINUS_1 = -1
                     | ``0`` = 0
                     | ``1`` = 1
@@ -2295,15 +2295,15 @@ module CodemirrorState =
                         [<Emit("Object.fromEntries($0)")>]
                         static member Create (entries: seq<string * obj>) : Item = nativeOnly
 
-        module languageDataAt =
+        module LanguageDataAt =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``0`` = 0
                 | ``1`` = 1
 
-        module transactionExtender__ =
+        module TransactionExtender =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -2342,28 +2342,28 @@ module CodemirrorState =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type target =
+        type Target =
             abstract member state: CodemirrorState.EditorState with get, set
             abstract member dispatch: (CodemirrorState.Transaction -> unit) with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (state: CodemirrorState.EditorState, dispatch: (CodemirrorState.Transaction -> unit)) : target = nativeOnly
+            static member Create (state: CodemirrorState.EditorState, dispatch: (CodemirrorState.Transaction -> unit)) : Target = nativeOnly
 
     module RangeSetUpdate =
 
-        type filter<'T> =
+        type Filter<'T> =
             delegate of from: float * ``to``: float * value: 'T -> bool
 
     module RangeSet =
 
-        module between =
+        module Between =
 
-            type f<'T> =
+            type F<'T> =
                 delegate of from: float * ``to``: float * value: 'T -> U2<unit, bool>
 
     module Exports =
 
         [<RequireQualifiedAccess>]
-        type codePointSize__ =
+        type CodePointSize =
             | ``1`` = 1
             | ``2`` = 2
 
@@ -2399,27 +2399,27 @@ module CodemirrorState =
                 [<ParamObject; Emit("$0")>]
                 static member Create (highest: (CodemirrorState.Extension -> CodemirrorState.Extension), high: (CodemirrorState.Extension -> CodemirrorState.Extension), ``default``: (CodemirrorState.Extension -> CodemirrorState.Extension), low: (CodemirrorState.Extension -> CodemirrorState.Extension), lowest: (CodemirrorState.Extension -> CodemirrorState.Extension)) : Type = nativeOnly
 
-        module combineConfig__ =
+        module CombineConfig =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type defaults =
+            type Defaults =
                 interface end
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type combine =
+            type Combine =
                 [<EmitIndexer>]
-                abstract member Item: key: string -> Exports.combineConfig__.combine.Item with get, set
+                abstract member Item: key: string -> Exports.CombineConfig.Combine.Item with get, set
 
-            module configs =
+            module Configs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
                 type Item =
                     interface end
 
-            module combine =
+            module Combine =
 
                 type Item =
                     delegate of first: obj * second: obj -> obj

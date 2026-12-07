@@ -45,7 +45,7 @@ module Dayjs =
         [<ImportDefault("dayjs"); Emit("$0.extend($1...)")>]
         static member extend<'T> (plugin: Dayjs.dayjs_.PluginFunc<'T>, ?option: 'T) : Dayjs.dayjs_.Dayjs = nativeOnly
         [<ImportDefault("dayjs"); Emit("$0.locale($1...)")>]
-        static member locale (?preset: U2<string, Dayjs.ILocale>, ?``object``: Dayjs.Exports.locale__.``object``, ?isLocal: bool) : string = nativeOnly
+        static member locale (?preset: U2<string, Dayjs.ILocale>, ?``object``: Dayjs.Exports.Locale.Object, ?isLocal: bool) : string = nativeOnly
         [<ImportDefault("dayjs"); Emit("$0.isDayjs($1...)")>]
         static member isDayjs (d: obj) : bool = nativeOnly
         [<ImportDefault("dayjs"); Emit("$0.unix($1...)")>]
@@ -64,9 +64,9 @@ module Dayjs =
             [<Emit("$0.locale($1...)")>]
             abstract member locale: unit -> string
             [<Emit("$0.locale($1...)")>]
-            abstract member locale: preset: string * ?``object``: Dayjs.dayjs_.Exports.locale.``object`` * ?isLocal: bool -> string
+            abstract member locale: preset: string * ?``object``: Dayjs.dayjs_.Exports.Locale.Object * ?isLocal: bool -> string
             [<Emit("$0.locale($1...)")>]
-            abstract member locale: preset: Dayjs.ILocale * ?``object``: Dayjs.dayjs_.Exports.locale.``object`` * ?isLocal: bool -> string
+            abstract member locale: preset: Dayjs.ILocale * ?``object``: Dayjs.dayjs_.Exports.Locale.Object * ?isLocal: bool -> string
             [<Emit("$0.isDayjs($1...)")>]
             abstract member isDayjs: d: obj -> bool
             [<Emit("$0.unix($1...)")>]
@@ -433,7 +433,7 @@ module Dayjs =
             /// </code>
             /// Docs: https://day.js.org/docs/en/get-set/day
             /// </summary>
-            abstract member day: unit -> Dayjs.dayjs_.Dayjs_.day
+            abstract member day: unit -> Dayjs.dayjs_.Dayjs_.Day
             /// <summary>
             /// Get the day of the week.
             ///
@@ -1259,8 +1259,8 @@ module Dayjs =
             /// </summary>
             abstract member isAfter: date: Dayjs.dayjs_.Dayjs * ?unit: Dayjs.dayjs_.OpUnitType -> bool
             abstract member locale: unit -> string
-            abstract member locale: preset: string * ?``object``: Dayjs.dayjs_.Dayjs_.locale.``object`` -> Dayjs.dayjs_.Dayjs
-            abstract member locale: preset: Dayjs.ILocale * ?``object``: Dayjs.dayjs_.Dayjs_.locale.``object`` -> Dayjs.dayjs_.Dayjs
+            abstract member locale: preset: string * ?``object``: Dayjs.dayjs_.Dayjs_.Locale.Object -> Dayjs.dayjs_.Dayjs
+            abstract member locale: preset: Dayjs.ILocale * ?``object``: Dayjs.dayjs_.Dayjs_.Locale.Object -> Dayjs.dayjs_.Dayjs
 
         type PluginFunc<'T> =
             delegate of option: 'T * c: Dayjs.dayjs_.Dayjs_.Constructor * d: (Dayjs.dayjs_.ConfigType option -> Dayjs.dayjs_.Dayjs) -> unit
@@ -1285,7 +1285,7 @@ module Dayjs =
                 abstract member Create: config: Dayjs.dayjs_.Dayjs -> Dayjs
 
             [<RequireQualifiedAccess>]
-            type day =
+            type Day =
                 | ``0`` = 0
                 | ``1`` = 1
                 | ``2`` = 2
@@ -1294,11 +1294,11 @@ module Dayjs =
                 | ``5`` = 5
                 | ``6`` = 6
 
-            module locale =
+            module Locale =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type ``object`` =
+                type Object =
                     abstract member name: string option with get, set
                     abstract member weekdays: ResizeArray<string> option with get, set
                     abstract member months: ResizeArray<string> option with get, set
@@ -1307,16 +1307,16 @@ module Dayjs =
                     abstract member monthsShort: ResizeArray<string> option with get, set
                     abstract member weekdaysMin: ResizeArray<string> option with get, set
                     abstract member ordinal: (float -> U2<float, string>) option with get, set
-                    abstract member formats: Dayjs.dayjs_.Dayjs_.locale.``object``.Partial.formats option with get, set
-                    abstract member relativeTime: Dayjs.dayjs_.Dayjs_.locale.``object``.Partial.relativeTime option with get, set
+                    abstract member formats: Dayjs.dayjs_.Dayjs_.Locale.Object.Partial.Formats option with get, set
+                    abstract member relativeTime: Dayjs.dayjs_.Dayjs_.Locale.Object.Partial.RelativeTime option with get, set
 
-                module ``object`` =
+                module Object =
 
                     module Partial =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type formats =
+                        type Formats =
                             abstract member LT: string option with get, set
                             abstract member LTS: string option with get, set
                             abstract member L: string option with get, set
@@ -1326,7 +1326,7 @@ module Dayjs =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type relativeTime =
+                        type RelativeTime =
                             abstract member future: string option with get, set
                             abstract member past: string option with get, set
                             abstract member s: string option with get, set
@@ -1343,11 +1343,11 @@ module Dayjs =
 
         module Exports =
 
-            module locale =
+            module Locale =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type ``object`` =
+                type Object =
                     abstract member name: string option with get, set
                     abstract member weekdays: ResizeArray<string> option with get, set
                     abstract member months: ResizeArray<string> option with get, set
@@ -1356,16 +1356,16 @@ module Dayjs =
                     abstract member monthsShort: ResizeArray<string> option with get, set
                     abstract member weekdaysMin: ResizeArray<string> option with get, set
                     abstract member ordinal: (float -> U2<float, string>) option with get, set
-                    abstract member formats: Dayjs.dayjs_.Exports.locale.``object``.Partial.formats option with get, set
-                    abstract member relativeTime: Dayjs.dayjs_.Exports.locale.``object``.Partial.relativeTime option with get, set
+                    abstract member formats: Dayjs.dayjs_.Exports.Locale.Object.Partial.Formats option with get, set
+                    abstract member relativeTime: Dayjs.dayjs_.Exports.Locale.Object.Partial.RelativeTime option with get, set
 
-                module ``object`` =
+                module Object =
 
                     module Partial =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type formats =
+                        type Formats =
                             abstract member LT: string option with get, set
                             abstract member LTS: string option with get, set
                             abstract member L: string option with get, set
@@ -1375,7 +1375,7 @@ module Dayjs =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type relativeTime =
+                        type RelativeTime =
                             abstract member future: string option with get, set
                             abstract member past: string option with get, set
                             abstract member s: string option with get, set
@@ -1411,16 +1411,16 @@ module Dayjs =
         abstract member monthsShort: ResizeArray<string> option with get, set
         abstract member weekdaysMin: ResizeArray<string> option with get, set
         abstract member ordinal: (float -> U2<float, string>) option with get, set
-        abstract member formats: ILocale.formats with get, set
-        abstract member relativeTime: ILocale.relativeTime with get, set
+        abstract member formats: ILocale.Formats with get, set
+        abstract member relativeTime: ILocale.RelativeTime with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (name: string, formats: ILocale.formats, relativeTime: ILocale.relativeTime, ?weekdays: ResizeArray<string>, ?months: ResizeArray<string>, ?weekStart: float, ?weekdaysShort: ResizeArray<string>, ?monthsShort: ResizeArray<string>, ?weekdaysMin: ResizeArray<string>, ?ordinal: (float -> U2<float, string>)) : ILocale = nativeOnly
+        static member Create (name: string, formats: ILocale.Formats, relativeTime: ILocale.RelativeTime, ?weekdays: ResizeArray<string>, ?months: ResizeArray<string>, ?weekStart: float, ?weekdaysShort: ResizeArray<string>, ?monthsShort: ResizeArray<string>, ?weekdaysMin: ResizeArray<string>, ?ordinal: (float -> U2<float, string>)) : ILocale = nativeOnly
 
     module ILocale =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type formats =
+        type Formats =
             abstract member LT: string option with get, set
             abstract member LTS: string option with get, set
             abstract member L: string option with get, set
@@ -1430,7 +1430,7 @@ module Dayjs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type relativeTime =
+        type RelativeTime =
             abstract member future: string option with get, set
             abstract member past: string option with get, set
             abstract member s: string option with get, set
@@ -1460,13 +1460,13 @@ module Dayjs =
             type Locale =
                 inherit Dayjs.ILocale
                 [<ParamObject; Emit("$0")>]
-                static member Create (name: string, formats: Dayjs.locale.locale_.Locale.formats, relativeTime: Dayjs.locale.locale_.Locale.relativeTime, ?weekdays: ResizeArray<string>, ?months: ResizeArray<string>, ?weekStart: float, ?weekdaysShort: ResizeArray<string>, ?monthsShort: ResizeArray<string>, ?weekdaysMin: ResizeArray<string>, ?ordinal: (float -> U2<float, string>)) : Locale = nativeOnly
+                static member Create (name: string, formats: Dayjs.locale.locale_.Locale.Formats, relativeTime: Dayjs.locale.locale_.Locale.RelativeTime, ?weekdays: ResizeArray<string>, ?months: ResizeArray<string>, ?weekStart: float, ?weekdaysShort: ResizeArray<string>, ?monthsShort: ResizeArray<string>, ?weekdaysMin: ResizeArray<string>, ?ordinal: (float -> U2<float, string>)) : Locale = nativeOnly
 
             module Locale =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type formats =
+                type Formats =
                     abstract member LT: string option with get, set
                     abstract member LTS: string option with get, set
                     abstract member L: string option with get, set
@@ -1476,7 +1476,7 @@ module Dayjs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type relativeTime =
+                type RelativeTime =
                     abstract member future: string option with get, set
                     abstract member past: string option with get, set
                     abstract member s: string option with get, set
@@ -1535,11 +1535,11 @@ module Dayjs =
 
     module Exports =
 
-        module locale__ =
+        module Locale =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type ``object`` =
+            type Object =
                 abstract member name: string option with get, set
                 abstract member weekdays: ResizeArray<string> option with get, set
                 abstract member months: ResizeArray<string> option with get, set
@@ -1548,16 +1548,16 @@ module Dayjs =
                 abstract member monthsShort: ResizeArray<string> option with get, set
                 abstract member weekdaysMin: ResizeArray<string> option with get, set
                 abstract member ordinal: (float -> U2<float, string>) option with get, set
-                abstract member formats: Dayjs.Exports.locale__.``object``.Partial.formats option with get, set
-                abstract member relativeTime: Dayjs.Exports.locale__.``object``.Partial.relativeTime option with get, set
+                abstract member formats: Dayjs.Exports.Locale.Object.Partial.Formats option with get, set
+                abstract member relativeTime: Dayjs.Exports.Locale.Object.Partial.RelativeTime option with get, set
 
-            module ``object`` =
+            module Object =
 
                 module Partial =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type formats =
+                    type Formats =
                         abstract member LT: string option with get, set
                         abstract member LTS: string option with get, set
                         abstract member L: string option with get, set
@@ -1567,7 +1567,7 @@ module Dayjs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type relativeTime =
+                    type RelativeTime =
                         abstract member future: string option with get, set
                         abstract member past: string option with get, set
                         abstract member s: string option with get, set

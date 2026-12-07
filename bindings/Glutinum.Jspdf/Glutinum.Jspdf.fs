@@ -43,7 +43,7 @@ module Jspdf =
         [<ImportDefault("jspdf"); EmitConstructor>]
         static member jsPDF () : jsPDF = nativeOnly
         [<ImportDefault("jspdf"); EmitConstructor>]
-        static member jsPDF (orientation: Exports.jsPDF.orientation, ?unit: Exports.jsPDF.unit, ?format: U2<string, ResizeArray<float>>, ?compressPdf: bool) : jsPDF = nativeOnly
+        static member jsPDF (orientation: Exports.JsPDF.Orientation, ?unit: Exports.JsPDF.Unit, ?format: U2<string, ResizeArray<float>>, ?compressPdf: bool) : jsPDF = nativeOnly
         [<Import("GState", "jspdf"); EmitConstructor>]
         static member GState (parameters: Jspdf.GState) : GState = nativeOnly
         [<Import("ShadingPattern", "jspdf"); EmitConstructor>]
@@ -54,9 +54,9 @@ module Jspdf =
     [<AllowNullLiteral>]
     [<Interface>]
     type Annotation =
-        abstract member ``type``: Annotation.``type`` with get, set
+        abstract member ``type``: Annotation.Type with get, set
         abstract member title: string option with get, set
-        abstract member bounds: Annotation.bounds with get, set
+        abstract member bounds: Annotation.Bounds with get, set
         abstract member contents: string with get, set
         abstract member ``open``: bool option with get, set
         abstract member color: string option with get, set
@@ -64,23 +64,23 @@ module Jspdf =
         abstract member top: float option with get, set
         abstract member pageNumber: float option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (``type``: Annotation.``type``, bounds: Annotation.bounds, contents: string, ?title: string, ?``open``: bool, ?color: string, ?name: string, ?top: float, ?pageNumber: float) : Annotation = nativeOnly
+        static member Create (``type``: Annotation.Type, bounds: Annotation.Bounds, contents: string, ?title: string, ?``open``: bool, ?color: string, ?name: string, ?top: float, ?pageNumber: float) : Annotation = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
     type TextWithLinkOptions =
         abstract member pageNumber: float option with get, set
-        abstract member magFactor: TextWithLinkOptions.magFactor option with get, set
+        abstract member magFactor: TextWithLinkOptions.MagFactor option with get, set
         abstract member zoom: float option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?pageNumber: float, ?magFactor: TextWithLinkOptions.magFactor, ?zoom: float) : TextWithLinkOptions = nativeOnly
+        static member Create (?pageNumber: float, ?magFactor: TextWithLinkOptions.MagFactor, ?zoom: float) : TextWithLinkOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
     type AutoPrintInput =
-        abstract member variant: AutoPrintInput.variant with get, set
+        abstract member variant: AutoPrintInput.Variant with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (variant: AutoPrintInput.variant) : AutoPrintInput = nativeOnly
+        static member Create (variant: AutoPrintInput.Variant) : AutoPrintInput = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -124,7 +124,7 @@ module Jspdf =
         /// <summary>
         /// Callback function which is called when the Document has been cloned for rendering, can be used to modify the contents that will be rendered without affecting the original source document.
         /// </summary>
-        abstract member onclone: Html2CanvasOptions.onclone option with get, set
+        abstract member onclone: Html2CanvasOptions.Onclone option with get, set
         /// <summary>
         /// Url to the proxy which is to be used for loading cross-origin images. If left empty, cross-origin images won't be loaded.
         /// </summary>
@@ -182,7 +182,7 @@ module Jspdf =
         /// </summary>
         abstract member windowHeight: float option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?async: bool, ?allowTaint: bool, ?backgroundColor: string, ?canvas: obj, ?foreignObjectRendering: bool, ?ignoreElements: (Glutinum.Web.HTMLElement -> bool), ?imageTimeout: float, ?letterRendering: bool, ?logging: bool, ?onclone: Html2CanvasOptions.onclone, ?proxy: string, ?removeContainer: bool, ?scale: float, ?svgRendering: bool, ?taintTest: bool, ?useCORS: bool, ?width: float, ?height: float, ?x: float, ?y: float, ?scrollX: float, ?scrollY: float, ?windowWidth: float, ?windowHeight: float) : Html2CanvasOptions = nativeOnly
+        static member Create (?async: bool, ?allowTaint: bool, ?backgroundColor: string, ?canvas: obj, ?foreignObjectRendering: bool, ?ignoreElements: (Glutinum.Web.HTMLElement -> bool), ?imageTimeout: float, ?letterRendering: bool, ?logging: bool, ?onclone: Html2CanvasOptions.Onclone, ?proxy: string, ?removeContainer: bool, ?scale: float, ?svgRendering: bool, ?taintTest: bool, ?useCORS: bool, ?width: float, ?height: float, ?x: float, ?y: float, ?scrollX: float, ?scrollY: float, ?windowWidth: float, ?windowHeight: float) : Html2CanvasOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -196,8 +196,8 @@ module Jspdf =
     [<AllowNullLiteral>]
     [<Interface>]
     type HTMLWorker =
-        abstract member from: src: Glutinum.Web.HTMLElement * ``type``: HTMLWorker.from.``type`` -> Jspdf.HTMLWorker
-        abstract member from: src: string * ``type``: HTMLWorker.from.``type`` -> Jspdf.HTMLWorker
+        abstract member from: src: Glutinum.Web.HTMLElement * ``type``: HTMLWorker.From.Type -> Jspdf.HTMLWorker
+        abstract member from: src: string * ``type``: HTMLWorker.From.Type -> Jspdf.HTMLWorker
         abstract member progress: Jspdf.HTMLWorkerProgress with get, set
         abstract member error: msg: string -> unit
         abstract member save: filename: string -> JS.Promise<unit>
@@ -207,34 +207,34 @@ module Jspdf =
         [<Emit("$0.get('string',$1...)")>]
         abstract member get_string: cbk: (string -> unit) -> string
         abstract member doCallback: unit -> JS.Promise<unit>
-        abstract member outputImg: ``type``: HTMLWorker.outputImg.``type`` -> JS.Promise<string>
-        abstract member outputPdf: HTMLWorker.outputPdf with get, set
+        abstract member outputImg: ``type``: HTMLWorker.OutputImg.Type -> JS.Promise<string>
+        abstract member outputPdf: HTMLWorker.OutputPdf with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
     type HTMLOptionImage =
-        abstract member ``type``: HTMLOptionImage.``type`` with get, set
+        abstract member ``type``: HTMLOptionImage.Type with get, set
         abstract member quality: float with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (``type``: HTMLOptionImage.``type``, quality: float) : HTMLOptionImage = nativeOnly
+        static member Create (``type``: HTMLOptionImage.Type, quality: float) : HTMLOptionImage = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
     type HTMLFontFace =
         abstract member family: string with get, set
-        abstract member style: HTMLFontFace.style option with get, set
-        abstract member stretch: HTMLFontFace.stretch option with get, set
-        abstract member weight: HTMLFontFace.weight option with get, set
-        abstract member src: ResizeArray<HTMLFontFace.src> with get, set
+        abstract member style: HTMLFontFace.Style option with get, set
+        abstract member stretch: HTMLFontFace.Stretch option with get, set
+        abstract member weight: HTMLFontFace.Weight option with get, set
+        abstract member src: ResizeArray<HTMLFontFace.Src> with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (family: string, src: ResizeArray<HTMLFontFace.src>, ?style: HTMLFontFace.style, ?stretch: HTMLFontFace.stretch, ?weight: HTMLFontFace.weight) : HTMLFontFace = nativeOnly
+        static member Create (family: string, src: ResizeArray<HTMLFontFace.Src>, ?style: HTMLFontFace.Style, ?stretch: HTMLFontFace.Stretch, ?weight: HTMLFontFace.Weight) : HTMLFontFace = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
     type HTMLOptions =
         abstract member callback: (Jspdf.jsPDF -> unit) option with get, set
         abstract member margin: U2<float, ResizeArray<float>> option with get, set
-        abstract member autoPaging: HTMLOptions.autoPaging option with get, set
+        abstract member autoPaging: HTMLOptions.AutoPaging option with get, set
         abstract member filename: string option with get, set
         abstract member image: Jspdf.HTMLOptionImage option with get, set
         abstract member html2canvas: Jspdf.Html2CanvasOptions option with get, set
@@ -245,11 +245,11 @@ module Jspdf =
         abstract member windowWidth: float option with get, set
         abstract member fontFaces: ResizeArray<Jspdf.HTMLFontFace> option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?callback: (Jspdf.jsPDF -> unit), ?autoPaging: HTMLOptions.autoPaging, ?filename: string, ?image: Jspdf.HTMLOptionImage, ?html2canvas: Jspdf.Html2CanvasOptions, ?jsPDF: Jspdf.jsPDF, ?x: float, ?y: float, ?width: float, ?windowWidth: float, ?fontFaces: ResizeArray<Jspdf.HTMLFontFace>) : HTMLOptions = nativeOnly
+        static member Create (?callback: (Jspdf.jsPDF -> unit), ?autoPaging: HTMLOptions.AutoPaging, ?filename: string, ?image: Jspdf.HTMLOptionImage, ?html2canvas: Jspdf.Html2CanvasOptions, ?jsPDF: Jspdf.jsPDF, ?x: float, ?y: float, ?width: float, ?windowWidth: float, ?fontFaces: ResizeArray<Jspdf.HTMLFontFace>) : HTMLOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (margin: float, ?callback: (Jspdf.jsPDF -> unit), ?autoPaging: HTMLOptions.autoPaging, ?filename: string, ?image: Jspdf.HTMLOptionImage, ?html2canvas: Jspdf.Html2CanvasOptions, ?jsPDF: Jspdf.jsPDF, ?x: float, ?y: float, ?width: float, ?windowWidth: float, ?fontFaces: ResizeArray<Jspdf.HTMLFontFace>) : HTMLOptions = nativeOnly
+        static member Create (margin: float, ?callback: (Jspdf.jsPDF -> unit), ?autoPaging: HTMLOptions.AutoPaging, ?filename: string, ?image: Jspdf.HTMLOptionImage, ?html2canvas: Jspdf.Html2CanvasOptions, ?jsPDF: Jspdf.jsPDF, ?x: float, ?y: float, ?width: float, ?windowWidth: float, ?fontFaces: ResizeArray<Jspdf.HTMLFontFace>) : HTMLOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (margin: ResizeArray<float>, ?callback: (Jspdf.jsPDF -> unit), ?autoPaging: HTMLOptions.autoPaging, ?filename: string, ?image: Jspdf.HTMLOptionImage, ?html2canvas: Jspdf.Html2CanvasOptions, ?jsPDF: Jspdf.jsPDF, ?x: float, ?y: float, ?width: float, ?windowWidth: float, ?fontFaces: ResizeArray<Jspdf.HTMLFontFace>) : HTMLOptions = nativeOnly
+        static member Create (margin: ResizeArray<float>, ?callback: (Jspdf.jsPDF -> unit), ?autoPaging: HTMLOptions.AutoPaging, ?filename: string, ?image: Jspdf.HTMLOptionImage, ?html2canvas: Jspdf.Html2CanvasOptions, ?jsPDF: Jspdf.jsPDF, ?x: float, ?y: float, ?width: float, ?windowWidth: float, ?fontFaces: ResizeArray<Jspdf.HTMLFontFace>) : HTMLOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -317,7 +317,7 @@ module Jspdf =
         abstract member readOnly: bool with get, set
         abstract member required: bool with get, set
         abstract member noExport: bool with get, set
-        abstract member textAlign: AcroFormField.textAlign with get, set
+        abstract member textAlign: AcroFormField.TextAlign with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -380,7 +380,7 @@ module Jspdf =
         abstract member Parent: obj with get, set
         abstract member optionName: string with get, set
         abstract member caption: string with get, set
-        abstract member appearanceState: AcroFormChildClass.appearanceState with get, set
+        abstract member appearanceState: AcroFormChildClass.AppearanceState with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -395,7 +395,7 @@ module Jspdf =
     [<Import("AcroFormCheckBox", "jspdf")>]
     type AcroFormCheckBox =
         inherit Jspdf.AcroFormButton
-        abstract member appearanceState: AcroFormCheckBox.appearanceState with get, set
+        abstract member appearanceState: AcroFormCheckBox.AppearanceState with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -434,12 +434,12 @@ module Jspdf =
         abstract member globalAlpha: float with get, set
         abstract member globalCompositeOperation: string with get, set
         abstract member imageSmoothingEnabled: bool with get, set
-        abstract member imageSmoothingQuality: Context2d.imageSmoothingQuality with get, set
+        abstract member imageSmoothingQuality: Context2d.ImageSmoothingQuality with get, set
         abstract member ignoreClearRect: bool with get, set
         abstract member lastBreak: float with get, set
-        abstract member lineCap: Context2d.lineCap with get, set
+        abstract member lineCap: Context2d.LineCap with get, set
         abstract member lineDashOffset: float with get, set
-        abstract member lineJoin: Context2d.lineJoin with get, set
+        abstract member lineJoin: Context2d.LineJoin with get, set
         abstract member lineWidth: float with get, set
         abstract member miterLimit: float with get, set
         abstract member pageBreaks: ResizeArray<float> with get, set
@@ -452,8 +452,8 @@ module Jspdf =
         abstract member shadowOffsetX: float with get, set
         abstract member shadowOffsetY: float with get, set
         abstract member strokeStyle: U2<string, Jspdf.Gradient> with get, set
-        abstract member textAlign: Context2d.textAlign with get, set
-        abstract member textBaseline: Context2d.textBaseline with get, set
+        abstract member textAlign: Context2d.TextAlign with get, set
+        abstract member textBaseline: Context2d.TextBaseline with get, set
         abstract member arc: x: float * y: float * radius: float * startAngle: float * endAngle: float * counterclockwise: bool -> unit
         abstract member arcTo: x1: float * y1: float * x2: float * y2: float * radius: float -> unit
         abstract member beginPath: unit -> unit
@@ -570,27 +570,27 @@ module Jspdf =
     [<AllowNullLiteral>]
     [<Interface>]
     type TextOptionsLight =
-        abstract member align: TextOptionsLight.align option with get, set
+        abstract member align: TextOptionsLight.Align option with get, set
         abstract member angle: U2<float, Jspdf.Matrix> option with get, set
-        abstract member baseline: TextOptionsLight.baseline option with get, set
-        abstract member flags: TextOptionsLight.flags option with get, set
-        abstract member rotationDirection: TextOptionsLight.rotationDirection option with get, set
+        abstract member baseline: TextOptionsLight.Baseline option with get, set
+        abstract member flags: TextOptionsLight.Flags option with get, set
+        abstract member rotationDirection: TextOptionsLight.RotationDirection option with get, set
         abstract member charSpace: float option with get, set
         abstract member horizontalScale: float option with get, set
         abstract member lineHeightFactor: float option with get, set
         abstract member maxWidth: float option with get, set
-        abstract member renderingMode: TextOptionsLight.renderingMode option with get, set
+        abstract member renderingMode: TextOptionsLight.RenderingMode option with get, set
         abstract member isInputVisual: bool option with get, set
         abstract member isOutputVisual: bool option with get, set
         abstract member isInputRtl: bool option with get, set
         abstract member isOutputRtl: bool option with get, set
         abstract member isSymmetricSwapping: bool option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?align: TextOptionsLight.align, ?baseline: TextOptionsLight.baseline, ?flags: TextOptionsLight.flags, ?rotationDirection: TextOptionsLight.rotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptionsLight.renderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptionsLight = nativeOnly
+        static member Create (?align: TextOptionsLight.Align, ?baseline: TextOptionsLight.Baseline, ?flags: TextOptionsLight.Flags, ?rotationDirection: TextOptionsLight.RotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptionsLight.RenderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptionsLight = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (angle: float, ?align: TextOptionsLight.align, ?baseline: TextOptionsLight.baseline, ?flags: TextOptionsLight.flags, ?rotationDirection: TextOptionsLight.rotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptionsLight.renderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptionsLight = nativeOnly
+        static member Create (angle: float, ?align: TextOptionsLight.Align, ?baseline: TextOptionsLight.Baseline, ?flags: TextOptionsLight.Flags, ?rotationDirection: TextOptionsLight.RotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptionsLight.RenderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptionsLight = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (angle: Jspdf.Matrix, ?align: TextOptionsLight.align, ?baseline: TextOptionsLight.baseline, ?flags: TextOptionsLight.flags, ?rotationDirection: TextOptionsLight.rotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptionsLight.renderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptionsLight = nativeOnly
+        static member Create (angle: Jspdf.Matrix, ?align: TextOptionsLight.Align, ?baseline: TextOptionsLight.Baseline, ?flags: TextOptionsLight.Flags, ?rotationDirection: TextOptionsLight.RotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptionsLight.RenderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptionsLight = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -600,17 +600,17 @@ module Jspdf =
         abstract member x: float with get, set
         abstract member y: float with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (text: string, x: float, y: float, ?align: TextOptions.align, ?baseline: TextOptions.baseline, ?flags: TextOptionsLight.flags, ?rotationDirection: TextOptions.rotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptions.renderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptions = nativeOnly
+        static member Create (text: string, x: float, y: float, ?align: TextOptions.Align, ?baseline: TextOptions.Baseline, ?flags: TextOptionsLight.Flags, ?rotationDirection: TextOptions.RotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptions.RenderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (text: string, x: float, y: float, angle: float, ?align: TextOptions.align, ?baseline: TextOptions.baseline, ?flags: TextOptionsLight.flags, ?rotationDirection: TextOptions.rotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptions.renderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptions = nativeOnly
+        static member Create (text: string, x: float, y: float, angle: float, ?align: TextOptions.Align, ?baseline: TextOptions.Baseline, ?flags: TextOptionsLight.Flags, ?rotationDirection: TextOptions.RotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptions.RenderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (text: string, x: float, y: float, angle: Jspdf.Matrix, ?align: TextOptions.align, ?baseline: TextOptions.baseline, ?flags: TextOptionsLight.flags, ?rotationDirection: TextOptions.rotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptions.renderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptions = nativeOnly
+        static member Create (text: string, x: float, y: float, angle: Jspdf.Matrix, ?align: TextOptions.Align, ?baseline: TextOptions.Baseline, ?flags: TextOptionsLight.Flags, ?rotationDirection: TextOptions.RotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptions.RenderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (text: ResizeArray<string>, x: float, y: float, ?align: TextOptions.align, ?baseline: TextOptions.baseline, ?flags: TextOptionsLight.flags, ?rotationDirection: TextOptions.rotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptions.renderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptions = nativeOnly
+        static member Create (text: ResizeArray<string>, x: float, y: float, ?align: TextOptions.Align, ?baseline: TextOptions.Baseline, ?flags: TextOptionsLight.Flags, ?rotationDirection: TextOptions.RotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptions.RenderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (text: ResizeArray<string>, x: float, y: float, angle: float, ?align: TextOptions.align, ?baseline: TextOptions.baseline, ?flags: TextOptionsLight.flags, ?rotationDirection: TextOptions.rotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptions.renderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptions = nativeOnly
+        static member Create (text: ResizeArray<string>, x: float, y: float, angle: float, ?align: TextOptions.Align, ?baseline: TextOptions.Baseline, ?flags: TextOptionsLight.Flags, ?rotationDirection: TextOptions.RotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptions.RenderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (text: ResizeArray<string>, x: float, y: float, angle: Jspdf.Matrix, ?align: TextOptions.align, ?baseline: TextOptions.baseline, ?flags: TextOptionsLight.flags, ?rotationDirection: TextOptions.rotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptions.renderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptions = nativeOnly
+        static member Create (text: ResizeArray<string>, x: float, y: float, angle: Jspdf.Matrix, ?align: TextOptions.Align, ?baseline: TextOptions.Baseline, ?flags: TextOptionsLight.Flags, ?rotationDirection: TextOptions.RotationDirection, ?charSpace: float, ?horizontalScale: float, ?lineHeightFactor: float, ?maxWidth: float, ?renderingMode: TextOptions.RenderingMode, ?isInputVisual: bool, ?isOutputVisual: bool, ?isInputRtl: bool, ?isOutputRtl: bool, ?isSymmetricSwapping: bool) : TextOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -634,42 +634,42 @@ module Jspdf =
     type TableConfig =
         abstract member printHeaders: bool option with get, set
         abstract member autoSize: bool option with get, set
-        abstract member margins: TableConfig.margins option with get, set
+        abstract member margins: TableConfig.Margins option with get, set
         abstract member fontSize: float option with get, set
         abstract member padding: float option with get, set
         abstract member headerBackgroundColor: string option with get, set
         abstract member headerTextColor: string option with get, set
-        abstract member rowStart: TableConfig.rowStart option with get, set
-        abstract member cellStart: TableConfig.cellStart option with get, set
-        abstract member css: TableConfig.css option with get, set
+        abstract member rowStart: TableConfig.RowStart option with get, set
+        abstract member cellStart: TableConfig.CellStart option with get, set
+        abstract member css: TableConfig.Css option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?printHeaders: bool, ?autoSize: bool, ?margins: TableConfig.margins, ?fontSize: float, ?padding: float, ?headerBackgroundColor: string, ?headerTextColor: string, ?rowStart: TableConfig.rowStart, ?cellStart: TableConfig.cellStart, ?css: TableConfig.css) : TableConfig = nativeOnly
+        static member Create (?printHeaders: bool, ?autoSize: bool, ?margins: TableConfig.Margins, ?fontSize: float, ?padding: float, ?headerBackgroundColor: string, ?headerTextColor: string, ?rowStart: TableConfig.RowStart, ?cellStart: TableConfig.CellStart, ?css: TableConfig.Css) : TableConfig = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
     type CellConfig =
         abstract member name: string with get, set
         abstract member prompt: string with get, set
-        abstract member align: CellConfig.align with get, set
+        abstract member align: CellConfig.Align with get, set
         abstract member padding: float with get, set
         abstract member width: float with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (name: string, prompt: string, align: CellConfig.align, padding: float, width: float) : CellConfig = nativeOnly
+        static member Create (name: string, prompt: string, align: CellConfig.Align, padding: float, width: float) : CellConfig = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
     type EncryptionOptions =
         abstract member userPassword: string option with get, set
         abstract member ownerPassword: string option with get, set
-        abstract member userPermissions: ResizeArray<EncryptionOptions.userPermissions.Item> option with get, set
+        abstract member userPermissions: ResizeArray<EncryptionOptions.UserPermissions.Item> option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?userPassword: string, ?ownerPassword: string, ?userPermissions: ResizeArray<EncryptionOptions.userPermissions.Item>) : EncryptionOptions = nativeOnly
+        static member Create (?userPassword: string, ?ownerPassword: string, ?userPermissions: ResizeArray<EncryptionOptions.UserPermissions.Item>) : EncryptionOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
     type jsPDFOptions =
-        abstract member orientation: jsPDFOptions.orientation option with get, set
-        abstract member unit: jsPDFOptions.unit option with get, set
+        abstract member orientation: jsPDFOptions.Orientation option with get, set
+        abstract member unit: jsPDFOptions.Unit option with get, set
         abstract member format: U2<string, ResizeArray<float>> option with get, set
         abstract member compress: bool option with get, set
         abstract member precision: float option with get, set
@@ -678,13 +678,13 @@ module Jspdf =
         abstract member encryption: Jspdf.EncryptionOptions option with get, set
         abstract member putOnlyUsedFonts: bool option with get, set
         abstract member hotfixes: ResizeArray<string> option with get, set
-        abstract member floatPrecision: jsPDFOptions.floatPrecision option with get, set
+        abstract member floatPrecision: jsPDFOptions.FloatPrecision option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?orientation: jsPDFOptions.orientation, ?unit: jsPDFOptions.unit, ?compress: bool, ?precision: float, ?filters: ResizeArray<string>, ?userUnit: float, ?encryption: Jspdf.EncryptionOptions, ?putOnlyUsedFonts: bool, ?hotfixes: ResizeArray<string>, ?floatPrecision: jsPDFOptions.floatPrecision) : jsPDFOptions = nativeOnly
+        static member Create (?orientation: jsPDFOptions.Orientation, ?unit: jsPDFOptions.Unit, ?compress: bool, ?precision: float, ?filters: ResizeArray<string>, ?userUnit: float, ?encryption: Jspdf.EncryptionOptions, ?putOnlyUsedFonts: bool, ?hotfixes: ResizeArray<string>, ?floatPrecision: jsPDFOptions.FloatPrecision) : jsPDFOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (format: string, ?orientation: jsPDFOptions.orientation, ?unit: jsPDFOptions.unit, ?compress: bool, ?precision: float, ?filters: ResizeArray<string>, ?userUnit: float, ?encryption: Jspdf.EncryptionOptions, ?putOnlyUsedFonts: bool, ?hotfixes: ResizeArray<string>, ?floatPrecision: jsPDFOptions.floatPrecision) : jsPDFOptions = nativeOnly
+        static member Create (format: string, ?orientation: jsPDFOptions.Orientation, ?unit: jsPDFOptions.Unit, ?compress: bool, ?precision: float, ?filters: ResizeArray<string>, ?userUnit: float, ?encryption: Jspdf.EncryptionOptions, ?putOnlyUsedFonts: bool, ?hotfixes: ResizeArray<string>, ?floatPrecision: jsPDFOptions.FloatPrecision) : jsPDFOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (format: ResizeArray<float>, ?orientation: jsPDFOptions.orientation, ?unit: jsPDFOptions.unit, ?compress: bool, ?precision: float, ?filters: ResizeArray<string>, ?userUnit: float, ?encryption: Jspdf.EncryptionOptions, ?putOnlyUsedFonts: bool, ?hotfixes: ResizeArray<string>, ?floatPrecision: jsPDFOptions.floatPrecision) : jsPDFOptions = nativeOnly
+        static member Create (format: ResizeArray<float>, ?orientation: jsPDFOptions.Orientation, ?unit: jsPDFOptions.Unit, ?compress: bool, ?precision: float, ?filters: ResizeArray<string>, ?userUnit: float, ?encryption: Jspdf.EncryptionOptions, ?putOnlyUsedFonts: bool, ?hotfixes: ResizeArray<string>, ?floatPrecision: jsPDFOptions.FloatPrecision) : jsPDFOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -766,7 +766,7 @@ module Jspdf =
         abstract member subscribe: topic: string * callback: System.Delegate * ?once: bool -> string
         abstract member unsubscribe: token: string -> bool
         abstract member publish: topic: string * [<ParamArray>] args: obj [] -> unit
-        abstract member getTopics: unit -> PubSub.getTopics
+        abstract member getTopics: unit -> PubSub.GetTopics
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -778,15 +778,15 @@ module Jspdf =
         abstract member advancedAPI: ?body: (Jspdf.jsPDF -> unit) -> unit
         abstract member isAdvancedAPI: unit -> bool
         abstract member addFont: postScriptName: string * id: string * fontStyle: string -> string
-        abstract member addFont: postScriptName: string * id: string * fontStyle: string * fontWeight: string * ?encoding: jsPDF.addFont.encoding * ?isStandardFont: bool -> string
-        abstract member addFont: postScriptName: string * id: string * fontStyle: string * fontWeight: float * ?encoding: jsPDF.addFont.encoding * ?isStandardFont: bool -> string
+        abstract member addFont: postScriptName: string * id: string * fontStyle: string * fontWeight: string * ?encoding: jsPDF.AddFont.Encoding * ?isStandardFont: bool -> string
+        abstract member addFont: postScriptName: string * id: string * fontStyle: string * fontWeight: float * ?encoding: jsPDF.AddFont.Encoding * ?isStandardFont: bool -> string
         abstract member addFont: url: Glutinum.Web.URL * id: string * fontStyle: string -> string
-        abstract member addFont: url: Glutinum.Web.URL * id: string * fontStyle: string * fontWeight: string * ?encoding: jsPDF.addFont.encoding -> string
-        abstract member addFont: url: Glutinum.Web.URL * id: string * fontStyle: string * fontWeight: float * ?encoding: jsPDF.addFont.encoding -> string
+        abstract member addFont: url: Glutinum.Web.URL * id: string * fontStyle: string * fontWeight: string * ?encoding: jsPDF.AddFont.Encoding -> string
+        abstract member addFont: url: Glutinum.Web.URL * id: string * fontStyle: string * fontWeight: float * ?encoding: jsPDF.AddFont.Encoding -> string
         abstract member addGState: key: string * gState: Jspdf.GState -> Jspdf.jsPDF
         abstract member addPage: unit -> Jspdf.jsPDF
-        abstract member addPage: format: string * ?orientation: jsPDF.addPage.orientation -> Jspdf.jsPDF
-        abstract member addPage: format: ResizeArray<float> * ?orientation: jsPDF.addPage.orientation -> Jspdf.jsPDF
+        abstract member addPage: format: string * ?orientation: jsPDF.AddPage.Orientation -> Jspdf.jsPDF
+        abstract member addPage: format: ResizeArray<float> * ?orientation: jsPDF.AddPage.Orientation -> Jspdf.jsPDF
         abstract member beginFormObject: x: float * y: float * width: float * height: float * matrix: obj -> Jspdf.jsPDF
         abstract member circle: x: float * y: float * r: float * ?style: string -> Jspdf.jsPDF
         [<Emit("$0.clip('evenodd')")>]
@@ -805,7 +805,7 @@ module Jspdf =
         abstract member getFileId: unit -> string
         abstract member getFillColor: unit -> string
         abstract member getFont: unit -> Jspdf.Font
-        abstract member getFontList: unit -> jsPDF.getFontList
+        abstract member getFontList: unit -> jsPDF.GetFontList
         abstract member getFontSize: unit -> float
         abstract member getFormObject: key: obj -> obj
         abstract member getLineHeight: unit -> float
@@ -835,16 +835,16 @@ module Jspdf =
         abstract member output_arraybuffer: unit -> JS.ArrayBuffer
         [<Emit("$0.output('blob')")>]
         abstract member output_blob: unit -> Glutinum.Web.Blob
-        abstract member output: ``type``: jsPDF.output.``type`` -> Glutinum.Web.URL
-        abstract member output: ``type``: jsPDF.output.``type_1`` * ?options: jsPDF.output.options -> string
-        abstract member output: ``type``: jsPDF.output.``type_2`` * ?options: jsPDF.output.options -> Glutinum.Web.Window
-        abstract member output: ``type``: jsPDF.output.``type_3`` * ?options: jsPDF.output.options -> bool
+        abstract member output: ``type``: jsPDF.Output.Type -> Glutinum.Web.URL
+        abstract member output: ``type``: jsPDF.Output.Type_1 * ?options: jsPDF.Output.Options -> string
+        abstract member output: ``type``: jsPDF.Output.Type_2 * ?options: jsPDF.Output.Options -> Glutinum.Web.Window
+        abstract member output: ``type``: jsPDF.Output.Type_3 * ?options: jsPDF.Output.Options -> bool
         abstract member pdfEscape: text: string * flags: obj -> string
         abstract member path: ?lines: ResizeArray<obj> * ?style: string -> Jspdf.jsPDF
         abstract member rect: x: float * y: float * w: float * h: float * ?style: string -> Jspdf.jsPDF
         abstract member restoreGraphicsState: unit -> Jspdf.jsPDF
         abstract member roundedRect: x: float * y: float * w: float * h: float * rx: float * ry: float * ?style: string -> Jspdf.jsPDF
-        abstract member save: filename: string * options: jsPDF.save.options -> JS.Promise<unit>
+        abstract member save: filename: string * options: jsPDF.Save.Options -> JS.Promise<unit>
         abstract member save: ?filename: string -> Jspdf.jsPDF
         abstract member saveGraphicsState: unit -> Jspdf.jsPDF
         abstract member setCharSpace: charSpace: float -> Jspdf.jsPDF
@@ -852,7 +852,7 @@ module Jspdf =
         abstract member setCreationDate: date: Date -> Jspdf.jsPDF
         abstract member setCreationDate: date: string -> Jspdf.jsPDF
         abstract member setCurrentTransformationMatrix: matrix: Jspdf.Matrix -> Jspdf.jsPDF
-        abstract member setDisplayMode: zoom: jsPDF.setDisplayMode.zoom * ?layout: jsPDF.setDisplayMode.layout * ?pmode: jsPDF.setDisplayMode.pmode -> Jspdf.jsPDF
+        abstract member setDisplayMode: zoom: jsPDF.SetDisplayMode.Zoom * ?layout: jsPDF.SetDisplayMode.Layout * ?pmode: jsPDF.SetDisplayMode.Pmode -> Jspdf.jsPDF
         abstract member setDocumentProperties: properties: Jspdf.DocumentProperties -> Jspdf.jsPDF
         abstract member setProperties: properties: Jspdf.DocumentProperties -> Jspdf.jsPDF
         abstract member setDrawColor: ch1: string -> Jspdf.jsPDF
@@ -882,7 +882,7 @@ module Jspdf =
         abstract member triangle: x1: float * y1: float * x2: float * y2: float * x3: float * y3: float * ?style: string -> Jspdf.jsPDF
         abstract member getHorizontalCoordinateString: value: float -> float
         abstract member getVerticalCoordinateString: value: float -> float
-        abstract member ``internal``: jsPDF.``internal`` with get, set
+        abstract member ``internal``: jsPDF.Internal with get, set
         /// <summary>
         /// jsPDF plugins below:
         ///
@@ -1126,13 +1126,13 @@ module Jspdf =
         abstract member autoPrint: ?options: Jspdf.AutoPrintInput -> Jspdf.jsPDF
         abstract member addField: field: Jspdf.AcroFormField -> Jspdf.jsPDF
         abstract member AcroForm: jsPDF.AcroForm with get, set
-        abstract member canvas: jsPDF.canvas with get, set
-        abstract member setHeaderFunction: func: jsPDF.setHeaderFunction.func -> Jspdf.jsPDF
-        abstract member getTextDimensions: text: string * ?options: jsPDF.getTextDimensions.options -> jsPDF.getTextDimensions
+        abstract member canvas: jsPDF.Canvas with get, set
+        abstract member setHeaderFunction: func: jsPDF.SetHeaderFunction.Func -> Jspdf.jsPDF
+        abstract member getTextDimensions: text: string * ?options: jsPDF.GetTextDimensions.Options -> jsPDF.GetTextDimensions
         abstract member cellAddPage: unit -> Jspdf.jsPDF
         abstract member cell: x: float * y: float * w: float * h: float * txt: string * ln: float * align: string -> Jspdf.jsPDF
-        abstract member table: x: float * y: float * data: ResizeArray<jsPDF.table.data.Item> * headers: ResizeArray<string> * config: Jspdf.TableConfig -> Jspdf.jsPDF
-        abstract member table: x: float * y: float * data: ResizeArray<jsPDF.table.data.Item> * headers: ResizeArray<Jspdf.CellConfig> * config: Jspdf.TableConfig -> Jspdf.jsPDF
+        abstract member table: x: float * y: float * data: ResizeArray<jsPDF.Table.Data.Item> * headers: ResizeArray<string> * config: Jspdf.TableConfig -> Jspdf.jsPDF
+        abstract member table: x: float * y: float * data: ResizeArray<jsPDF.Table.Data.Item> * headers: ResizeArray<Jspdf.CellConfig> * config: Jspdf.TableConfig -> Jspdf.jsPDF
         abstract member calculateLineHeight: headerNames: ResizeArray<string> * columnWidths: ResizeArray<float> * model: ResizeArray<obj> -> float
         abstract member setTableHeaderRow: config: ResizeArray<Jspdf.CellConfig> -> unit
         abstract member printHeaderRow: lineNumber: float * ?new_page: bool -> unit
@@ -1148,7 +1148,7 @@ module Jspdf =
         abstract member getStringUnitWidth: text: string * ?options: obj -> float
         abstract member splitTextToSize: text: string * maxlen: float * ?options: obj -> obj
         abstract member addSvgAsImage: svg: string * x: float * y: float * w: float * h: float * ?alias: string * ?compression: bool * ?rotation: float -> Jspdf.jsPDF
-        abstract member setLanguage: langCode: jsPDF.setLanguage.langCode -> Jspdf.jsPDF
+        abstract member setLanguage: langCode: jsPDF.SetLanguage.LangCode -> Jspdf.jsPDF
         abstract member putTotalPages: pageExpression: string -> Jspdf.jsPDF
         abstract member viewerPreferences: options: Jspdf.ViewerPreferencesInput * ?doReset: bool -> Jspdf.jsPDF
         [<Emit("$0.viewerPreferences('reset')")>]
@@ -1212,14 +1212,14 @@ module Jspdf =
         abstract member ty: float with get, set
         abstract member join: ?separator: string -> string
         abstract member multiply: matrix: Jspdf.Matrix -> Jspdf.Matrix
-        abstract member decompose: unit -> Matrix.decompose
+        abstract member decompose: unit -> Matrix.Decompose
         abstract member toString: unit -> string
         abstract member inversed: unit -> Jspdf.Matrix
         abstract member applyToPoint: point: Jspdf.Point -> Jspdf.Point
         abstract member applyToRectangle: rect: Jspdf.Rectangle -> Jspdf.Rectangle
         abstract member clone: unit -> Jspdf.Matrix
         [<ParamObject; Emit("$0")>]
-        static member Create (a: float, b: float, c: float, d: float, e: float, f: float, sx: float, shy: float, shx: float, sy: float, tx: float, ty: float, join: (string option -> string), multiply: (Jspdf.Matrix -> Jspdf.Matrix), decompose: (unit -> Matrix.decompose), toString: (unit -> string), inversed: (unit -> Jspdf.Matrix), applyToPoint: (Jspdf.Point -> Jspdf.Point), applyToRectangle: (Jspdf.Rectangle -> Jspdf.Rectangle), clone: (unit -> Jspdf.Matrix)) : Matrix = nativeOnly
+        static member Create (a: float, b: float, c: float, d: float, e: float, f: float, sx: float, shy: float, shx: float, sy: float, tx: float, ty: float, join: (string option -> string), multiply: (Jspdf.Matrix -> Jspdf.Matrix), decompose: (unit -> Matrix.Decompose), toString: (unit -> string), inversed: (unit -> Jspdf.Matrix), applyToPoint: (Jspdf.Point -> Jspdf.Point), applyToRectangle: (Jspdf.Rectangle -> Jspdf.Rectangle), clone: (unit -> Jspdf.Matrix)) : Matrix = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -1275,26 +1275,26 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type ``type`` =
+        type Type =
             | text
             | freetext
             | link
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type bounds =
+        type Bounds =
             abstract member x: float with get, set
             abstract member y: float with get, set
             abstract member w: float with get, set
             abstract member h: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (x: float, y: float, w: float, h: float) : bounds = nativeOnly
+            static member Create (x: float, y: float, w: float, h: float) : Bounds = nativeOnly
 
     module TextWithLinkOptions =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type magFactor =
+        type MagFactor =
             | Fit
             | FitH
             | FitV
@@ -1304,7 +1304,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type variant =
+        type Variant =
             | ``non-conform``
             | javascript
 
@@ -1312,7 +1312,7 @@ module Jspdf =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type onclone =
+        type Onclone =
             [<Emit("$0($1...)")>]
             abstract member Invoke: doc: Glutinum.Web.HTMLDocument -> unit
 
@@ -1320,75 +1320,77 @@ module Jspdf =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type outputPdf =
+        type OutputPdf =
             [<Emit("$0($1...)")>]
             abstract member Invoke: unit -> string
-            [<Emit("$0($1...)")>]
+            [<Emit("$0($1...)"); AllowOverloadOnReturnType>]
             abstract member Invoke: ``type``: string -> JS.ArrayBuffer
+            [<Emit("$0($1...)"); AllowOverloadOnReturnType>]
+            abstract member Invoke<'Overload>: ``type``: string -> Glutinum.Web.Blob
             [<Emit("$0($1...)")>]
-            abstract member Invoke: ``type``: HTMLWorker.outputPdf.Invoke.``type`` -> Glutinum.Web.URL
+            abstract member Invoke: ``type``: HTMLWorker.OutputPdf.Invoke.Type -> Glutinum.Web.URL
             [<Emit("$0($1...)")>]
-            abstract member Invoke: ``type``: HTMLWorker.outputPdf.Invoke.``type_1`` * ?options: HTMLWorker.outputPdf.Invoke.options -> string
+            abstract member Invoke: ``type``: HTMLWorker.OutputPdf.Invoke.Type_1 * ?options: HTMLWorker.OutputPdf.Invoke.Options -> string
             [<Emit("$0($1...)")>]
-            abstract member Invoke: ``type``: HTMLWorker.outputPdf.Invoke.``type_2`` * ?options: HTMLWorker.outputPdf.Invoke.options -> Glutinum.Web.Window
+            abstract member Invoke: ``type``: HTMLWorker.OutputPdf.Invoke.Type_2 * ?options: HTMLWorker.OutputPdf.Invoke.Options -> Glutinum.Web.Window
             [<Emit("$0($1...)")>]
-            abstract member Invoke: ``type``: HTMLWorker.outputPdf.Invoke.``type_3`` * ?options: HTMLWorker.outputPdf.Invoke.options -> bool
+            abstract member Invoke: ``type``: HTMLWorker.OutputPdf.Invoke.Type_3 * ?options: HTMLWorker.OutputPdf.Invoke.Options -> bool
 
-        module from =
+        module From =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | container
                 | canvas
                 | img
                 | pdf
                 | context2d
 
-        module outputImg =
+        module OutputImg =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | img
                 | datauristring
                 | dataurlstring
                 | datauri
                 | dataurl
 
-        module outputPdf =
+        module OutputPdf =
 
             module Invoke =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type ``type`` =
+                type Type =
                     | bloburi
                     | bloburl
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type ``type_1`` =
+                type Type_1 =
                     | datauristring
                     | dataurlstring
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type options =
+                type Options =
                     abstract member filename: string option with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (?filename: string) : options = nativeOnly
+                    static member Create (?filename: string) : Options = nativeOnly
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type ``type_2`` =
+                type Type_2 =
                     | pdfobjectnewwindow
                     | pdfjsnewwindow
                     | dataurlnewwindow
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type ``type_3`` =
+                type Type_3 =
                     | dataurl
                     | datauri
 
@@ -1396,7 +1398,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type ``type`` =
+        type Type =
             | jpeg
             | png
             | webp
@@ -1405,14 +1407,14 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type style =
+        type Style =
             | italic
             | oblique
             | normal
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type stretch =
+        type Stretch =
             | ``ultra-condensed``
             | ``extra-condensed``
             | condensed
@@ -1425,7 +1427,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type weight =
+        type Weight =
             | normal
             | bold
             | [<CompiledValue(100)>] ``100``
@@ -1449,17 +1451,17 @@ module Jspdf =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type src =
+        type Src =
             abstract member url: string with get, set
             abstract member format: string with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (url: string, format: string) : src = nativeOnly
+            static member Create (url: string, format: string) : Src = nativeOnly
 
     module HTMLOptions =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type autoPaging =
+        type AutoPaging =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | slice
@@ -1535,7 +1537,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type textAlign =
+        type TextAlign =
             | left
             | center
             | right
@@ -1544,7 +1546,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type appearanceState =
+        type AppearanceState =
             | On
             | Off
 
@@ -1552,7 +1554,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type appearanceState =
+        type AppearanceState =
             | On
             | Off
 
@@ -1560,27 +1562,27 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type imageSmoothingQuality =
+        type ImageSmoothingQuality =
             | low
             | high
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type lineCap =
+        type LineCap =
             | butt
             | round
             | square
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type lineJoin =
+        type LineJoin =
             | bevel
             | round
             | miter
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type textAlign =
+        type TextAlign =
             | right
             | ``end``
             | center
@@ -1589,7 +1591,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type textBaseline =
+        type TextBaseline =
             | alphabetic
             | bottom
             | top
@@ -1601,7 +1603,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type align =
+        type Align =
             | left
             | center
             | right
@@ -1609,7 +1611,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type baseline =
+        type Baseline =
             | alphabetic
             | ideographic
             | bottom
@@ -1619,20 +1621,20 @@ module Jspdf =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type flags =
+        type Flags =
             abstract member noBOM: bool with get, set
             abstract member autoencode: bool with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (noBOM: bool, autoencode: bool) : flags = nativeOnly
+            static member Create (noBOM: bool, autoencode: bool) : Flags = nativeOnly
 
         [<RequireQualifiedAccess>]
-        type rotationDirection =
+        type RotationDirection =
             | ``0`` = 0
             | ``1`` = 1
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type renderingMode =
+        type RenderingMode =
             | fill
             | stroke
             | fillThenStroke
@@ -1646,7 +1648,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type align =
+        type Align =
             | left
             | center
             | right
@@ -1654,7 +1656,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type baseline =
+        type Baseline =
             | alphabetic
             | ideographic
             | bottom
@@ -1663,13 +1665,13 @@ module Jspdf =
             | hanging
 
         [<RequireQualifiedAccess>]
-        type rotationDirection =
+        type RotationDirection =
             | ``0`` = 0
             | ``1`` = 1
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type renderingMode =
+        type RenderingMode =
             | fill
             | stroke
             | fillThenStroke
@@ -1683,39 +1685,39 @@ module Jspdf =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type margins =
+        type Margins =
             abstract member top: float with get, set
             abstract member bottom: float with get, set
             abstract member left: float with get, set
             abstract member width: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (top: float, bottom: float, left: float, width: float) : margins = nativeOnly
+            static member Create (top: float, bottom: float, left: float, width: float) : Margins = nativeOnly
 
-        type rowStart =
+        type RowStart =
             delegate of e: Jspdf.TableRowData * doc: Jspdf.jsPDF -> unit
 
-        type cellStart =
+        type CellStart =
             delegate of e: Jspdf.TableCellData * doc: Jspdf.jsPDF -> unit
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type css =
+        type Css =
             abstract member ``font-size``: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (``font-size``: float) : css = nativeOnly
+            static member Create (``font-size``: float) : Css = nativeOnly
 
     module CellConfig =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type align =
+        type Align =
             | left
             | center
             | right
 
     module EncryptionOptions =
 
-        module userPermissions =
+        module UserPermissions =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
@@ -1729,7 +1731,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type orientation =
+        type Orientation =
             | p
             | portrait
             | l
@@ -1737,7 +1739,7 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type unit =
+        type Unit =
             | pt
             | px
             | ``in``
@@ -1749,15 +1751,15 @@ module Jspdf =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type floatPrecision =
+        type FloatPrecision =
             | smart
             | Case1 of float
 
             [<Emit("$0")>]
-            static member op_Implicit(value: float) : floatPrecision = nativeOnly
+            static member op_Implicit(value: float) : FloatPrecision = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: float) : floatPrecision = nativeOnly
+            static member op_ErasedCast(value: float) : FloatPrecision = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
@@ -1767,15 +1769,15 @@ module Jspdf =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getTopics =
+        type GetTopics =
             [<EmitIndexer>]
-            abstract member Item: key: string -> PubSub.getTopics.getTopics with get, set
+            abstract member Item: key: string -> PubSub.GetTopics.GetTopics with get, set
 
-        module getTopics =
+        module GetTopics =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type getTopics =
+            type GetTopics =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> System.Delegate * bool with get, set
 
@@ -1783,22 +1785,22 @@ module Jspdf =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getFontList =
+        type GetFontList =
             [<EmitIndexer>]
             abstract member Item: key: string -> ResizeArray<string> with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * ResizeArray<string>>) : getFontList = nativeOnly
+            static member Create (entries: seq<string * ResizeArray<string>>) : GetFontList = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type ``internal`` =
+        type Internal =
             abstract member events: Jspdf.PubSub with get, set
             abstract member scaleFactor: float with get, set
-            abstract member pageSize: jsPDF.``internal``.pageSize with get, set
+            abstract member pageSize: jsPDF.Internal.PageSize with get, set
             abstract member pages: ResizeArray<float> with get, set
             abstract member getEncryptor: objectId: float -> (string -> string)
             [<ParamObject; Emit("$0")>]
-            static member Create (events: Jspdf.PubSub, scaleFactor: float, pageSize: jsPDF.``internal``.pageSize, pages: ResizeArray<float>, getEncryptor: (float -> (string -> string))) : ``internal`` = nativeOnly
+            static member Create (events: Jspdf.PubSub, scaleFactor: float, pageSize: jsPDF.Internal.PageSize, pages: ResizeArray<float>, getEncryptor: (float -> (string -> string))) : Internal = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -1819,91 +1821,91 @@ module Jspdf =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type canvas =
+        type Canvas =
             abstract member pdf: Jspdf.jsPDF with get, set
             abstract member width: float with get, set
             abstract member height: float with get, set
             abstract member getContext: ?``type``: string -> Jspdf.Context2d
             abstract member style: obj with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (pdf: Jspdf.jsPDF, width: float, height: float, getContext: (string option -> Jspdf.Context2d), style: obj) : canvas = nativeOnly
+            static member Create (pdf: Jspdf.jsPDF, width: float, height: float, getContext: (string option -> Jspdf.Context2d), style: obj) : Canvas = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getTextDimensions =
+        type GetTextDimensions =
             abstract member w: float with get, set
             abstract member h: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (w: float, h: float) : getTextDimensions = nativeOnly
+            static member Create (w: float, h: float) : GetTextDimensions = nativeOnly
 
-        module addFont =
+        module AddFont =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type encoding =
+            type Encoding =
                 | StandardEncoding
                 | MacRomanEncoding
                 | ``Identity-H``
                 | WinAnsiEncoding
 
-        module addPage =
+        module AddPage =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type orientation =
+            type Orientation =
                 | p
                 | portrait
                 | l
                 | landscape
 
-        module output =
+        module Output =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | bloburi
                 | bloburl
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | datauristring
                 | dataurlstring
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member filename: string option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?filename: string) : options = nativeOnly
+                static member Create (?filename: string) : Options = nativeOnly
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | pdfobjectnewwindow
                 | pdfjsnewwindow
                 | dataurlnewwindow
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | dataurl
                 | datauri
 
-        module save =
+        module Save =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member returnPromise: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (returnPromise: bool) : options = nativeOnly
+                static member Create (returnPromise: bool) : Options = nativeOnly
 
-        module setDisplayMode =
+        module SetDisplayMode =
 
             [<RequireQualifiedAccess>]
             [<Erase(CaseRules.None)>]
-            type zoom =
+            type Zoom =
                 | fullheight
                 | fullwidth
                 | fullpage
@@ -1912,16 +1914,16 @@ module Jspdf =
                 | Case2 of string
 
                 [<Emit("$0")>]
-                static member op_Implicit(value: float) : zoom = nativeOnly
+                static member op_Implicit(value: float) : Zoom = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_ErasedCast(value: float) : zoom = nativeOnly
+                static member op_ErasedCast(value: float) : Zoom = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_Implicit(value: string) : zoom = nativeOnly
+                static member op_Implicit(value: string) : Zoom = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_ErasedCast(value: string) : zoom = nativeOnly
+                static member op_ErasedCast(value: string) : Zoom = nativeOnly
 
                 /// Unchecked, the value as <c>Case1</c> whatever case it holds
                 [<Emit("$0")>]
@@ -1933,7 +1935,7 @@ module Jspdf =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type layout =
+            type Layout =
                 | continuous
                 | single
                 | twoleft
@@ -1942,43 +1944,43 @@ module Jspdf =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type pmode =
+            type Pmode =
                 | UseOutlines
                 | UseThumbs
                 | FullScreen
 
-        module ``internal`` =
+        module Internal =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type pageSize =
+            type PageSize =
                 abstract member width: float with get, set
                 abstract member getWidth: (unit -> float) with get, set
                 abstract member height: float with get, set
                 abstract member getHeight: (unit -> float) with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (width: float, getWidth: (unit -> float), height: float, getHeight: (unit -> float)) : pageSize = nativeOnly
+                static member Create (width: float, getWidth: (unit -> float), height: float, getHeight: (unit -> float)) : PageSize = nativeOnly
 
-        module setHeaderFunction =
+        module SetHeaderFunction =
 
-            type func =
+            type Func =
                 delegate of jsPDFInstance: Jspdf.jsPDF * pages: float -> ResizeArray<float>
 
-        module getTextDimensions =
+        module GetTextDimensions =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member font: string option with get, set
                 abstract member fontSize: float option with get, set
                 abstract member maxWidth: float option with get, set
                 abstract member scaleFactor: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?font: string, ?fontSize: float, ?maxWidth: float, ?scaleFactor: float) : options = nativeOnly
+                static member Create (?font: string, ?fontSize: float, ?maxWidth: float, ?scaleFactor: float) : Options = nativeOnly
 
-        module table =
+        module Table =
 
-            module data =
+            module Data =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -1988,11 +1990,11 @@ module Jspdf =
                     [<Emit("Object.fromEntries($0)")>]
                     static member Create (entries: seq<string * string>) : Item = nativeOnly
 
-        module setLanguage =
+        module SetLanguage =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type langCode =
+            type LangCode =
                 | af
                 | sq
                 | ar
@@ -2194,21 +2196,21 @@ module Jspdf =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type decompose =
+        type Decompose =
             abstract member scale: Jspdf.Matrix with get, set
             abstract member translate: Jspdf.Matrix with get, set
             abstract member rotate: Jspdf.Matrix with get, set
             abstract member skew: Jspdf.Matrix with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (scale: Jspdf.Matrix, translate: Jspdf.Matrix, rotate: Jspdf.Matrix, skew: Jspdf.Matrix) : decompose = nativeOnly
+            static member Create (scale: Jspdf.Matrix, translate: Jspdf.Matrix, rotate: Jspdf.Matrix, skew: Jspdf.Matrix) : Decompose = nativeOnly
 
     module Exports =
 
-        module jsPDF =
+        module JsPDF =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type orientation =
+            type Orientation =
                 | p
                 | portrait
                 | l
@@ -2216,7 +2218,7 @@ module Jspdf =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type unit =
+            type Unit =
                 | pt
                 | px
                 | ``in``

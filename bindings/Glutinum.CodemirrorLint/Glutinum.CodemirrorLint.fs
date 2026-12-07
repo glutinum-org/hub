@@ -96,7 +96,7 @@ module CodemirrorLint =
         /// arguments hold the diagnostic's current position.
         /// </summary>
         [<Import("forEachDiagnostic", "@codemirror/lint")>]
-        static member forEachDiagnostic (state: Glutinum.CodemirrorState.EditorState, f: Exports.forEachDiagnostic__.f) : unit = nativeOnly
+        static member forEachDiagnostic (state: Glutinum.CodemirrorState.EditorState, f: Exports.ForEachDiagnostic.F) : unit = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
@@ -173,9 +173,9 @@ module CodemirrorLint =
         /// given the diagnostic's _current_ position, which may have
         /// changed since the creation of the diagnostic, due to editing.
         /// </summary>
-        abstract member apply: Action.apply with get, set
+        abstract member apply: Action.Apply with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (name: string, apply: Action.apply, ?markClass: string) : Action = nativeOnly
+        static member Create (name: string, apply: Action.Apply, ?markClass: string) : Action = nativeOnly
 
     type DiagnosticFilter =
         delegate of diagnostics: ResizeArray<CodemirrorLint.Diagnostic> * state: Glutinum.CodemirrorState.EditorState -> ResizeArray<CodemirrorLint.Diagnostic>
@@ -211,7 +211,7 @@ module CodemirrorLint =
         /// around the range will hide it. Returning null falls back to this
         /// behavior.
         /// </summary>
-        abstract member hideOn: LintConfig.hideOn option with get, set
+        abstract member hideOn: LintConfig.HideOn option with get, set
         /// <summary>
         /// When enabled (defaults to off), this will cause the lint panel
         /// to automatically open when diagnostics are found, and close when
@@ -219,7 +219,7 @@ module CodemirrorLint =
         /// </summary>
         abstract member autoPanel: bool option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?delay: float, ?needsRefresh: (Glutinum.CodemirrorView.ViewUpdate -> bool), ?markerFilter: CodemirrorLint.DiagnosticFilter, ?tooltipFilter: CodemirrorLint.DiagnosticFilter, ?hideOn: LintConfig.hideOn, ?autoPanel: bool) : LintConfig = nativeOnly
+        static member Create (?delay: float, ?needsRefresh: (Glutinum.CodemirrorView.ViewUpdate -> bool), ?markerFilter: CodemirrorLint.DiagnosticFilter, ?tooltipFilter: CodemirrorLint.DiagnosticFilter, ?hideOn: LintConfig.HideOn, ?autoPanel: bool) : LintConfig = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -249,17 +249,17 @@ module CodemirrorLint =
 
     module Action =
 
-        type apply =
+        type Apply =
             delegate of view: Glutinum.CodemirrorView.EditorView * from: float * ``to``: float -> unit
 
     module LintConfig =
 
-        type hideOn =
+        type HideOn =
             delegate of tr: Glutinum.CodemirrorState.Transaction * from: float * ``to``: float -> bool option
 
     module Exports =
 
-        module forEachDiagnostic__ =
+        module ForEachDiagnostic =
 
-            type f =
+            type F =
                 delegate of d: CodemirrorLint.Diagnostic * from: float * ``to``: float -> unit

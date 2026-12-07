@@ -33,7 +33,7 @@ let private theme =
     let colors = createEmpty<StyleMod.StyleSpec>
     colors.["color"] <- Some(U3.Case1 "rgb(255, 0, 0)")
 
-    let spec = createEmpty<EditorView.theme__.spec>
+    let spec = createEmpty<EditorView.Theme.Spec>
     spec.[".cm-content"] <- colors
     EditorView.theme spec
 

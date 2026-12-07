@@ -112,7 +112,7 @@ let main _ =
                         fun _ ->
                             let fsharp =
                                 LanguageDescription.``of`` (
-                                    LanguageDescription.of__.spec.Create(
+                                    LanguageDescription.Of.Spec.Create(
                                         name = "F#",
                                         extensions = ResizeArray [ "fs"; "fsx" ],
                                         load = fun () -> failwith "not loaded by this test"

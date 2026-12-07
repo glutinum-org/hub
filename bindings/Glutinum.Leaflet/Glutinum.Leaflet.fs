@@ -40,7 +40,7 @@ module Leaflet =
         [<Import("latLng", "leaflet")>]
         static member latLng (coords: Leaflet.LatLngLiteral) : Leaflet.LatLng = nativeOnly
         [<Import("latLng", "leaflet")>]
-        static member latLng (coords: Exports.latLng__.coords) : Leaflet.LatLng = nativeOnly
+        static member latLng (coords: Exports.LatLng.Coords) : Leaflet.LatLng = nativeOnly
         [<Import("latLngBounds", "leaflet")>]
         static member latLngBounds (southWest: Leaflet.LatLng, northEast: Leaflet.LatLng) : Leaflet.LatLngBounds = nativeOnly
         [<Import("latLngBounds", "leaflet")>]
@@ -66,7 +66,7 @@ module Leaflet =
         [<Import("point", "leaflet")>]
         static member point (coords: Leaflet.PointTuple) : Leaflet.Point = nativeOnly
         [<Import("point", "leaflet")>]
-        static member point (coords: Exports.point__.coords) : Leaflet.Point = nativeOnly
+        static member point (coords: Exports.Point.Coords) : Leaflet.Point = nativeOnly
         [<Import("bounds", "leaflet")>]
         static member bounds (topLeft: Leaflet.Point, bottomRight: Leaflet.Point) : Leaflet.Bounds = nativeOnly
         [<Import("bounds", "leaflet")>]
@@ -698,7 +698,7 @@ module Leaflet =
             [<Emit("$0.getPosition($1...)")>]
             abstract member getPosition: el: Glutinum.Web.HTMLElement -> Leaflet.Point
             [<Emit("$0.getScale($1...)")>]
-            abstract member getScale: el: Glutinum.Web.HTMLElement -> Leaflet.DomUtil_.Exports.getScale
+            abstract member getScale: el: Glutinum.Web.HTMLElement -> Leaflet.DomUtil_.Exports.GetScale
             [<Emit("$0.getSizedParentNode($1...)")>]
             abstract member getSizedParentNode: el: Glutinum.Web.HTMLElement -> Glutinum.Web.HTMLElement
             [<Emit("$0.disableTextSelection($1...)")>]
@@ -724,12 +724,12 @@ module Leaflet =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type getScale =
+            type GetScale =
                 abstract member x: float with get, set
                 abstract member y: float with get, set
                 abstract member boundingClientRect: Glutinum.Web.DOMRect with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (x: float, y: float, boundingClientRect: Glutinum.Web.DOMRect) : getScale = nativeOnly
+                static member Create (x: float, y: float, boundingClientRect: Glutinum.Web.DOMRect) : GetScale = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -770,7 +770,7 @@ module Leaflet =
         abstract member wrapLat: float * float option with get, set
         abstract member infinite: bool with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (latLngToPoint: CRS.latLngToPoint, pointToLatLng: CRS.pointToLatLng, project: (U2<Leaflet.LatLng, Leaflet.LatLngLiteral> -> Leaflet.Point), unproject: (Leaflet.PointExpression -> Leaflet.LatLng), scale: (float -> float), zoom: (float -> float), getProjectedBounds: (float -> Leaflet.Bounds), distance: CRS.distance, wrapLatLng: (U2<Leaflet.LatLng, Leaflet.LatLngLiteral> -> Leaflet.LatLng), infinite: bool, ?code: string, ?wrapLng: (float * float), ?wrapLat: (float * float)) : CRS = nativeOnly
+        static member Create (latLngToPoint: CRS.LatLngToPoint, pointToLatLng: CRS.PointToLatLng, project: (U2<Leaflet.LatLng, Leaflet.LatLngLiteral> -> Leaflet.Point), unproject: (Leaflet.PointExpression -> Leaflet.LatLng), scale: (float -> float), zoom: (float -> float), getProjectedBounds: (float -> Leaflet.Bounds), distance: CRS.Distance, wrapLatLng: (U2<Leaflet.LatLng, Leaflet.LatLngLiteral> -> Leaflet.LatLng), infinite: bool, ?code: string, ?wrapLng: (float * float), ?wrapLat: (float * float)) : CRS = nativeOnly
 
     module CRS_ =
 
@@ -1179,7 +1179,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Events.on.``type`` * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Events
+        abstract member on: ``type``: Events.On.Type * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -1187,7 +1187,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Events.on.``type_1`` * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Events
+        abstract member on: ``type``: Events.On.Type_1 * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -1195,7 +1195,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Events.on.``type_2`` * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Events
+        abstract member on: ``type``: Events.On.Type_2 * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -1212,7 +1212,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Events.on.``type_3`` * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Events
+        abstract member on: ``type``: Events.On.Type_3 * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -1220,7 +1220,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Events.on.``type_4`` * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Events
+        abstract member on: ``type``: Events.On.Type_4 * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -1246,7 +1246,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Events.on.``type_5`` * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Events
+        abstract member on: ``type``: Events.On.Type_5 * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -1254,7 +1254,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Events.on.``type_6`` * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Events
+        abstract member on: ``type``: Events.On.Type_6 * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -1280,7 +1280,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Events.on.``type_7`` * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Events
+        abstract member on: ``type``: Events.On.Type_7 * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -1314,7 +1314,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Events.off.``type`` * ?fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Events
+        abstract member off: ``type``: Events.Off.Type * ?fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -1323,7 +1323,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Events.off.``type_1`` * ?fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Events
+        abstract member off: ``type``: Events.Off.Type_1 * ?fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -1332,7 +1332,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Events.off.``type_2`` * ?fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Events
+        abstract member off: ``type``: Events.Off.Type_2 * ?fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -1351,7 +1351,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Events.off.``type_3`` * ?fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Events
+        abstract member off: ``type``: Events.Off.Type_3 * ?fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -1360,7 +1360,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Events.off.``type_4`` * ?fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Events
+        abstract member off: ``type``: Events.Off.Type_4 * ?fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -1389,7 +1389,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Events.off.``type_5`` * ?fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Events
+        abstract member off: ``type``: Events.Off.Type_5 * ?fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -1398,7 +1398,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Events.off.``type_6`` * ?fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Events
+        abstract member off: ``type``: Events.Off.Type_6 * ?fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -1427,7 +1427,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Events.off.``type_7`` * ?fn: Leaflet.TileEventHandlerFn * ?context: obj -> Events
+        abstract member off: ``type``: Events.Off.Type_7 * ?fn: Leaflet.TileEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -1474,19 +1474,19 @@ module Leaflet =
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Events.listens.``type`` * ?propagate: bool -> bool
+        abstract member listens: ``type``: Events.Listens.Type * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Events.listens.``type_1`` * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Events.Listens.Type_1 * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Events.listens.``type_2`` * fn: Leaflet.LayerEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Events.Listens.Type_2 * fn: Leaflet.LayerEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Events.listens.``type_3`` * fn: Leaflet.LeafletEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Events.Listens.Type_3 * fn: Leaflet.LeafletEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
@@ -1495,11 +1495,11 @@ module Leaflet =
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Events.listens.``type_4`` * fn: Leaflet.PopupEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Events.Listens.Type_4 * fn: Leaflet.PopupEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Events.listens.``type_5`` * fn: Leaflet.TooltipEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Events.Listens.Type_5 * fn: Leaflet.TooltipEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
@@ -1513,11 +1513,11 @@ module Leaflet =
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Events.listens.``type_6`` * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Events.Listens.Type_6 * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Events.listens.``type_7`` * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Events.Listens.Type_7 * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
@@ -1531,7 +1531,7 @@ module Leaflet =
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Events.listens.``type_8`` * fn: Leaflet.TileEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Events.Listens.Type_8 * fn: Leaflet.TileEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
@@ -1544,15 +1544,15 @@ module Leaflet =
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Events.once.``type`` * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Events
+        abstract member once: ``type``: Events.Once.Type * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Events.once.``type_1`` * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Events
+        abstract member once: ``type``: Events.Once.Type_1 * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Events.once.``type_2`` * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Events
+        abstract member once: ``type``: Events.Once.Type_2 * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
@@ -1561,11 +1561,11 @@ module Leaflet =
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Events.once.``type_3`` * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Events
+        abstract member once: ``type``: Events.Once.Type_3 * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Events.once.``type_4`` * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Events
+        abstract member once: ``type``: Events.Once.Type_4 * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
@@ -1579,11 +1579,11 @@ module Leaflet =
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Events.once.``type_5`` * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Events
+        abstract member once: ``type``: Events.Once.Type_5 * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Events.once.``type_6`` * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Events
+        abstract member once: ``type``: Events.Once.Type_6 * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
@@ -1597,7 +1597,7 @@ module Leaflet =
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Events.once.``type_7`` * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Events
+        abstract member once: ``type``: Events.Once.Type_7 * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
@@ -1630,7 +1630,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Events.addEventListener.``type`` * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Events
+        abstract member addEventListener: ``type``: Events.AddEventListener.Type * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for on(...)
         ///
@@ -1642,7 +1642,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Events.addEventListener.``type_1`` * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Events
+        abstract member addEventListener: ``type``: Events.AddEventListener.Type_1 * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for on(...)
         ///
@@ -1654,7 +1654,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Events.addEventListener.``type_2`` * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Events
+        abstract member addEventListener: ``type``: Events.AddEventListener.Type_2 * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for on(...)
         ///
@@ -1679,7 +1679,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Events.addEventListener.``type_3`` * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Events
+        abstract member addEventListener: ``type``: Events.AddEventListener.Type_3 * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for on(...)
         ///
@@ -1691,7 +1691,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Events.addEventListener.``type_4`` * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Events
+        abstract member addEventListener: ``type``: Events.AddEventListener.Type_4 * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for on(...)
         ///
@@ -1729,7 +1729,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Events.addEventListener.``type_5`` * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Events
+        abstract member addEventListener: ``type``: Events.AddEventListener.Type_5 * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for on(...)
         ///
@@ -1741,7 +1741,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Events.addEventListener.``type_6`` * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Events
+        abstract member addEventListener: ``type``: Events.AddEventListener.Type_6 * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for on(...)
         ///
@@ -1779,7 +1779,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Events.addEventListener.``type_7`` * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Events
+        abstract member addEventListener: ``type``: Events.AddEventListener.Type_7 * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for on(...)
         ///
@@ -1828,7 +1828,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Events.removeEventListener.``type`` * ?fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Events
+        abstract member removeEventListener: ``type``: Events.RemoveEventListener.Type * ?fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for off(...)
         ///
@@ -1840,7 +1840,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Events.removeEventListener.``type_1`` * ?fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Events
+        abstract member removeEventListener: ``type``: Events.RemoveEventListener.Type_1 * ?fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for off(...)
         ///
@@ -1852,7 +1852,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Events.removeEventListener.``type_2`` * ?fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Events
+        abstract member removeEventListener: ``type``: Events.RemoveEventListener.Type_2 * ?fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for off(...)
         ///
@@ -1877,7 +1877,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Events.removeEventListener.``type_3`` * ?fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Events
+        abstract member removeEventListener: ``type``: Events.RemoveEventListener.Type_3 * ?fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for off(...)
         ///
@@ -1889,7 +1889,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Events.removeEventListener.``type_4`` * ?fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Events
+        abstract member removeEventListener: ``type``: Events.RemoveEventListener.Type_4 * ?fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for off(...)
         ///
@@ -1927,7 +1927,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Events.removeEventListener.``type_5`` * ?fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Events
+        abstract member removeEventListener: ``type``: Events.RemoveEventListener.Type_5 * ?fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for off(...)
         ///
@@ -1939,7 +1939,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Events.removeEventListener.``type_6`` * ?fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Events
+        abstract member removeEventListener: ``type``: Events.RemoveEventListener.Type_6 * ?fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for off(...)
         ///
@@ -1977,7 +1977,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Events.removeEventListener.``type_7`` * ?fn: Leaflet.TileEventHandlerFn * ?context: obj -> Events
+        abstract member removeEventListener: ``type``: Events.RemoveEventListener.Type_7 * ?fn: Leaflet.TileEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for off(...)
         ///
@@ -2026,19 +2026,19 @@ module Leaflet =
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Events.addOneTimeEventListener.``type`` * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Events
+        abstract member addOneTimeEventListener: ``type``: Events.AddOneTimeEventListener.Type * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for once(...)
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Events.addOneTimeEventListener.``type_1`` * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Events
+        abstract member addOneTimeEventListener: ``type``: Events.AddOneTimeEventListener.Type_1 * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for once(...)
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Events.addOneTimeEventListener.``type_2`` * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Events
+        abstract member addOneTimeEventListener: ``type``: Events.AddOneTimeEventListener.Type_2 * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for once(...)
         ///
@@ -2051,13 +2051,13 @@ module Leaflet =
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Events.addOneTimeEventListener.``type_3`` * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Events
+        abstract member addOneTimeEventListener: ``type``: Events.AddOneTimeEventListener.Type_3 * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for once(...)
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Events.addOneTimeEventListener.``type_4`` * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Events
+        abstract member addOneTimeEventListener: ``type``: Events.AddOneTimeEventListener.Type_4 * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for once(...)
         ///
@@ -2077,13 +2077,13 @@ module Leaflet =
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Events.addOneTimeEventListener.``type_5`` * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Events
+        abstract member addOneTimeEventListener: ``type``: Events.AddOneTimeEventListener.Type_5 * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for once(...)
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Events.addOneTimeEventListener.``type_6`` * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Events
+        abstract member addOneTimeEventListener: ``type``: Events.AddOneTimeEventListener.Type_6 * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for once(...)
         ///
@@ -2103,7 +2103,7 @@ module Leaflet =
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Events.addOneTimeEventListener.``type_7`` * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Events
+        abstract member addOneTimeEventListener: ``type``: Events.AddOneTimeEventListener.Type_7 * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Events
         /// <summary>
         /// Alias for once(...)
         ///
@@ -2158,7 +2158,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Evented.on.``type`` * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Evented
+        abstract member on: ``type``: Evented.On.Type * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -2166,7 +2166,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Evented.on.``type_1`` * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Evented
+        abstract member on: ``type``: Evented.On.Type_1 * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -2174,7 +2174,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Evented.on.``type_2`` * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Evented
+        abstract member on: ``type``: Evented.On.Type_2 * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -2191,7 +2191,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Evented.on.``type_3`` * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Evented
+        abstract member on: ``type``: Evented.On.Type_3 * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -2199,7 +2199,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Evented.on.``type_4`` * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Evented
+        abstract member on: ``type``: Evented.On.Type_4 * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -2225,7 +2225,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Evented.on.``type_5`` * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Evented
+        abstract member on: ``type``: Evented.On.Type_5 * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -2233,7 +2233,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Evented.on.``type_6`` * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Evented
+        abstract member on: ``type``: Evented.On.Type_6 * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -2259,7 +2259,7 @@ module Leaflet =
         /// (e.g. 'click dblclick').
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member on: ``type``: Evented.on.``type_7`` * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Evented
+        abstract member on: ``type``: Evented.On.Type_7 * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Adds a listener function (fn) to a particular event type of the object.
         /// You can optionally specify the context of the listener (object the this
@@ -2293,7 +2293,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Evented.off.``type`` * ?fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Evented
+        abstract member off: ``type``: Evented.Off.Type * ?fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -2302,7 +2302,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Evented.off.``type_1`` * ?fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Evented
+        abstract member off: ``type``: Evented.Off.Type_1 * ?fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -2311,7 +2311,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Evented.off.``type_2`` * ?fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Evented
+        abstract member off: ``type``: Evented.Off.Type_2 * ?fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -2330,7 +2330,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Evented.off.``type_3`` * ?fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Evented
+        abstract member off: ``type``: Evented.Off.Type_3 * ?fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -2339,7 +2339,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Evented.off.``type_4`` * ?fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Evented
+        abstract member off: ``type``: Evented.Off.Type_4 * ?fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -2368,7 +2368,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Evented.off.``type_5`` * ?fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Evented
+        abstract member off: ``type``: Evented.Off.Type_5 * ?fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -2377,7 +2377,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Evented.off.``type_6`` * ?fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Evented
+        abstract member off: ``type``: Evented.Off.Type_6 * ?fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -2406,7 +2406,7 @@ module Leaflet =
         /// Removes a set of type/listener pairs.
         /// Removes all listeners to all events on the object.
         /// </summary>
-        abstract member off: ``type``: Evented.off.``type_7`` * ?fn: Leaflet.TileEventHandlerFn * ?context: obj -> Evented
+        abstract member off: ``type``: Evented.Off.Type_7 * ?fn: Leaflet.TileEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Removes a previously added listener function. If no function is specified,
         /// it will remove all the listeners of that particular event from the object.
@@ -2453,19 +2453,19 @@ module Leaflet =
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Evented.listens.``type`` * ?propagate: bool -> bool
+        abstract member listens: ``type``: Evented.Listens.Type * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Evented.listens.``type_1`` * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Evented.Listens.Type_1 * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Evented.listens.``type_2`` * fn: Leaflet.LayerEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Evented.Listens.Type_2 * fn: Leaflet.LayerEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Evented.listens.``type_3`` * fn: Leaflet.LeafletEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Evented.Listens.Type_3 * fn: Leaflet.LeafletEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
@@ -2474,11 +2474,11 @@ module Leaflet =
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Evented.listens.``type_4`` * fn: Leaflet.PopupEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Evented.Listens.Type_4 * fn: Leaflet.PopupEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Evented.listens.``type_5`` * fn: Leaflet.TooltipEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Evented.Listens.Type_5 * fn: Leaflet.TooltipEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
@@ -2492,11 +2492,11 @@ module Leaflet =
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Evented.listens.``type_6`` * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Evented.Listens.Type_6 * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Evented.listens.``type_7`` * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Evented.Listens.Type_7 * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
@@ -2510,7 +2510,7 @@ module Leaflet =
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
-        abstract member listens: ``type``: Evented.listens.``type_8`` * fn: Leaflet.TileEventHandlerFn * ?context: obj * ?propagate: bool -> bool
+        abstract member listens: ``type``: Evented.Listens.Type_8 * fn: Leaflet.TileEventHandlerFn * ?context: obj * ?propagate: bool -> bool
         /// <summary>
         /// Returns true if a particular event type has any listeners attached to it.
         /// </summary>
@@ -2523,15 +2523,15 @@ module Leaflet =
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Evented.once.``type`` * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Evented
+        abstract member once: ``type``: Evented.Once.Type * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Evented.once.``type_1`` * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Evented
+        abstract member once: ``type``: Evented.Once.Type_1 * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Evented.once.``type_2`` * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Evented
+        abstract member once: ``type``: Evented.Once.Type_2 * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
@@ -2540,11 +2540,11 @@ module Leaflet =
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Evented.once.``type_3`` * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Evented
+        abstract member once: ``type``: Evented.Once.Type_3 * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Evented.once.``type_4`` * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Evented
+        abstract member once: ``type``: Evented.Once.Type_4 * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
@@ -2558,11 +2558,11 @@ module Leaflet =
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Evented.once.``type_5`` * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Evented
+        abstract member once: ``type``: Evented.Once.Type_5 * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Evented.once.``type_6`` * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Evented
+        abstract member once: ``type``: Evented.Once.Type_6 * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
@@ -2576,7 +2576,7 @@ module Leaflet =
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member once: ``type``: Evented.once.``type_7`` * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Evented
+        abstract member once: ``type``: Evented.Once.Type_7 * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
@@ -2609,7 +2609,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Evented.addEventListener.``type`` * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Evented
+        abstract member addEventListener: ``type``: Evented.AddEventListener.Type * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for on(...)
         ///
@@ -2621,7 +2621,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Evented.addEventListener.``type_1`` * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Evented
+        abstract member addEventListener: ``type``: Evented.AddEventListener.Type_1 * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for on(...)
         ///
@@ -2633,7 +2633,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Evented.addEventListener.``type_2`` * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Evented
+        abstract member addEventListener: ``type``: Evented.AddEventListener.Type_2 * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for on(...)
         ///
@@ -2658,7 +2658,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Evented.addEventListener.``type_3`` * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Evented
+        abstract member addEventListener: ``type``: Evented.AddEventListener.Type_3 * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for on(...)
         ///
@@ -2670,7 +2670,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Evented.addEventListener.``type_4`` * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Evented
+        abstract member addEventListener: ``type``: Evented.AddEventListener.Type_4 * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for on(...)
         ///
@@ -2708,7 +2708,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Evented.addEventListener.``type_5`` * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Evented
+        abstract member addEventListener: ``type``: Evented.AddEventListener.Type_5 * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for on(...)
         ///
@@ -2720,7 +2720,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Evented.addEventListener.``type_6`` * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Evented
+        abstract member addEventListener: ``type``: Evented.AddEventListener.Type_6 * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for on(...)
         ///
@@ -2758,7 +2758,7 @@ module Leaflet =
         ///
         /// Adds a set of type/listener pairs, e.g. {click: onClick, mousemove: onMouseMove}
         /// </summary>
-        abstract member addEventListener: ``type``: Evented.addEventListener.``type_7`` * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Evented
+        abstract member addEventListener: ``type``: Evented.AddEventListener.Type_7 * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for on(...)
         ///
@@ -2807,7 +2807,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Evented.removeEventListener.``type`` * ?fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Evented
+        abstract member removeEventListener: ``type``: Evented.RemoveEventListener.Type * ?fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for off(...)
         ///
@@ -2819,7 +2819,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Evented.removeEventListener.``type_1`` * ?fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Evented
+        abstract member removeEventListener: ``type``: Evented.RemoveEventListener.Type_1 * ?fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for off(...)
         ///
@@ -2831,7 +2831,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Evented.removeEventListener.``type_2`` * ?fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Evented
+        abstract member removeEventListener: ``type``: Evented.RemoveEventListener.Type_2 * ?fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for off(...)
         ///
@@ -2856,7 +2856,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Evented.removeEventListener.``type_3`` * ?fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Evented
+        abstract member removeEventListener: ``type``: Evented.RemoveEventListener.Type_3 * ?fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for off(...)
         ///
@@ -2868,7 +2868,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Evented.removeEventListener.``type_4`` * ?fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Evented
+        abstract member removeEventListener: ``type``: Evented.RemoveEventListener.Type_4 * ?fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for off(...)
         ///
@@ -2906,7 +2906,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Evented.removeEventListener.``type_5`` * ?fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Evented
+        abstract member removeEventListener: ``type``: Evented.RemoveEventListener.Type_5 * ?fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for off(...)
         ///
@@ -2918,7 +2918,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Evented.removeEventListener.``type_6`` * ?fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Evented
+        abstract member removeEventListener: ``type``: Evented.RemoveEventListener.Type_6 * ?fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for off(...)
         ///
@@ -2956,7 +2956,7 @@ module Leaflet =
         ///
         /// Removes a set of type/listener pairs.
         /// </summary>
-        abstract member removeEventListener: ``type``: Evented.removeEventListener.``type_7`` * ?fn: Leaflet.TileEventHandlerFn * ?context: obj -> Evented
+        abstract member removeEventListener: ``type``: Evented.RemoveEventListener.Type_7 * ?fn: Leaflet.TileEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for off(...)
         ///
@@ -3005,19 +3005,19 @@ module Leaflet =
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Evented.addOneTimeEventListener.``type`` * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Evented
+        abstract member addOneTimeEventListener: ``type``: Evented.AddOneTimeEventListener.Type * fn: Leaflet.LayersControlEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for once(...)
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Evented.addOneTimeEventListener.``type_1`` * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Evented
+        abstract member addOneTimeEventListener: ``type``: Evented.AddOneTimeEventListener.Type_1 * fn: Leaflet.LayerEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for once(...)
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Evented.addOneTimeEventListener.``type_2`` * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Evented
+        abstract member addOneTimeEventListener: ``type``: Evented.AddOneTimeEventListener.Type_2 * fn: Leaflet.LeafletEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for once(...)
         ///
@@ -3030,13 +3030,13 @@ module Leaflet =
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Evented.addOneTimeEventListener.``type_3`` * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Evented
+        abstract member addOneTimeEventListener: ``type``: Evented.AddOneTimeEventListener.Type_3 * fn: Leaflet.PopupEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for once(...)
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Evented.addOneTimeEventListener.``type_4`` * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Evented
+        abstract member addOneTimeEventListener: ``type``: Evented.AddOneTimeEventListener.Type_4 * fn: Leaflet.TooltipEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for once(...)
         ///
@@ -3056,13 +3056,13 @@ module Leaflet =
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Evented.addOneTimeEventListener.``type_5`` * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Evented
+        abstract member addOneTimeEventListener: ``type``: Evented.AddOneTimeEventListener.Type_5 * fn: Leaflet.LeafletMouseEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for once(...)
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Evented.addOneTimeEventListener.``type_6`` * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Evented
+        abstract member addOneTimeEventListener: ``type``: Evented.AddOneTimeEventListener.Type_6 * fn: Leaflet.LeafletKeyboardEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for once(...)
         ///
@@ -3082,7 +3082,7 @@ module Leaflet =
         ///
         /// Behaves as on(...), except the listener will only get fired once and then removed.
         /// </summary>
-        abstract member addOneTimeEventListener: ``type``: Evented.addOneTimeEventListener.``type_7`` * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Evented
+        abstract member addOneTimeEventListener: ``type``: Evented.AddOneTimeEventListener.Type_7 * fn: Leaflet.TileEventHandlerFn * ?context: obj -> Evented
         /// <summary>
         /// Alias for once(...)
         ///
@@ -3205,7 +3205,7 @@ module Leaflet =
         abstract member getTooltip: unit -> Leaflet.Tooltip option
         abstract member onAdd: map: Leaflet.Map -> Layer
         abstract member onRemove: map: Leaflet.Map -> Layer
-        abstract member getEvents: unit -> Layer.getEvents
+        abstract member getEvents: unit -> Layer.GetEvents
         abstract member getAttribution: unit -> string option
         abstract member beforeAdd: map: Leaflet.Map -> Layer
         abstract member options: Leaflet.LayerOptions with get, set
@@ -3280,26 +3280,26 @@ module Leaflet =
         abstract member tms: bool option with get, set
         abstract member zoomReverse: bool option with get, set
         abstract member detectRetina: bool option with get, set
-        abstract member crossOrigin: TileLayerOptions.crossOrigin option with get, set
-        abstract member referrerPolicy: TileLayerOptions.referrerPolicy option with get, set
+        abstract member crossOrigin: TileLayerOptions.CrossOrigin option with get, set
+        abstract member referrerPolicy: TileLayerOptions.ReferrerPolicy option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.crossOrigin, ?referrerPolicy: TileLayerOptions.referrerPolicy) : TileLayerOptions = nativeOnly
+        static member Create (?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.CrossOrigin, ?referrerPolicy: TileLayerOptions.ReferrerPolicy) : TileLayerOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (subdomains: string, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.crossOrigin, ?referrerPolicy: TileLayerOptions.referrerPolicy) : TileLayerOptions = nativeOnly
+        static member Create (subdomains: string, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.CrossOrigin, ?referrerPolicy: TileLayerOptions.ReferrerPolicy) : TileLayerOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (subdomains: ResizeArray<string>, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.crossOrigin, ?referrerPolicy: TileLayerOptions.referrerPolicy) : TileLayerOptions = nativeOnly
+        static member Create (subdomains: ResizeArray<string>, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.CrossOrigin, ?referrerPolicy: TileLayerOptions.ReferrerPolicy) : TileLayerOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (tileSize: float, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.crossOrigin, ?referrerPolicy: TileLayerOptions.referrerPolicy) : TileLayerOptions = nativeOnly
+        static member Create (tileSize: float, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.CrossOrigin, ?referrerPolicy: TileLayerOptions.ReferrerPolicy) : TileLayerOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (tileSize: float, subdomains: string, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.crossOrigin, ?referrerPolicy: TileLayerOptions.referrerPolicy) : TileLayerOptions = nativeOnly
+        static member Create (tileSize: float, subdomains: string, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.CrossOrigin, ?referrerPolicy: TileLayerOptions.ReferrerPolicy) : TileLayerOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (tileSize: float, subdomains: ResizeArray<string>, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.crossOrigin, ?referrerPolicy: TileLayerOptions.referrerPolicy) : TileLayerOptions = nativeOnly
+        static member Create (tileSize: float, subdomains: ResizeArray<string>, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.CrossOrigin, ?referrerPolicy: TileLayerOptions.ReferrerPolicy) : TileLayerOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (tileSize: Leaflet.Point, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.crossOrigin, ?referrerPolicy: TileLayerOptions.referrerPolicy) : TileLayerOptions = nativeOnly
+        static member Create (tileSize: Leaflet.Point, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.CrossOrigin, ?referrerPolicy: TileLayerOptions.ReferrerPolicy) : TileLayerOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (tileSize: Leaflet.Point, subdomains: string, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.crossOrigin, ?referrerPolicy: TileLayerOptions.referrerPolicy) : TileLayerOptions = nativeOnly
+        static member Create (tileSize: Leaflet.Point, subdomains: string, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.CrossOrigin, ?referrerPolicy: TileLayerOptions.ReferrerPolicy) : TileLayerOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (tileSize: Leaflet.Point, subdomains: ResizeArray<string>, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.crossOrigin, ?referrerPolicy: TileLayerOptions.referrerPolicy) : TileLayerOptions = nativeOnly
+        static member Create (tileSize: Leaflet.Point, subdomains: ResizeArray<string>, ?attribution: string, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: TileLayerOptions.CrossOrigin, ?referrerPolicy: TileLayerOptions.ReferrerPolicy) : TileLayerOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3336,7 +3336,7 @@ module Leaflet =
         abstract member crs: Leaflet.CRS option with get, set
         abstract member uppercase: bool option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?attribution: string, ?tileSize: U2<float, Leaflet.Point>, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?subdomains: U2<string, ResizeArray<string>>, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: WMSOptions.crossOrigin, ?referrerPolicy: WMSOptions.referrerPolicy, ?layers: string, ?styles: string, ?format: string, ?transparent: bool, ?version: string, ?crs: Leaflet.CRS, ?uppercase: bool) : WMSOptions = nativeOnly
+        static member Create (?attribution: string, ?tileSize: U2<float, Leaflet.Point>, ?opacity: float, ?updateWhenIdle: bool, ?updateWhenZooming: bool, ?updateInterval: float, ?zIndex: float, ?bounds: Leaflet.LatLngBoundsExpression, ?minZoom: float, ?maxZoom: float, ?maxNativeZoom: float, ?minNativeZoom: float, ?noWrap: bool, ?pane: string, ?className: string, ?keepBuffer: float, ?id: string, ?subdomains: U2<string, ResizeArray<string>>, ?errorTileUrl: string, ?zoomOffset: float, ?tms: bool, ?zoomReverse: bool, ?detectRetina: bool, ?crossOrigin: WMSOptions.CrossOrigin, ?referrerPolicy: WMSOptions.ReferrerPolicy, ?layers: string, ?styles: string, ?format: string, ?transparent: bool, ?version: string, ?crs: Leaflet.CRS, ?uppercase: bool) : WMSOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3387,12 +3387,12 @@ module Leaflet =
         abstract member opacity: float option with get, set
         abstract member alt: string option with get, set
         abstract member interactive: bool option with get, set
-        abstract member crossOrigin: ImageOverlayOptions.crossOrigin option with get, set
+        abstract member crossOrigin: ImageOverlayOptions.CrossOrigin option with get, set
         abstract member errorOverlayUrl: string option with get, set
         abstract member zIndex: float option with get, set
         abstract member className: string option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?pane: string, ?attribution: string, ?bubblingMouseEvents: bool, ?opacity: float, ?alt: string, ?interactive: bool, ?crossOrigin: ImageOverlayOptions.crossOrigin, ?errorOverlayUrl: string, ?zIndex: float, ?className: string) : ImageOverlayOptions = nativeOnly
+        static member Create (?pane: string, ?attribution: string, ?bubblingMouseEvents: bool, ?opacity: float, ?alt: string, ?interactive: bool, ?crossOrigin: ImageOverlayOptions.CrossOrigin, ?errorOverlayUrl: string, ?zIndex: float, ?className: string) : ImageOverlayOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3503,7 +3503,7 @@ module Leaflet =
         abstract member muted: bool option with get, set
         abstract member playsInline: bool option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?pane: string, ?attribution: string, ?bubblingMouseEvents: bool, ?opacity: float, ?alt: string, ?interactive: bool, ?crossOrigin: VideoOverlayOptions.crossOrigin, ?errorOverlayUrl: string, ?zIndex: float, ?className: string, ?autoplay: bool, ?loop: bool, ?keepAspectRatio: bool, ?muted: bool, ?playsInline: bool) : VideoOverlayOptions = nativeOnly
+        static member Create (?pane: string, ?attribution: string, ?bubblingMouseEvents: bool, ?opacity: float, ?alt: string, ?interactive: bool, ?crossOrigin: VideoOverlayOptions.CrossOrigin, ?errorOverlayUrl: string, ?zIndex: float, ?className: string, ?autoplay: bool, ?loop: bool, ?keepAspectRatio: bool, ?muted: bool, ?playsInline: bool) : VideoOverlayOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3684,7 +3684,7 @@ module Leaflet =
         abstract member getLatLng: unit -> Leaflet.LatLng
         abstract member setRadius: radius: float -> CircleMarker<'P>
         abstract member getRadius: unit -> float
-        abstract member setStyle: options: CircleMarker.setStyle.options -> CircleMarker<'P>
+        abstract member setStyle: options: CircleMarker.SetStyle.Options -> CircleMarker<'P>
         abstract member feature: Glutinum.Geojson.Feature<Glutinum.Geojson.Point, 'P> option with get, set
 
     type CircleMarker =
@@ -3874,7 +3874,7 @@ module Leaflet =
         /// }
         /// </code>
         /// </summary>
-        abstract member pointToLayer: GeoJSONOptions.pointToLayer option with get, set
+        abstract member pointToLayer: GeoJSONOptions.PointToLayer option with get, set
         /// <summary>
         /// PathOptions or a Function defining the Path options for styling GeoJSON lines and polygons,
         /// called internally when data is added.
@@ -3898,7 +3898,7 @@ module Leaflet =
         /// function (feature, layer) {}
         /// </code>
         /// </summary>
-        abstract member onEachFeature: GeoJSONOptions.onEachFeature option with get, set
+        abstract member onEachFeature: GeoJSONOptions.OnEachFeature option with get, set
         /// <summary>
         /// A Function that will be used to decide whether to show a feature or not.
         ///
@@ -3921,11 +3921,11 @@ module Leaflet =
         /// </summary>
         abstract member markersInheritOptions: bool option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?pane: string, ?attribution: string, ?interactive: bool, ?bubblingMouseEvents: bool, ?pointToLayer: GeoJSONOptions.pointToLayer_1<'P>, ?onEachFeature: GeoJSONOptions.onEachFeature_1<'G, 'P>, ?filter: (Glutinum.Geojson.Feature<'G, 'P> -> bool), ?coordsToLatLng: (U2<float * float, float * float * float> -> Leaflet.LatLng), ?markersInheritOptions: bool) : GeoJSONOptions<'P, 'G> = nativeOnly
+        static member Create (?pane: string, ?attribution: string, ?interactive: bool, ?bubblingMouseEvents: bool, ?pointToLayer: GeoJSONOptions.PointToLayer_1<'P>, ?onEachFeature: GeoJSONOptions.OnEachFeature_1<'G, 'P>, ?filter: (Glutinum.Geojson.Feature<'G, 'P> -> bool), ?coordsToLatLng: (U2<float * float, float * float * float> -> Leaflet.LatLng), ?markersInheritOptions: bool) : GeoJSONOptions<'P, 'G> = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (style: Leaflet.PathOptions, ?pane: string, ?attribution: string, ?interactive: bool, ?bubblingMouseEvents: bool, ?pointToLayer: GeoJSONOptions.pointToLayer_1<'P>, ?onEachFeature: GeoJSONOptions.onEachFeature_1<'G, 'P>, ?filter: (Glutinum.Geojson.Feature<'G, 'P> -> bool), ?coordsToLatLng: (U2<float * float, float * float * float> -> Leaflet.LatLng), ?markersInheritOptions: bool) : GeoJSONOptions<'P, 'G> = nativeOnly
+        static member Create (style: Leaflet.PathOptions, ?pane: string, ?attribution: string, ?interactive: bool, ?bubblingMouseEvents: bool, ?pointToLayer: GeoJSONOptions.PointToLayer_1<'P>, ?onEachFeature: GeoJSONOptions.OnEachFeature_1<'G, 'P>, ?filter: (Glutinum.Geojson.Feature<'G, 'P> -> bool), ?coordsToLatLng: (U2<float * float, float * float * float> -> Leaflet.LatLng), ?markersInheritOptions: bool) : GeoJSONOptions<'P, 'G> = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (style: Leaflet.StyleFunction<'P>, ?pane: string, ?attribution: string, ?interactive: bool, ?bubblingMouseEvents: bool, ?pointToLayer: GeoJSONOptions.pointToLayer_1<'P>, ?onEachFeature: GeoJSONOptions.onEachFeature_1<'G, 'P>, ?filter: (Glutinum.Geojson.Feature<'G, 'P> -> bool), ?coordsToLatLng: (U2<float * float, float * float * float> -> Leaflet.LatLng), ?markersInheritOptions: bool) : GeoJSONOptions<'P, 'G> = nativeOnly
+        static member Create (style: Leaflet.StyleFunction<'P>, ?pane: string, ?attribution: string, ?interactive: bool, ?bubblingMouseEvents: bool, ?pointToLayer: GeoJSONOptions.PointToLayer_1<'P>, ?onEachFeature: GeoJSONOptions.OnEachFeature_1<'G, 'P>, ?filter: (Glutinum.Geojson.Feature<'G, 'P> -> bool), ?coordsToLatLng: (U2<float * float, float * float * float> -> Leaflet.LatLng), ?markersInheritOptions: bool) : GeoJSONOptions<'P, 'G> = nativeOnly
 
     /// <summary>
     /// Represents a GeoJSON object or an array of GeoJSON objects.
@@ -4198,9 +4198,9 @@ module Leaflet =
             /// [<c>L.Layer</c>](https://leafletjs.com/reference.html#layer) instances and their names, as in
             /// <c>sortFunction(layerA, layerB, nameA, nameB)</c>. By default, it sorts layers alphabetically by their name.
             /// </summary>
-            abstract member sortFunction: Leaflet.Control_.LayersOptions.sortFunction option with get, set
+            abstract member sortFunction: Leaflet.Control_.LayersOptions.SortFunction option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?position: Leaflet.ControlPosition, ?collapsed: bool, ?autoZIndex: bool, ?hideSingleBase: bool, ?sortLayers: bool, ?sortFunction: Leaflet.Control_.LayersOptions.sortFunction) : LayersOptions = nativeOnly
+            static member Create (?position: Leaflet.ControlPosition, ?collapsed: bool, ?autoZIndex: bool, ?hideSingleBase: bool, ?sortLayers: bool, ?sortFunction: Leaflet.Control_.LayersOptions.SortFunction) : LayersOptions = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -4238,7 +4238,7 @@ module Leaflet =
 
         module LayersOptions =
 
-            type sortFunction =
+            type SortFunction =
                 delegate of layerA: Leaflet.Layer * layerB: Leaflet.Layer * nameA: string * nameB: string -> float
 
     module control_ =
@@ -4624,13 +4624,13 @@ module Leaflet =
             [<Emit("$0.on($1...)")>]
             abstract member on: el: Glutinum.Web.HTMLElement * types: string * fn: Leaflet.DomEvent_.EventHandlerFn * ?context: obj -> Leaflet.DomEvent_.Exports
             [<Emit("$0.on($1...)")>]
-            abstract member on: el: Glutinum.Web.HTMLElement * eventMap: Leaflet.DomEvent_.Exports.on.eventMap * ?context: obj -> Leaflet.DomEvent_.Exports
+            abstract member on: el: Glutinum.Web.HTMLElement * eventMap: Leaflet.DomEvent_.Exports.On.EventMap * ?context: obj -> Leaflet.DomEvent_.Exports
             [<Emit("$0.off($1...)")>]
             abstract member off: el: Glutinum.Web.HTMLElement -> Leaflet.DomEvent_.Exports
             [<Emit("$0.off($1...)")>]
             abstract member off: el: Glutinum.Web.HTMLElement * types: string * fn: Leaflet.DomEvent_.EventHandlerFn * ?context: obj -> Leaflet.DomEvent_.Exports
             [<Emit("$0.off($1...)")>]
-            abstract member off: el: Glutinum.Web.HTMLElement * eventMap: Leaflet.DomEvent_.Exports.off.eventMap * ?context: obj -> Leaflet.DomEvent_.Exports
+            abstract member off: el: Glutinum.Web.HTMLElement * eventMap: Leaflet.DomEvent_.Exports.Off.EventMap * ?context: obj -> Leaflet.DomEvent_.Exports
             [<Emit("$0.stopPropagation($1...)")>]
             abstract member stopPropagation: ev: Leaflet.LeafletMouseEvent -> Leaflet.DomEvent_.Exports
             [<Emit("$0.stopPropagation($1...)")>]
@@ -4660,11 +4660,11 @@ module Leaflet =
             [<Emit("$0.addListener($1...)")>]
             abstract member addListener: el: Glutinum.Web.HTMLElement * types: string * fn: Leaflet.DomEvent_.EventHandlerFn * ?context: obj -> Leaflet.DomEvent_.Exports
             [<Emit("$0.addListener($1...)")>]
-            abstract member addListener: el: Glutinum.Web.HTMLElement * eventMap: Leaflet.DomEvent_.Exports.addListener.eventMap * ?context: obj -> Leaflet.DomEvent_.Exports
+            abstract member addListener: el: Glutinum.Web.HTMLElement * eventMap: Leaflet.DomEvent_.Exports.AddListener.EventMap * ?context: obj -> Leaflet.DomEvent_.Exports
             [<Emit("$0.removeListener($1...)")>]
             abstract member removeListener: el: Glutinum.Web.HTMLElement * types: string * fn: Leaflet.DomEvent_.EventHandlerFn * ?context: obj -> Leaflet.DomEvent_.Exports
             [<Emit("$0.removeListener($1...)")>]
-            abstract member removeListener: el: Glutinum.Web.HTMLElement * eventMap: Leaflet.DomEvent_.Exports.removeListener.eventMap * ?context: obj -> Leaflet.DomEvent_.Exports
+            abstract member removeListener: el: Glutinum.Web.HTMLElement * eventMap: Leaflet.DomEvent_.Exports.RemoveListener.EventMap * ?context: obj -> Leaflet.DomEvent_.Exports
             [<Emit("$0.getPropagationPath($1...)")>]
             abstract member getPropagationPath: ev: Glutinum.Web.Event -> ResizeArray<Glutinum.Web.HTMLElement>
 
@@ -4721,45 +4721,45 @@ module Leaflet =
 
         module Exports =
 
-            module on =
+            module On =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type eventMap =
+                type EventMap =
                     [<EmitIndexer>]
                     abstract member Item: eventName: string -> Leaflet.DomEvent_.EventHandlerFn with get, set
                     [<Emit("Object.fromEntries($0)")>]
-                    static member Create (entries: seq<string * Leaflet.DomEvent_.EventHandlerFn>) : eventMap = nativeOnly
+                    static member Create (entries: seq<string * Leaflet.DomEvent_.EventHandlerFn>) : EventMap = nativeOnly
 
-            module off =
+            module Off =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type eventMap =
+                type EventMap =
                     [<EmitIndexer>]
                     abstract member Item: eventName: string -> Leaflet.DomEvent_.EventHandlerFn with get, set
                     [<Emit("Object.fromEntries($0)")>]
-                    static member Create (entries: seq<string * Leaflet.DomEvent_.EventHandlerFn>) : eventMap = nativeOnly
+                    static member Create (entries: seq<string * Leaflet.DomEvent_.EventHandlerFn>) : EventMap = nativeOnly
 
-            module addListener =
+            module AddListener =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type eventMap =
+                type EventMap =
                     [<EmitIndexer>]
                     abstract member Item: eventName: string -> Leaflet.DomEvent_.EventHandlerFn with get, set
                     [<Emit("Object.fromEntries($0)")>]
-                    static member Create (entries: seq<string * Leaflet.DomEvent_.EventHandlerFn>) : eventMap = nativeOnly
+                    static member Create (entries: seq<string * Leaflet.DomEvent_.EventHandlerFn>) : EventMap = nativeOnly
 
-            module removeListener =
+            module RemoveListener =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type eventMap =
+                type EventMap =
                     [<EmitIndexer>]
                     abstract member Item: eventName: string -> Leaflet.DomEvent_.EventHandlerFn with get, set
                     [<Emit("Object.fromEntries($0)")>]
-                    static member Create (entries: seq<string * Leaflet.DomEvent_.EventHandlerFn>) : eventMap = nativeOnly
+                    static member Create (entries: seq<string * Leaflet.DomEvent_.EventHandlerFn>) : EventMap = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -4859,9 +4859,9 @@ module Leaflet =
         /// Name of the pane or the pane as HTML-Element
         /// </summary>
         abstract member getPane: pane: Glutinum.Web.HTMLElement -> Glutinum.Web.HTMLElement option
-        abstract member getPanes: unit -> Map.getPanes
+        abstract member getPanes: unit -> Map.GetPanes
         abstract member getContainer: unit -> Glutinum.Web.HTMLElement
-        abstract member whenReady: fn: (Map.whenReady.fn.event -> unit) * ?context: obj -> Map
+        abstract member whenReady: fn: (Map.WhenReady.Fn.Event -> unit) * ?context: obj -> Map
         abstract member getCenter: unit -> Leaflet.LatLng
         abstract member getZoom: unit -> float
         abstract member getBounds: unit -> Leaflet.LatLngBounds
@@ -4946,9 +4946,9 @@ module Leaflet =
     type IconOptions =
         inherit Leaflet.BaseIconOptions
         abstract member iconUrl: string with get, set
-        abstract member crossOrigin: IconOptions.crossOrigin option with get, set
+        abstract member crossOrigin: IconOptions.CrossOrigin option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (iconUrl: string, ?pane: string, ?attribution: string, ?iconRetinaUrl: string, ?iconSize: Leaflet.PointExpression, ?iconAnchor: Leaflet.PointExpression, ?popupAnchor: Leaflet.PointExpression, ?tooltipAnchor: Leaflet.PointExpression, ?shadowUrl: string, ?shadowRetinaUrl: string, ?shadowSize: Leaflet.PointExpression, ?shadowAnchor: Leaflet.PointExpression, ?className: string, ?crossOrigin: IconOptions.crossOrigin) : IconOptions = nativeOnly
+        static member Create (iconUrl: string, ?pane: string, ?attribution: string, ?iconRetinaUrl: string, ?iconSize: Leaflet.PointExpression, ?iconAnchor: Leaflet.PointExpression, ?popupAnchor: Leaflet.PointExpression, ?tooltipAnchor: Leaflet.PointExpression, ?shadowUrl: string, ?shadowRetinaUrl: string, ?shadowSize: Leaflet.PointExpression, ?shadowAnchor: Leaflet.PointExpression, ?className: string, ?crossOrigin: IconOptions.CrossOrigin) : IconOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -5219,35 +5219,35 @@ module Leaflet =
 
     module CRS =
 
-        type latLngToPoint =
+        type LatLngToPoint =
             delegate of latlng: Leaflet.LatLngExpression * zoom: float -> Leaflet.Point
 
-        type pointToLatLng =
+        type PointToLatLng =
             delegate of point: Leaflet.PointExpression * zoom: float -> Leaflet.LatLng
 
-        type distance =
+        type Distance =
             delegate of latlng1: Leaflet.LatLngExpression * latlng2: Leaflet.LatLngExpression -> float
 
     module Events =
 
-        module on =
+        module On =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -5271,19 +5271,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | click
                 | dblclick
                 | mousedown
@@ -5296,37 +5296,37 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | tileunload
                 | tileloadstart
                 | tileload
                 | tileabort
 
-        module off =
+        module Off =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -5350,19 +5350,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | click
                 | dblclick
                 | mousedown
@@ -5375,24 +5375,24 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | tileunload
                 | tileloadstart
                 | tileload
                 | tileabort
 
-        module listens =
+        module Listens =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
@@ -5446,20 +5446,20 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -5483,19 +5483,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | click
                 | dblclick
                 | mousedown
@@ -5508,37 +5508,37 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_8`` =
+            type Type_8 =
                 | tileunload
                 | tileloadstart
                 | tileload
                 | tileabort
 
-        module once =
+        module Once =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -5562,19 +5562,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | click
                 | dblclick
                 | mousedown
@@ -5587,37 +5587,37 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | tileunload
                 | tileloadstart
                 | tileload
                 | tileabort
 
-        module addEventListener =
+        module AddEventListener =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -5641,19 +5641,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | click
                 | dblclick
                 | mousedown
@@ -5666,37 +5666,37 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | tileunload
                 | tileloadstart
                 | tileload
                 | tileabort
 
-        module removeEventListener =
+        module RemoveEventListener =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -5720,19 +5720,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | click
                 | dblclick
                 | mousedown
@@ -5745,37 +5745,37 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | tileunload
                 | tileloadstart
                 | tileload
                 | tileabort
 
-        module addOneTimeEventListener =
+        module AddOneTimeEventListener =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -5799,19 +5799,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | click
                 | dblclick
                 | mousedown
@@ -5824,14 +5824,14 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | tileunload
                 | tileloadstart
                 | tileload
@@ -5839,24 +5839,24 @@ module Leaflet =
 
     module Evented =
 
-        module on =
+        module On =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -5880,19 +5880,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | click
                 | dblclick
                 | mousedown
@@ -5905,37 +5905,37 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | tileunload
                 | tileloadstart
                 | tileload
                 | tileabort
 
-        module off =
+        module Off =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -5959,19 +5959,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | click
                 | dblclick
                 | mousedown
@@ -5984,24 +5984,24 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | tileunload
                 | tileloadstart
                 | tileload
                 | tileabort
 
-        module listens =
+        module Listens =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
@@ -6055,20 +6055,20 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -6092,19 +6092,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | click
                 | dblclick
                 | mousedown
@@ -6117,37 +6117,37 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_8`` =
+            type Type_8 =
                 | tileunload
                 | tileloadstart
                 | tileload
                 | tileabort
 
-        module once =
+        module Once =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -6171,19 +6171,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | click
                 | dblclick
                 | mousedown
@@ -6196,37 +6196,37 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | tileunload
                 | tileloadstart
                 | tileload
                 | tileabort
 
-        module addEventListener =
+        module AddEventListener =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -6250,19 +6250,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | click
                 | dblclick
                 | mousedown
@@ -6275,37 +6275,37 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | tileunload
                 | tileloadstart
                 | tileload
                 | tileabort
 
-        module removeEventListener =
+        module RemoveEventListener =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -6329,19 +6329,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | click
                 | dblclick
                 | mousedown
@@ -6354,37 +6354,37 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | tileunload
                 | tileloadstart
                 | tileload
                 | tileabort
 
-        module addOneTimeEventListener =
+        module AddOneTimeEventListener =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type`` =
+            type Type =
                 | baselayerchange
                 | overlayadd
                 | overlayremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_1`` =
+            type Type_1 =
                 | layeradd
                 | layerremove
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_2`` =
+            type Type_2 =
                 | zoomlevelschange
                 | unload
                 | viewreset
@@ -6408,19 +6408,19 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_3`` =
+            type Type_3 =
                 | popupopen
                 | popupclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_4`` =
+            type Type_4 =
                 | tooltipopen
                 | tooltipclose
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_5`` =
+            type Type_5 =
                 | click
                 | dblclick
                 | mousedown
@@ -6433,14 +6433,14 @@ module Leaflet =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_6`` =
+            type Type_6 =
                 | keypress
                 | keydown
                 | keyup
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type ``type_7`` =
+            type Type_7 =
                 | tileunload
                 | tileloadstart
                 | tileload
@@ -6450,11 +6450,11 @@ module Leaflet =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getEvents =
+        type GetEvents =
             [<EmitIndexer>]
             abstract member Item: name: string -> Leaflet.LeafletEventHandlerFn with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * Leaflet.LeafletEventHandlerFn>) : getEvents = nativeOnly
+            static member Create (entries: seq<string * Leaflet.LeafletEventHandlerFn>) : GetEvents = nativeOnly
 
     module InternalTiles =
 
@@ -6474,7 +6474,7 @@ module Leaflet =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type crossOrigin =
+        type CrossOrigin =
             | anonymous
             | ``use-credentials``
             | [<CompiledName("")>] _EMPTY_
@@ -6483,7 +6483,7 @@ module Leaflet =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type referrerPolicy =
+        type ReferrerPolicy =
             | ``no-referrer``
             | ``no-referrer-when-downgrade``
             | origin
@@ -6499,7 +6499,7 @@ module Leaflet =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type crossOrigin =
+        type CrossOrigin =
             | anonymous
             | ``use-credentials``
             | [<CompiledName("")>] _EMPTY_
@@ -6508,7 +6508,7 @@ module Leaflet =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type referrerPolicy =
+        type ReferrerPolicy =
             | ``no-referrer``
             | ``no-referrer-when-downgrade``
             | origin
@@ -6524,7 +6524,7 @@ module Leaflet =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type crossOrigin =
+        type CrossOrigin =
             | anonymous
             | ``use-credentials``
             | [<CompiledName("")>] _EMPTY_
@@ -6535,7 +6535,7 @@ module Leaflet =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type crossOrigin =
+        type CrossOrigin =
             | anonymous
             | ``use-credentials``
             | [<CompiledName("")>] _EMPTY_
@@ -6544,11 +6544,11 @@ module Leaflet =
 
     module CircleMarker =
 
-        module setStyle =
+        module SetStyle =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member radius: float option with get, set
                 abstract member stroke: bool option with get, set
                 abstract member color: string option with get, set
@@ -6571,16 +6571,16 @@ module Leaflet =
 
     module GeoJSONOptions =
 
-        type pointToLayer =
+        type PointToLayer =
             delegate of geoJsonPoint: Glutinum.Geojson.Feature<Glutinum.Geojson.Point, obj> * latlng: Leaflet.LatLng -> Leaflet.Layer
 
-        type onEachFeature =
+        type OnEachFeature =
             delegate of feature: Glutinum.Geojson.Feature<obj, obj> * layer: Leaflet.Layer -> unit
 
-        type pointToLayer_1<'P> =
+        type PointToLayer_1<'P> =
             delegate of geoJsonPoint: Glutinum.Geojson.Feature<Glutinum.Geojson.Point, 'P> * latlng: Leaflet.LatLng -> Leaflet.Layer
 
-        type onEachFeature_1<'G, 'P> =
+        type OnEachFeature_1<'G, 'P> =
             delegate of feature: Glutinum.Geojson.Feature<'G, 'P> * layer: Leaflet.Layer -> unit
 
     module Handler =
@@ -6595,7 +6595,7 @@ module Leaflet =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getPanes =
+        type GetPanes =
             abstract member mapPane: Glutinum.Web.HTMLElement with get, set
             abstract member tilePane: Glutinum.Web.HTMLElement with get, set
             abstract member overlayPane: Glutinum.Web.HTMLElement with get, set
@@ -6606,22 +6606,22 @@ module Leaflet =
             [<EmitIndexer>]
             abstract member Item: name: string -> Glutinum.Web.HTMLElement with get, set
 
-        module whenReady =
+        module WhenReady =
 
-            module fn =
+            module Fn =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type event =
+                type Event =
                     abstract member target: Leaflet.Map with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (target: Leaflet.Map) : event = nativeOnly
+                    static member Create (target: Leaflet.Map) : Event = nativeOnly
 
     module IconOptions =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type crossOrigin =
+        type CrossOrigin =
             | anonymous
             | ``use-credentials``
             | [<CompiledName("")>] _EMPTY_
@@ -6630,23 +6630,23 @@ module Leaflet =
 
     module Exports =
 
-        module latLng__ =
+        module LatLng =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type coords =
+            type Coords =
                 abstract member lat: float with get, set
                 abstract member lng: float with get, set
                 abstract member alt: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (lat: float, lng: float, ?alt: float) : coords = nativeOnly
+                static member Create (lat: float, lng: float, ?alt: float) : Coords = nativeOnly
 
-        module point__ =
+        module Point =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type coords =
+            type Coords =
                 abstract member x: float with get, set
                 abstract member y: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (x: float, y: float) : coords = nativeOnly
+                static member Create (x: float, y: float) : Coords = nativeOnly

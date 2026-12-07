@@ -122,7 +122,7 @@ module Chalk =
         /// chalk.rgb(222, 173, 237);
         /// </code>
         /// </example>
-        abstract member rgb: ChalkInstance.rgb with get, set
+        abstract member rgb: ChalkInstance.Rgb with get, set
         /// <summary>
         /// Use HEX value to set text color.
         /// </summary>
@@ -160,7 +160,7 @@ module Chalk =
         /// chalk.bgRgb(222, 173, 237);
         /// </code>
         /// </example>
-        abstract member bgRgb: ChalkInstance.bgRgb with get, set
+        abstract member bgRgb: ChalkInstance.BgRgb with get, set
         /// <summary>
         /// Use HEX value to set background color.
         /// </summary>
@@ -200,7 +200,7 @@ module Chalk =
         /// chalk.underlineRgb(222, 173, 237).underlineCurly('Hello, world!');
         /// </code>
         /// </example>
-        abstract member underlineRgb: ChalkInstance.underlineRgb with get, set
+        abstract member underlineRgb: ChalkInstance.UnderlineRgb with get, set
         /// <summary>
         /// Use HEX value to set underline color.
         ///
@@ -638,8 +638,8 @@ module Chalk =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type ColorName =
-        | ForegroundColorName of Chalk.ForegroundColorName
-        | BackgroundColorName of Chalk.BackgroundColorName
+        | Case1 of Chalk.ForegroundColorName
+        | Case2 of Chalk.BackgroundColorName
 
         [<Emit("$0")>]
         static member op_Implicit(value: Chalk.ForegroundColorName) : ColorName = nativeOnly
@@ -653,13 +653,13 @@ module Chalk =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Chalk.BackgroundColorName) : ColorName = nativeOnly
 
-        /// Unchecked, the value as <c>ForegroundColorName</c> whatever case it holds
+        /// Unchecked, the value as <c>Case1</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsForegroundColorName: Chalk.ForegroundColorName = nativeOnly
+        member _.AsCase1: Chalk.ForegroundColorName = nativeOnly
 
-        /// Unchecked, the value as <c>BackgroundColorName</c> whatever case it holds
+        /// Unchecked, the value as <c>Case2</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsBackgroundColorName: Chalk.BackgroundColorName = nativeOnly
+        member _.AsCase2: Chalk.BackgroundColorName = nativeOnly
 
     [<RequireQualifiedAccess>]
     type ColorSupportLevel =
@@ -799,13 +799,13 @@ module Chalk =
 
     module ChalkInstance =
 
-        type rgb =
+        type Rgb =
             delegate of red: float * green: float * blue: float -> ChalkInstance
 
-        type bgRgb =
+        type BgRgb =
             delegate of red: float * green: float * blue: float -> ChalkInstance
 
-        type underlineRgb =
+        type UnderlineRgb =
             delegate of red: float * green: float * blue: float -> ChalkInstance
 
     module Exports =
@@ -818,17 +818,17 @@ module Chalk =
                 [<EmitConstructor>]
                 abstract member Create: ?options: Chalk.Options -> Chalk.ChalkInstance
 
-        module chalkStderr__ =
+        module ChalkStderr =
 
             module Type =
 
                 module ChalkInstance =
 
-                    type rgb =
+                    type Rgb =
                         delegate of red: float * green: float * blue: float -> ChalkInstance
 
-                    type bgRgb =
+                    type BgRgb =
                         delegate of red: float * green: float * blue: float -> ChalkInstance
 
-                    type underlineRgb =
+                    type UnderlineRgb =
                         delegate of red: float * green: float * blue: float -> ChalkInstance

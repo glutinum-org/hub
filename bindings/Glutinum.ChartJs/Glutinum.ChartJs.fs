@@ -19,7 +19,7 @@ module ChartJs =
         [<Import("animator", "chart.js")>]
         static member inline animator: ChartJs.Animator = nativeOnly
         [<Import("easingEffects", "chart.js/helpers")>]
-        static member inline easingEffects: ChartJs.Exports.easingEffects__.Type = nativeOnly
+        static member inline easingEffects: ChartJs.Exports.EasingEffects.Type = nativeOnly
         [<Import("_detectPlatform", "chart.js")>]
         static member _detectPlatform (canvas: obj) : obj = nativeOnly
         [<Import("Colors", "chart.js")>]
@@ -47,7 +47,7 @@ module ChartJs =
         [<Import("Interaction", "chart.js")>]
         static member inline Interaction: ChartJs.Exports.Interaction__.Type = nativeOnly
         [<Import("layouts", "chart.js")>]
-        static member inline layouts: ChartJs.Exports.layouts__.Type = nativeOnly
+        static member inline layouts: ChartJs.Exports.Layouts.Type = nativeOnly
         [<Import("registry", "chart.js")>]
         static member inline registry: ChartJs.Registry = nativeOnly
         [<Import("Ticks", "chart.js")>]
@@ -97,7 +97,7 @@ module ChartJs =
         [<Import("DatasetController", "chart.js"); EmitConstructor>]
         static member DatasetController<'TType, 'TElement, 'TDatasetElement, 'TParsedData> (chart: ChartJs.dist.types.Chart, datasetIndex: float) : DatasetController<'TType, 'TElement, 'TDatasetElement, 'TParsedData> = nativeOnly
         [<Import("Scale", "chart.js"); EmitConstructor>]
-        static member Scale (cfg: ChartJs.Exports.Scale.cfg) : Scale = nativeOnly
+        static member Scale (cfg: ChartJs.Exports.Scale.Cfg) : Scale = nativeOnly
         [<Import("BasePlatform", "chart.js"); EmitConstructor>]
         static member BasePlatform () : BasePlatform = nativeOnly
         [<Import("BasicPlatform", "chart.js"); EmitConstructor>]
@@ -121,9 +121,9 @@ module ChartJs =
         [<Import("Chart", "chart.js"); EmitConstructor>]
         static member Chart<'TType, 'TData, 'TLabel> (item: Glutinum.Web.HTMLCanvasElement, config: ChartJs.ChartConfigurationCustomTypesPerDataset<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
         [<Import("Chart", "chart.js"); EmitConstructor>]
-        static member Chart<'TType, 'TData, 'TLabel> (item: ChartJs.Exports.Chart.item, config: ChartJs.ChartConfiguration<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
+        static member Chart<'TType, 'TData, 'TLabel> (item: ChartJs.Exports.Chart.Item, config: ChartJs.ChartConfiguration<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
         [<Import("Chart", "chart.js"); EmitConstructor>]
-        static member Chart<'TType, 'TData, 'TLabel> (item: ChartJs.Exports.Chart.item, config: ChartJs.ChartConfigurationCustomTypesPerDataset<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
+        static member Chart<'TType, 'TData, 'TLabel> (item: ChartJs.Exports.Chart.Item, config: ChartJs.ChartConfigurationCustomTypesPerDataset<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
         [<Import("Chart", "chart.js"); EmitConstructor>]
         static member Chart<'TType, 'TData, 'TLabel> (item: ArrayLike<U2<Glutinum.Web.CanvasRenderingContext2D, Glutinum.Web.HTMLCanvasElement>>, config: ChartJs.ChartConfiguration<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
         [<Import("Chart", "chart.js"); EmitConstructor>]
@@ -172,7 +172,7 @@ module ChartJs =
         /// Returns a map of time formats for the supported formatting units defined
         /// in Unit as well as 'datetime' representing a detailed date/time string.
         /// </summary>
-        abstract member formats: unit -> DateAdapter.formats
+        abstract member formats: unit -> DateAdapter.Formats
         /// <summary>
         /// Parses the given <c>value</c> and return the associated timestamp.
         /// </summary>
@@ -232,7 +232,7 @@ module ChartJs =
         /// the ISO day of the week with 1 being Monday
         /// and 7 being Sunday (only needed if param *unit* is <c>isoWeek</c>).
         /// </param>
-        abstract member startOf: timestamp: float * unit: DateAdapter.startOf.unit -> float
+        abstract member startOf: timestamp: float * unit: DateAdapter.StartOf.Unit -> float
         /// <summary>
         /// Returns start of <c>unit</c> for the given <c>timestamp</c>.
         /// </summary>
@@ -246,7 +246,7 @@ module ChartJs =
         /// the ISO day of the week with 1 being Monday
         /// and 7 being Sunday (only needed if param *unit* is <c>isoWeek</c>).
         /// </param>
-        abstract member startOf: timestamp: float * unit: DateAdapter.startOf.unit * weekday: float -> float
+        abstract member startOf: timestamp: float * unit: DateAdapter.StartOf.Unit * weekday: float -> float
         /// <summary>
         /// Returns start of <c>unit</c> for the given <c>timestamp</c>.
         /// </summary>
@@ -260,7 +260,7 @@ module ChartJs =
         /// the ISO day of the week with 1 being Monday
         /// and 7 being Sunday (only needed if param *unit* is <c>isoWeek</c>).
         /// </param>
-        abstract member startOf: timestamp: float * unit: DateAdapter.startOf.unit * weekday: bool -> float
+        abstract member startOf: timestamp: float * unit: DateAdapter.StartOf.Unit * weekday: bool -> float
         /// <summary>
         /// Returns end of <c>unit</c> for the given <c>timestamp</c>.
         /// </summary>
@@ -385,7 +385,7 @@ module ChartJs =
         /// <param name="plugin">
         ///
         /// </param>
-        abstract member pluginScopeKeys: plugin: Config.pluginScopeKeys.plugin -> ResizeArray<ResizeArray<string>>
+        abstract member pluginScopeKeys: plugin: Config.PluginScopeKeys.Plugin -> ResizeArray<ResizeArray<string>>
         /// <summary>
         /// Resolves the objects from options and defaults for option value resolution.
         /// </summary>
@@ -441,7 +441,7 @@ module ChartJs =
         /// <param name="descriptorDefaults">
         ///
         /// </param>
-        abstract member createResolver: scopes: ResizeArray<obj> * ?context: obj * ?prefixes: ResizeArray<string> * ?descriptorDefaults: Config.createResolver.descriptorDefaults -> obj
+        abstract member createResolver: scopes: ResizeArray<obj> * ?context: obj * ?prefixes: ResizeArray<string> * ?descriptorDefaults: Config.CreateResolver.DescriptorDefaults -> obj
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -479,7 +479,7 @@ module ChartJs =
         /// <summary>
         /// Gets the current or final value of each prop. Can return extra properties (whole object).
         /// </summary>
-        abstract member getProps<'P>: props: ResizeArray<'P> * ?final: bool -> Element.getProps
+        abstract member getProps<'P>: props: ResizeArray<'P> * ?final: bool -> Element.GetProps
 
     type Element<'T> =
         Element<'T, ChartJs.AnyObject>
@@ -519,7 +519,7 @@ module ChartJs =
         abstract member _createDescriptors: chart: obj * all: obj -> ResizeArray<PluginService._createDescriptors.Item>
 
     type filterCallback =
-        delegate of value: filterCallback.value * ?index: float * ?array: ResizeArray<obj> * ?thisArg: obj -> bool
+        delegate of value: filterCallback.Value * ?index: float * ?array: ResizeArray<obj> * ?thisArg: obj -> bool
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -556,21 +556,21 @@ module ChartJs =
                 nativeOnly
         [<Emit("import { ArcElement } from \"chart.js\";\nArcElement.defaults{{=$0}}")>]
         static member inline defaults
-            with get () : ArcElement.defaults__ =
+            with get () : ArcElement.Defaults =
                 nativeOnly
-            and set (value: ArcElement.defaults__) =
+            and set (value: ArcElement.Defaults) =
                 nativeOnly
         [<Emit("import { ArcElement } from \"chart.js\";\nArcElement.defaultRoutes{{=$0}}")>]
         static member inline defaultRoutes
-            with get () : ArcElement.defaultRoutes__ =
+            with get () : ArcElement.DefaultRoutes =
                 nativeOnly
-            and set (value: ArcElement.defaultRoutes__) =
+            and set (value: ArcElement.DefaultRoutes) =
                 nativeOnly
         [<Emit("import { ArcElement } from \"chart.js\";\nArcElement.descriptors{{=$0}}")>]
         static member inline descriptors
-            with get () : ArcElement.descriptors__ =
+            with get () : ArcElement.Descriptors =
                 nativeOnly
-            and set (value: ArcElement.descriptors__) =
+            and set (value: ArcElement.Descriptors) =
                 nativeOnly
         abstract member circumference: float with get, set
         abstract member endAngle: float with get, set
@@ -580,8 +580,8 @@ module ChartJs =
         abstract member pixelMargin: float with get, set
         abstract member startAngle: float with get, set
         abstract member inRange: chartX: float * chartY: float * useFinalPosition: bool -> bool
-        abstract member getCenterPoint: useFinalPosition: bool -> ArcElement.getCenterPoint
-        abstract member tooltipPosition: useFinalPosition: bool -> ArcElement.tooltipPosition
+        abstract member getCenterPoint: useFinalPosition: bool -> ArcElement.GetCenterPoint
+        abstract member tooltipPosition: useFinalPosition: bool -> ArcElement.TooltipPosition
         abstract member draw: ctx: Glutinum.Web.CanvasRenderingContext2D -> unit
 
     type PointProps =
@@ -603,21 +603,21 @@ module ChartJs =
         abstract member stop: bool option with get, set
         [<Emit("import { PointElement } from \"chart.js\";\nPointElement.defaults{{=$0}}")>]
         static member inline defaults
-            with get () : PointElement.defaults__ =
+            with get () : PointElement.Defaults =
                 nativeOnly
-            and set (value: PointElement.defaults__) =
+            and set (value: PointElement.Defaults) =
                 nativeOnly
         [<Emit("import { PointElement } from \"chart.js\";\nPointElement.defaultRoutes{{=$0}}")>]
         static member inline defaultRoutes
-            with get () : PointElement.defaultRoutes__ =
+            with get () : PointElement.DefaultRoutes =
                 nativeOnly
-            and set (value: PointElement.defaultRoutes__) =
+            and set (value: PointElement.DefaultRoutes) =
                 nativeOnly
         abstract member inRange: mouseX: float * mouseY: float * ?useFinalPosition: bool -> bool
         abstract member inXRange: mouseX: float * ?useFinalPosition: bool -> bool
         abstract member inYRange: mouseY: float * ?useFinalPosition: bool -> bool
-        abstract member getCenterPoint: ?useFinalPosition: bool -> PointElement.getCenterPoint
-        abstract member size: ?options: PointElement.size.options -> float
+        abstract member getCenterPoint: ?useFinalPosition: bool -> PointElement.GetCenterPoint
+        abstract member size: ?options: PointElement.Size.Options -> float
         abstract member draw: ctx: Glutinum.Web.CanvasRenderingContext2D * area: ChartJs.ChartArea -> unit
         abstract member getRange: unit -> obj
 
@@ -842,7 +842,7 @@ module ChartJs =
         [<ParamObject; Emit("$0")>]
         static member Create (x: float, y: float, w: float, h: float, radius: float) : RoundedRect = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (x: float, y: float, w: float, h: float, radius: RoundedRect.radius) : RoundedRect = nativeOnly
+        static member Create (x: float, y: float, w: float, h: float, radius: RoundedRect.Radius) : RoundedRect = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -1017,13 +1017,13 @@ module ChartJs =
         /// <summary>
         /// How to parse the dataset. The parsing can be disabled by specifying parsing: false at chart options or dataset. If parsing is disabled, data must be sorted and in the formats the associated chart type and scales use internally.
         /// </summary>
-        abstract member parsing: U2<ParsingOptions.parsing.U2.Case1, bool> with get, set
+        abstract member parsing: U2<ParsingOptions.Parsing.U2.Case1, bool> with get, set
         /// <summary>
         /// Chart.js is fastest if you provide data with indices that are unique, sorted, and consistent across datasets and provide the normalized: true option to let Chart.js know that you have done so.
         /// </summary>
         abstract member normalized: bool with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (parsing: ParsingOptions.parsing.U2.Case1, normalized: bool) : ParsingOptions = nativeOnly
+        static member Create (parsing: ParsingOptions.Parsing.U2.Case1, normalized: bool) : ParsingOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
         static member Create (parsing: bool, normalized: bool) : ParsingOptions = nativeOnly
 
@@ -1034,7 +1034,7 @@ module ChartJs =
         /// <summary>
         /// The base axis of the chart. 'x' for vertical charts and 'y' for horizontal charts.
         /// </summary>
-        abstract member indexAxis: ControllerDatasetOptions.indexAxis with get, set
+        abstract member indexAxis: ControllerDatasetOptions.IndexAxis with get, set
         /// <summary>
         /// How to clip relative to chartArea. Positive value allows overflow, negative value clips that many pixels inside chartArea. 0 = clip at chartArea. Clipping can also be configured per side: <c>clip: {left: 5, top: false, right: -2, bottom: 0}</c>
         /// </summary>
@@ -1056,17 +1056,17 @@ module ChartJs =
         /// </summary>
         abstract member hidden: bool with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (parsing: ParsingOptions.parsing.U2.Case1, normalized: bool, indexAxis: ControllerDatasetOptions.indexAxis, clip: float, label: string, order: float, stack: string, hidden: bool) : ControllerDatasetOptions = nativeOnly
+        static member Create (parsing: ParsingOptions.Parsing.U2.Case1, normalized: bool, indexAxis: ControllerDatasetOptions.IndexAxis, clip: float, label: string, order: float, stack: string, hidden: bool) : ControllerDatasetOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (parsing: ParsingOptions.parsing.U2.Case1, normalized: bool, indexAxis: ControllerDatasetOptions.indexAxis, clip: ChartJs.ChartArea, label: string, order: float, stack: string, hidden: bool) : ControllerDatasetOptions = nativeOnly
+        static member Create (parsing: ParsingOptions.Parsing.U2.Case1, normalized: bool, indexAxis: ControllerDatasetOptions.IndexAxis, clip: ChartJs.ChartArea, label: string, order: float, stack: string, hidden: bool) : ControllerDatasetOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (parsing: ParsingOptions.parsing.U2.Case1, normalized: bool, indexAxis: ControllerDatasetOptions.indexAxis, clip: bool, label: string, order: float, stack: string, hidden: bool) : ControllerDatasetOptions = nativeOnly
+        static member Create (parsing: ParsingOptions.Parsing.U2.Case1, normalized: bool, indexAxis: ControllerDatasetOptions.IndexAxis, clip: bool, label: string, order: float, stack: string, hidden: bool) : ControllerDatasetOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (parsing: bool, normalized: bool, indexAxis: ControllerDatasetOptions.indexAxis, clip: float, label: string, order: float, stack: string, hidden: bool) : ControllerDatasetOptions = nativeOnly
+        static member Create (parsing: bool, normalized: bool, indexAxis: ControllerDatasetOptions.IndexAxis, clip: float, label: string, order: float, stack: string, hidden: bool) : ControllerDatasetOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (parsing: bool, normalized: bool, indexAxis: ControllerDatasetOptions.indexAxis, clip: ChartJs.ChartArea, label: string, order: float, stack: string, hidden: bool) : ControllerDatasetOptions = nativeOnly
+        static member Create (parsing: bool, normalized: bool, indexAxis: ControllerDatasetOptions.IndexAxis, clip: ChartJs.ChartArea, label: string, order: float, stack: string, hidden: bool) : ControllerDatasetOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (parsing: bool, normalized: bool, indexAxis: ControllerDatasetOptions.indexAxis, clip: bool, label: string, order: float, stack: string, hidden: bool) : ControllerDatasetOptions = nativeOnly
+        static member Create (parsing: bool, normalized: bool, indexAxis: ControllerDatasetOptions.IndexAxis, clip: bool, label: string, order: float, stack: string, hidden: bool) : ControllerDatasetOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -1094,7 +1094,7 @@ module ChartJs =
         /// <summary>
         /// Manually set width of each bar in pixels. If set to 'flex', it computes "optimal" sample widths that globally arrange bars side by side. If not set (default), bars are equally sized based on the smallest interval.
         /// </summary>
-        abstract member barThickness: BarControllerDatasetOptions.barThickness with get, set
+        abstract member barThickness: BarControllerDatasetOptions.BarThickness with get, set
         /// <summary>
         /// Set this to ensure that bars are not sized thicker than this.
         /// </summary>
@@ -1536,7 +1536,7 @@ module ChartJs =
     [<Interface>]
     type DatasetControllerChartComponent =
         inherit ChartJs.ChartComponent
-        abstract member defaults: DatasetControllerChartComponent.defaults with get, set
+        abstract member defaults: DatasetControllerChartComponent.Defaults with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -1545,7 +1545,7 @@ module ChartJs =
         inherit ChartJs.ElementChartOptions<ChartJs.ChartType>
         inherit ChartJs.PluginChartOptions<ChartJs.ChartType>
         abstract member scale: ChartJs.ScaleOptionsByType with get, set
-        abstract member scales: Defaults.scales with get, set
+        abstract member scales: Defaults.Scales with get, set
         abstract member set: values: ChartJs.AnyObject -> ChartJs.AnyObject
         abstract member set: scope: string * values: ChartJs.AnyObject -> ChartJs.AnyObject
         abstract member get: scope: string -> ChartJs.AnyObject
@@ -1665,7 +1665,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member install: Plugin.install option with get, set
+        abstract member install: Plugin.Install option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1675,7 +1675,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member start: Plugin.start option with get, set
+        abstract member start: Plugin.Start option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1685,7 +1685,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member stop: Plugin.stop option with get, set
+        abstract member stop: Plugin.Stop option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1695,7 +1695,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member beforeInit: Plugin.beforeInit option with get, set
+        abstract member beforeInit: Plugin.BeforeInit option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1705,7 +1705,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterInit: Plugin.afterInit option with get, set
+        abstract member afterInit: Plugin.AfterInit option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1718,7 +1718,7 @@ module ChartJs =
         /// <returns>
         /// <c>false</c> to cancel the chart update.
         /// </returns>
-        abstract member beforeUpdate: Plugin.beforeUpdate option with get, set
+        abstract member beforeUpdate: Plugin.BeforeUpdate option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1728,7 +1728,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterUpdate: Plugin.afterUpdate option with get, set
+        abstract member afterUpdate: Plugin.AfterUpdate option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1738,7 +1738,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member beforeElementsUpdate: Plugin.beforeElementsUpdate option with get, set
+        abstract member beforeElementsUpdate: Plugin.BeforeElementsUpdate option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1748,7 +1748,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member reset: Plugin.reset option with get, set
+        abstract member reset: Plugin.Reset option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1761,7 +1761,7 @@ module ChartJs =
         /// <returns>
         /// false to cancel the datasets update.
         /// </returns>
-        abstract member beforeDatasetsUpdate: Plugin.beforeDatasetsUpdate option with get, set
+        abstract member beforeDatasetsUpdate: Plugin.BeforeDatasetsUpdate option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1771,7 +1771,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterDatasetsUpdate: Plugin.afterDatasetsUpdate option with get, set
+        abstract member afterDatasetsUpdate: Plugin.AfterDatasetsUpdate option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1784,7 +1784,7 @@ module ChartJs =
         /// <returns>
         /// <c>false</c> to cancel the chart datasets drawing.
         /// </returns>
-        abstract member beforeDatasetUpdate: Plugin.beforeDatasetUpdate option with get, set
+        abstract member beforeDatasetUpdate: Plugin.BeforeDatasetUpdate option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1794,7 +1794,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterDatasetUpdate: Plugin.afterDatasetUpdate option with get, set
+        abstract member afterDatasetUpdate: Plugin.AfterDatasetUpdate option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1807,7 +1807,7 @@ module ChartJs =
         /// <returns>
         /// <c>false</c> to cancel the chart layout.
         /// </returns>
-        abstract member beforeLayout: Plugin.beforeLayout option with get, set
+        abstract member beforeLayout: Plugin.BeforeLayout option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1817,7 +1817,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member beforeDataLimits: Plugin.beforeDataLimits option with get, set
+        abstract member beforeDataLimits: Plugin.BeforeDataLimits option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1827,7 +1827,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterDataLimits: Plugin.afterDataLimits option with get, set
+        abstract member afterDataLimits: Plugin.AfterDataLimits option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1837,7 +1837,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member beforeBuildTicks: Plugin.beforeBuildTicks option with get, set
+        abstract member beforeBuildTicks: Plugin.BeforeBuildTicks option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1847,7 +1847,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterBuildTicks: Plugin.afterBuildTicks option with get, set
+        abstract member afterBuildTicks: Plugin.AfterBuildTicks option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1857,7 +1857,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterLayout: Plugin.afterLayout option with get, set
+        abstract member afterLayout: Plugin.AfterLayout option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1870,7 +1870,7 @@ module ChartJs =
         /// <returns>
         /// <c>false</c> to cancel the chart rendering.
         /// </returns>
-        abstract member beforeRender: Plugin.beforeRender option with get, set
+        abstract member beforeRender: Plugin.BeforeRender option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1880,7 +1880,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterRender: Plugin.afterRender option with get, set
+        abstract member afterRender: Plugin.AfterRender option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1893,7 +1893,7 @@ module ChartJs =
         /// <returns>
         /// <c>false</c> to cancel the chart drawing.
         /// </returns>
-        abstract member beforeDraw: Plugin.beforeDraw option with get, set
+        abstract member beforeDraw: Plugin.BeforeDraw option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1903,30 +1903,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterDraw: Plugin.afterDraw option with get, set
-        /// <param name="chart">
-        /// The chart instance.
-        /// </param>
-        /// <param name="args">
-        /// The call arguments.
-        /// </param>
-        /// <param name="options">
-        /// The plugin options.
-        /// </param>
-        /// <returns>
-        /// <c>false</c> to cancel the chart datasets drawing.
-        /// </returns>
-        abstract member beforeDatasetsDraw: Plugin.beforeDatasetsDraw option with get, set
-        /// <param name="chart">
-        /// The chart instance.
-        /// </param>
-        /// <param name="args">
-        /// The call arguments.
-        /// </param>
-        /// <param name="options">
-        /// The plugin options.
-        /// </param>
-        abstract member afterDatasetsDraw: Plugin.afterDatasetsDraw option with get, set
+        abstract member afterDraw: Plugin.AfterDraw option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1939,7 +1916,7 @@ module ChartJs =
         /// <returns>
         /// <c>false</c> to cancel the chart datasets drawing.
         /// </returns>
-        abstract member beforeDatasetDraw: Plugin.beforeDatasetDraw option with get, set
+        abstract member beforeDatasetsDraw: Plugin.BeforeDatasetsDraw option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1949,7 +1926,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterDatasetDraw: Plugin.afterDatasetDraw option with get, set
+        abstract member afterDatasetsDraw: Plugin.AfterDatasetsDraw option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1959,7 +1936,10 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member beforeEvent: Plugin.beforeEvent option with get, set
+        /// <returns>
+        /// <c>false</c> to cancel the chart datasets drawing.
+        /// </returns>
+        abstract member beforeDatasetDraw: Plugin.BeforeDatasetDraw option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1969,7 +1949,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterEvent: Plugin.afterEvent option with get, set
+        abstract member afterDatasetDraw: Plugin.AfterDatasetDraw option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -1979,7 +1959,27 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member resize: Plugin.resize option with get, set
+        abstract member beforeEvent: Plugin.BeforeEvent option with get, set
+        /// <param name="chart">
+        /// The chart instance.
+        /// </param>
+        /// <param name="args">
+        /// The call arguments.
+        /// </param>
+        /// <param name="options">
+        /// The plugin options.
+        /// </param>
+        abstract member afterEvent: Plugin.AfterEvent option with get, set
+        /// <param name="chart">
+        /// The chart instance.
+        /// </param>
+        /// <param name="args">
+        /// The call arguments.
+        /// </param>
+        /// <param name="options">
+        /// The plugin options.
+        /// </param>
+        abstract member resize: Plugin.Resize option with get, set
         /// <summary>
         /// Called before the chart is being destroyed.
         /// </summary>
@@ -1992,7 +1992,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member beforeDestroy: Plugin.beforeDestroy option with get, set
+        abstract member beforeDestroy: Plugin.BeforeDestroy option with get, set
         /// <summary>
         /// Called after the chart has been destroyed.
         /// </summary>
@@ -2005,7 +2005,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterDestroy: Plugin.afterDestroy option with get, set
+        abstract member afterDestroy: Plugin.AfterDestroy option with get, set
         /// <summary>
         /// Called after chart is destroyed on all plugins that were installed for that chart. This hook is also invoked for disabled plugins (options === false).
         /// </summary>
@@ -2018,11 +2018,11 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member uninstall: Plugin.uninstall option with get, set
+        abstract member uninstall: Plugin.Uninstall option with get, set
         /// <summary>
         /// Default options used in the plugin
         /// </summary>
-        abstract member defaults: Plugin.defaults option with get, set
+        abstract member defaults: Plugin.Defaults option with get, set
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -2124,7 +2124,7 @@ module ChartJs =
         /// <summary>
         /// Controls the axis global visibility (visible when true, hidden when false). When display: 'auto', the axis is visible only if at least one associated dataset is visible.
         /// </summary>
-        abstract member display: CoreScaleOptions.display with get, set
+        abstract member display: CoreScaleOptions.Display with get, set
         /// <summary>
         /// Align pixel values to device pixels
         /// </summary>
@@ -2301,8 +2301,8 @@ module ChartJs =
         abstract member getBasePixel: unit -> float
         abstract member init: options: 'O -> unit
         abstract member parse: raw: obj * ?index: float -> obj
-        abstract member getUserBounds: unit -> Scale.getUserBounds
-        abstract member getMinMax: canStack: bool -> Scale.getMinMax
+        abstract member getUserBounds: unit -> Scale.GetUserBounds
+        abstract member getMinMax: canStack: bool -> Scale.GetMinMax
         abstract member getTicks: unit -> ResizeArray<ChartJs.Tick>
         abstract member getLabels: unit -> ResizeArray<string>
         abstract member getLabelItems: ?chartArea: ChartJs.ChartArea -> ResizeArray<ChartJs.LabelItem>
@@ -2464,19 +2464,19 @@ module ChartJs =
     [<AllowNullLiteral>]
     [<Interface>]
     type ChartEvent =
-        abstract member ``type``: ChartEvent.``type`` with get, set
+        abstract member ``type``: ChartEvent.Type with get, set
         abstract member native: Glutinum.Web.Event option with get, set
         abstract member x: float option with get, set
         abstract member y: float option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (``type``: ChartEvent.``type``, ?native: Glutinum.Web.Event, ?x: float, ?y: float) : ChartEvent = nativeOnly
+        static member Create (``type``: ChartEvent.Type, ?native: Glutinum.Web.Event, ?x: float, ?y: float) : ChartEvent = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
     type ChartComponent =
         abstract member id: string with get, set
         abstract member defaults: ChartJs.AnyObject option with get, set
-        abstract member defaultRoutes: ChartComponent.defaultRoutes option with get, set
+        abstract member defaultRoutes: ChartComponent.DefaultRoutes option with get, set
         abstract member beforeRegister: (unit -> unit) option with get, set
         abstract member afterRegister: (unit -> unit) option with get, set
         abstract member beforeUnregister: (unit -> unit) option with get, set
@@ -2517,11 +2517,11 @@ module ChartJs =
     type CoreChartOptions<'TType> =
         inherit ChartJs.ParsingOptions
         inherit ChartJs.AnimationOptions<'TType>
-        abstract member datasets: CoreChartOptions.datasets with get, set
+        abstract member datasets: CoreChartOptions.Datasets with get, set
         /// <summary>
         /// The base axis of the chart. 'x' for vertical charts and 'y' for horizontal charts.
         /// </summary>
-        abstract member indexAxis: CoreChartOptions.indexAxis with get, set
+        abstract member indexAxis: CoreChartOptions.IndexAxis with get, set
         /// <summary>
         /// How to clip relative to chartArea. Positive value allows overflow, negative value clips that many pixels inside chartArea. 0 = clip at chartArea. Clipping can also be configured per side: <c>clip: {left: 5, top: false, right: -2, bottom: 0}</c>
         /// </summary>
@@ -2549,7 +2549,7 @@ module ChartJs =
         /// <summary>
         /// base font
         /// </summary>
-        abstract member font: CoreChartOptions.font with get, set
+        abstract member font: CoreChartOptions.Font with get, set
         /// <summary>
         /// Resizes the chart canvas when its container does (important note...).
         /// </summary>
@@ -2573,7 +2573,7 @@ module ChartJs =
         /// <summary>
         /// Called when a resize occurs. Gets passed two arguments: the chart instance and the new size.
         /// </summary>
-        abstract member onResize: chart: ChartJs.dist.types.Chart * size: Overrides.Item.onResize.size -> unit
+        abstract member onResize: chart: ChartJs.dist.types.Chart * size: Overrides.Item.OnResize.Size -> unit
         /// <summary>
         /// Override the window's default devicePixelRatio.
         /// </summary>
@@ -2592,7 +2592,7 @@ module ChartJs =
         /// Called if the event is of type 'mouseup' or 'click'. Passed the event, an array of active elements, and the chart.
         /// </summary>
         abstract member onClick: event: ChartJs.ChartEvent * elements: ResizeArray<ChartJs.ActiveElement> * chart: ChartJs.dist.types.Chart -> unit
-        abstract member layout: CoreChartOptions.layout<'TType> with get, set
+        abstract member layout: CoreChartOptions.Layout<'TType> with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2643,13 +2643,13 @@ module ChartJs =
     [<AllowNullLiteral>]
     [<Interface>]
     type AnimationOptions<'TType> =
-        abstract member animation: U2<bool, AnimationOptions.animation.U2.Case2<'TType>> with get, set
+        abstract member animation: U2<bool, AnimationOptions.Animation.U2.Case2<'TType>> with get, set
         abstract member animations: ChartJs.AnimationsSpec<'TType> with get, set
         abstract member transitions: ChartJs.TransitionsSpec<'TType> with get, set
         [<ParamObject; Emit("$0")>]
         static member Create (animation: bool, animations: ChartJs.AnimationsSpec<'TType>, transitions: ChartJs.TransitionsSpec<'TType>) : AnimationOptions<'TType> = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (animation: AnimationOptions.animation.U2.Case2<'TType>, animations: ChartJs.AnimationsSpec<'TType>, transitions: ChartJs.TransitionsSpec<'TType>) : AnimationOptions<'TType> = nativeOnly
+        static member Create (animation: AnimationOptions.Animation.U2.Case2<'TType>, animations: ChartJs.AnimationsSpec<'TType>, transitions: ChartJs.TransitionsSpec<'TType>) : AnimationOptions<'TType> = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2665,19 +2665,19 @@ module ChartJs =
         /// <summary>
         /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
         /// </summary>
-        abstract member style: FontSpec.style with get, set
+        abstract member style: FontSpec.Style with get, set
         /// <summary>
         /// Default font weight (boldness). (see MDN).
         /// </summary>
-        abstract member weight: FontSpec.weight with get, set
+        abstract member weight: FontSpec.Weight with get, set
         /// <summary>
         /// Height of an individual line of text (see MDN).
         /// </summary>
         abstract member lineHeight: U2<float, string> with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (family: string, size: float, style: FontSpec.style, weight: FontSpec.weight, lineHeight: float) : FontSpec = nativeOnly
+        static member Create (family: string, size: float, style: FontSpec.Style, weight: FontSpec.Weight, lineHeight: float) : FontSpec = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (family: string, size: float, style: FontSpec.style, weight: FontSpec.weight, lineHeight: string) : FontSpec = nativeOnly
+        static member Create (family: string, size: float, style: FontSpec.Style, weight: FontSpec.Weight, lineHeight: string) : FontSpec = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2685,9 +2685,9 @@ module ChartJs =
         inherit ChartJs.FontSpec
         abstract member string: string with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (family: string, size: float, style: CanvasFontSpec.style, weight: CanvasFontSpec.weight, lineHeight: float, string: string) : CanvasFontSpec = nativeOnly
+        static member Create (family: string, size: float, style: CanvasFontSpec.Style, weight: CanvasFontSpec.Weight, lineHeight: float, string: string) : CanvasFontSpec = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (family: string, size: float, style: CanvasFontSpec.style, weight: CanvasFontSpec.weight, lineHeight: string, string: string) : CanvasFontSpec = nativeOnly
+        static member Create (family: string, size: float, style: CanvasFontSpec.Style, weight: CanvasFontSpec.Weight, lineHeight: string, string: string) : CanvasFontSpec = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
@@ -2711,7 +2711,7 @@ module ChartJs =
         abstract member inXRange: mouseX: float * ?useFinalPosition: bool -> bool
         abstract member inYRange: mouseY: float * ?useFinalPosition: bool -> bool
         abstract member getCenterPoint: ?useFinalPosition: bool -> ChartJs.Point
-        abstract member getRange: (VisualElement.getRange.axis -> float) option with get, set
+        abstract member getRange: (VisualElement.GetRange.Axis -> float) option with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2793,7 +2793,7 @@ module ChartJs =
         /// <summary>
         /// Arc stroke alignment.
         /// </summary>
-        abstract member borderAlign: ArcOptions.borderAlign with get, set
+        abstract member borderAlign: ArcOptions.BorderAlign with get, set
         /// <summary>
         /// Line dash. See MDN.
         /// </summary>
@@ -2823,7 +2823,7 @@ module ChartJs =
         /// </summary>
         abstract member spacing: float with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (borderWidth: float, borderColor: ChartJs.Color, backgroundColor: ChartJs.Color, selfJoin: bool, borderAlign: ArcOptions.borderAlign, borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, borderRadius: U2<float, ChartJs.ArcBorderRadius>, offset: float, circular: bool, spacing: float) : ArcOptions = nativeOnly
+        static member Create (borderWidth: float, borderColor: ChartJs.Color, backgroundColor: ChartJs.Color, selfJoin: bool, borderAlign: ArcOptions.BorderAlign, borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, borderRadius: U2<float, ChartJs.ArcBorderRadius>, offset: float, circular: bool, spacing: float) : ArcOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2885,7 +2885,7 @@ module ChartJs =
         /// <summary>
         /// Interpolation mode to apply.
         /// </summary>
-        abstract member cubicInterpolationMode: LineOptions.cubicInterpolationMode with get, set
+        abstract member cubicInterpolationMode: LineOptions.CubicInterpolationMode with get, set
         /// <summary>
         /// Bézier curve tension (0 for no Bézier curves).
         /// </summary>
@@ -2893,7 +2893,7 @@ module ChartJs =
         /// <summary>
         /// true to show the line as a stepped line (tension will be ignored).
         /// </summary>
-        abstract member stepped: LineOptions.stepped with get, set
+        abstract member stepped: LineOptions.Stepped with get, set
         /// <summary>
         /// Both line and radar charts support a fill option on the dataset object which can be used to create area between two datasets or a dataset and a boundary, i.e. the scale origin, start or end
         /// </summary>
@@ -2902,9 +2902,9 @@ module ChartJs =
         /// If true, lines will be drawn between points with no or null data. If false, points with NaN data will create a break in the line. Can also be a number specifying the maximum gap length to span. The unit of the value depends on the scale used.
         /// </summary>
         abstract member spanGaps: U2<bool, float> with get, set
-        abstract member segment: LineControllerDatasetOptions.Extends.segment with get, set
+        abstract member segment: LineControllerDatasetOptions.Extends.Segment with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (borderWidth: float, borderColor: ChartJs.Color, backgroundColor: ChartJs.Color, borderCapStyle: Glutinum.Web.CanvasLineCap, borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, capBezierPoints: bool, cubicInterpolationMode: LineOptions.cubicInterpolationMode, tension: float, stepped: LineOptions.stepped, fill: U2<ChartJs.FillTarget, ChartJs.ComplexFillTarget>, spanGaps: U2<bool, float>, segment: LineControllerDatasetOptions.Extends.segment) : LineOptions = nativeOnly
+        static member Create (borderWidth: float, borderColor: ChartJs.Color, backgroundColor: ChartJs.Color, borderCapStyle: Glutinum.Web.CanvasLineCap, borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, capBezierPoints: bool, cubicInterpolationMode: LineOptions.CubicInterpolationMode, tension: float, stepped: LineOptions.Stepped, fill: U2<ChartJs.FillTarget, ChartJs.ComplexFillTarget>, spanGaps: U2<bool, float>, segment: LineControllerDatasetOptions.Extends.Segment) : LineOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2938,12 +2938,12 @@ module ChartJs =
     type LineElement<'T, 'O> =
         inherit ChartJs.Element<'T, 'O>
         inherit ChartJs.VisualElement
-        abstract member updateControlPoints: chartArea: ChartJs.ChartArea * ?indexAxis: LineElement.updateControlPoints.indexAxis -> unit
+        abstract member updateControlPoints: chartArea: ChartJs.ChartArea * ?indexAxis: LineElement.UpdateControlPoints.IndexAxis -> unit
         abstract member points: ResizeArray<ChartJs.Point> with get, set
         abstract member segments: ResizeArray<ChartJs.Segment> with get
         abstract member first: unit -> U2<ChartJs.Point, bool>
         abstract member last: unit -> U2<ChartJs.Point, bool>
-        abstract member interpolate: point: ChartJs.Point * property: LineElement.interpolate.property -> U2<ChartJs.Point, ResizeArray<ChartJs.Point>> option
+        abstract member interpolate: point: ChartJs.Point * property: LineElement.Interpolate.Property -> U2<ChartJs.Point, ResizeArray<ChartJs.Point>> option
         abstract member pathSegment: ctx: Glutinum.Web.CanvasRenderingContext2D * segment: ChartJs.Segment * ``params``: ChartJs.AnyObject -> bool option
         abstract member path: ctx: Glutinum.Web.CanvasRenderingContext2D -> bool
 
@@ -3163,7 +3163,7 @@ module ChartJs =
         /// <summary>
         /// Skipped (excluded) border: 'start', 'end', 'left',  'right', 'bottom', 'top', 'middle', false (none) or true (all).
         /// </summary>
-        abstract member borderSkipped: BarOptions.borderSkipped with get, set
+        abstract member borderSkipped: BarOptions.BorderSkipped with get, set
         /// <summary>
         /// Border radius
         /// </summary>
@@ -3172,15 +3172,15 @@ module ChartJs =
         /// Amount to inflate the rectangle(s). This can be used to hide artifacts between bars.
         /// Unit is pixels. 'auto' translates to 0.33 pixels when barPercentage * categoryPercentage is 1, else 0.
         /// </summary>
-        abstract member inflateAmount: BarOptions.inflateAmount with get, set
+        abstract member inflateAmount: BarOptions.InflateAmount with get, set
         /// <summary>
         /// Width of the border, number for all sides, object to specify width for each side specifically
         /// </summary>
-        abstract member borderWidth: U2<float, BarOptions.borderWidth.U2.Case2> with get, set
+        abstract member borderWidth: U2<float, BarOptions.BorderWidth.U2.Case2> with get, set
         abstract member borderColor: ChartJs.Color with get, set
         abstract member backgroundColor: ChartJs.Color with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (borderColor: ChartJs.Color, backgroundColor: ChartJs.Color, ``base``: float, borderSkipped: BarOptions.borderSkipped, borderRadius: U2<float, ChartJs.BorderRadius>, inflateAmount: BarOptions.inflateAmount, borderWidth: U2<float, BarOptions.borderWidth.U2.Case2>) : BarOptions = nativeOnly
+        static member Create (borderColor: ChartJs.Color, backgroundColor: ChartJs.Color, ``base``: float, borderSkipped: BarOptions.BorderSkipped, borderRadius: U2<float, ChartJs.BorderRadius>, inflateAmount: BarOptions.InflateAmount, borderWidth: U2<float, BarOptions.BorderWidth.U2.Case2>) : BarOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3209,12 +3209,12 @@ module ChartJs =
     [<AllowNullLiteral>]
     [<Interface>]
     type ElementOptionsByType<'TType> =
-        abstract member arc: ElementOptionsByType.arc<'TType> with get, set
-        abstract member bar: ElementOptionsByType.bar<'TType> with get, set
-        abstract member line: ElementOptionsByType.line<'TType> with get, set
-        abstract member point: ElementOptionsByType.point<'TType> with get, set
+        abstract member arc: ElementOptionsByType.Arc<'TType> with get, set
+        abstract member bar: ElementOptionsByType.Bar<'TType> with get, set
+        abstract member line: ElementOptionsByType.Line<'TType> with get, set
+        abstract member point: ElementOptionsByType.Point<'TType> with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (arc: ElementOptionsByType.arc<'TType>, bar: ElementOptionsByType.bar<'TType>, line: ElementOptionsByType.line<'TType>, point: ElementOptionsByType.point<'TType>) : ElementOptionsByType<'TType> = nativeOnly
+        static member Create (arc: ElementOptionsByType.Arc<'TType>, bar: ElementOptionsByType.Bar<'TType>, line: ElementOptionsByType.Line<'TType>, point: ElementOptionsByType.Point<'TType>) : ElementOptionsByType<'TType> = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3295,7 +3295,7 @@ module ChartJs =
         /// <returns>
         /// : number, height: number } the maximum size available.
         /// </returns>
-        abstract member getMaximumSize: canvas: Glutinum.Web.HTMLCanvasElement * ?width: float * ?height: float * ?aspectRatio: float -> BasePlatform.getMaximumSize
+        abstract member getMaximumSize: canvas: Glutinum.Web.HTMLCanvasElement * ?width: float * ?height: float * ?aspectRatio: float -> BasePlatform.GetMaximumSize
         /// <param name="canvas">
         ///
         /// </param>
@@ -3365,10 +3365,10 @@ module ChartJs =
     [<AllowNullLiteral>]
     [<Interface>]
     type FillerOptions =
-        abstract member drawTime: FillerOptions.drawTime with get, set
+        abstract member drawTime: FillerOptions.DrawTime with get, set
         abstract member propagate: bool with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (drawTime: FillerOptions.drawTime, propagate: bool) : FillerOptions = nativeOnly
+        static member Create (drawTime: FillerOptions.DrawTime, propagate: bool) : FillerOptions = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase(CaseRules.None)>]
@@ -3594,7 +3594,7 @@ module ChartJs =
         /// A callback that is called when a 'mousemove' event is registered outside of a previously hovered label item.
         /// </summary>
         abstract member onLeave: e: ChartJs.ChartEvent * legendItem: ChartJs.LegendItem * legend: ChartJs.LegendElement<'TType> -> unit
-        abstract member labels: LegendOptions.labels with get, set
+        abstract member labels: LegendOptions.Labels with get, set
         /// <summary>
         /// true for rendering the legends from right to left.
         /// </summary>
@@ -3603,9 +3603,9 @@ module ChartJs =
         /// This will force the text direction 'rtl' or 'ltr' on the canvas for rendering the legend, regardless of the css specified on the canvas
         /// </summary>
         abstract member textDirection: string with get, set
-        abstract member title: LegendOptions.title with get, set
+        abstract member title: LegendOptions.Title with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (display: bool, position: ChartJs.LayoutPosition, align: ChartJs.Align, maxHeight: float, maxWidth: float, fullSize: bool, reverse: bool, onClick: LegendOptions.onClick<'TType>, onHover: LegendOptions.onHover<'TType>, onLeave: LegendOptions.onLeave<'TType>, labels: LegendOptions.labels, rtl: bool, textDirection: string, title: LegendOptions.title) : LegendOptions<'TType> = nativeOnly
+        static member Create (display: bool, position: ChartJs.LayoutPosition, align: ChartJs.Align, maxHeight: float, maxWidth: float, fullSize: bool, reverse: bool, onClick: LegendOptions.OnClick<'TType>, onHover: LegendOptions.OnHover<'TType>, onLeave: LegendOptions.OnLeave<'TType>, labels: LegendOptions.Labels, rtl: bool, textDirection: string, title: LegendOptions.Title) : LegendOptions<'TType> = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3621,12 +3621,12 @@ module ChartJs =
         /// <summary>
         /// Position of title
         /// </summary>
-        abstract member position: TitleOptions.position with get, set
+        abstract member position: TitleOptions.Position with get, set
         /// <summary>
         /// Color of text
         /// </summary>
         abstract member color: ChartJs.Color with get, set
-        abstract member font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext> with get, set
+        abstract member font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext> with get, set
         /// <summary>
         /// Marks that this box should take the full width/height of the canvas (moving other boxes). If set to <c>false</c>, places the box above/beside the
         /// chart area
@@ -3635,35 +3635,35 @@ module ChartJs =
         /// <summary>
         /// Adds padding above and below the title text if a single number is specified. It is also possible to change top and bottom padding separately.
         /// </summary>
-        abstract member padding: U2<float, TitleOptions.padding.U2.Case2> with get, set
+        abstract member padding: U2<float, TitleOptions.Padding.U2.Case2> with get, set
         /// <summary>
         /// Title text to display. If specified as an array, text is rendered on multiple lines.
         /// </summary>
         abstract member text: U2<string, ResizeArray<string>> with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.position, color: string, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: float, text: string) : TitleOptions = nativeOnly
+        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.Position, color: string, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: float, text: string) : TitleOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.position, color: string, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: float, text: ResizeArray<string>) : TitleOptions = nativeOnly
+        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.Position, color: string, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: float, text: ResizeArray<string>) : TitleOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.position, color: string, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: TitleOptions.padding.U2.Case2, text: string) : TitleOptions = nativeOnly
+        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.Position, color: string, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: TitleOptions.Padding.U2.Case2, text: string) : TitleOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.position, color: string, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: TitleOptions.padding.U2.Case2, text: ResizeArray<string>) : TitleOptions = nativeOnly
+        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.Position, color: string, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: TitleOptions.Padding.U2.Case2, text: ResizeArray<string>) : TitleOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.position, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: float, text: string) : TitleOptions = nativeOnly
+        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.Position, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: float, text: string) : TitleOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.position, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: float, text: ResizeArray<string>) : TitleOptions = nativeOnly
+        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.Position, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: float, text: ResizeArray<string>) : TitleOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.position, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: TitleOptions.padding.U2.Case2, text: string) : TitleOptions = nativeOnly
+        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.Position, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: TitleOptions.Padding.U2.Case2, text: string) : TitleOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.position, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: TitleOptions.padding.U2.Case2, text: ResizeArray<string>) : TitleOptions = nativeOnly
+        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.Position, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: TitleOptions.Padding.U2.Case2, text: ResizeArray<string>) : TitleOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.position, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: float, text: string) : TitleOptions = nativeOnly
+        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.Position, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: float, text: string) : TitleOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.position, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: float, text: ResizeArray<string>) : TitleOptions = nativeOnly
+        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.Position, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: float, text: ResizeArray<string>) : TitleOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.position, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: TitleOptions.padding.U2.Case2, text: string) : TitleOptions = nativeOnly
+        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.Position, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: TitleOptions.Padding.U2.Case2, text: string) : TitleOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.position, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: TitleOptions.padding.U2.Case2, text: ResizeArray<string>) : TitleOptions = nativeOnly
+        static member Create (align: ChartJs.Align, display: bool, position: TitleOptions.Position, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<TitleOptions.Font, ChartJs.ScriptableChartContext>, fullSize: bool, padding: TitleOptions.Padding.U2.Case2, text: ResizeArray<string>) : TitleOptions = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
@@ -3717,14 +3717,14 @@ module ChartJs =
         abstract member height: float with get, set
         abstract member caretX: float with get, set
         abstract member caretY: float with get, set
-        abstract member body: ResizeArray<TooltipModel.body.Item> with get, set
+        abstract member body: ResizeArray<TooltipModel.Body.Item> with get, set
         abstract member beforeBody: ResizeArray<string> with get, set
         abstract member afterBody: ResizeArray<string> with get, set
         abstract member title: ResizeArray<string> with get, set
         abstract member footer: ResizeArray<string> with get, set
         abstract member labelColors: ResizeArray<ChartJs.TooltipLabelStyle> with get, set
         abstract member labelTextColors: ResizeArray<ChartJs.Color> with get, set
-        abstract member labelPointStyles: ResizeArray<TooltipModel.labelPointStyles.Item> with get, set
+        abstract member labelPointStyles: ResizeArray<TooltipModel.LabelPointStyles.Item> with get, set
         abstract member opacity: float with get, set
         abstract member options: ChartJs.TooltipOptions<'TType> with get, set
         abstract member getActiveElements: unit -> ResizeArray<ChartJs.ActiveElement>
@@ -3770,7 +3770,7 @@ module ChartJs =
         abstract member afterLabel: tooltipItem: 'Item -> U3<string, ResizeArray<string>, unit>
         abstract member labelColor: tooltipItem: 'Item -> U2<ChartJs.TooltipLabelStyle, unit>
         abstract member labelTextColor: tooltipItem: 'Item -> U2<ChartJs.Color, unit>
-        abstract member labelPointStyle: tooltipItem: 'Item -> U2<TooltipDatasetCallbacks.labelPointStyle.U2.Case1, unit>
+        abstract member labelPointStyle: tooltipItem: 'Item -> U2<TooltipDatasetCallbacks.LabelPointStyle.U2.Case1, unit>
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3786,7 +3786,7 @@ module ChartJs =
         abstract member afterLabel: tooltipItem: 'Item -> U3<string, ResizeArray<string>, unit>
         abstract member labelColor: tooltipItem: 'Item -> U2<ChartJs.TooltipLabelStyle, unit>
         abstract member labelTextColor: tooltipItem: 'Item -> U2<ChartJs.Color, unit>
-        abstract member labelPointStyle: tooltipItem: 'Item -> U2<TooltipCallbacks.labelPointStyle.U2.Case1, unit>
+        abstract member labelPointStyle: tooltipItem: 'Item -> U2<TooltipCallbacks.LabelPointStyle.U2.Case1, unit>
         abstract member beforeFooter: tooltipItems: ResizeArray<'Item> -> U3<string, ResizeArray<string>, unit>
         abstract member footer: tooltipItems: ResizeArray<'Item> -> U3<string, ResizeArray<string>, unit>
         abstract member afterFooter: tooltipItems: ResizeArray<'Item> -> U3<string, ResizeArray<string>, unit>
@@ -3806,7 +3806,7 @@ module ChartJs =
         /// <returns>
         /// <c>false</c> to cancel the chart tooltip drawing.
         /// </returns>
-        abstract member beforeTooltipDraw: ExtendedPlugin.beforeTooltipDraw option with get, set
+        abstract member beforeTooltipDraw: ExtendedPlugin.BeforeTooltipDraw option with get, set
         /// <param name="chart">
         /// The chart instance.
         /// </param>
@@ -3816,7 +3816,7 @@ module ChartJs =
         /// <param name="options">
         /// The plugin options.
         /// </param>
-        abstract member afterTooltipDraw: ExtendedPlugin.afterTooltipDraw option with get, set
+        abstract member afterTooltipDraw: ExtendedPlugin.AfterTooltipDraw option with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3838,7 +3838,7 @@ module ChartJs =
         /// <summary>
         /// See external tooltip section.
         /// </summary>
-        abstract member external: args: TooltipOptions.external.args<'TType> -> unit
+        abstract member external: args: TooltipOptions.External.Args<'TType> -> unit
         /// <summary>
         /// The mode for positioning the tooltip
         /// </summary>
@@ -3851,8 +3851,8 @@ module ChartJs =
         /// <summary>
         /// Sort tooltip items.
         /// </summary>
-        abstract member itemSort: TooltipOptions.itemSort<'TType> with get, set
-        abstract member filter: TooltipOptions.filter<'TType> with get, set
+        abstract member itemSort: TooltipOptions.ItemSort<'TType> with get, set
+        abstract member filter: TooltipOptions.Filter<'TType> with get, set
         /// <summary>
         /// Background color of the tooltip.
         /// </summary>
@@ -3868,7 +3868,7 @@ module ChartJs =
         /// <summary>
         /// See Fonts
         /// </summary>
-        abstract member titleFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.titleFont, ChartJs.ScriptableTooltipContext<'TType>> with get, set
+        abstract member titleFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.TitleFont, ChartJs.ScriptableTooltipContext<'TType>> with get, set
         /// <summary>
         /// Spacing to add to top and bottom of each title line.
         /// </summary>
@@ -3892,7 +3892,7 @@ module ChartJs =
         /// <summary>
         /// See Fonts.
         /// </summary>
-        abstract member bodyFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.bodyFont, ChartJs.ScriptableTooltipContext<'TType>> with get, set
+        abstract member bodyFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.BodyFont, ChartJs.ScriptableTooltipContext<'TType>> with get, set
         /// <summary>
         /// Horizontal alignment of the body text lines.
         /// </summary>
@@ -3912,7 +3912,7 @@ module ChartJs =
         /// <summary>
         /// See Fonts
         /// </summary>
-        abstract member footerFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.footerFont, ChartJs.ScriptableTooltipContext<'TType>> with get, set
+        abstract member footerFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.FooterFont, ChartJs.ScriptableTooltipContext<'TType>> with get, set
         /// <summary>
         /// Horizontal alignment of the footer text lines.
         /// </summary>
@@ -3973,13 +3973,13 @@ module ChartJs =
         abstract member animations: U2<ChartJs.AnimationsSpec<'TType>, bool> with get, set
         abstract member callbacks: ChartJs.TooltipCallbacks<'TType> with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (mode: ChartJs.InteractionMode, intersect: bool, axis: ChartJs.InteractionAxis, includeInvisible: bool, enabled: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, external: (TooltipOptions.external.args<'TType> -> unit), position: ChartJs.Scriptable<ChartJs.TooltipPositioner, ChartJs.ScriptableTooltipContext<'TType>>, xAlign: ChartJs.Scriptable<ChartJs.TooltipXAlignment, ChartJs.ScriptableTooltipContext<'TType>>, yAlign: ChartJs.Scriptable<ChartJs.TooltipYAlignment, ChartJs.ScriptableTooltipContext<'TType>>, itemSort: TooltipOptions.itemSort<'TType>, filter: TooltipOptions.filter<'TType>, backgroundColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, boxPadding: float, titleColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, titleFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.titleFont, ChartJs.ScriptableTooltipContext<'TType>>, titleSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleMarginBottom: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, bodySpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, bodyColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, bodyFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.bodyFont, ChartJs.ScriptableTooltipContext<'TType>>, bodyAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, footerSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerMarginTop: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, footerFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.footerFont, ChartJs.ScriptableTooltipContext<'TType>>, footerAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, padding: ChartJs.Scriptable<ChartJs.Padding, ChartJs.ScriptableTooltipContext<'TType>>, caretPadding: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, caretSize: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, cornerRadius: ChartJs.Scriptable<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableTooltipContext<'TType>>, multiKeyBackground: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, displayColors: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, boxWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, boxHeight: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, usePointStyle: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, borderColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, borderWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, rtl: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, textDirection: ChartJs.Scriptable<string, ChartJs.ScriptableTooltipContext<'TType>>, animation: ChartJs.AnimationSpec<'TType>, animations: ChartJs.AnimationsSpec<'TType>, callbacks: ChartJs.TooltipCallbacks<'TType>) : TooltipOptions<'TType> = nativeOnly
+        static member Create (mode: ChartJs.InteractionMode, intersect: bool, axis: ChartJs.InteractionAxis, includeInvisible: bool, enabled: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, external: (TooltipOptions.External.Args<'TType> -> unit), position: ChartJs.Scriptable<ChartJs.TooltipPositioner, ChartJs.ScriptableTooltipContext<'TType>>, xAlign: ChartJs.Scriptable<ChartJs.TooltipXAlignment, ChartJs.ScriptableTooltipContext<'TType>>, yAlign: ChartJs.Scriptable<ChartJs.TooltipYAlignment, ChartJs.ScriptableTooltipContext<'TType>>, itemSort: TooltipOptions.ItemSort<'TType>, filter: TooltipOptions.Filter<'TType>, backgroundColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, boxPadding: float, titleColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, titleFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.TitleFont, ChartJs.ScriptableTooltipContext<'TType>>, titleSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleMarginBottom: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, bodySpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, bodyColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, bodyFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.BodyFont, ChartJs.ScriptableTooltipContext<'TType>>, bodyAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, footerSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerMarginTop: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, footerFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.FooterFont, ChartJs.ScriptableTooltipContext<'TType>>, footerAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, padding: ChartJs.Scriptable<ChartJs.Padding, ChartJs.ScriptableTooltipContext<'TType>>, caretPadding: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, caretSize: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, cornerRadius: ChartJs.Scriptable<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableTooltipContext<'TType>>, multiKeyBackground: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, displayColors: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, boxWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, boxHeight: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, usePointStyle: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, borderColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, borderWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, rtl: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, textDirection: ChartJs.Scriptable<string, ChartJs.ScriptableTooltipContext<'TType>>, animation: ChartJs.AnimationSpec<'TType>, animations: ChartJs.AnimationsSpec<'TType>, callbacks: ChartJs.TooltipCallbacks<'TType>) : TooltipOptions<'TType> = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (mode: ChartJs.InteractionMode, intersect: bool, axis: ChartJs.InteractionAxis, includeInvisible: bool, enabled: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, external: (TooltipOptions.external.args<'TType> -> unit), position: ChartJs.Scriptable<ChartJs.TooltipPositioner, ChartJs.ScriptableTooltipContext<'TType>>, xAlign: ChartJs.Scriptable<ChartJs.TooltipXAlignment, ChartJs.ScriptableTooltipContext<'TType>>, yAlign: ChartJs.Scriptable<ChartJs.TooltipYAlignment, ChartJs.ScriptableTooltipContext<'TType>>, itemSort: TooltipOptions.itemSort<'TType>, filter: TooltipOptions.filter<'TType>, backgroundColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, boxPadding: float, titleColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, titleFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.titleFont, ChartJs.ScriptableTooltipContext<'TType>>, titleSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleMarginBottom: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, bodySpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, bodyColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, bodyFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.bodyFont, ChartJs.ScriptableTooltipContext<'TType>>, bodyAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, footerSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerMarginTop: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, footerFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.footerFont, ChartJs.ScriptableTooltipContext<'TType>>, footerAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, padding: ChartJs.Scriptable<ChartJs.Padding, ChartJs.ScriptableTooltipContext<'TType>>, caretPadding: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, caretSize: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, cornerRadius: ChartJs.Scriptable<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableTooltipContext<'TType>>, multiKeyBackground: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, displayColors: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, boxWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, boxHeight: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, usePointStyle: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, borderColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, borderWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, rtl: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, textDirection: ChartJs.Scriptable<string, ChartJs.ScriptableTooltipContext<'TType>>, animation: ChartJs.AnimationSpec<'TType>, animations: bool, callbacks: ChartJs.TooltipCallbacks<'TType>) : TooltipOptions<'TType> = nativeOnly
+        static member Create (mode: ChartJs.InteractionMode, intersect: bool, axis: ChartJs.InteractionAxis, includeInvisible: bool, enabled: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, external: (TooltipOptions.External.Args<'TType> -> unit), position: ChartJs.Scriptable<ChartJs.TooltipPositioner, ChartJs.ScriptableTooltipContext<'TType>>, xAlign: ChartJs.Scriptable<ChartJs.TooltipXAlignment, ChartJs.ScriptableTooltipContext<'TType>>, yAlign: ChartJs.Scriptable<ChartJs.TooltipYAlignment, ChartJs.ScriptableTooltipContext<'TType>>, itemSort: TooltipOptions.ItemSort<'TType>, filter: TooltipOptions.Filter<'TType>, backgroundColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, boxPadding: float, titleColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, titleFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.TitleFont, ChartJs.ScriptableTooltipContext<'TType>>, titleSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleMarginBottom: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, bodySpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, bodyColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, bodyFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.BodyFont, ChartJs.ScriptableTooltipContext<'TType>>, bodyAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, footerSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerMarginTop: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, footerFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.FooterFont, ChartJs.ScriptableTooltipContext<'TType>>, footerAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, padding: ChartJs.Scriptable<ChartJs.Padding, ChartJs.ScriptableTooltipContext<'TType>>, caretPadding: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, caretSize: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, cornerRadius: ChartJs.Scriptable<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableTooltipContext<'TType>>, multiKeyBackground: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, displayColors: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, boxWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, boxHeight: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, usePointStyle: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, borderColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, borderWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, rtl: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, textDirection: ChartJs.Scriptable<string, ChartJs.ScriptableTooltipContext<'TType>>, animation: ChartJs.AnimationSpec<'TType>, animations: bool, callbacks: ChartJs.TooltipCallbacks<'TType>) : TooltipOptions<'TType> = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (mode: ChartJs.InteractionMode, intersect: bool, axis: ChartJs.InteractionAxis, includeInvisible: bool, enabled: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, external: (TooltipOptions.external.args<'TType> -> unit), position: ChartJs.Scriptable<ChartJs.TooltipPositioner, ChartJs.ScriptableTooltipContext<'TType>>, xAlign: ChartJs.Scriptable<ChartJs.TooltipXAlignment, ChartJs.ScriptableTooltipContext<'TType>>, yAlign: ChartJs.Scriptable<ChartJs.TooltipYAlignment, ChartJs.ScriptableTooltipContext<'TType>>, itemSort: TooltipOptions.itemSort<'TType>, filter: TooltipOptions.filter<'TType>, backgroundColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, boxPadding: float, titleColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, titleFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.titleFont, ChartJs.ScriptableTooltipContext<'TType>>, titleSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleMarginBottom: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, bodySpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, bodyColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, bodyFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.bodyFont, ChartJs.ScriptableTooltipContext<'TType>>, bodyAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, footerSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerMarginTop: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, footerFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.footerFont, ChartJs.ScriptableTooltipContext<'TType>>, footerAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, padding: ChartJs.Scriptable<ChartJs.Padding, ChartJs.ScriptableTooltipContext<'TType>>, caretPadding: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, caretSize: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, cornerRadius: ChartJs.Scriptable<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableTooltipContext<'TType>>, multiKeyBackground: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, displayColors: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, boxWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, boxHeight: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, usePointStyle: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, borderColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, borderWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, rtl: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, textDirection: ChartJs.Scriptable<string, ChartJs.ScriptableTooltipContext<'TType>>, animation: bool, animations: ChartJs.AnimationsSpec<'TType>, callbacks: ChartJs.TooltipCallbacks<'TType>) : TooltipOptions<'TType> = nativeOnly
+        static member Create (mode: ChartJs.InteractionMode, intersect: bool, axis: ChartJs.InteractionAxis, includeInvisible: bool, enabled: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, external: (TooltipOptions.External.Args<'TType> -> unit), position: ChartJs.Scriptable<ChartJs.TooltipPositioner, ChartJs.ScriptableTooltipContext<'TType>>, xAlign: ChartJs.Scriptable<ChartJs.TooltipXAlignment, ChartJs.ScriptableTooltipContext<'TType>>, yAlign: ChartJs.Scriptable<ChartJs.TooltipYAlignment, ChartJs.ScriptableTooltipContext<'TType>>, itemSort: TooltipOptions.ItemSort<'TType>, filter: TooltipOptions.Filter<'TType>, backgroundColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, boxPadding: float, titleColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, titleFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.TitleFont, ChartJs.ScriptableTooltipContext<'TType>>, titleSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleMarginBottom: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, bodySpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, bodyColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, bodyFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.BodyFont, ChartJs.ScriptableTooltipContext<'TType>>, bodyAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, footerSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerMarginTop: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, footerFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.FooterFont, ChartJs.ScriptableTooltipContext<'TType>>, footerAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, padding: ChartJs.Scriptable<ChartJs.Padding, ChartJs.ScriptableTooltipContext<'TType>>, caretPadding: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, caretSize: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, cornerRadius: ChartJs.Scriptable<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableTooltipContext<'TType>>, multiKeyBackground: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, displayColors: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, boxWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, boxHeight: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, usePointStyle: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, borderColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, borderWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, rtl: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, textDirection: ChartJs.Scriptable<string, ChartJs.ScriptableTooltipContext<'TType>>, animation: bool, animations: ChartJs.AnimationsSpec<'TType>, callbacks: ChartJs.TooltipCallbacks<'TType>) : TooltipOptions<'TType> = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (mode: ChartJs.InteractionMode, intersect: bool, axis: ChartJs.InteractionAxis, includeInvisible: bool, enabled: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, external: (TooltipOptions.external.args<'TType> -> unit), position: ChartJs.Scriptable<ChartJs.TooltipPositioner, ChartJs.ScriptableTooltipContext<'TType>>, xAlign: ChartJs.Scriptable<ChartJs.TooltipXAlignment, ChartJs.ScriptableTooltipContext<'TType>>, yAlign: ChartJs.Scriptable<ChartJs.TooltipYAlignment, ChartJs.ScriptableTooltipContext<'TType>>, itemSort: TooltipOptions.itemSort<'TType>, filter: TooltipOptions.filter<'TType>, backgroundColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, boxPadding: float, titleColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, titleFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.titleFont, ChartJs.ScriptableTooltipContext<'TType>>, titleSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleMarginBottom: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, bodySpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, bodyColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, bodyFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.bodyFont, ChartJs.ScriptableTooltipContext<'TType>>, bodyAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, footerSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerMarginTop: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, footerFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.footerFont, ChartJs.ScriptableTooltipContext<'TType>>, footerAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, padding: ChartJs.Scriptable<ChartJs.Padding, ChartJs.ScriptableTooltipContext<'TType>>, caretPadding: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, caretSize: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, cornerRadius: ChartJs.Scriptable<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableTooltipContext<'TType>>, multiKeyBackground: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, displayColors: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, boxWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, boxHeight: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, usePointStyle: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, borderColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, borderWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, rtl: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, textDirection: ChartJs.Scriptable<string, ChartJs.ScriptableTooltipContext<'TType>>, animation: bool, animations: bool, callbacks: ChartJs.TooltipCallbacks<'TType>) : TooltipOptions<'TType> = nativeOnly
+        static member Create (mode: ChartJs.InteractionMode, intersect: bool, axis: ChartJs.InteractionAxis, includeInvisible: bool, enabled: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, external: (TooltipOptions.External.Args<'TType> -> unit), position: ChartJs.Scriptable<ChartJs.TooltipPositioner, ChartJs.ScriptableTooltipContext<'TType>>, xAlign: ChartJs.Scriptable<ChartJs.TooltipXAlignment, ChartJs.ScriptableTooltipContext<'TType>>, yAlign: ChartJs.Scriptable<ChartJs.TooltipYAlignment, ChartJs.ScriptableTooltipContext<'TType>>, itemSort: TooltipOptions.ItemSort<'TType>, filter: TooltipOptions.Filter<'TType>, backgroundColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, boxPadding: float, titleColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, titleFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.TitleFont, ChartJs.ScriptableTooltipContext<'TType>>, titleSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleMarginBottom: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, titleAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, bodySpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, bodyColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, bodyFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.BodyFont, ChartJs.ScriptableTooltipContext<'TType>>, bodyAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, footerSpacing: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerMarginTop: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, footerColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, footerFont: ChartJs.ScriptableAndScriptableOptions<TooltipOptions.FooterFont, ChartJs.ScriptableTooltipContext<'TType>>, footerAlign: ChartJs.Scriptable<ChartJs.TextAlign, ChartJs.ScriptableTooltipContext<'TType>>, padding: ChartJs.Scriptable<ChartJs.Padding, ChartJs.ScriptableTooltipContext<'TType>>, caretPadding: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, caretSize: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, cornerRadius: ChartJs.Scriptable<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableTooltipContext<'TType>>, multiKeyBackground: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, displayColors: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, boxWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, boxHeight: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, usePointStyle: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, borderColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableTooltipContext<'TType>>, borderWidth: ChartJs.Scriptable<float, ChartJs.ScriptableTooltipContext<'TType>>, rtl: ChartJs.Scriptable<bool, ChartJs.ScriptableTooltipContext<'TType>>, textDirection: ChartJs.Scriptable<string, ChartJs.ScriptableTooltipContext<'TType>>, animation: bool, animations: bool, callbacks: ChartJs.TooltipCallbacks<'TType>) : TooltipOptions<'TType> = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -4108,7 +4108,7 @@ module ChartJs =
         /// <summary>
         /// Returns the string representation of the tick value as it should be displayed on the chart. See callback.
         /// </summary>
-        abstract member callback: TickOptions.callback with get, set
+        abstract member callback: TickOptions.Callback with get, set
         /// <summary>
         /// If true, show tick labels.
         /// </summary>
@@ -4120,7 +4120,7 @@ module ChartJs =
         /// <summary>
         /// see Fonts
         /// </summary>
-        abstract member font: ChartJs.ScriptableAndScriptableOptions<TickOptions.font, ChartJs.ScriptableScaleContext> with get, set
+        abstract member font: ChartJs.ScriptableAndScriptableOptions<TickOptions.Font, ChartJs.ScriptableScaleContext> with get, set
         /// <summary>
         /// Sets the offset of the tick labels from the axis
         /// </summary>
@@ -4141,11 +4141,11 @@ module ChartJs =
         /// z-index of tick layer. Useful when ticks are drawn on chart area. Values <= 0 are drawn under datasets, > 0 on top.
         /// </summary>
         abstract member z: float with get, set
-        abstract member major: TickOptions.major with get, set
+        abstract member major: TickOptions.Major with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (backdropColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScaleContext>, backdropPadding: float, callback: TickOptions.callback, display: bool, color: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableScaleContext>, font: ChartJs.ScriptableAndScriptableOptions<TickOptions.font, ChartJs.ScriptableScaleContext>, padding: float, showLabelBackdrop: ChartJs.Scriptable<bool, ChartJs.ScriptableScaleContext>, textStrokeColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScaleContext>, textStrokeWidth: ChartJs.Scriptable<float, ChartJs.ScriptableScaleContext>, z: float, major: TickOptions.major) : TickOptions = nativeOnly
+        static member Create (backdropColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScaleContext>, backdropPadding: float, callback: TickOptions.Callback, display: bool, color: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableScaleContext>, font: ChartJs.ScriptableAndScriptableOptions<TickOptions.Font, ChartJs.ScriptableScaleContext>, padding: float, showLabelBackdrop: ChartJs.Scriptable<bool, ChartJs.ScriptableScaleContext>, textStrokeColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScaleContext>, textStrokeWidth: ChartJs.Scriptable<float, ChartJs.ScriptableScaleContext>, z: float, major: TickOptions.Major) : TickOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (backdropColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScaleContext>, backdropPadding: ChartJs.ChartArea, callback: TickOptions.callback, display: bool, color: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableScaleContext>, font: ChartJs.ScriptableAndScriptableOptions<TickOptions.font, ChartJs.ScriptableScaleContext>, padding: float, showLabelBackdrop: ChartJs.Scriptable<bool, ChartJs.ScriptableScaleContext>, textStrokeColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScaleContext>, textStrokeWidth: ChartJs.Scriptable<float, ChartJs.ScriptableScaleContext>, z: float, major: TickOptions.major) : TickOptions = nativeOnly
+        static member Create (backdropColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScaleContext>, backdropPadding: ChartJs.ChartArea, callback: TickOptions.Callback, display: bool, color: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableScaleContext>, font: ChartJs.ScriptableAndScriptableOptions<TickOptions.Font, ChartJs.ScriptableScaleContext>, padding: float, showLabelBackdrop: ChartJs.Scriptable<bool, ChartJs.ScriptableScaleContext>, textStrokeColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScaleContext>, textStrokeWidth: ChartJs.Scriptable<float, ChartJs.ScriptableScaleContext>, z: float, major: TickOptions.Major) : TickOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -4161,7 +4161,7 @@ module ChartJs =
         /// <summary>
         /// Returns the string representation of the tick value as it should be displayed on the chart. See callback.
         /// </summary>
-        abstract member callback: CartesianTickOptions.callback with get, set
+        abstract member callback: CartesianTickOptions.Callback with get, set
         /// <summary>
         /// If true, show tick labels.
         /// </summary>
@@ -4173,7 +4173,7 @@ module ChartJs =
         /// <summary>
         /// see Fonts
         /// </summary>
-        abstract member font: ChartJs.ScriptableAndScriptableOptions<CartesianTickOptions.font, ChartJs.ScriptableScaleContext> with get, set
+        abstract member font: ChartJs.ScriptableAndScriptableOptions<CartesianTickOptions.Font, ChartJs.ScriptableScaleContext> with get, set
         abstract member padding: float with get, set
         /// <summary>
         /// If true, draw a background behind the tick labels.
@@ -4191,7 +4191,7 @@ module ChartJs =
         /// z-index of tick layer. Useful when ticks are drawn on chart area. Values <= 0 are drawn under datasets, > 0 on top.
         /// </summary>
         abstract member z: float with get, set
-        abstract member major: TickOptions.major with get, set
+        abstract member major: TickOptions.Major with get, set
         /// <summary>
         /// The number of ticks to examine when deciding how many labels will fit. Setting a smaller value will be faster, but may be less accurate when there is large variability in label length.
         /// </summary>
@@ -4199,7 +4199,7 @@ module ChartJs =
         /// <summary>
         /// The label alignment
         /// </summary>
-        abstract member align: CartesianTickOptions.align with get, set
+        abstract member align: CartesianTickOptions.Align with get, set
         /// <summary>
         /// If true, automatically calculates how many labels can be shown and hides labels accordingly. Labels will be rotated up to maxRotation before skipping any. Turn autoSkip off to show all labels no matter what.
         /// </summary>
@@ -4212,7 +4212,7 @@ module ChartJs =
         /// How is the label positioned perpendicular to the axis direction.
         /// This only applies when the rotation is 0 and the axis position is one of "top", "left", "right", or "bottom"
         /// </summary>
-        abstract member crossAlign: CartesianTickOptions.crossAlign with get, set
+        abstract member crossAlign: CartesianTickOptions.CrossAlign with get, set
         /// <summary>
         /// Should the defined <c>min</c> and <c>max</c> values be presented as ticks even if they are not "nice".
         /// </summary>
@@ -4241,10 +4241,10 @@ module ChartJs =
     [<AllowNullLiteral>]
     [<Interface>]
     type ScriptableCartesianScaleContext =
-        abstract member scale: ScriptableCartesianScaleContext.scale with get, set
+        abstract member scale: ScriptableCartesianScaleContext.Scale with get, set
         abstract member ``type``: string with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (scale: ScriptableCartesianScaleContext.scale, ``type``: string) : ScriptableCartesianScaleContext = nativeOnly
+        static member Create (scale: ScriptableCartesianScaleContext.Scale, ``type``: string) : ScriptableCartesianScaleContext = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -4263,11 +4263,11 @@ module ChartJs =
         /// - <c>data</c>: make sure data are fully visible, ticks outside are removed
         /// - <c>ticks</c>: make sure ticks are fully visible, data outside are truncated
         /// </summary>
-        abstract member bounds: CartesianScaleOptions.bounds with get, set
+        abstract member bounds: CartesianScaleOptions.Bounds with get, set
         /// <summary>
         /// Position of the axis.
         /// </summary>
-        abstract member position: CartesianScaleOptions.position with get, set
+        abstract member position: CartesianScaleOptions.Position with get, set
         /// <summary>
         /// Stack group. Axes at the same <c>position</c> with same <c>stack</c> are stacked.
         /// </summary>
@@ -4279,7 +4279,7 @@ module ChartJs =
         /// <summary>
         /// Which type of axis this is. Possible values are: 'x', 'y', 'r'. If not set, this is inferred from the first character of the ID which should be 'x', 'y' or 'r'.
         /// </summary>
-        abstract member axis: CartesianScaleOptions.axis with get, set
+        abstract member axis: CartesianScaleOptions.Axis with get, set
         /// <summary>
         /// User defined minimum value for the scale, overrides minimum value from data.
         /// </summary>
@@ -4292,16 +4292,16 @@ module ChartJs =
         /// If true, extra space is added to the both edges and the axis is scaled to fit into the chart area. This is set to true for a bar chart by default.
         /// </summary>
         abstract member offset: bool with get, set
-        abstract member grid: CartesianScaleOptions.grid with get, set
+        abstract member grid: CartesianScaleOptions.Grid with get, set
         abstract member border: ChartJs.BorderOptions with get, set
         /// <summary>
         /// Options for the scale title.
         /// </summary>
-        abstract member title: CartesianScaleOptions.title with get, set
+        abstract member title: CartesianScaleOptions.Title with get, set
         /// <summary>
         /// If true, data will be comprised between datasets of data
         /// </summary>
-        abstract member stacked: CartesianScaleOptions.stacked option with get, set
+        abstract member stacked: CartesianScaleOptions.Stacked option with get, set
         abstract member ticks: ChartJs.CartesianTickOptions with get, set
 
     [<AllowNullLiteral>]
@@ -4324,11 +4324,11 @@ module ChartJs =
         /// - <c>data</c>: make sure data are fully visible, ticks outside are removed
         /// - <c>ticks</c>: make sure ticks are fully visible, data outside are truncated
         /// </summary>
-        abstract member bounds: CategoryScaleOptions.bounds with get, set
+        abstract member bounds: CategoryScaleOptions.Bounds with get, set
         /// <summary>
         /// Position of the axis.
         /// </summary>
-        abstract member position: CategoryScaleOptions.position with get, set
+        abstract member position: CategoryScaleOptions.Position with get, set
         /// <summary>
         /// Weight of the scale in stack group. Used to determine the amount of allocated space for the scale within the group.
         /// </summary>
@@ -4336,26 +4336,26 @@ module ChartJs =
         /// <summary>
         /// Which type of axis this is. Possible values are: 'x', 'y', 'r'. If not set, this is inferred from the first character of the ID which should be 'x', 'y' or 'r'.
         /// </summary>
-        abstract member axis: CategoryScaleOptions.axis with get, set
+        abstract member axis: CategoryScaleOptions.Axis with get, set
         /// <summary>
         /// If true, extra space is added to the both edges and the axis is scaled to fit into the chart area. This is set to true for a bar chart by default.
         /// </summary>
         abstract member offset: bool with get, set
-        abstract member grid: CategoryScaleOptions.grid with get, set
+        abstract member grid: CategoryScaleOptions.Grid with get, set
         abstract member border: ChartJs.BorderOptions with get, set
         /// <summary>
         /// Options for the scale title.
         /// </summary>
-        abstract member title: CartesianScaleOptions.title with get, set
+        abstract member title: CartesianScaleOptions.Title with get, set
         /// <summary>
         /// If true, data will be comprised between datasets of data
         /// </summary>
-        abstract member stacked: CategoryScaleOptions.stacked option with get, set
+        abstract member stacked: CategoryScaleOptions.Stacked option with get, set
         abstract member ticks: ChartJs.CartesianTickOptions with get, set
         /// <summary>
         /// Controls the axis global visibility (visible when true, hidden when false). When display: 'auto', the axis is visible only if at least one associated dataset is visible.
         /// </summary>
-        abstract member display: CategoryScaleOptions.display with get, set
+        abstract member display: CategoryScaleOptions.Display with get, set
         /// <summary>
         /// Align pixel values to device pixels
         /// </summary>
@@ -4447,11 +4447,11 @@ module ChartJs =
         /// - <c>data</c>: make sure data are fully visible, ticks outside are removed
         /// - <c>ticks</c>: make sure ticks are fully visible, data outside are truncated
         /// </summary>
-        abstract member bounds: LinearScaleOptions.bounds with get, set
+        abstract member bounds: LinearScaleOptions.Bounds with get, set
         /// <summary>
         /// Position of the axis.
         /// </summary>
-        abstract member position: LinearScaleOptions.position with get, set
+        abstract member position: LinearScaleOptions.Position with get, set
         /// <summary>
         /// Stack group. Axes at the same <c>position</c> with same <c>stack</c> are stacked.
         /// </summary>
@@ -4463,7 +4463,7 @@ module ChartJs =
         /// <summary>
         /// Which type of axis this is. Possible values are: 'x', 'y', 'r'. If not set, this is inferred from the first character of the ID which should be 'x', 'y' or 'r'.
         /// </summary>
-        abstract member axis: LinearScaleOptions.axis with get, set
+        abstract member axis: LinearScaleOptions.Axis with get, set
         /// <summary>
         /// User defined minimum value for the scale, overrides minimum value from data.
         /// </summary>
@@ -4476,21 +4476,21 @@ module ChartJs =
         /// If true, extra space is added to the both edges and the axis is scaled to fit into the chart area. This is set to true for a bar chart by default.
         /// </summary>
         abstract member offset: bool with get, set
-        abstract member grid: LinearScaleOptions.grid with get, set
+        abstract member grid: LinearScaleOptions.Grid with get, set
         abstract member border: ChartJs.BorderOptions with get, set
         /// <summary>
         /// Options for the scale title.
         /// </summary>
-        abstract member title: CartesianScaleOptions.title with get, set
+        abstract member title: CartesianScaleOptions.Title with get, set
         /// <summary>
         /// If true, data will be comprised between datasets of data
         /// </summary>
-        abstract member stacked: LinearScaleOptions.stacked option with get, set
+        abstract member stacked: LinearScaleOptions.Stacked option with get, set
         abstract member ticks: obj with get, set
         /// <summary>
         /// Controls the axis global visibility (visible when true, hidden when false). When display: 'auto', the axis is visible only if at least one associated dataset is visible.
         /// </summary>
-        abstract member display: LinearScaleOptions.display with get, set
+        abstract member display: LinearScaleOptions.Display with get, set
         /// <summary>
         /// Align pixel values to device pixels
         /// </summary>
@@ -4589,11 +4589,11 @@ module ChartJs =
         /// - <c>data</c>: make sure data are fully visible, ticks outside are removed
         /// - <c>ticks</c>: make sure ticks are fully visible, data outside are truncated
         /// </summary>
-        abstract member bounds: LogarithmicScaleOptions.bounds with get, set
+        abstract member bounds: LogarithmicScaleOptions.Bounds with get, set
         /// <summary>
         /// Position of the axis.
         /// </summary>
-        abstract member position: LogarithmicScaleOptions.position with get, set
+        abstract member position: LogarithmicScaleOptions.Position with get, set
         /// <summary>
         /// Stack group. Axes at the same <c>position</c> with same <c>stack</c> are stacked.
         /// </summary>
@@ -4605,7 +4605,7 @@ module ChartJs =
         /// <summary>
         /// Which type of axis this is. Possible values are: 'x', 'y', 'r'. If not set, this is inferred from the first character of the ID which should be 'x', 'y' or 'r'.
         /// </summary>
-        abstract member axis: LogarithmicScaleOptions.axis with get, set
+        abstract member axis: LogarithmicScaleOptions.Axis with get, set
         /// <summary>
         /// User defined minimum value for the scale, overrides minimum value from data.
         /// </summary>
@@ -4618,21 +4618,21 @@ module ChartJs =
         /// If true, extra space is added to the both edges and the axis is scaled to fit into the chart area. This is set to true for a bar chart by default.
         /// </summary>
         abstract member offset: bool with get, set
-        abstract member grid: LogarithmicScaleOptions.grid with get, set
+        abstract member grid: LogarithmicScaleOptions.Grid with get, set
         abstract member border: ChartJs.BorderOptions with get, set
         /// <summary>
         /// Options for the scale title.
         /// </summary>
-        abstract member title: CartesianScaleOptions.title with get, set
+        abstract member title: CartesianScaleOptions.Title with get, set
         /// <summary>
         /// If true, data will be comprised between datasets of data
         /// </summary>
-        abstract member stacked: LogarithmicScaleOptions.stacked option with get, set
+        abstract member stacked: LogarithmicScaleOptions.Stacked option with get, set
         abstract member ticks: obj with get, set
         /// <summary>
         /// Controls the axis global visibility (visible when true, hidden when false). When display: 'auto', the axis is visible only if at least one associated dataset is visible.
         /// </summary>
-        abstract member display: LogarithmicScaleOptions.display with get, set
+        abstract member display: LogarithmicScaleOptions.Display with get, set
         /// <summary>
         /// Align pixel values to device pixels
         /// </summary>
@@ -4725,7 +4725,7 @@ module ChartJs =
         /// <summary>
         /// If defined, dates will be rounded to the start of this unit. See Time Units below for the allowed units.
         /// </summary>
-        abstract member round: TimeScaleTimeOptions.round with get, set
+        abstract member round: TimeScaleTimeOptions.Round with get, set
         /// <summary>
         /// If boolean and true and the unit is set to 'week', then the first day of the week will be Monday. Otherwise, it will be Sunday.
         /// If <c>number</c>, the index of the first day of the week (0 - Sunday, 6 - Saturday).
@@ -4734,7 +4734,7 @@ module ChartJs =
         /// <summary>
         /// Sets how different time units are displayed.
         /// </summary>
-        abstract member displayFormats: TimeScaleTimeOptions.displayFormats with get, set
+        abstract member displayFormats: TimeScaleTimeOptions.DisplayFormats with get, set
         /// <summary>
         /// The format string to use for the tooltip.
         /// </summary>
@@ -4742,19 +4742,19 @@ module ChartJs =
         /// <summary>
         /// If defined, will force the unit to be a certain type. See Time Units section below for details.
         /// </summary>
-        abstract member unit: TimeScaleTimeOptions.unit with get, set
+        abstract member unit: TimeScaleTimeOptions.Unit with get, set
         /// <summary>
         /// The minimum display format to be used for a time unit.
         /// </summary>
         abstract member minUnit: ChartJs.TimeUnit with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (parser: string, round: TimeScaleTimeOptions.round, isoWeekday: bool, displayFormats: TimeScaleTimeOptions.displayFormats, tooltipFormat: string, unit: TimeScaleTimeOptions.unit, minUnit: ChartJs.TimeUnit) : TimeScaleTimeOptions = nativeOnly
+        static member Create (parser: string, round: TimeScaleTimeOptions.Round, isoWeekday: bool, displayFormats: TimeScaleTimeOptions.DisplayFormats, tooltipFormat: string, unit: TimeScaleTimeOptions.Unit, minUnit: ChartJs.TimeUnit) : TimeScaleTimeOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (parser: string, round: TimeScaleTimeOptions.round, isoWeekday: float, displayFormats: TimeScaleTimeOptions.displayFormats, tooltipFormat: string, unit: TimeScaleTimeOptions.unit, minUnit: ChartJs.TimeUnit) : TimeScaleTimeOptions = nativeOnly
+        static member Create (parser: string, round: TimeScaleTimeOptions.Round, isoWeekday: float, displayFormats: TimeScaleTimeOptions.DisplayFormats, tooltipFormat: string, unit: TimeScaleTimeOptions.Unit, minUnit: ChartJs.TimeUnit) : TimeScaleTimeOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (parser: (obj -> float), round: TimeScaleTimeOptions.round, isoWeekday: bool, displayFormats: TimeScaleTimeOptions.displayFormats, tooltipFormat: string, unit: TimeScaleTimeOptions.unit, minUnit: ChartJs.TimeUnit) : TimeScaleTimeOptions = nativeOnly
+        static member Create (parser: (obj -> float), round: TimeScaleTimeOptions.Round, isoWeekday: bool, displayFormats: TimeScaleTimeOptions.DisplayFormats, tooltipFormat: string, unit: TimeScaleTimeOptions.Unit, minUnit: ChartJs.TimeUnit) : TimeScaleTimeOptions = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (parser: (obj -> float), round: TimeScaleTimeOptions.round, isoWeekday: float, displayFormats: TimeScaleTimeOptions.displayFormats, tooltipFormat: string, unit: TimeScaleTimeOptions.unit, minUnit: ChartJs.TimeUnit) : TimeScaleTimeOptions = nativeOnly
+        static member Create (parser: (obj -> float), round: TimeScaleTimeOptions.Round, isoWeekday: float, displayFormats: TimeScaleTimeOptions.DisplayFormats, tooltipFormat: string, unit: TimeScaleTimeOptions.Unit, minUnit: ChartJs.TimeUnit) : TimeScaleTimeOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -4765,13 +4765,13 @@ module ChartJs =
         /// - 'data': generates ticks from data (including labels from data <c>{t|x|y}</c> objects).
         /// - 'labels': generates ticks from user given <c>data.labels</c> values ONLY.
         /// </summary>
-        abstract member source: TimeScaleTickOptions.source with get, set
+        abstract member source: TimeScaleTickOptions.Source with get, set
         /// <summary>
         /// The number of units between grid lines.
         /// </summary>
         abstract member stepSize: float with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (source: TimeScaleTickOptions.source, stepSize: float) : TimeScaleTickOptions = nativeOnly
+        static member Create (source: TimeScaleTickOptions.Source, stepSize: float) : TimeScaleTickOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -4788,11 +4788,11 @@ module ChartJs =
         /// Stack group. Axes at the same <c>position</c> with same <c>stack</c> are stacked.
         /// </summary>
         abstract member stack: string option with get, set
-        abstract member bounds: TimeScaleOptions.bounds with get, set
+        abstract member bounds: TimeScaleOptions.Bounds with get, set
         /// <summary>
         /// Position of the axis.
         /// </summary>
-        abstract member position: TimeScaleOptions.position with get, set
+        abstract member position: TimeScaleOptions.Position with get, set
         /// <summary>
         /// Weight of the scale in stack group. Used to determine the amount of allocated space for the scale within the group.
         /// </summary>
@@ -4800,26 +4800,26 @@ module ChartJs =
         /// <summary>
         /// Which type of axis this is. Possible values are: 'x', 'y', 'r'. If not set, this is inferred from the first character of the ID which should be 'x', 'y' or 'r'.
         /// </summary>
-        abstract member axis: TimeScaleOptions.axis with get, set
+        abstract member axis: TimeScaleOptions.Axis with get, set
         /// <summary>
         /// If true, extra space is added to the both edges and the axis is scaled to fit into the chart area. This is set to true for a bar chart by default.
         /// </summary>
         abstract member offset: bool with get, set
-        abstract member grid: TimeScaleOptions.grid with get, set
+        abstract member grid: TimeScaleOptions.Grid with get, set
         abstract member border: ChartJs.BorderOptions with get, set
         /// <summary>
         /// Options for the scale title.
         /// </summary>
-        abstract member title: CartesianScaleOptions.title with get, set
+        abstract member title: CartesianScaleOptions.Title with get, set
         /// <summary>
         /// If true, data will be comprised between datasets of data
         /// </summary>
-        abstract member stacked: TimeScaleOptions.stacked option with get, set
+        abstract member stacked: TimeScaleOptions.Stacked option with get, set
         abstract member ticks: obj with get, set
         /// <summary>
         /// Controls the axis global visibility (visible when true, hidden when false). When display: 'auto', the axis is visible only if at least one associated dataset is visible.
         /// </summary>
-        abstract member display: TimeScaleOptions.display with get, set
+        abstract member display: TimeScaleOptions.Display with get, set
         /// <summary>
         /// Align pixel values to device pixels
         /// </summary>
@@ -4899,7 +4899,7 @@ module ChartJs =
         /// <summary>
         /// options for creating a new adapter instance
         /// </summary>
-        abstract member adapters: TimeScaleOptions.adapters with get, set
+        abstract member adapters: TimeScaleOptions.Adapters with get, set
         abstract member time: ChartJs.TimeScaleTimeOptions with get, set
 
     [<AllowNullLiteral>]
@@ -4928,7 +4928,7 @@ module ChartJs =
         /// <summary>
         /// Returns the string representation of the tick value as it should be displayed on the chart. See callback.
         /// </summary>
-        abstract member callback: RadialTickOptions.callback with get, set
+        abstract member callback: RadialTickOptions.Callback with get, set
         /// <summary>
         /// If true, show tick labels.
         /// </summary>
@@ -4940,7 +4940,7 @@ module ChartJs =
         /// <summary>
         /// see Fonts
         /// </summary>
-        abstract member font: ChartJs.ScriptableAndScriptableOptions<RadialTickOptions.font, ChartJs.ScriptableScaleContext> with get, set
+        abstract member font: ChartJs.ScriptableAndScriptableOptions<RadialTickOptions.Font, ChartJs.ScriptableScaleContext> with get, set
         /// <summary>
         /// Sets the offset of the tick labels from the axis
         /// </summary>
@@ -4961,7 +4961,7 @@ module ChartJs =
         /// z-index of tick layer. Useful when ticks are drawn on chart area. Values <= 0 are drawn under datasets, > 0 on top.
         /// </summary>
         abstract member z: float with get, set
-        abstract member major: TickOptions.major with get, set
+        abstract member major: TickOptions.Major with get, set
         /// <summary>
         /// The Intl.NumberFormat options used by the default label formatter
         /// </summary>
@@ -4989,7 +4989,7 @@ module ChartJs =
         /// <summary>
         /// Controls the axis global visibility (visible when true, hidden when false). When display: 'auto', the axis is visible only if at least one associated dataset is visible.
         /// </summary>
-        abstract member display: RadialLinearScaleOptions.display with get, set
+        abstract member display: RadialLinearScaleOptions.Display with get, set
         /// <summary>
         /// Align pixel values to device pixels
         /// </summary>
@@ -5072,13 +5072,13 @@ module ChartJs =
         abstract member afterUpdate: axis: ChartJs.Scale -> unit
         abstract member animate: bool with get, set
         abstract member startAngle: float with get, set
-        abstract member angleLines: RadialLinearScaleOptions.angleLines with get, set
+        abstract member angleLines: RadialLinearScaleOptions.AngleLines with get, set
         /// <summary>
         /// if true, scale will include 0 if it is not already included.
         /// </summary>
         abstract member beginAtZero: bool with get, set
-        abstract member grid: RadialLinearScaleOptions.grid with get, set
-        abstract member pointLabels: RadialLinearScaleOptions.pointLabels with get, set
+        abstract member grid: RadialLinearScaleOptions.Grid with get, set
+        abstract member pointLabels: RadialLinearScaleOptions.PointLabels with get, set
         abstract member ticks: ChartJs.RadialTickOptions with get, set
 
     [<AllowNullLiteral>]
@@ -5092,28 +5092,28 @@ module ChartJs =
         abstract member getIndexAngle: index: float -> float
         abstract member getDistanceFromCenterForValue: value: float -> float
         abstract member getValueForDistanceFromCenter: distance: float -> float
-        abstract member getPointPosition: index: float * distanceFromCenter: float -> RadialLinearScale.getPointPosition
-        abstract member getPointPositionForValue: index: float * value: float -> RadialLinearScale.getPointPositionForValue
+        abstract member getPointPosition: index: float * distanceFromCenter: float -> RadialLinearScale.GetPointPosition
+        abstract member getPointPositionForValue: index: float * value: float -> RadialLinearScale.GetPointPositionForValue
         abstract member getPointLabelPosition: index: float -> ChartJs.ChartArea
-        abstract member getBasePosition: index: float -> RadialLinearScale.getBasePosition
+        abstract member getBasePosition: index: float -> RadialLinearScale.GetBasePosition
 
     [<AllowNullLiteral>]
     [<Interface>]
     type CartesianScaleTypeRegistry =
-        abstract member linear: CartesianScaleTypeRegistry.linear with get, set
-        abstract member logarithmic: CartesianScaleTypeRegistry.logarithmic with get, set
-        abstract member category: CartesianScaleTypeRegistry.category with get, set
-        abstract member time: CartesianScaleTypeRegistry.time with get, set
-        abstract member timeseries: CartesianScaleTypeRegistry.timeseries with get, set
+        abstract member linear: CartesianScaleTypeRegistry.Linear with get, set
+        abstract member logarithmic: CartesianScaleTypeRegistry.Logarithmic with get, set
+        abstract member category: CartesianScaleTypeRegistry.Category with get, set
+        abstract member time: CartesianScaleTypeRegistry.Time with get, set
+        abstract member timeseries: CartesianScaleTypeRegistry.Timeseries with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (linear: CartesianScaleTypeRegistry.linear, logarithmic: CartesianScaleTypeRegistry.logarithmic, category: CartesianScaleTypeRegistry.category, time: CartesianScaleTypeRegistry.time, timeseries: CartesianScaleTypeRegistry.timeseries) : CartesianScaleTypeRegistry = nativeOnly
+        static member Create (linear: CartesianScaleTypeRegistry.Linear, logarithmic: CartesianScaleTypeRegistry.Logarithmic, category: CartesianScaleTypeRegistry.Category, time: CartesianScaleTypeRegistry.Time, timeseries: CartesianScaleTypeRegistry.Timeseries) : CartesianScaleTypeRegistry = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
     type RadialScaleTypeRegistry =
-        abstract member radialLinear: RadialScaleTypeRegistry.radialLinear with get, set
+        abstract member radialLinear: RadialScaleTypeRegistry.RadialLinear with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (radialLinear: RadialScaleTypeRegistry.radialLinear) : RadialScaleTypeRegistry = nativeOnly
+        static member Create (radialLinear: RadialScaleTypeRegistry.RadialLinear) : RadialScaleTypeRegistry = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -5121,7 +5121,7 @@ module ChartJs =
         inherit ChartJs.CartesianScaleTypeRegistry
         inherit ChartJs.RadialScaleTypeRegistry
         [<ParamObject; Emit("$0")>]
-        static member Create (linear: CartesianScaleTypeRegistry.linear, logarithmic: CartesianScaleTypeRegistry.logarithmic, category: CartesianScaleTypeRegistry.category, time: CartesianScaleTypeRegistry.time, timeseries: CartesianScaleTypeRegistry.timeseries, radialLinear: RadialScaleTypeRegistry.radialLinear) : ScaleTypeRegistry = nativeOnly
+        static member Create (linear: CartesianScaleTypeRegistry.Linear, logarithmic: CartesianScaleTypeRegistry.Logarithmic, category: CartesianScaleTypeRegistry.Category, time: CartesianScaleTypeRegistry.Time, timeseries: CartesianScaleTypeRegistry.Timeseries, radialLinear: RadialScaleTypeRegistry.RadialLinear) : ScaleTypeRegistry = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
@@ -5167,16 +5167,16 @@ module ChartJs =
     [<AllowNullLiteral>]
     [<Interface>]
     type ChartTypeRegistry =
-        abstract member bar: ChartTypeRegistry.bar with get, set
-        abstract member line: ChartTypeRegistry.line with get, set
-        abstract member scatter: ChartTypeRegistry.scatter with get, set
-        abstract member bubble: ChartTypeRegistry.bubble with get, set
-        abstract member pie: ChartTypeRegistry.pie with get, set
-        abstract member doughnut: ChartTypeRegistry.doughnut with get, set
-        abstract member polarArea: ChartTypeRegistry.polarArea with get, set
-        abstract member radar: ChartTypeRegistry.radar with get, set
+        abstract member bar: ChartTypeRegistry.Bar with get, set
+        abstract member line: ChartTypeRegistry.Line with get, set
+        abstract member scatter: ChartTypeRegistry.Scatter with get, set
+        abstract member bubble: ChartTypeRegistry.Bubble with get, set
+        abstract member pie: ChartTypeRegistry.Pie with get, set
+        abstract member doughnut: ChartTypeRegistry.Doughnut with get, set
+        abstract member polarArea: ChartTypeRegistry.PolarArea with get, set
+        abstract member radar: ChartTypeRegistry.Radar with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (bar: ChartTypeRegistry.bar, line: ChartTypeRegistry.line, scatter: ChartTypeRegistry.scatter, bubble: ChartTypeRegistry.bubble, pie: ChartTypeRegistry.pie, doughnut: ChartTypeRegistry.doughnut, polarArea: ChartTypeRegistry.polarArea, radar: ChartTypeRegistry.radar) : ChartTypeRegistry = nativeOnly
+        static member Create (bar: ChartTypeRegistry.Bar, line: ChartTypeRegistry.Line, scatter: ChartTypeRegistry.Scatter, bubble: ChartTypeRegistry.Bubble, pie: ChartTypeRegistry.Pie, doughnut: ChartTypeRegistry.Doughnut, polarArea: ChartTypeRegistry.PolarArea, radar: ChartTypeRegistry.Radar) : ChartTypeRegistry = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
@@ -5209,9 +5209,9 @@ module ChartJs =
     [<AllowNullLiteral>]
     [<Interface>]
     type ScaleChartOptions<'TType> =
-        abstract member scales: ScaleChartOptions.scales with get, set
+        abstract member scales: ScaleChartOptions.Scales with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (scales: ScaleChartOptions.scales) : ScaleChartOptions<'TType> = nativeOnly
+        static member Create (scales: ScaleChartOptions.Scales) : ScaleChartOptions<'TType> = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -5302,20 +5302,20 @@ module ChartJs =
     [<Interface>]
     type ChartDataset<'TType, 'TData> =
         abstract member ``type``: obj option with get, set
-        abstract member indexAxis: ChartDataset.indexAxis option with get, set
+        abstract member indexAxis: ChartDataset.IndexAxis option with get, set
         abstract member clip: U3<float, bool, ChartJs._DeepPartialObject<ChartJs.ChartArea>> option with get, set
         abstract member label: string option with get, set
         abstract member order: float option with get, set
         abstract member stack: string option with get, set
         abstract member hidden: bool option with get, set
-        abstract member parsing: U2<bool, ChartJs._DeepPartialObject<ChartDataset.parsing.U2.Case2>> option with get, set
+        abstract member parsing: U2<bool, ChartJs._DeepPartialObject<ChartDataset.Parsing.U2.Case2>> option with get, set
         abstract member normalized: bool option with get, set
-        abstract member borderWidth: U9<float, ChartDataset.borderWidth.U9.Case2, ChartDataset.borderWidth.U9.Case3, ChartDataset.borderWidth.U9.Case4, ChartDataset.borderWidth.U9.Case5, ChartDataset.borderWidth.U9.Case6, ResizeArray<float option>, ChartJs._DeepPartialObject<ChartDataset.borderWidth.U9.Case8>, ResizeArray<U2<float, ChartJs._DeepPartialObject<ChartDataset.borderWidth.U9.Case9.Item.U2.Case2>> option>> option with get, set
-        abstract member borderColor: U9<string, ChartDataset.borderColor.U9.Case2, ChartDataset.borderColor.U9.Case3, ChartDataset.borderColor.U9.Case4, ChartDataset.borderColor.U9.Case5, ChartDataset.borderColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
-        abstract member backgroundColor: U9<string, ChartDataset.backgroundColor.U9.Case2, ChartDataset.backgroundColor.U9.Case3, ChartDataset.backgroundColor.U9.Case4, ChartDataset.backgroundColor.U9.Case5, ChartDataset.backgroundColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
-        abstract member hoverBorderWidth: U7<float, ChartDataset.hoverBorderWidth.U7.Case2, ChartDataset.hoverBorderWidth.U7.Case3, ChartDataset.hoverBorderWidth.U7.Case4, ChartDataset.hoverBorderWidth.U7.Case5, ChartDataset.hoverBorderWidth.U7.Case6, ResizeArray<float option>> option with get, set
-        abstract member hoverBorderColor: U9<string, ChartDataset.hoverBorderColor.U9.Case2, ChartDataset.hoverBorderColor.U9.Case3, ChartDataset.hoverBorderColor.U9.Case4, ChartDataset.hoverBorderColor.U9.Case5, ChartDataset.hoverBorderColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
-        abstract member hoverBackgroundColor: U9<string, ChartDataset.hoverBackgroundColor.U9.Case2, ChartDataset.hoverBackgroundColor.U9.Case3, ChartDataset.hoverBackgroundColor.U9.Case4, ChartDataset.hoverBackgroundColor.U9.Case5, ChartDataset.hoverBackgroundColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
+        abstract member borderWidth: U9<float, ChartDataset.BorderWidth.U9.Case2, ChartDataset.BorderWidth.U9.Case3, ChartDataset.BorderWidth.U9.Case4, ChartDataset.BorderWidth.U9.Case5, ChartDataset.BorderWidth.U9.Case6, ResizeArray<float option>, ChartJs._DeepPartialObject<ChartDataset.BorderWidth.U9.Case8>, ResizeArray<U2<float, ChartJs._DeepPartialObject<ChartDataset.BorderWidth.U9.Case9.Item.U2.Case2>> option>> option with get, set
+        abstract member borderColor: U9<string, ChartDataset.BorderColor.U9.Case2, ChartDataset.BorderColor.U9.Case3, ChartDataset.BorderColor.U9.Case4, ChartDataset.BorderColor.U9.Case5, ChartDataset.BorderColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
+        abstract member backgroundColor: U9<string, ChartDataset.BackgroundColor.U9.Case2, ChartDataset.BackgroundColor.U9.Case3, ChartDataset.BackgroundColor.U9.Case4, ChartDataset.BackgroundColor.U9.Case5, ChartDataset.BackgroundColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
+        abstract member hoverBorderWidth: U7<float, ChartDataset.HoverBorderWidth.U7.Case2, ChartDataset.HoverBorderWidth.U7.Case3, ChartDataset.HoverBorderWidth.U7.Case4, ChartDataset.HoverBorderWidth.U7.Case5, ChartDataset.HoverBorderWidth.U7.Case6, ResizeArray<float option>> option with get, set
+        abstract member hoverBorderColor: U9<string, ChartDataset.HoverBorderColor.U9.Case2, ChartDataset.HoverBorderColor.U9.Case3, ChartDataset.HoverBorderColor.U9.Case4, ChartDataset.HoverBorderColor.U9.Case5, ChartDataset.HoverBorderColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
+        abstract member hoverBackgroundColor: U9<string, ChartDataset.HoverBackgroundColor.U9.Case2, ChartDataset.HoverBackgroundColor.U9.Case3, ChartDataset.HoverBackgroundColor.U9.Case4, ChartDataset.HoverBackgroundColor.U9.Case5, ChartDataset.HoverBackgroundColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
         abstract member tooltip: ChartJs._DeepPartialObject<ChartJs.TooltipDatasetOptions<'TType>> option with get, set
         abstract member data: 'TData with get, set
 
@@ -5323,20 +5323,20 @@ module ChartJs =
     [<Interface>]
     type ChartDatasetCustomTypesPerDataset<'TType, 'TData> =
         abstract member ``type``: obj with get, set
-        abstract member indexAxis: ChartDatasetCustomTypesPerDataset.indexAxis option with get, set
+        abstract member indexAxis: ChartDatasetCustomTypesPerDataset.IndexAxis option with get, set
         abstract member clip: U3<float, bool, ChartJs._DeepPartialObject<ChartJs.ChartArea>> option with get, set
         abstract member label: string option with get, set
         abstract member order: float option with get, set
         abstract member stack: string option with get, set
         abstract member hidden: bool option with get, set
-        abstract member parsing: U2<bool, ChartJs._DeepPartialObject<ChartDatasetCustomTypesPerDataset.parsing.U2.Case2>> option with get, set
+        abstract member parsing: U2<bool, ChartJs._DeepPartialObject<ChartDatasetCustomTypesPerDataset.Parsing.U2.Case2>> option with get, set
         abstract member normalized: bool option with get, set
-        abstract member borderWidth: U9<float, ChartDatasetCustomTypesPerDataset.borderWidth.U9.Case2, ChartDatasetCustomTypesPerDataset.borderWidth.U9.Case3, ChartDatasetCustomTypesPerDataset.borderWidth.U9.Case4, ChartDatasetCustomTypesPerDataset.borderWidth.U9.Case5, ChartDatasetCustomTypesPerDataset.borderWidth.U9.Case6, ResizeArray<float option>, ChartJs._DeepPartialObject<ChartDatasetCustomTypesPerDataset.borderWidth.U9.Case8>, ResizeArray<U2<float, ChartJs._DeepPartialObject<ChartDatasetCustomTypesPerDataset.borderWidth.U9.Case9.Item.U2.Case2>> option>> option with get, set
-        abstract member borderColor: U9<string, ChartDatasetCustomTypesPerDataset.borderColor.U9.Case2, ChartDatasetCustomTypesPerDataset.borderColor.U9.Case3, ChartDatasetCustomTypesPerDataset.borderColor.U9.Case4, ChartDatasetCustomTypesPerDataset.borderColor.U9.Case5, ChartDatasetCustomTypesPerDataset.borderColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
-        abstract member backgroundColor: U9<string, ChartDatasetCustomTypesPerDataset.backgroundColor.U9.Case2, ChartDatasetCustomTypesPerDataset.backgroundColor.U9.Case3, ChartDatasetCustomTypesPerDataset.backgroundColor.U9.Case4, ChartDatasetCustomTypesPerDataset.backgroundColor.U9.Case5, ChartDatasetCustomTypesPerDataset.backgroundColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
-        abstract member hoverBorderWidth: U7<float, ChartDatasetCustomTypesPerDataset.hoverBorderWidth.U7.Case2, ChartDatasetCustomTypesPerDataset.hoverBorderWidth.U7.Case3, ChartDatasetCustomTypesPerDataset.hoverBorderWidth.U7.Case4, ChartDatasetCustomTypesPerDataset.hoverBorderWidth.U7.Case5, ChartDatasetCustomTypesPerDataset.hoverBorderWidth.U7.Case6, ResizeArray<float option>> option with get, set
-        abstract member hoverBorderColor: U9<string, ChartDatasetCustomTypesPerDataset.hoverBorderColor.U9.Case2, ChartDatasetCustomTypesPerDataset.hoverBorderColor.U9.Case3, ChartDatasetCustomTypesPerDataset.hoverBorderColor.U9.Case4, ChartDatasetCustomTypesPerDataset.hoverBorderColor.U9.Case5, ChartDatasetCustomTypesPerDataset.hoverBorderColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
-        abstract member hoverBackgroundColor: U9<string, ChartDatasetCustomTypesPerDataset.hoverBackgroundColor.U9.Case2, ChartDatasetCustomTypesPerDataset.hoverBackgroundColor.U9.Case3, ChartDatasetCustomTypesPerDataset.hoverBackgroundColor.U9.Case4, ChartDatasetCustomTypesPerDataset.hoverBackgroundColor.U9.Case5, ChartDatasetCustomTypesPerDataset.hoverBackgroundColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
+        abstract member borderWidth: U9<float, ChartDatasetCustomTypesPerDataset.BorderWidth.U9.Case2, ChartDatasetCustomTypesPerDataset.BorderWidth.U9.Case3, ChartDatasetCustomTypesPerDataset.BorderWidth.U9.Case4, ChartDatasetCustomTypesPerDataset.BorderWidth.U9.Case5, ChartDatasetCustomTypesPerDataset.BorderWidth.U9.Case6, ResizeArray<float option>, ChartJs._DeepPartialObject<ChartDatasetCustomTypesPerDataset.BorderWidth.U9.Case8>, ResizeArray<U2<float, ChartJs._DeepPartialObject<ChartDatasetCustomTypesPerDataset.BorderWidth.U9.Case9.Item.U2.Case2>> option>> option with get, set
+        abstract member borderColor: U9<string, ChartDatasetCustomTypesPerDataset.BorderColor.U9.Case2, ChartDatasetCustomTypesPerDataset.BorderColor.U9.Case3, ChartDatasetCustomTypesPerDataset.BorderColor.U9.Case4, ChartDatasetCustomTypesPerDataset.BorderColor.U9.Case5, ChartDatasetCustomTypesPerDataset.BorderColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
+        abstract member backgroundColor: U9<string, ChartDatasetCustomTypesPerDataset.BackgroundColor.U9.Case2, ChartDatasetCustomTypesPerDataset.BackgroundColor.U9.Case3, ChartDatasetCustomTypesPerDataset.BackgroundColor.U9.Case4, ChartDatasetCustomTypesPerDataset.BackgroundColor.U9.Case5, ChartDatasetCustomTypesPerDataset.BackgroundColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
+        abstract member hoverBorderWidth: U7<float, ChartDatasetCustomTypesPerDataset.HoverBorderWidth.U7.Case2, ChartDatasetCustomTypesPerDataset.HoverBorderWidth.U7.Case3, ChartDatasetCustomTypesPerDataset.HoverBorderWidth.U7.Case4, ChartDatasetCustomTypesPerDataset.HoverBorderWidth.U7.Case5, ChartDatasetCustomTypesPerDataset.HoverBorderWidth.U7.Case6, ResizeArray<float option>> option with get, set
+        abstract member hoverBorderColor: U9<string, ChartDatasetCustomTypesPerDataset.HoverBorderColor.U9.Case2, ChartDatasetCustomTypesPerDataset.HoverBorderColor.U9.Case3, ChartDatasetCustomTypesPerDataset.HoverBorderColor.U9.Case4, ChartDatasetCustomTypesPerDataset.HoverBorderColor.U9.Case5, ChartDatasetCustomTypesPerDataset.HoverBorderColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
+        abstract member hoverBackgroundColor: U9<string, ChartDatasetCustomTypesPerDataset.HoverBackgroundColor.U9.Case2, ChartDatasetCustomTypesPerDataset.HoverBackgroundColor.U9.Case3, ChartDatasetCustomTypesPerDataset.HoverBackgroundColor.U9.Case4, ChartDatasetCustomTypesPerDataset.HoverBackgroundColor.U9.Case5, ChartDatasetCustomTypesPerDataset.HoverBackgroundColor.U9.Case6, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>, ResizeArray<U3<string, ChartJs._DeepPartialObject<Glutinum.Web.CanvasGradient>, ChartJs._DeepPartialObject<Glutinum.Web.CanvasPattern>> option>> option with get, set
         abstract member tooltip: ChartJs._DeepPartialObject<ChartJs.TooltipDatasetOptions<'TType>> option with get, set
         abstract member data: 'TData with get, set
 
@@ -5542,7 +5542,7 @@ module ChartJs =
             [<Import("defaults", "chart.js/auto")>]
             static member inline defaults: ChartJs.Defaults = nativeOnly
             [<Import("layouts", "chart.js/auto")>]
-            static member inline layouts: ChartJs.auto.Exports.layouts__.Type = nativeOnly
+            static member inline layouts: ChartJs.auto.Exports.Layouts.Type = nativeOnly
             [<Import("registry", "chart.js/auto")>]
             static member inline registry: ChartJs.Registry = nativeOnly
             [<Import("BarElement", "chart.js/auto")>]
@@ -5594,9 +5594,9 @@ module ChartJs =
             [<ImportDefault("chart.js/auto"); EmitConstructor>]
             static member Chart<'TType, 'TData, 'TLabel> (item: Glutinum.Web.HTMLCanvasElement, config: ChartJs.ChartConfigurationCustomTypesPerDataset<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
             [<ImportDefault("chart.js/auto"); EmitConstructor>]
-            static member Chart<'TType, 'TData, 'TLabel> (item: ChartJs.auto.Exports.Chart.item, config: ChartJs.ChartConfiguration<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
+            static member Chart<'TType, 'TData, 'TLabel> (item: ChartJs.auto.Exports.Chart.Item, config: ChartJs.ChartConfiguration<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
             [<ImportDefault("chart.js/auto"); EmitConstructor>]
-            static member Chart<'TType, 'TData, 'TLabel> (item: ChartJs.auto.Exports.Chart.item, config: ChartJs.ChartConfigurationCustomTypesPerDataset<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
+            static member Chart<'TType, 'TData, 'TLabel> (item: ChartJs.auto.Exports.Chart.Item, config: ChartJs.ChartConfigurationCustomTypesPerDataset<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
             [<ImportDefault("chart.js/auto"); EmitConstructor>]
             static member Chart<'TType, 'TData, 'TLabel> (item: ArrayLike<U2<Glutinum.Web.CanvasRenderingContext2D, Glutinum.Web.HTMLCanvasElement>>, config: ChartJs.ChartConfiguration<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
             [<ImportDefault("chart.js/auto"); EmitConstructor>]
@@ -5604,7 +5604,7 @@ module ChartJs =
             [<Import("DatasetController", "chart.js/auto"); EmitConstructor>]
             static member DatasetController<'TType, 'TElement, 'TDatasetElement, 'TParsedData> (chart: ChartJs.dist.types.Chart, datasetIndex: float) : DatasetController<'TType, 'TElement, 'TDatasetElement, 'TParsedData> = nativeOnly
             [<Import("Scale", "chart.js/auto"); EmitConstructor>]
-            static member Scale (cfg: ChartJs.auto.Exports.Scale.cfg) : Scale = nativeOnly
+            static member Scale (cfg: ChartJs.auto.Exports.Scale.Cfg) : Scale = nativeOnly
             [<Import("BasePlatform", "chart.js/auto"); EmitConstructor>]
             static member BasePlatform () : BasePlatform = nativeOnly
             [<Import("BasicPlatform", "chart.js/auto"); EmitConstructor>]
@@ -6385,24 +6385,24 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.BarController with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.BarController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.BarController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
                 module Type =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type defaultRoutes =
+                    type DefaultRoutes =
                         [<EmitIndexer>]
                         abstract member Item: property: string -> string with get, set
                         [<Emit("Object.fromEntries($0)")>]
-                        static member Create (entries: seq<string * string>) : defaultRoutes = nativeOnly
+                        static member Create (entries: seq<string * string>) : DefaultRoutes = nativeOnly
 
             module BubbleController__ =
 
@@ -6411,14 +6411,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.BubbleController with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.BubbleController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.BubbleController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module DoughnutController__ =
 
@@ -6427,14 +6427,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.DoughnutController with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.DoughnutController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.DoughnutController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module LineController__ =
 
@@ -6443,14 +6443,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.LineController with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.LineController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.LineController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module PieController__ =
 
@@ -6459,14 +6459,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.PieController with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.PieController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.PieController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module PolarAreaController__ =
 
@@ -6475,14 +6475,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.PolarAreaController with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.PolarAreaController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.PolarAreaController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module RadarController__ =
 
@@ -6491,14 +6491,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.RadarController with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.RadarController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.RadarController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module ScatterController__ =
 
@@ -6507,14 +6507,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.ScatterController with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.ScatterController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.ScatterController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module Interaction__ =
 
@@ -6525,25 +6525,25 @@ module ChartJs =
                     /// <summary>
                     /// Helper function to select candidate elements for interaction
                     /// </summary>
-                    abstract member evaluateInteractionItems: chart: ChartJs.dist.types.Chart * axis: ChartJs.InteractionAxis * position: ChartJs.Point * handler: ChartJs.auto.Exports.Interaction__.Type.evaluateInteractionItems.handler * ?intersect: bool -> ResizeArray<ChartJs.InteractionItem>
+                    abstract member evaluateInteractionItems: chart: ChartJs.dist.types.Chart * axis: ChartJs.InteractionAxis * position: ChartJs.Point * handler: ChartJs.auto.Exports.Interaction__.Type.EvaluateInteractionItems.Handler * ?intersect: bool -> ResizeArray<ChartJs.InteractionItem>
                     [<ParamObject; Emit("$0")>]
-                    static member Create (modes: ChartJs.InteractionModeMap, evaluateInteractionItems: ChartJs.auto.Exports.Interaction__.Type.evaluateInteractionItems) : Type = nativeOnly
+                    static member Create (modes: ChartJs.InteractionModeMap, evaluateInteractionItems: ChartJs.auto.Exports.Interaction__.Type.EvaluateInteractionItems) : Type = nativeOnly
 
                 module Type =
 
-                    type evaluateInteractionItems =
-                        delegate of chart: ChartJs.dist.types.Chart * axis: ChartJs.InteractionAxis * position: ChartJs.Point * handler: ChartJs.auto.Exports.Interaction__.Type.evaluateInteractionItems.handler * ?intersect: bool -> ResizeArray<ChartJs.InteractionItem>
+                    type EvaluateInteractionItems =
+                        delegate of chart: ChartJs.dist.types.Chart * axis: ChartJs.InteractionAxis * position: ChartJs.Point * handler: ChartJs.auto.Exports.Interaction__.Type.EvaluateInteractionItems.Handler * ?intersect: bool -> ResizeArray<ChartJs.InteractionItem>
 
-                    module evaluateInteractionItems =
+                    module EvaluateInteractionItems =
 
-                        type handler =
-                            delegate of element: ChartJs.auto.Exports.Interaction__.Type.evaluateInteractionItems.handler.element * datasetIndex: float * index: float -> unit
+                        type Handler =
+                            delegate of element: ChartJs.auto.Exports.Interaction__.Type.EvaluateInteractionItems.Handler.Element * datasetIndex: float * index: float -> unit
 
-                        module handler =
+                        module Handler =
 
                             [<AllowNullLiteral>]
                             [<Interface>]
-                            type element =
+                            type Element =
                                 inherit ChartJs.VisualElement
 
             module Ticks__ =
@@ -6551,15 +6551,15 @@ module ChartJs =
                 [<AllowNullLiteral>]
                 [<Interface>]
                 type Type =
-                    abstract member formatters: ChartJs.auto.Exports.Ticks__.Type.formatters with get, set
+                    abstract member formatters: ChartJs.auto.Exports.Ticks__.Type.Formatters with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (formatters: ChartJs.auto.Exports.Ticks__.Type.formatters) : Type = nativeOnly
+                    static member Create (formatters: ChartJs.auto.Exports.Ticks__.Type.Formatters) : Type = nativeOnly
 
                 module Type =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type formatters =
+                    type Formatters =
                         /// <summary>
                         /// Formatter for value labels
                         /// </summary>
@@ -6585,7 +6585,7 @@ module ChartJs =
                         /// <returns>
                         /// string representation of the tickValue parameter
                         /// </returns>
-                        abstract member numeric: tickValue: float * index: float * ticks: ResizeArray<ChartJs.auto.Exports.Ticks__.Type.formatters.numeric.ticks.Item> -> string
+                        abstract member numeric: tickValue: float * index: float * ticks: ResizeArray<ChartJs.auto.Exports.Ticks__.Type.Formatters.Numeric.Ticks.Item> -> string
                         /// <summary>
                         /// Formatter for logarithmic ticks
                         /// </summary>
@@ -6601,32 +6601,21 @@ module ChartJs =
                         /// <returns>
                         /// string representation of the tickValue parameter
                         /// </returns>
-                        abstract member logarithmic: tickValue: float * index: float * ticks: ResizeArray<ChartJs.auto.Exports.Ticks__.Type.formatters.logarithmic.ticks.Item> -> string
+                        abstract member logarithmic: tickValue: float * index: float * ticks: ResizeArray<ChartJs.auto.Exports.Ticks__.Type.Formatters.Logarithmic.Ticks.Item> -> string
                         [<ParamObject; Emit("$0")>]
-                        static member Create (values: (obj -> U2<string, ResizeArray<string>>), numeric: ChartJs.auto.Exports.Ticks__.Type.formatters.numeric, logarithmic: ChartJs.auto.Exports.Ticks__.Type.formatters.logarithmic) : formatters = nativeOnly
+                        static member Create (values: (obj -> U2<string, ResizeArray<string>>), numeric: ChartJs.auto.Exports.Ticks__.Type.Formatters.Numeric, logarithmic: ChartJs.auto.Exports.Ticks__.Type.Formatters.Logarithmic) : Formatters = nativeOnly
 
-                    module formatters =
+                    module Formatters =
 
-                        type numeric =
-                            delegate of tickValue: float * index: float * ticks: ResizeArray<ChartJs.auto.Exports.Ticks__.Type.formatters.numeric.ticks.Item> -> string
+                        type Numeric =
+                            delegate of tickValue: float * index: float * ticks: ResizeArray<ChartJs.auto.Exports.Ticks__.Type.Formatters.Numeric.Ticks.Item> -> string
 
-                        type logarithmic =
-                            delegate of tickValue: float * index: float * ticks: ResizeArray<ChartJs.auto.Exports.Ticks__.Type.formatters.logarithmic.ticks.Item> -> string
+                        type Logarithmic =
+                            delegate of tickValue: float * index: float * ticks: ResizeArray<ChartJs.auto.Exports.Ticks__.Type.Formatters.Logarithmic.Ticks.Item> -> string
 
-                        module numeric =
+                        module Numeric =
 
-                            module ticks =
-
-                                [<AllowNullLiteral>]
-                                [<Interface>]
-                                type Item =
-                                    abstract member value: float with get, set
-                                    [<ParamObject; Emit("$0")>]
-                                    static member Create (value: float) : Item = nativeOnly
-
-                        module logarithmic =
-
-                            module ticks =
+                            module Ticks =
 
                                 [<AllowNullLiteral>]
                                 [<Interface>]
@@ -6635,7 +6624,18 @@ module ChartJs =
                                     [<ParamObject; Emit("$0")>]
                                     static member Create (value: float) : Item = nativeOnly
 
-            module layouts__ =
+                        module Logarithmic =
+
+                            module Ticks =
+
+                                [<AllowNullLiteral>]
+                                [<Interface>]
+                                type Item =
+                                    abstract member value: float with get, set
+                                    [<ParamObject; Emit("$0")>]
+                                    static member Create (value: float) : Item = nativeOnly
+
+            module Layouts =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -6673,7 +6673,7 @@ module ChartJs =
                     /// <param name="options">
                     /// the new item options.
                     /// </param>
-                    abstract member configure: chart: ChartJs.dist.types.Chart * item: ChartJs.LayoutItem * options: ChartJs.auto.Exports.layouts__.Type.configure.options -> unit
+                    abstract member configure: chart: ChartJs.dist.types.Chart * item: ChartJs.LayoutItem * options: ChartJs.auto.Exports.Layouts.Type.Configure.Options -> unit
                     /// <summary>
                     /// Fits boxes of the given chart into the given size by having each box measure itself
                     /// then running a fitting algorithm
@@ -6689,32 +6689,32 @@ module ChartJs =
                     /// </param>
                     abstract member update: chart: ChartJs.dist.types.Chart * width: float * height: float -> unit
                     [<ParamObject; Emit("$0")>]
-                    static member Create (addBox: ChartJs.auto.Exports.layouts__.Type.addBox, removeBox: ChartJs.auto.Exports.layouts__.Type.removeBox, configure: ChartJs.auto.Exports.layouts__.Type.configure, update: ChartJs.auto.Exports.layouts__.Type.update) : Type = nativeOnly
+                    static member Create (addBox: ChartJs.auto.Exports.Layouts.Type.AddBox, removeBox: ChartJs.auto.Exports.Layouts.Type.RemoveBox, configure: ChartJs.auto.Exports.Layouts.Type.Configure, update: ChartJs.auto.Exports.Layouts.Type.Update) : Type = nativeOnly
 
                 module Type =
 
-                    type addBox =
+                    type AddBox =
                         delegate of chart: ChartJs.dist.types.Chart * item: ChartJs.LayoutItem -> unit
 
-                    type removeBox =
+                    type RemoveBox =
                         delegate of chart: ChartJs.dist.types.Chart * layoutItem: ChartJs.LayoutItem -> unit
 
-                    type configure =
-                        delegate of chart: ChartJs.dist.types.Chart * item: ChartJs.LayoutItem * options: ChartJs.auto.Exports.layouts__.Type.configure.options -> unit
+                    type Configure =
+                        delegate of chart: ChartJs.dist.types.Chart * item: ChartJs.LayoutItem * options: ChartJs.auto.Exports.Layouts.Type.Configure.Options -> unit
 
-                    type update =
+                    type Update =
                         delegate of chart: ChartJs.dist.types.Chart * width: float * height: float -> unit
 
-                    module configure =
+                    module Configure =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type options =
+                        type Options =
                             abstract member fullSize: float option with get, set
                             abstract member position: ChartJs.LayoutPosition option with get, set
                             abstract member weight: float option with get, set
                             [<ParamObject; Emit("$0")>]
-                            static member Create (?fullSize: float, ?position: ChartJs.LayoutPosition, ?weight: float) : options = nativeOnly
+                            static member Create (?fullSize: float, ?position: ChartJs.LayoutPosition, ?weight: float) : Options = nativeOnly
 
             module BarElement__ =
 
@@ -6723,14 +6723,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.BarElement with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.BarElement, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.BarElement, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module LineElement__ =
 
@@ -6739,14 +6739,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.LineElement with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.LineElement, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.LineElement, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module CategoryScale__ =
 
@@ -6755,14 +6755,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.CategoryScale with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.CategoryScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.CategoryScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module LinearScale__ =
 
@@ -6771,14 +6771,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.LinearScale with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.LinearScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.LinearScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module LogarithmicScale__ =
 
@@ -6787,14 +6787,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.LogarithmicScale with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.LogarithmicScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.LogarithmicScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module RadialLinearScale__ =
 
@@ -6803,14 +6803,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.RadialLinearScale with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.RadialLinearScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.RadialLinearScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module TimeScale__ =
 
@@ -6819,14 +6819,14 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.TimeScale with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.TimeScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.TimeScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module TimeSeriesScale__ =
 
@@ -6835,35 +6835,35 @@ module ChartJs =
                 type Type =
                     abstract member id: string with get, set
                     abstract member defaults: ChartJs.AnyObject option with get, set
-                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes option with get, set
+                    abstract member defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes option with get, set
                     abstract member beforeRegister: (unit -> unit) option with get, set
                     abstract member afterRegister: (unit -> unit) option with get, set
                     abstract member beforeUnregister: (unit -> unit) option with get, set
                     abstract member afterUnregister: (unit -> unit) option with get, set
                     abstract member prototype: ChartJs.TimeSeriesScale with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, prototype: ChartJs.TimeSeriesScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                    static member Create (id: string, prototype: ChartJs.TimeSeriesScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.auto.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module Chart =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type item =
+                type Item =
                     abstract member canvas: Glutinum.Web.HTMLCanvasElement with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (canvas: Glutinum.Web.HTMLCanvasElement) : item = nativeOnly
+                    static member Create (canvas: Glutinum.Web.HTMLCanvasElement) : Item = nativeOnly
 
             module Scale =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type cfg =
+                type Cfg =
                     abstract member id: string with get, set
                     abstract member ``type``: string with get, set
                     abstract member ctx: Glutinum.Web.CanvasRenderingContext2D with get, set
                     abstract member chart: ChartJs.dist.types.Chart with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (id: string, ``type``: string, ctx: Glutinum.Web.CanvasRenderingContext2D, chart: ChartJs.dist.types.Chart) : cfg = nativeOnly
+                    static member Create (id: string, ``type``: string, ctx: Glutinum.Web.CanvasRenderingContext2D, chart: ChartJs.dist.types.Chart) : Cfg = nativeOnly
 
     module dist =
 
@@ -6974,9 +6974,9 @@ module ChartJs =
                             nativeOnly
                     [<Emit("import { DoughnutController } from \"chart.js/dist/controllers/controller.doughnut.js\";\nDoughnutController.descriptors{{=$0}}")>]
                     static member inline descriptors
-                        with get () : ChartJs.dist.controllers.controller_doughnut.DoughnutController.descriptors__ =
+                        with get () : ChartJs.dist.controllers.controller_doughnut.DoughnutController.Descriptors =
                             nativeOnly
-                        and set (value: ChartJs.dist.controllers.controller_doughnut.DoughnutController.descriptors__) =
+                        and set (value: ChartJs.dist.controllers.controller_doughnut.DoughnutController.Descriptors) =
                             nativeOnly
                     [<Emit("import { DoughnutController } from \"chart.js/dist/controllers/controller.doughnut.js\";\nDoughnutController.overrides{{=$0}}")>]
                     static member inline overrides
@@ -6999,7 +6999,7 @@ module ChartJs =
                     abstract member _getRotationExtents: unit -> ChartJs.dist.controllers.controller_doughnut.DoughnutController._getRotationExtents
                     abstract member calculateTotal: unit -> float
                     abstract member calculateCircumference: value: obj -> float
-                    abstract member getLabelAndValue: index: obj -> ChartJs.dist.controllers.controller_doughnut.DoughnutController.getLabelAndValue
+                    abstract member getLabelAndValue: index: obj -> ChartJs.dist.controllers.controller_doughnut.DoughnutController.GetLabelAndValue
                     abstract member getMaxBorderWidth: arcs: obj -> float
                     abstract member getMaxOffset: arcs: obj -> float
 
@@ -7010,11 +7010,11 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type descriptors__ =
+                    type Descriptors =
                         abstract member _scriptable: (obj -> bool) with get, set
                         abstract member _indexable: (obj -> bool) with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (_scriptable: (obj -> bool), _indexable: (obj -> bool)) : descriptors__ = nativeOnly
+                        static member Create (_scriptable: (obj -> bool), _indexable: (obj -> bool)) : Descriptors = nativeOnly
 
                     [<AllowNullLiteral>]
                     [<Interface>]
@@ -7026,11 +7026,11 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type getLabelAndValue =
+                    type GetLabelAndValue =
                         abstract member label: obj with get, set
                         abstract member value: string with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (label: obj, value: string) : getLabelAndValue = nativeOnly
+                        static member Create (label: obj, value: string) : GetLabelAndValue = nativeOnly
 
             module controller_line =
 
@@ -7100,11 +7100,11 @@ module ChartJs =
                             nativeOnly
                     abstract member innerRadius: float with get, set
                     abstract member outerRadius: float with get, set
-                    abstract member getLabelAndValue: index: obj -> ChartJs.dist.controllers.controller_polarArea.PolarAreaController.getLabelAndValue
+                    abstract member getLabelAndValue: index: obj -> ChartJs.dist.controllers.controller_polarArea.PolarAreaController.GetLabelAndValue
                     /// <summary>
                     /// Parse array of objects
                     /// </summary>
-                    abstract member parseObjectData: meta: obj * data: obj * start: obj * count: obj -> ResizeArray<ChartJs.dist.controllers.controller_polarArea.PolarAreaController.parseObjectData.Item>
+                    abstract member parseObjectData: meta: obj * data: obj * start: obj * count: obj -> ResizeArray<ChartJs.dist.controllers.controller_polarArea.PolarAreaController.ParseObjectData.Item>
                     abstract member update: mode: obj -> unit
                     abstract member countVisibleElements: unit -> float
 
@@ -7112,13 +7112,13 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type getLabelAndValue =
+                    type GetLabelAndValue =
                         abstract member label: obj with get, set
                         abstract member value: string with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (label: obj, value: string) : getLabelAndValue = nativeOnly
+                        static member Create (label: obj, value: string) : GetLabelAndValue = nativeOnly
 
-                    module parseObjectData =
+                    module ParseObjectData =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
@@ -7155,12 +7155,12 @@ module ChartJs =
                     /// <summary>
                     /// Parse array of objects
                     /// </summary>
-                    abstract member parseObjectData: meta: obj * data: obj * start: obj * count: obj -> ResizeArray<ChartJs.dist.controllers.controller_radar.RadarController.parseObjectData.Item>
+                    abstract member parseObjectData: meta: obj * data: obj * start: obj * count: obj -> ResizeArray<ChartJs.dist.controllers.controller_radar.RadarController.ParseObjectData.Item>
                     abstract member update: mode: obj -> unit
 
                 module RadarController =
 
-                    module parseObjectData =
+                    module ParseObjectData =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
@@ -7434,7 +7434,7 @@ module ChartJs =
                     abstract member isPointInArea: point: ChartJs.dist.core.core_controller.Point -> bool
                     abstract member getElementsAtEventForMode: e: obj * mode: obj * options: obj * useFinalPosition: obj -> obj
                     abstract member getDatasetMeta: datasetIndex: obj -> obj
-                    abstract member getContext: unit -> ChartJs.dist.core.core_controller.Chart.getContext
+                    abstract member getContext: unit -> ChartJs.dist.core.core_controller.Chart.GetContext
                     abstract member getVisibleDatasetCount: unit -> float
                     abstract member isDatasetVisible: datasetIndex: obj -> bool
                     abstract member setDatasetVisibility: datasetIndex: obj * visible: obj -> unit
@@ -7531,11 +7531,11 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type getContext =
+                    type GetContext =
                         abstract member chart: ChartJs.dist.core.core_controller.Chart with get, set
                         abstract member ``type``: string with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (chart: ChartJs.dist.core.core_controller.Chart, ``type``: string) : getContext = nativeOnly
+                        static member Create (chart: ChartJs.dist.core.core_controller.Chart, ``type``: string) : GetContext = nativeOnly
 
             module core_datasetController =
 
@@ -7708,13 +7708,13 @@ module ChartJs =
                     abstract member devicePixelRatio: (obj -> unit) with get, set
                     abstract member elements: obj with get, set
                     abstract member events: ResizeArray<string> with get, set
-                    abstract member font: ChartJs.dist.core.core_defaults.Defaults.font with get, set
+                    abstract member font: ChartJs.dist.core.core_defaults.Defaults.Font with get, set
                     abstract member hover: obj with get, set
-                    abstract member hoverBackgroundColor: ChartJs.dist.core.core_defaults.Defaults.hoverBackgroundColor with get, set
-                    abstract member hoverBorderColor: ChartJs.dist.core.core_defaults.Defaults.hoverBorderColor with get, set
-                    abstract member hoverColor: ChartJs.dist.core.core_defaults.Defaults.hoverColor with get, set
+                    abstract member hoverBackgroundColor: ChartJs.dist.core.core_defaults.Defaults.HoverBackgroundColor with get, set
+                    abstract member hoverBorderColor: ChartJs.dist.core.core_defaults.Defaults.HoverBorderColor with get, set
+                    abstract member hoverColor: ChartJs.dist.core.core_defaults.Defaults.HoverColor with get, set
                     abstract member indexAxis: string with get, set
-                    abstract member interaction: ChartJs.dist.core.core_defaults.Defaults.interaction with get, set
+                    abstract member interaction: ChartJs.dist.core.core_defaults.Defaults.Interaction with get, set
                     abstract member maintainAspectRatio: bool with get, set
                     abstract member onHover: obj with get, set
                     abstract member onClick: obj with get, set
@@ -7800,32 +7800,32 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type font =
+                    type Font =
                         abstract member family: string with get, set
                         abstract member size: float with get, set
                         abstract member style: string with get, set
                         abstract member lineHeight: float with get, set
                         abstract member weight: obj with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (family: string, size: float, style: string, lineHeight: float, weight: obj) : font = nativeOnly
+                        static member Create (family: string, size: float, style: string, lineHeight: float, weight: obj) : Font = nativeOnly
 
-                    type hoverBackgroundColor =
+                    type HoverBackgroundColor =
                         delegate of ctx: obj * options: obj -> Glutinum.Web.CanvasGradient
 
-                    type hoverBorderColor =
+                    type HoverBorderColor =
                         delegate of ctx: obj * options: obj -> Glutinum.Web.CanvasGradient
 
-                    type hoverColor =
+                    type HoverColor =
                         delegate of ctx: obj * options: obj -> Glutinum.Web.CanvasGradient
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type interaction =
+                    type Interaction =
                         abstract member mode: string with get, set
                         abstract member intersect: bool with get, set
                         abstract member includeInvisible: bool with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (mode: string, intersect: bool, includeInvisible: bool) : interaction = nativeOnly
+                        static member Create (mode: string, intersect: bool, includeInvisible: bool) : Interaction = nativeOnly
 
             module core_interaction =
 
@@ -8232,7 +8232,7 @@ module ChartJs =
                     /// - padding - space that's required to show the labels at the edges of the scale
                     /// - thickness of scales or legends in another orientation
                     /// </param>
-                    abstract member update: maxWidth: float * maxHeight: float * margins: ChartJs.dist.core.core_scale.Scale.update.margins -> unit
+                    abstract member update: maxWidth: float * maxHeight: float * margins: ChartJs.dist.core.core_scale.Scale.Update.Margins -> unit
                     abstract member _alignToPixels: obj with get, set
                     abstract member afterUpdate: unit -> unit
                     abstract member beforeSetDimensions: unit -> unit
@@ -8380,17 +8380,17 @@ module ChartJs =
                         [<ParamObject; Emit("$0")>]
                         static member Create (textAlign: string, x: obj) : _getYAxisLabelAlignment = nativeOnly
 
-                    module update =
+                    module Update =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type margins =
+                        type Margins =
                             abstract member top: float with get, set
                             abstract member left: float with get, set
                             abstract member bottom: float with get, set
                             abstract member right: float with get, set
                             [<ParamObject; Emit("$0")>]
-                            static member Create (top: float, left: float, bottom: float, right: float) : margins = nativeOnly
+                            static member Create (top: float, left: float, bottom: float, right: float) : Margins = nativeOnly
 
             module core_ticks =
 
@@ -8517,7 +8517,7 @@ module ChartJs =
                     abstract member inRange: mouseX: obj * mouseY: obj * useFinalPosition: obj -> bool
                     abstract member inXRange: mouseX: obj * useFinalPosition: obj -> bool
                     abstract member inYRange: mouseY: obj * useFinalPosition: obj -> bool
-                    abstract member getCenterPoint: useFinalPosition: obj -> ChartJs.dist.elements.element_bar.BarElement.getCenterPoint
+                    abstract member getCenterPoint: useFinalPosition: obj -> ChartJs.dist.elements.element_bar.BarElement.GetCenterPoint
                     abstract member getRange: axis: obj -> float
 
                 [<AllowNullLiteral>]
@@ -8536,11 +8536,11 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type getCenterPoint =
+                    type GetCenterPoint =
                         abstract member x: float with get, set
                         abstract member y: float with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (x: float, y: float) : getCenterPoint = nativeOnly
+                        static member Create (x: float, y: float) : GetCenterPoint = nativeOnly
 
             module element_line =
 
@@ -8569,9 +8569,9 @@ module ChartJs =
                             nativeOnly
                     [<Emit("import { LineElement } from \"chart.js/dist/elements/element.line.js\";\nLineElement.descriptors{{=$0}}")>]
                     static member inline descriptors
-                        with get () : ChartJs.dist.elements.element_line.LineElement.descriptors__ =
+                        with get () : ChartJs.dist.elements.element_line.LineElement.Descriptors =
                             nativeOnly
-                        and set (value: ChartJs.dist.elements.element_line.LineElement.descriptors__) =
+                        and set (value: ChartJs.dist.elements.element_line.LineElement.Descriptors) =
                             nativeOnly
                     abstract member animated: bool with get, set
                     abstract member options: obj with get, set
@@ -8621,7 +8621,7 @@ module ChartJs =
                     /// <returns>
                     /// - true if the segment is a full loop (path should be closed)
                     /// </returns>
-                    abstract member pathSegment: ctx: Glutinum.Web.CanvasRenderingContext2D * segment: ChartJs.dist.elements.element_line.LineElement.pathSegment.segment * ``params``: ChartJs.dist.elements.element_line.LineElement.pathSegment.``params`` -> bool option
+                    abstract member pathSegment: ctx: Glutinum.Web.CanvasRenderingContext2D * segment: ChartJs.dist.elements.element_line.LineElement.PathSegment.Segment * ``params``: ChartJs.dist.elements.element_line.LineElement.PathSegment.Params -> bool option
                     /// <summary>
                     /// Append all segments of this line to current path.
                     /// </summary>
@@ -8678,32 +8678,32 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type descriptors__ =
+                    type Descriptors =
                         abstract member _scriptable: bool with get, set
                         abstract member _indexable: (obj -> bool) with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (_scriptable: bool, _indexable: (obj -> bool)) : descriptors__ = nativeOnly
+                        static member Create (_scriptable: bool, _indexable: (obj -> bool)) : Descriptors = nativeOnly
 
-                    module pathSegment =
+                    module PathSegment =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type segment =
+                        type Segment =
                             abstract member start: float with get, set
                             abstract member ``end``: float with get, set
                             abstract member loop: bool with get, set
                             [<ParamObject; Emit("$0")>]
-                            static member Create (start: float, ``end``: float, loop: bool) : segment = nativeOnly
+                            static member Create (start: float, ``end``: float, loop: bool) : Segment = nativeOnly
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type ``params`` =
+                        type Params =
                             abstract member move: bool with get, set
                             abstract member reverse: bool with get, set
                             abstract member start: float with get, set
                             abstract member ``end``: float with get, set
                             [<ParamObject; Emit("$0")>]
-                            static member Create (move: bool, reverse: bool, start: float, ``end``: float) : ``params`` = nativeOnly
+                            static member Create (move: bool, reverse: bool, start: float, ``end``: float) : Params = nativeOnly
 
             module Exports =
 
@@ -8727,7 +8727,7 @@ module ChartJs =
                 [<Import("color", "chart.js/helpers")>]
                 static member color (value: string) : KurkleColor.Color = nativeOnly
                 [<Import("color", "chart.js/helpers")>]
-                static member color (value: ChartJs.dist.helpers.Exports.color__.value) : KurkleColor.Color = nativeOnly
+                static member color (value: ChartJs.dist.helpers.Exports.Color.Value) : KurkleColor.Color = nativeOnly
                 [<Import("color", "chart.js/helpers")>]
                 static member color (value: (float * float * float)) : KurkleColor.Color = nativeOnly
                 [<Import("color", "chart.js/helpers")>]
@@ -8822,9 +8822,9 @@ module ChartJs =
                 /// If true, iterates backward on the loopable.
                 /// </param>
                 [<Import("each", "chart.js/helpers")>]
-                static member each<'T, 'TA> (loopable: ChartJs.dist.helpers.Exports.each__.loopable<'T>, fn: ChartJs.dist.helpers.Exports.each__.fn<'T>, ?thisArg: 'TA, ?reverse: bool) : unit = nativeOnly
+                static member each<'T, 'TA> (loopable: ChartJs.dist.helpers.Exports.Each.Loopable<'T>, fn: ChartJs.dist.helpers.Exports.Each.Fn<'T>, ?thisArg: 'TA, ?reverse: bool) : unit = nativeOnly
                 [<Import("each", "chart.js/helpers")>]
-                static member each<'T, 'TA> (loopable: ResizeArray<'T>, fn: ChartJs.dist.helpers.Exports.each__.fn_1<'T>, ?thisArg: 'TA, ?reverse: bool) : unit = nativeOnly
+                static member each<'T, 'TA> (loopable: ResizeArray<'T>, fn: ChartJs.dist.helpers.Exports.Each.Fn_1<'T>, ?thisArg: 'TA, ?reverse: bool) : unit = nativeOnly
                 /// <summary>
                 /// Returns true if the <c>a0</c> and <c>a1</c> arrays have the same content, else returns false.
                 /// </summary>
@@ -8963,9 +8963,9 @@ module ChartJs =
                 [<Import("toFontString", "chart.js/helpers")>]
                 static member toFontString (font: ChartJs.FontSpec) : string = nativeOnly
                 [<Import("_measureText", "chart.js/helpers")>]
-                static member _measureText (ctx: Glutinum.Web.CanvasRenderingContext2D, data: ChartJs.dist.helpers.Exports._measureText__.data, gc: ResizeArray<string>, longest: float, string: string) : float = nativeOnly
+                static member _measureText (ctx: Glutinum.Web.CanvasRenderingContext2D, data: ChartJs.dist.helpers.Exports._measureText__.Data, gc: ResizeArray<string>, longest: float, string: string) : float = nativeOnly
                 [<Import("_longestText", "chart.js/helpers")>]
-                static member _longestText (ctx: Glutinum.Web.CanvasRenderingContext2D, font: string, arrayOfThings: ChartJs.helpers.Things, ?cache: ChartJs.dist.helpers.Exports._longestText__.cache) : float = nativeOnly
+                static member _longestText (ctx: Glutinum.Web.CanvasRenderingContext2D, font: string, arrayOfThings: ChartJs.helpers.Things, ?cache: ChartJs.dist.helpers.Exports._longestText__.Cache) : float = nativeOnly
                 /// <summary>
                 /// Returns the aligned pixel value to avoid anti-aliasing blur
                 /// </summary>
@@ -9034,7 +9034,7 @@ module ChartJs =
                 /// Bounding rect
                 /// </param>
                 [<Import("addRoundedRectPath", "chart.js/helpers")>]
-                static member addRoundedRectPath (ctx: Glutinum.Web.CanvasRenderingContext2D, rect: ChartJs.dist.helpers.Exports.addRoundedRectPath__.rect) : unit = nativeOnly
+                static member addRoundedRectPath (ctx: Glutinum.Web.CanvasRenderingContext2D, rect: ChartJs.dist.helpers.Exports.AddRoundedRectPath.Rect) : unit = nativeOnly
                 /// <summary>
                 /// Binary search
                 /// </summary>
@@ -9100,7 +9100,7 @@ module ChartJs =
                 /// lookup last index
                 /// </param>
                 [<Import("_lookupByKey", "chart.js/helpers")>]
-                static member _lookupByKey (table: ResizeArray<ChartJs.dist.helpers.Exports._lookupByKey__.table.Item>, key: string, value: float, ?last: bool) : ChartJs.dist.helpers.Exports._lookupByKey__ = nativeOnly
+                static member _lookupByKey (table: ResizeArray<ChartJs.dist.helpers.Exports._lookupByKey__.Table.Item>, key: string, value: float, ?last: bool) : ChartJs.dist.helpers.Exports._lookupByKey__ = nativeOnly
                 /// <summary>
                 /// Reverse binary search
                 /// </summary>
@@ -9114,7 +9114,7 @@ module ChartJs =
                 /// value to find
                 /// </param>
                 [<Import("_rlookupByKey", "chart.js/helpers")>]
-                static member _rlookupByKey (table: ResizeArray<ChartJs.dist.helpers.Exports._rlookupByKey__.table.Item>, key: string, value: float) : ChartJs.dist.helpers.Exports._rlookupByKey__ = nativeOnly
+                static member _rlookupByKey (table: ResizeArray<ChartJs.dist.helpers.Exports._rlookupByKey__.Table.Item>, key: string, value: float) : ChartJs.dist.helpers.Exports._rlookupByKey__ = nativeOnly
                 /// <summary>
                 /// Creates a Proxy for resolving raw values for options.
                 /// </summary>
@@ -9200,7 +9200,7 @@ module ChartJs =
                 [<Import("_parseObjectDataRadialScale", "chart.js/helpers")>]
                 static member _parseObjectDataRadialScale (meta: ChartJs.ChartMeta<ChartJs.ChartType>, data: ResizeArray<ChartJs.AnyObject>, start: float, count: float) : ResizeArray<ChartJs.dist.helpers.Exports._parseObjectDataRadialScale__.Item> = nativeOnly
                 [<Import("splineCurve", "chart.js/helpers")>]
-                static member splineCurve (firstPoint: ChartJs.SplinePoint, middlePoint: ChartJs.SplinePoint, afterPoint: ChartJs.SplinePoint, t: float) : ChartJs.dist.helpers.Exports.splineCurve__ = nativeOnly
+                static member splineCurve (firstPoint: ChartJs.SplinePoint, middlePoint: ChartJs.SplinePoint, afterPoint: ChartJs.SplinePoint, t: float) : ChartJs.dist.helpers.Exports.SplineCurve = nativeOnly
                 /// <summary>
                 /// This function calculates Bézier control points in a similar way than |splineCurve|,
                 /// but preserves monotonicity of the provided data and ensures no local extremums are added
@@ -9208,9 +9208,9 @@ module ChartJs =
                 /// See : https://en.wikipedia.org/wiki/Monotone_cubic_interpolation
                 /// </summary>
                 [<Import("splineCurveMonotone", "chart.js/helpers")>]
-                static member splineCurveMonotone (points: ResizeArray<ChartJs.SplinePoint>, ?indexAxis: ChartJs.dist.helpers.Exports.splineCurveMonotone__.indexAxis) : unit = nativeOnly
+                static member splineCurveMonotone (points: ResizeArray<ChartJs.SplinePoint>, ?indexAxis: ChartJs.dist.helpers.Exports.SplineCurveMonotone.IndexAxis) : unit = nativeOnly
                 [<Import("_updateBezierControlPoints", "chart.js/helpers")>]
-                static member _updateBezierControlPoints (points: ResizeArray<ChartJs.SplinePoint>, options: obj, area: ChartJs.ChartArea, loop: bool, indexAxis: ChartJs.dist.helpers.Exports._updateBezierControlPoints__.indexAxis) : unit = nativeOnly
+                static member _updateBezierControlPoints (points: ResizeArray<ChartJs.SplinePoint>, options: obj, area: ChartJs.ChartArea, loop: bool, indexAxis: ChartJs.dist.helpers.Exports._updateBezierControlPoints__.IndexAxis) : unit = nativeOnly
                 [<Import("_isDomSupported", "chart.js/helpers")>]
                 static member _isDomSupported () : bool = nativeOnly
                 [<Import("_getParentNode", "chart.js/helpers")>]
@@ -9230,7 +9230,7 @@ module ChartJs =
                 /// x and y coordinates of the event
                 /// </returns>
                 [<Import("getRelativePosition", "chart.js/helpers")>]
-                static member getRelativePosition (event: Glutinum.Web.Event, chart: ChartJs.dist.types.Chart) : ChartJs.dist.helpers.Exports.getRelativePosition__ = nativeOnly
+                static member getRelativePosition (event: Glutinum.Web.Event, chart: ChartJs.dist.types.Chart) : ChartJs.dist.helpers.Exports.GetRelativePosition = nativeOnly
                 /// <summary>
                 /// Gets an event's x, y coordinates, relative to the chart area
                 /// </summary>
@@ -9244,7 +9244,7 @@ module ChartJs =
                 /// x and y coordinates of the event
                 /// </returns>
                 [<Import("getRelativePosition", "chart.js/helpers")>]
-                static member getRelativePosition (event: Glutinum.Web.Event, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.dist.helpers.Exports.getRelativePosition__ = nativeOnly
+                static member getRelativePosition (event: Glutinum.Web.Event, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.dist.helpers.Exports.GetRelativePosition = nativeOnly
                 /// <summary>
                 /// Gets an event's x, y coordinates, relative to the chart area
                 /// </summary>
@@ -9258,7 +9258,7 @@ module ChartJs =
                 /// x and y coordinates of the event
                 /// </returns>
                 [<Import("getRelativePosition", "chart.js/helpers")>]
-                static member getRelativePosition (event: ChartJs.ChartEvent, chart: ChartJs.dist.types.Chart) : ChartJs.dist.helpers.Exports.getRelativePosition__ = nativeOnly
+                static member getRelativePosition (event: ChartJs.ChartEvent, chart: ChartJs.dist.types.Chart) : ChartJs.dist.helpers.Exports.GetRelativePosition = nativeOnly
                 /// <summary>
                 /// Gets an event's x, y coordinates, relative to the chart area
                 /// </summary>
@@ -9272,7 +9272,7 @@ module ChartJs =
                 /// x and y coordinates of the event
                 /// </returns>
                 [<Import("getRelativePosition", "chart.js/helpers")>]
-                static member getRelativePosition (event: ChartJs.ChartEvent, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.dist.helpers.Exports.getRelativePosition__ = nativeOnly
+                static member getRelativePosition (event: ChartJs.ChartEvent, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.dist.helpers.Exports.GetRelativePosition = nativeOnly
                 /// <summary>
                 /// Gets an event's x, y coordinates, relative to the chart area
                 /// </summary>
@@ -9286,7 +9286,7 @@ module ChartJs =
                 /// x and y coordinates of the event
                 /// </returns>
                 [<Import("getRelativePosition", "chart.js/helpers")>]
-                static member getRelativePosition (event: Glutinum.Web.TouchEvent, chart: ChartJs.dist.types.Chart) : ChartJs.dist.helpers.Exports.getRelativePosition__ = nativeOnly
+                static member getRelativePosition (event: Glutinum.Web.TouchEvent, chart: ChartJs.dist.types.Chart) : ChartJs.dist.helpers.Exports.GetRelativePosition = nativeOnly
                 /// <summary>
                 /// Gets an event's x, y coordinates, relative to the chart area
                 /// </summary>
@@ -9300,7 +9300,7 @@ module ChartJs =
                 /// x and y coordinates of the event
                 /// </returns>
                 [<Import("getRelativePosition", "chart.js/helpers")>]
-                static member getRelativePosition (event: Glutinum.Web.TouchEvent, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.dist.helpers.Exports.getRelativePosition__ = nativeOnly
+                static member getRelativePosition (event: Glutinum.Web.TouchEvent, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.dist.helpers.Exports.GetRelativePosition = nativeOnly
                 /// <summary>
                 /// Gets an event's x, y coordinates, relative to the chart area
                 /// </summary>
@@ -9314,7 +9314,7 @@ module ChartJs =
                 /// x and y coordinates of the event
                 /// </returns>
                 [<Import("getRelativePosition", "chart.js/helpers")>]
-                static member getRelativePosition (event: Glutinum.Web.MouseEvent, chart: ChartJs.dist.types.Chart) : ChartJs.dist.helpers.Exports.getRelativePosition__ = nativeOnly
+                static member getRelativePosition (event: Glutinum.Web.MouseEvent, chart: ChartJs.dist.types.Chart) : ChartJs.dist.helpers.Exports.GetRelativePosition = nativeOnly
                 /// <summary>
                 /// Gets an event's x, y coordinates, relative to the chart area
                 /// </summary>
@@ -9328,9 +9328,9 @@ module ChartJs =
                 /// x and y coordinates of the event
                 /// </returns>
                 [<Import("getRelativePosition", "chart.js/helpers")>]
-                static member getRelativePosition (event: Glutinum.Web.MouseEvent, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.dist.helpers.Exports.getRelativePosition__ = nativeOnly
+                static member getRelativePosition (event: Glutinum.Web.MouseEvent, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.dist.helpers.Exports.GetRelativePosition = nativeOnly
                 [<Import("getMaximumSize", "chart.js/helpers")>]
-                static member getMaximumSize (canvas: Glutinum.Web.HTMLCanvasElement, ?bbWidth: float, ?bbHeight: float, ?aspectRatio: float) : ChartJs.dist.helpers.Exports.getMaximumSize__ = nativeOnly
+                static member getMaximumSize (canvas: Glutinum.Web.HTMLCanvasElement, ?bbWidth: float, ?bbHeight: float, ?aspectRatio: float) : ChartJs.dist.helpers.Exports.GetMaximumSize = nativeOnly
                 /// <param name="chart">
                 ///
                 /// </param>
@@ -9370,7 +9370,7 @@ module ChartJs =
                 /// Size in pixels or undefined if unknown.
                 /// </returns>
                 [<Import("readUsedSize", "chart.js/helpers")>]
-                static member readUsedSize (element: Glutinum.Web.HTMLElement, property: ChartJs.dist.helpers.Exports.readUsedSize__.property) : float option = nativeOnly
+                static member readUsedSize (element: Glutinum.Web.HTMLElement, property: ChartJs.dist.helpers.Exports.ReadUsedSize.Property) : float option = nativeOnly
                 /// <summary>
                 /// Detects support for options object argument in addEventListener.
                 /// https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#Safely_detecting_option_support
@@ -9412,21 +9412,21 @@ module ChartJs =
                 /// Converts 'start' to 'left', 'end' to 'right' and others to 'center'
                 /// </summary>
                 [<Import("_toLeftRightCenter", "chart.js/helpers")>]
-                static member _toLeftRightCenter (align: ChartJs.dist.helpers.Exports._toLeftRightCenter__.align) : ChartJs.dist.helpers.Exports._toLeftRightCenter__ = nativeOnly
+                static member _toLeftRightCenter (align: ChartJs.dist.helpers.Exports._toLeftRightCenter__.Align) : ChartJs.dist.helpers.Exports._toLeftRightCenter__ = nativeOnly
                 /// <summary>
                 /// Returns <c>start</c>, <c>end</c> or <c>(start + end) / 2</c> depending on <c>align</c>. Defaults to <c>center</c>
                 /// </summary>
                 [<Import("_alignStartEnd", "chart.js/helpers")>]
-                static member _alignStartEnd (align: ChartJs.dist.helpers.Exports._alignStartEnd__.align, start: float, ``end``: float) : float = nativeOnly
+                static member _alignStartEnd (align: ChartJs.dist.helpers.Exports._alignStartEnd__.Align, start: float, ``end``: float) : float = nativeOnly
                 /// <summary>
                 /// Returns <c>left</c>, <c>right</c> or <c>(left + right) / 2</c> depending on <c>align</c>. Defaults to <c>left</c>
                 /// </summary>
                 [<Import("_textX", "chart.js/helpers")>]
-                static member _textX (align: ChartJs.dist.helpers.Exports._textX__.align, left: float, right: float, rtl: bool) : float = nativeOnly
+                static member _textX (align: ChartJs.dist.helpers.Exports._textX__.Align, left: float, right: float, rtl: bool) : float = nativeOnly
                 [<Import("_pointInLine", "chart.js/helpers")>]
                 static member _pointInLine (p1: ChartJs.Point, p2: ChartJs.Point, t: float, ?mode: obj) : ChartJs.dist.helpers.Exports._pointInLine__ = nativeOnly
                 [<Import("_steppedInterpolation", "chart.js/helpers")>]
-                static member _steppedInterpolation (p1: ChartJs.Point, p2: ChartJs.Point, t: float, mode: ChartJs.dist.helpers.Exports._steppedInterpolation__.mode) : ChartJs.dist.helpers.Exports._steppedInterpolation__ = nativeOnly
+                static member _steppedInterpolation (p1: ChartJs.Point, p2: ChartJs.Point, t: float, mode: ChartJs.dist.helpers.Exports._steppedInterpolation__.Mode) : ChartJs.dist.helpers.Exports._steppedInterpolation__ = nativeOnly
                 [<Import("_bezierInterpolation", "chart.js/helpers")>]
                 static member _bezierInterpolation (p1: ChartJs.SplinePoint, p2: ChartJs.SplinePoint, t: float, ?mode: obj) : ChartJs.dist.helpers.Exports._bezierInterpolation__ = nativeOnly
                 [<Import("formatNumber", "chart.js/helpers")>]
@@ -9474,11 +9474,11 @@ module ChartJs =
                 ///
                 /// </param>
                 [<Import("_readValueToProps", "chart.js/helpers")>]
-                static member _readValueToProps (value: ChartJs.dist.helpers.Exports._readValueToProps__.value<string>, props: ResizeArray<string>) : ChartJs.dist.helpers.Exports._readValueToProps__<string> = nativeOnly
+                static member _readValueToProps (value: ChartJs.dist.helpers.Exports._readValueToProps__.Value<string>, props: ResizeArray<string>) : ChartJs.dist.helpers.Exports._readValueToProps__<string> = nativeOnly
                 [<Import("_readValueToProps", "chart.js/helpers")>]
-                static member _readValueToProps (value: float, props: ChartJs.dist.helpers.Exports._readValueToProps__.props<string, string>) : ChartJs.dist.helpers.Exports._readValueToProps___1<string> = nativeOnly
+                static member _readValueToProps (value: float, props: ChartJs.dist.helpers.Exports._readValueToProps__.Props<string, string>) : ChartJs.dist.helpers.Exports._readValueToProps___1<string> = nativeOnly
                 [<Import("_readValueToProps", "chart.js/helpers")>]
-                static member _readValueToProps (value: ChartJs.dist.helpers.Exports._readValueToProps__.value_1, props: ChartJs.dist.helpers.Exports._readValueToProps__.props<string, string>) : ChartJs.dist.helpers.Exports._readValueToProps___1<string> = nativeOnly
+                static member _readValueToProps (value: ChartJs.dist.helpers.Exports._readValueToProps__.Value_1, props: ChartJs.dist.helpers.Exports._readValueToProps__.Props<string, string>) : ChartJs.dist.helpers.Exports._readValueToProps___1<string> = nativeOnly
                 /// <summary>
                 /// Converts the given value into a TRBL object.
                 /// </summary>
@@ -9491,7 +9491,7 @@ module ChartJs =
                 /// The padding values (top, right, bottom, left)
                 /// </returns>
                 [<Import("toTRBL", "chart.js/helpers")>]
-                static member toTRBL (value: float) : ChartJs.dist.helpers.Exports.toTRBL__ = nativeOnly
+                static member toTRBL (value: float) : ChartJs.dist.helpers.Exports.ToTRBL = nativeOnly
                 /// <summary>
                 /// Converts the given value into a TRBL object.
                 /// </summary>
@@ -9504,7 +9504,7 @@ module ChartJs =
                 /// The padding values (top, right, bottom, left)
                 /// </returns>
                 [<Import("toTRBL", "chart.js/helpers")>]
-                static member toTRBL (value: ChartJs.TRBL) : ChartJs.dist.helpers.Exports.toTRBL___1 = nativeOnly
+                static member toTRBL (value: ChartJs.TRBL) : ChartJs.dist.helpers.Exports.ToTRBL_1 = nativeOnly
                 /// <summary>
                 /// Converts the given value into a TRBL object.
                 /// </summary>
@@ -9517,7 +9517,7 @@ module ChartJs =
                 /// The padding values (top, right, bottom, left)
                 /// </returns>
                 [<Import("toTRBL", "chart.js/helpers")>]
-                static member toTRBL (value: ChartJs.Point) : ChartJs.dist.helpers.Exports.toTRBL___2 = nativeOnly
+                static member toTRBL (value: ChartJs.Point) : ChartJs.dist.helpers.Exports.ToTRBL_2 = nativeOnly
                 /// <summary>
                 /// Converts the given value into a TRBL corners object (similar with css border-radius).
                 /// </summary>
@@ -9529,7 +9529,7 @@ module ChartJs =
                 /// The TRBL corner values (topLeft, topRight, bottomLeft, bottomRight)
                 /// </returns>
                 [<Import("toTRBLCorners", "chart.js/helpers")>]
-                static member toTRBLCorners (value: float) : ChartJs.dist.helpers.Exports.toTRBLCorners__ = nativeOnly
+                static member toTRBLCorners (value: float) : ChartJs.dist.helpers.Exports.ToTRBLCorners = nativeOnly
                 /// <summary>
                 /// Converts the given value into a TRBL corners object (similar with css border-radius).
                 /// </summary>
@@ -9541,7 +9541,7 @@ module ChartJs =
                 /// The TRBL corner values (topLeft, topRight, bottomLeft, bottomRight)
                 /// </returns>
                 [<Import("toTRBLCorners", "chart.js/helpers")>]
-                static member toTRBLCorners (value: ChartJs.TRBLCorners) : ChartJs.dist.helpers.Exports.toTRBLCorners___1 = nativeOnly
+                static member toTRBLCorners (value: ChartJs.TRBLCorners) : ChartJs.dist.helpers.Exports.ToTRBLCorners_1 = nativeOnly
                 /// <summary>
                 /// Converts the given value into a padding object with pre-computed width/height.
                 /// </summary>
@@ -9594,7 +9594,7 @@ module ChartJs =
                 /// The font object.
                 /// </returns>
                 [<Import("toFont", "chart.js/helpers")>]
-                static member toFont (options: ChartJs.dist.helpers.Exports.toFont__.options, ?fallback: ChartJs.dist.helpers.Exports.toFont__.fallback) : ChartJs.dist.helpers.Exports.toFont__ = nativeOnly
+                static member toFont (options: ChartJs.dist.helpers.Exports.ToFont.Options, ?fallback: ChartJs.dist.helpers.Exports.ToFont.Fallback) : ChartJs.dist.helpers.Exports.ToFont = nativeOnly
                 /// <summary>
                 /// Evaluates the given <c>inputs</c> sequentially and returns the first defined value.
                 /// </summary>
@@ -9616,7 +9616,7 @@ module ChartJs =
                 /// Will be set to <c>false</c> if option is not cacheable.
                 /// </param>
                 [<Import("resolve", "chart.js/helpers")>]
-                static member resolve (inputs: ResizeArray<obj>, ?context: obj, ?index: float, ?info: ChartJs.dist.helpers.Exports.resolve__.info) : obj = nativeOnly
+                static member resolve (inputs: ResizeArray<obj>, ?context: obj, ?index: float, ?info: ChartJs.dist.helpers.Exports.Resolve.Info) : obj = nativeOnly
                 /// <param name="minmax">
                 ///
                 /// </param>
@@ -9627,7 +9627,7 @@ module ChartJs =
                 ///
                 /// </param>
                 [<Import("_addGrace", "chart.js/helpers")>]
-                static member _addGrace (minmax: ChartJs.dist.helpers.Exports._addGrace__.minmax, grace: float, beginAtZero: bool) : ChartJs.dist.helpers.Exports._addGrace__ = nativeOnly
+                static member _addGrace (minmax: ChartJs.dist.helpers.Exports._addGrace__.Minmax, grace: float, beginAtZero: bool) : ChartJs.dist.helpers.Exports._addGrace__ = nativeOnly
                 /// <param name="minmax">
                 ///
                 /// </param>
@@ -9638,7 +9638,7 @@ module ChartJs =
                 ///
                 /// </param>
                 [<Import("_addGrace", "chart.js/helpers")>]
-                static member _addGrace (minmax: ChartJs.dist.helpers.Exports._addGrace__.minmax, grace: string, beginAtZero: bool) : ChartJs.dist.helpers.Exports._addGrace__ = nativeOnly
+                static member _addGrace (minmax: ChartJs.dist.helpers.Exports._addGrace__.Minmax, grace: string, beginAtZero: bool) : ChartJs.dist.helpers.Exports._addGrace__ = nativeOnly
                 /// <summary>
                 /// Create a context inheriting parentContext
                 /// </summary>
@@ -9667,7 +9667,7 @@ module ChartJs =
                 [<Import("almostWhole", "chart.js/helpers")>]
                 static member almostWhole (x: float, epsilon: float) : bool = nativeOnly
                 [<Import("_setMinAndMaxByKey", "chart.js/helpers")>]
-                static member _setMinAndMaxByKey (array: ResizeArray<ChartJs.dist.helpers.Exports._setMinAndMaxByKey__.array.Item>, target: ChartJs.dist.helpers.Exports._setMinAndMaxByKey__.target, property: string) : unit = nativeOnly
+                static member _setMinAndMaxByKey (array: ResizeArray<ChartJs.dist.helpers.Exports._setMinAndMaxByKey__.Array.Item>, target: ChartJs.dist.helpers.Exports._setMinAndMaxByKey__.Target, property: string) : unit = nativeOnly
                 [<Import("toRadians", "chart.js/helpers")>]
                 static member toRadians (degrees: float) : float = nativeOnly
                 [<Import("toDegrees", "chart.js/helpers")>]
@@ -9685,7 +9685,7 @@ module ChartJs =
                 [<Import("_decimalPlaces", "chart.js/helpers")>]
                 static member _decimalPlaces (x: float) : float = nativeOnly
                 [<Import("getAngleFromPoint", "chart.js/helpers")>]
-                static member getAngleFromPoint (centrePoint: ChartJs.Point, anglePoint: ChartJs.Point) : ChartJs.dist.helpers.Exports.getAngleFromPoint__ = nativeOnly
+                static member getAngleFromPoint (centrePoint: ChartJs.Point, anglePoint: ChartJs.Point) : ChartJs.dist.helpers.Exports.GetAngleFromPoint = nativeOnly
                 [<Import("distanceBetweenPoints", "chart.js/helpers")>]
                 static member distanceBetweenPoints (pt1: ChartJs.Point, pt2: ChartJs.Point) : float = nativeOnly
                 /// <summary>
@@ -9756,7 +9756,7 @@ module ChartJs =
                 [<Import("getRtlAdapter", "chart.js/helpers")>]
                 static member getRtlAdapter (rtl: bool, rectX: float, width: float) : ChartJs.helpers.RTLAdapter = nativeOnly
                 [<Import("overrideTextDirection", "chart.js/helpers")>]
-                static member overrideTextDirection (ctx: Glutinum.Web.CanvasRenderingContext2D, direction: ChartJs.dist.helpers.Exports.overrideTextDirection__.direction) : unit = nativeOnly
+                static member overrideTextDirection (ctx: Glutinum.Web.CanvasRenderingContext2D, direction: ChartJs.dist.helpers.Exports.OverrideTextDirection.Direction) : unit = nativeOnly
                 [<Import("restoreTextDirection", "chart.js/helpers")>]
                 static member restoreTextDirection (ctx: Glutinum.Web.CanvasRenderingContext2D, ?original: (string * string)) : unit = nativeOnly
                 /// <summary>
@@ -9772,7 +9772,7 @@ module ChartJs =
                 ///
                 /// </param>
                 [<Import("_boundSegment", "chart.js/helpers")>]
-                static member _boundSegment (segment: ChartJs.dist.helpers.Exports._boundSegment__.segment, points: ResizeArray<ChartJs.helpers.PointElement>, ?bounds: ChartJs.dist.helpers.Exports._boundSegment__.bounds) : ResizeArray<ChartJs.dist.helpers.Exports._boundSegment__.Item> = nativeOnly
+                static member _boundSegment (segment: ChartJs.dist.helpers.Exports._boundSegment__.Segment, points: ResizeArray<ChartJs.helpers.PointElement>, ?bounds: ChartJs.dist.helpers.Exports._boundSegment__.Bounds) : ResizeArray<ChartJs.dist.helpers.Exports._boundSegment__.Item> = nativeOnly
                 /// <summary>
                 /// Returns the segments of the line that are inside given bounds
                 /// </summary>
@@ -9783,7 +9783,7 @@ module ChartJs =
                 ///
                 /// </param>
                 [<Import("_boundSegments", "chart.js/helpers")>]
-                static member _boundSegments (line: ChartJs.helpers.LineElement, ?bounds: ChartJs.dist.helpers.Exports._boundSegments__.bounds) : ResizeArray<ChartJs.dist.helpers.Exports._boundSegments__.Item> = nativeOnly
+                static member _boundSegments (line: ChartJs.helpers.LineElement, ?bounds: ChartJs.dist.helpers.Exports._boundSegments__.Bounds) : ResizeArray<ChartJs.dist.helpers.Exports._boundSegments__.Item> = nativeOnly
                 /// <summary>
                 /// Compute the continuous segments that define the whole line
                 /// There can be skipped points within a segment, if spanGaps is true.
@@ -9893,27 +9893,27 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type splineCurve__ =
+                type SplineCurve =
                     abstract member previous: ChartJs.SplinePoint with get, set
                     abstract member next: ChartJs.SplinePoint with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (previous: ChartJs.SplinePoint, next: ChartJs.SplinePoint) : splineCurve__ = nativeOnly
+                    static member Create (previous: ChartJs.SplinePoint, next: ChartJs.SplinePoint) : SplineCurve = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type getRelativePosition__ =
+                type GetRelativePosition =
                     abstract member x: float with get, set
                     abstract member y: float with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (x: float, y: float) : getRelativePosition__ = nativeOnly
+                    static member Create (x: float, y: float) : GetRelativePosition = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type getMaximumSize__ =
+                type GetMaximumSize =
                     abstract member width: float with get, set
                     abstract member height: float with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (width: float, height: float) : getMaximumSize__ = nativeOnly
+                    static member Create (width: float, height: float) : GetMaximumSize = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -9968,45 +9968,45 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type toTRBL__ =
+                type ToTRBL =
                     [<EmitIndexer>]
-                    abstract member Item: key: ChartJs.dist.helpers.Exports.toTRBL__.toTRBL__.key -> float with get, set
+                    abstract member Item: key: ChartJs.dist.helpers.Exports.ToTRBL.ToTRBL.Key -> float with get, set
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type toTRBL___1 =
+                type ToTRBL_1 =
                     [<EmitIndexer>]
-                    abstract member Item: key: ChartJs.dist.helpers.Exports.toTRBL__.toTRBL___1.key -> float with get, set
+                    abstract member Item: key: ChartJs.dist.helpers.Exports.ToTRBL.ToTRBL_1.Key -> float with get, set
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type toTRBL___2 =
+                type ToTRBL_2 =
                     [<EmitIndexer>]
-                    abstract member Item: key: ChartJs.dist.helpers.Exports.toTRBL__.toTRBL___2.key -> float with get, set
+                    abstract member Item: key: ChartJs.dist.helpers.Exports.ToTRBL.ToTRBL_2.Key -> float with get, set
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type toTRBLCorners__ =
+                type ToTRBLCorners =
                     [<EmitIndexer>]
-                    abstract member Item: key: ChartJs.dist.helpers.Exports.toTRBLCorners__.toTRBLCorners__.key -> float with get, set
+                    abstract member Item: key: ChartJs.dist.helpers.Exports.ToTRBLCorners.ToTRBLCorners.Key -> float with get, set
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type toTRBLCorners___1 =
+                type ToTRBLCorners_1 =
                     [<EmitIndexer>]
-                    abstract member Item: key: ChartJs.dist.helpers.Exports.toTRBLCorners__.toTRBLCorners___1.key -> float with get, set
+                    abstract member Item: key: ChartJs.dist.helpers.Exports.ToTRBLCorners.ToTRBLCorners_1.Key -> float with get, set
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type toFont__ =
+                type ToFont =
                     abstract member family: string with get, set
                     abstract member lineHeight: float with get, set
                     abstract member size: float with get, set
-                    abstract member style: ChartJs.dist.helpers.Exports.toFont__.style with get, set
-                    abstract member weight: ChartJs.dist.helpers.Exports.toFont__.weight with get, set
+                    abstract member style: ChartJs.dist.helpers.Exports.ToFont.Style with get, set
+                    abstract member weight: ChartJs.dist.helpers.Exports.ToFont.Weight with get, set
                     abstract member string: string with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (family: string, lineHeight: float, size: float, style: ChartJs.dist.helpers.Exports.toFont__.style, weight: ChartJs.dist.helpers.Exports.toFont__.weight, string: string) : toFont__ = nativeOnly
+                    static member Create (family: string, lineHeight: float, size: float, style: ChartJs.dist.helpers.Exports.ToFont.Style, weight: ChartJs.dist.helpers.Exports.ToFont.Weight, string: string) : ToFont = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -10018,43 +10018,43 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type getAngleFromPoint__ =
+                type GetAngleFromPoint =
                     abstract member angle: float with get, set
                     abstract member distance: float with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (angle: float, distance: float) : getAngleFromPoint__ = nativeOnly
+                    static member Create (angle: float, distance: float) : GetAngleFromPoint = nativeOnly
 
-                module color__ =
+                module Color =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type value =
+                    type Value =
                         abstract member r: float with get, set
                         abstract member g: float with get, set
                         abstract member b: float with get, set
                         abstract member a: float with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (r: float, g: float, b: float, a: float) : value = nativeOnly
+                        static member Create (r: float, g: float, b: float, a: float) : Value = nativeOnly
 
-                module each__ =
+                module Each =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type loopable<'T> =
+                    type Loopable<'T> =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> 'T with get, set
 
-                    type fn<'T> =
+                    type Fn<'T> =
                         delegate of v: 'T * i: string -> unit
 
-                    type fn_1<'T> =
+                    type Fn_1<'T> =
                         delegate of v: 'T * i: float -> unit
 
                 module _measureText__ =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type data =
+                    type Data =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> float with get, set
 
@@ -10062,37 +10062,37 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type cache =
-                        abstract member data: ChartJs.dist.helpers.Exports._longestText__.cache.data option with get, set
+                    type Cache =
+                        abstract member data: ChartJs.dist.helpers.Exports._longestText__.Cache.Data option with get, set
                         abstract member garbageCollect: ResizeArray<string> option with get, set
                         abstract member font: string option with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (?data: ChartJs.dist.helpers.Exports._longestText__.cache.data, ?garbageCollect: ResizeArray<string>, ?font: string) : cache = nativeOnly
+                        static member Create (?data: ChartJs.dist.helpers.Exports._longestText__.Cache.Data, ?garbageCollect: ResizeArray<string>, ?font: string) : Cache = nativeOnly
 
-                    module cache =
+                    module Cache =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type data =
+                        type Data =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> float with get, set
 
-                module addRoundedRectPath__ =
+                module AddRoundedRectPath =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type rect =
+                    type Rect =
                         abstract member x: float with get, set
                         abstract member y: float with get, set
                         abstract member w: float with get, set
                         abstract member h: float with get, set
                         abstract member radius: obj with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (x: float, y: float, w: float, h: float, radius: obj) : rect = nativeOnly
+                        static member Create (x: float, y: float, w: float, h: float, radius: obj) : Rect = nativeOnly
 
                 module _lookupByKey__ =
 
-                    module table =
+                    module Table =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
@@ -10102,7 +10102,7 @@ module ChartJs =
 
                 module _rlookupByKey__ =
 
-                    module table =
+                    module Table =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
@@ -10119,11 +10119,11 @@ module ChartJs =
                         [<ParamObject; Emit("$0")>]
                         static member Create (r: obj) : Item = nativeOnly
 
-                module splineCurveMonotone__ =
+                module SplineCurveMonotone =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type indexAxis =
+                    type IndexAxis =
                         | x
                         | y
 
@@ -10131,15 +10131,15 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type indexAxis =
+                    type IndexAxis =
                         | x
                         | y
 
-                module readUsedSize__ =
+                module ReadUsedSize =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type property =
+                    type Property =
                         | width
                         | height
 
@@ -10147,7 +10147,7 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type align =
+                    type Align =
                         | start
                         | ``end``
                         | center
@@ -10156,7 +10156,7 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type align =
+                    type Align =
                         | start
                         | ``end``
                         | center
@@ -10165,7 +10165,7 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type align =
+                    type Align =
                         | left
                         | right
                         | center
@@ -10174,16 +10174,16 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<Erase(CaseRules.None)>]
-                    type mode =
+                    type Mode =
                         | middle
                         | after
                         | Case1 of obj
 
                         [<Emit("$0")>]
-                        static member op_Implicit(value: obj) : mode = nativeOnly
+                        static member op_Implicit(value: obj) : Mode = nativeOnly
 
                         [<Emit("$0")>]
-                        static member op_ErasedCast(value: obj) : mode = nativeOnly
+                        static member op_ErasedCast(value: obj) : Mode = nativeOnly
 
                         /// Unchecked, the value as <c>Case1</c> whatever case it holds
                         [<Emit("$0")>]
@@ -10193,81 +10193,81 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type value<'K> =
+                    type Value<'K> =
                         [<EmitIndexer>]
                         abstract member Item: key: 'K -> float with get, set
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type props<'T, 'K> =
+                    type Props<'T, 'K> =
                         [<EmitIndexer>]
                         abstract member Item: key: 'T -> 'K with get, set
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type value_1 =
+                    type Value_1 =
                         [<EmitIndexer>]
                         abstract member Item: key: obj -> float with get, set
 
-                module toTRBL__ =
+                module ToTRBL =
 
-                    module toTRBL__ =
+                    module ToTRBL =
 
                         [<RequireQualifiedAccess>]
                         [<StringEnum(CaseRules.None)>]
-                        type key =
+                        type Key =
                             | left
                             | top
                             | bottom
                             | right
 
-                    module toTRBL___1 =
+                    module ToTRBL_1 =
 
                         [<RequireQualifiedAccess>]
                         [<StringEnum(CaseRules.None)>]
-                        type key =
+                        type Key =
                             | left
                             | top
                             | bottom
                             | right
 
-                    module toTRBL___2 =
+                    module ToTRBL_2 =
 
                         [<RequireQualifiedAccess>]
                         [<StringEnum(CaseRules.None)>]
-                        type key =
+                        type Key =
                             | left
                             | top
                             | bottom
                             | right
 
-                module toTRBLCorners__ =
+                module ToTRBLCorners =
 
-                    module toTRBLCorners__ =
+                    module ToTRBLCorners =
 
                         [<RequireQualifiedAccess>]
                         [<StringEnum(CaseRules.None)>]
-                        type key =
+                        type Key =
                             | topLeft
                             | topRight
                             | bottomLeft
                             | bottomRight
 
-                    module toTRBLCorners___1 =
+                    module ToTRBLCorners_1 =
 
                         [<RequireQualifiedAccess>]
                         [<StringEnum(CaseRules.None)>]
-                        type key =
+                        type Key =
                             | topLeft
                             | topRight
                             | bottomLeft
                             | bottomRight
 
-                module toFont__ =
+                module ToFont =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type options =
+                    type Options =
                         /// <summary>
                         /// Default font family for all text, follows CSS font-family options.
                         /// </summary>
@@ -10279,11 +10279,11 @@ module ChartJs =
                         /// <summary>
                         /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
                         /// </summary>
-                        abstract member style: ChartJs.dist.helpers.Exports.toFont__.options.Partial.style option with get, set
+                        abstract member style: ChartJs.dist.helpers.Exports.ToFont.Options.Partial.Style option with get, set
                         /// <summary>
                         /// Default font weight (boldness). (see MDN).
                         /// </summary>
-                        abstract member weight: ChartJs.dist.helpers.Exports.toFont__.options.Partial.weight option with get, set
+                        abstract member weight: ChartJs.dist.helpers.Exports.ToFont.Options.Partial.Weight option with get, set
                         /// <summary>
                         /// Height of an individual line of text (see MDN).
                         /// </summary>
@@ -10291,7 +10291,7 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type fallback =
+                    type Fallback =
                         /// <summary>
                         /// Default font family for all text, follows CSS font-family options.
                         /// </summary>
@@ -10303,11 +10303,11 @@ module ChartJs =
                         /// <summary>
                         /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
                         /// </summary>
-                        abstract member style: ChartJs.dist.helpers.Exports.toFont__.fallback.Partial.style option with get, set
+                        abstract member style: ChartJs.dist.helpers.Exports.ToFont.Fallback.Partial.Style option with get, set
                         /// <summary>
                         /// Default font weight (boldness). (see MDN).
                         /// </summary>
-                        abstract member weight: ChartJs.dist.helpers.Exports.toFont__.fallback.Partial.weight option with get, set
+                        abstract member weight: ChartJs.dist.helpers.Exports.ToFont.Fallback.Partial.Weight option with get, set
                         /// <summary>
                         /// Height of an individual line of text (see MDN).
                         /// </summary>
@@ -10315,7 +10315,7 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type style =
+                    type Style =
                         | normal
                         | ``inherit``
                         | italic
@@ -10324,7 +10324,7 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<Erase(CaseRules.None)>]
-                    type weight =
+                    type Weight =
                         | bold
                         | normal
                         | lighter
@@ -10332,22 +10332,22 @@ module ChartJs =
                         | Case1 of float
 
                         [<Emit("$0")>]
-                        static member op_Implicit(value: float) : weight = nativeOnly
+                        static member op_Implicit(value: float) : Weight = nativeOnly
 
                         [<Emit("$0")>]
-                        static member op_ErasedCast(value: float) : weight = nativeOnly
+                        static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                         /// Unchecked, the value as <c>Case1</c> whatever case it holds
                         [<Emit("$0")>]
                         member _.AsCase1: float = nativeOnly
 
-                    module options =
+                    module Options =
 
                         module Partial =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type style =
+                            type Style =
                                 | normal
                                 | italic
                                 | oblique
@@ -10356,7 +10356,7 @@ module ChartJs =
 
                             [<RequireQualifiedAccess>]
                             [<Erase(CaseRules.None)>]
-                            type weight =
+                            type Weight =
                                 | normal
                                 | bold
                                 | lighter
@@ -10364,22 +10364,22 @@ module ChartJs =
                                 | Case1 of float
 
                                 [<Emit("$0")>]
-                                static member op_Implicit(value: float) : weight = nativeOnly
+                                static member op_Implicit(value: float) : Weight = nativeOnly
 
                                 [<Emit("$0")>]
-                                static member op_ErasedCast(value: float) : weight = nativeOnly
+                                static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                                 /// Unchecked, the value as <c>Case1</c> whatever case it holds
                                 [<Emit("$0")>]
                                 member _.AsCase1: float = nativeOnly
 
-                    module fallback =
+                    module Fallback =
 
                         module Partial =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type style =
+                            type Style =
                                 | normal
                                 | italic
                                 | oblique
@@ -10388,7 +10388,7 @@ module ChartJs =
 
                             [<RequireQualifiedAccess>]
                             [<Erase(CaseRules.None)>]
-                            type weight =
+                            type Weight =
                                 | normal
                                 | bold
                                 | lighter
@@ -10396,45 +10396,45 @@ module ChartJs =
                                 | Case1 of float
 
                                 [<Emit("$0")>]
-                                static member op_Implicit(value: float) : weight = nativeOnly
+                                static member op_Implicit(value: float) : Weight = nativeOnly
 
                                 [<Emit("$0")>]
-                                static member op_ErasedCast(value: float) : weight = nativeOnly
+                                static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                                 /// Unchecked, the value as <c>Case1</c> whatever case it holds
                                 [<Emit("$0")>]
                                 member _.AsCase1: float = nativeOnly
 
-                module resolve__ =
+                module Resolve =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type info =
+                    type Info =
                         abstract member cacheable: bool with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (cacheable: bool) : info = nativeOnly
+                        static member Create (cacheable: bool) : Info = nativeOnly
 
                 module _addGrace__ =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type minmax =
+                    type Minmax =
                         abstract member min: float with get, set
                         abstract member max: float with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (min: float, max: float) : minmax = nativeOnly
+                        static member Create (min: float, max: float) : Minmax = nativeOnly
 
                 module _setMinAndMaxByKey__ =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type target =
+                    type Target =
                         abstract member min: float with get, set
                         abstract member max: float with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (min: float, max: float) : target = nativeOnly
+                        static member Create (min: float, max: float) : Target = nativeOnly
 
-                    module array =
+                    module Array =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
@@ -10442,11 +10442,11 @@ module ChartJs =
                             [<EmitIndexer>]
                             abstract member Item: key: string -> float with get, set
 
-                module overrideTextDirection__ =
+                module OverrideTextDirection =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type direction =
+                    type Direction =
                         | ltr
                         | rtl
 
@@ -10454,22 +10454,22 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type segment =
+                    type Segment =
                         abstract member start: float with get, set
                         abstract member ``end``: float with get, set
                         abstract member loop: bool with get, set
                         abstract member style: obj option with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (start: float, ``end``: float, loop: bool, ?style: obj) : segment = nativeOnly
+                        static member Create (start: float, ``end``: float, loop: bool, ?style: obj) : Segment = nativeOnly
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type bounds =
+                    type Bounds =
                         abstract member property: string with get, set
                         abstract member start: float with get, set
                         abstract member ``end``: float with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (property: string, start: float, ``end``: float) : bounds = nativeOnly
+                        static member Create (property: string, start: float, ``end``: float) : Bounds = nativeOnly
 
                     [<AllowNullLiteral>]
                     [<Interface>]
@@ -10485,12 +10485,12 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type bounds =
+                    type Bounds =
                         abstract member property: string with get, set
                         abstract member start: float with get, set
                         abstract member ``end``: float with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (property: string, start: float, ``end``: float) : bounds = nativeOnly
+                        static member Create (property: string, start: float, ``end``: float) : Bounds = nativeOnly
 
                     [<AllowNullLiteral>]
                     [<Interface>]
@@ -10587,7 +10587,7 @@ module ChartJs =
                     /// <param name="aspectRatio">
                     /// aspect ratio to maintain
                     /// </param>
-                    abstract member getMaximumSize: element: Glutinum.Web.HTMLCanvasElement * ?width: float * ?height: float * ?aspectRatio: float -> ChartJs.dist.platform.platform_base.BasePlatform.getMaximumSize
+                    abstract member getMaximumSize: element: Glutinum.Web.HTMLCanvasElement * ?width: float * ?height: float * ?aspectRatio: float -> ChartJs.dist.platform.platform_base.BasePlatform.GetMaximumSize
                     /// <param name="canvas">
                     ///
                     /// </param>
@@ -10610,11 +10610,11 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type getMaximumSize =
+                    type GetMaximumSize =
                         abstract member width: float with get, set
                         abstract member height: float with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (width: float, height: float) : getMaximumSize = nativeOnly
+                        static member Create (width: float, height: float) : GetMaximumSize = nativeOnly
 
             module platform_basic =
 
@@ -10762,7 +10762,7 @@ module ChartJs =
                     ///
                     /// </param>
                     [<Import("Legend", "chart.js"); EmitConstructor>]
-                    static member Legend (config: ChartJs.dist.plugins.plugin_legend.Exports.Legend.config) : Legend = nativeOnly
+                    static member Legend (config: ChartJs.dist.plugins.plugin_legend.Exports.Legend.Config) : Legend = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -10815,7 +10815,7 @@ module ChartJs =
                         ///
                         /// </param>
                         [<Emit("new $0._element($1...)")>]
-                        abstract member _element: config: ChartJs.dist.plugins.plugin_legend._default_.Exports._element.config -> _element
+                        abstract member _element: config: ChartJs.dist.plugins.plugin_legend._default_.Exports._element.Config -> _element
                         [<Emit("$0.defaults")>]
                         abstract member defaults: defaults.Exports with get
                         [<Emit("$0.descriptors")>]
@@ -10912,12 +10912,12 @@ module ChartJs =
 
                             [<AllowNullLiteral>]
                             [<Interface>]
-                            type config =
+                            type Config =
                                 abstract member ctx: obj with get, set
                                 abstract member options: obj with get, set
                                 abstract member chart: obj with get, set
                                 [<ParamObject; Emit("$0")>]
-                                static member Create (ctx: obj, options: obj, chart: obj) : config = nativeOnly
+                                static member Create (ctx: obj, options: obj, chart: obj) : Config = nativeOnly
 
                 type ChartEvent =
                     obj
@@ -10928,12 +10928,12 @@ module ChartJs =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type config =
+                        type Config =
                             abstract member ctx: obj with get, set
                             abstract member options: obj with get, set
                             abstract member chart: obj with get, set
                             [<ParamObject; Emit("$0")>]
-                            static member Create (ctx: obj, options: obj, chart: obj) : config = nativeOnly
+                            static member Create (ctx: obj, options: obj, chart: obj) : Config = nativeOnly
 
             module plugin_subtitle =
 
@@ -11008,7 +11008,7 @@ module ChartJs =
                     ///
                     /// </param>
                     [<Import("Title", "chart.js"); EmitConstructor>]
-                    static member Title (config: ChartJs.dist.plugins.plugin_title.Exports.Title.config) : Title = nativeOnly
+                    static member Title (config: ChartJs.dist.plugins.plugin_title.Exports.Title.Config) : Title = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -11042,7 +11042,7 @@ module ChartJs =
                         ///
                         /// </param>
                         [<Emit("new $0._element($1...)")>]
-                        abstract member _element: config: ChartJs.dist.plugins.plugin_title._default_.Exports._element.config -> _element
+                        abstract member _element: config: ChartJs.dist.plugins.plugin_title._default_.Exports._element.Config -> _element
                         [<Emit("$0.defaults")>]
                         abstract member defaults: defaults.Exports with get
                         [<Emit("$0.defaultRoutes")>]
@@ -11109,12 +11109,12 @@ module ChartJs =
 
                             [<AllowNullLiteral>]
                             [<Interface>]
-                            type config =
+                            type Config =
                                 abstract member ctx: obj with get, set
                                 abstract member options: obj with get, set
                                 abstract member chart: obj with get, set
                                 [<ParamObject; Emit("$0")>]
-                                static member Create (ctx: obj, options: obj, chart: obj) : config = nativeOnly
+                                static member Create (ctx: obj, options: obj, chart: obj) : Config = nativeOnly
 
                 module Title =
 
@@ -11134,12 +11134,12 @@ module ChartJs =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type config =
+                        type Config =
                             abstract member ctx: obj with get, set
                             abstract member options: obj with get, set
                             abstract member chart: obj with get, set
                             [<ParamObject; Emit("$0")>]
-                            static member Create (ctx: obj, options: obj, chart: obj) : config = nativeOnly
+                            static member Create (ctx: obj, options: obj, chart: obj) : Config = nativeOnly
 
             module plugin_tooltip =
 
@@ -11156,9 +11156,9 @@ module ChartJs =
                     inherit ChartJs.Element<ChartJs.AnyObject, ChartJs.AnyObject>
                     [<Emit("import { Tooltip } from \"chart.js/dist/plugins/plugin.tooltip.js\";\nTooltip.positioners{{=$0}}")>]
                     static member inline positioners
-                        with get () : ChartJs.dist.plugins.plugin_tooltip.Tooltip.positioners__ =
+                        with get () : ChartJs.dist.plugins.plugin_tooltip.Tooltip.Positioners =
                             nativeOnly
-                        and set (value: ChartJs.dist.plugins.plugin_tooltip.Tooltip.positioners__) =
+                        and set (value: ChartJs.dist.plugins.plugin_tooltip.Tooltip.Positioners) =
                             nativeOnly
                     abstract member opacity: float with get, set
                     abstract member _active: ResizeArray<obj> with get, set
@@ -11170,7 +11170,7 @@ module ChartJs =
                     abstract member ``$context``: obj with get, set
                     abstract member chart: obj with get, set
                     abstract member options: obj with get, set
-                    abstract member dataPoints: ResizeArray<ChartJs.dist.plugins.plugin_tooltip.Tooltip.dataPoints.Item> with get, set
+                    abstract member dataPoints: ResizeArray<ChartJs.dist.plugins.plugin_tooltip.Tooltip.DataPoints.Item> with get, set
                     abstract member title: obj with get, set
                     abstract member beforeBody: obj with get, set
                     abstract member body: ResizeArray<obj> with get, set
@@ -11195,7 +11195,7 @@ module ChartJs =
                     abstract member getFooter: tooltipItems: obj * options: obj -> obj
                     abstract member update: changed: obj * replay: obj -> unit
                     abstract member drawCaret: tooltipPoint: obj * ctx: obj * size: obj * options: obj -> unit
-                    abstract member getCaretPosition: tooltipPoint: obj * size: obj * options: obj -> ChartJs.dist.plugins.plugin_tooltip.Tooltip.getCaretPosition
+                    abstract member getCaretPosition: tooltipPoint: obj * size: obj * options: obj -> ChartJs.dist.plugins.plugin_tooltip.Tooltip.GetCaretPosition
                     abstract member drawTitle: pt: obj * ctx: obj * options: obj -> unit
                     abstract member drawBody: pt: obj * ctx: obj * options: obj -> unit
                     abstract member drawFooter: pt: obj * ctx: obj * options: obj -> unit
@@ -11283,16 +11283,16 @@ module ChartJs =
                             /// Average mode places the tooltip at the average position of the elements shown
                             /// </summary>
                             [<Emit("$0.average($1...)")>]
-                            abstract member average: items: obj -> U2<bool, ChartJs.dist.plugins.plugin_tooltip._default_.positioners_.Exports.average.U2.Case2>
+                            abstract member average: items: obj -> U2<bool, ChartJs.dist.plugins.plugin_tooltip._default_.positioners_.Exports.Average.U2.Case2>
                             /// <summary>
                             /// Gets the tooltip position nearest of the item nearest to the event position
                             /// </summary>
                             [<Emit("$0.nearest($1...)")>]
-                            abstract member nearest: items: obj * eventPosition: obj -> U2<bool, ChartJs.dist.plugins.plugin_tooltip._default_.positioners_.Exports.nearest.U2.Case2>
+                            abstract member nearest: items: obj * eventPosition: obj -> U2<bool, ChartJs.dist.plugins.plugin_tooltip._default_.positioners_.Exports.Nearest.U2.Case2>
 
                         module Exports =
 
-                            module average =
+                            module Average =
 
                                 module U2 =
 
@@ -11304,7 +11304,7 @@ module ChartJs =
                                         [<ParamObject; Emit("$0")>]
                                         static member Create (x: float, y: float) : Case2 = nativeOnly
 
-                            module nearest =
+                            module Nearest =
 
                                 module U2 =
 
@@ -11579,17 +11579,17 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type positioners__ =
+                    type Positioners =
                         /// <summary>
                         /// Average mode places the tooltip at the average position of the elements shown
                         /// </summary>
-                        abstract member average: items: obj -> U2<bool, ChartJs.dist.plugins.plugin_tooltip.Tooltip.positioners__.average.U2.Case2>
+                        abstract member average: items: obj -> U2<bool, ChartJs.dist.plugins.plugin_tooltip.Tooltip.Positioners.Average.U2.Case2>
                         /// <summary>
                         /// Gets the tooltip position nearest of the item nearest to the event position
                         /// </summary>
-                        abstract member nearest: items: obj * eventPosition: obj -> U2<bool, ChartJs.dist.plugins.plugin_tooltip.Tooltip.positioners__.nearest.U2.Case2>
+                        abstract member nearest: items: obj * eventPosition: obj -> U2<bool, ChartJs.dist.plugins.plugin_tooltip.Tooltip.Positioners.Nearest.U2.Case2>
                         [<ParamObject; Emit("$0")>]
-                        static member Create (average: (obj -> U2<bool, ChartJs.dist.plugins.plugin_tooltip.Tooltip.positioners__.average.U2.Case2>), nearest: ChartJs.dist.plugins.plugin_tooltip.Tooltip.positioners__.nearest) : positioners__ = nativeOnly
+                        static member Create (average: (obj -> U2<bool, ChartJs.dist.plugins.plugin_tooltip.Tooltip.Positioners.Average.U2.Case2>), nearest: ChartJs.dist.plugins.plugin_tooltip.Tooltip.Positioners.Nearest) : Positioners = nativeOnly
 
                     [<AllowNullLiteral>]
                     [<Interface>]
@@ -11621,7 +11621,7 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type getCaretPosition =
+                    type GetCaretPosition =
                         abstract member x1: obj with get, set
                         abstract member x2: obj with get, set
                         abstract member x3: obj with get, set
@@ -11629,14 +11629,14 @@ module ChartJs =
                         abstract member y2: obj with get, set
                         abstract member y3: obj with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (x1: obj, x2: obj, x3: obj, y1: obj, y2: obj, y3: obj) : getCaretPosition = nativeOnly
+                        static member Create (x1: obj, x2: obj, x3: obj, y1: obj, y2: obj, y3: obj) : GetCaretPosition = nativeOnly
 
-                    module positioners__ =
+                    module Positioners =
 
-                        type nearest =
-                            delegate of items: obj * eventPosition: obj -> U2<bool, ChartJs.dist.plugins.plugin_tooltip.Tooltip.positioners__.nearest.U2.Case2>
+                        type Nearest =
+                            delegate of items: obj * eventPosition: obj -> U2<bool, ChartJs.dist.plugins.plugin_tooltip.Tooltip.Positioners.Nearest.U2.Case2>
 
-                        module average =
+                        module Average =
 
                             module U2 =
 
@@ -11648,7 +11648,7 @@ module ChartJs =
                                     [<ParamObject; Emit("$0")>]
                                     static member Create (x: float, y: float) : Case2 = nativeOnly
 
-                        module nearest =
+                        module Nearest =
 
                             module U2 =
 
@@ -11660,7 +11660,7 @@ module ChartJs =
                                     [<ParamObject; Emit("$0")>]
                                     static member Create (x: obj, y: obj) : Case2 = nativeOnly
 
-                    module dataPoints =
+                    module DataPoints =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
@@ -11732,7 +11732,7 @@ module ChartJs =
                     /// Parse a supported input value to internal representation.
                     /// </summary>
                     abstract member parse: raw: obj * index: obj -> float
-                    abstract member buildTicks: unit -> ResizeArray<ChartJs.dist.scales.scale_category.CategoryScale.buildTicks.Item>
+                    abstract member buildTicks: unit -> ResizeArray<ChartJs.dist.scales.scale_category.CategoryScale.BuildTicks.Item>
                     /// <summary>
                     /// Used to get the label to display in the tooltip for the given value
                     /// </summary>
@@ -11755,7 +11755,7 @@ module ChartJs =
 
                 module CategoryScale =
 
-                    module buildTicks =
+                    module BuildTicks =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
@@ -11880,15 +11880,15 @@ module ChartJs =
                             nativeOnly
                     [<Emit("import { RadialLinearScale } from \"chart.js/dist/scales/scale.radialLinear.js\";\nRadialLinearScale.defaultRoutes{{=$0}}")>]
                     static member inline defaultRoutes
-                        with get () : ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.defaultRoutes__ =
+                        with get () : ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.DefaultRoutes =
                             nativeOnly
-                        and set (value: ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.defaultRoutes__) =
+                        and set (value: ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.DefaultRoutes) =
                             nativeOnly
                     [<Emit("import { RadialLinearScale } from \"chart.js/dist/scales/scale.radialLinear.js\";\nRadialLinearScale.descriptors{{=$0}}")>]
                     static member inline descriptors
-                        with get () : ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.descriptors__ =
+                        with get () : ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.Descriptors =
                             nativeOnly
-                        and set (value: ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.descriptors__) =
+                        and set (value: ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.Descriptors) =
                             nativeOnly
                     abstract member xCenter: float with get, set
                     abstract member yCenter: float with get, set
@@ -11905,74 +11905,74 @@ module ChartJs =
                     abstract member getDistanceFromCenterForValue: value: obj -> float
                     abstract member getValueForDistanceFromCenter: distance: obj -> obj
                     abstract member getPointLabelContext: index: obj -> obj
-                    abstract member getPointPosition: index: obj * distanceFromCenter: obj * ?additionalAngle: float -> ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.getPointPosition
-                    abstract member getPointPositionForValue: index: obj * value: obj -> ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.getPointPositionForValue
-                    abstract member getBasePosition: index: obj -> ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.getBasePosition
-                    abstract member getPointLabelPosition: index: obj -> ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.getPointLabelPosition
+                    abstract member getPointPosition: index: obj * distanceFromCenter: obj * ?additionalAngle: float -> ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.GetPointPosition
+                    abstract member getPointPositionForValue: index: obj * value: obj -> ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.GetPointPositionForValue
+                    abstract member getBasePosition: index: obj -> ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.GetBasePosition
+                    abstract member getPointLabelPosition: index: obj -> ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.GetPointLabelPosition
 
                 module RadialLinearScale =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type defaultRoutes__ =
+                    type DefaultRoutes =
                         abstract member angleLines_color: string with get, set
                         abstract member pointLabels_color: string with get, set
                         abstract member ticks_color: string with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (angleLines_color: string, pointLabels_color: string, ticks_color: string) : defaultRoutes__ = nativeOnly
+                        static member Create (angleLines_color: string, pointLabels_color: string, ticks_color: string) : DefaultRoutes = nativeOnly
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type descriptors__ =
-                        abstract member angleLines: ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.descriptors__.angleLines with get, set
+                    type Descriptors =
+                        abstract member angleLines: ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.Descriptors.AngleLines with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (angleLines: ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.descriptors__.angleLines) : descriptors__ = nativeOnly
+                        static member Create (angleLines: ChartJs.dist.scales.scale_radialLinear.RadialLinearScale.Descriptors.AngleLines) : Descriptors = nativeOnly
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type getPointPosition =
+                    type GetPointPosition =
                         abstract member x: float with get, set
                         abstract member y: float with get, set
                         abstract member angle: float with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (x: float, y: float, angle: float) : getPointPosition = nativeOnly
+                        static member Create (x: float, y: float, angle: float) : GetPointPosition = nativeOnly
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type getPointPositionForValue =
+                    type GetPointPositionForValue =
                         abstract member x: float with get, set
                         abstract member y: float with get, set
                         abstract member angle: float with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (x: float, y: float, angle: float) : getPointPositionForValue = nativeOnly
+                        static member Create (x: float, y: float, angle: float) : GetPointPositionForValue = nativeOnly
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type getBasePosition =
+                    type GetBasePosition =
                         abstract member x: float with get, set
                         abstract member y: float with get, set
                         abstract member angle: float with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (x: float, y: float, angle: float) : getBasePosition = nativeOnly
+                        static member Create (x: float, y: float, angle: float) : GetBasePosition = nativeOnly
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type getPointLabelPosition =
+                    type GetPointLabelPosition =
                         abstract member left: obj with get, set
                         abstract member top: obj with get, set
                         abstract member right: obj with get, set
                         abstract member bottom: obj with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (left: obj, top: obj, right: obj, bottom: obj) : getPointLabelPosition = nativeOnly
+                        static member Create (left: obj, top: obj, right: obj, bottom: obj) : GetPointLabelPosition = nativeOnly
 
-                    module descriptors__ =
+                    module Descriptors =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type angleLines =
+                        type AngleLines =
                             abstract member _fallback: string with get, set
                             [<ParamObject; Emit("$0")>]
-                            static member Create (_fallback: string) : angleLines = nativeOnly
+                            static member Create (_fallback: string) : AngleLines = nativeOnly
 
             module scale_time =
 
@@ -12120,9 +12120,9 @@ module ChartJs =
                 [<Import("Chart", "chart.js"); EmitConstructor>]
                 static member Chart<'TType, 'TData, 'TLabel> (item: Glutinum.Web.HTMLCanvasElement, config: ChartJs.ChartConfigurationCustomTypesPerDataset<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
                 [<Import("Chart", "chart.js"); EmitConstructor>]
-                static member Chart<'TType, 'TData, 'TLabel> (item: ChartJs.dist.types.Exports.Chart.item, config: ChartJs.ChartConfiguration<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
+                static member Chart<'TType, 'TData, 'TLabel> (item: ChartJs.dist.types.Exports.Chart.Item, config: ChartJs.ChartConfiguration<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
                 [<Import("Chart", "chart.js"); EmitConstructor>]
-                static member Chart<'TType, 'TData, 'TLabel> (item: ChartJs.dist.types.Exports.Chart.item, config: ChartJs.ChartConfigurationCustomTypesPerDataset<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
+                static member Chart<'TType, 'TData, 'TLabel> (item: ChartJs.dist.types.Exports.Chart.Item, config: ChartJs.ChartConfigurationCustomTypesPerDataset<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
                 [<Import("Chart", "chart.js"); EmitConstructor>]
                 static member Chart<'TType, 'TData, 'TLabel> (item: ArrayLike<U2<Glutinum.Web.CanvasRenderingContext2D, Glutinum.Web.HTMLCanvasElement>>, config: ChartJs.ChartConfiguration<'TType, 'TData, 'TLabel>) : Chart<'TType, 'TData, 'TLabel> = nativeOnly
                 [<Import("Chart", "chart.js"); EmitConstructor>]
@@ -12224,7 +12224,7 @@ module ChartJs =
                 abstract member index: float with get, set
                 abstract member visible: bool with get, set
                 abstract member stack: float with get, set
-                abstract member indexAxis: ChartJs.dist.types.ChartMetaCommon.indexAxis with get, set
+                abstract member indexAxis: ChartJs.dist.types.ChartMetaCommon.IndexAxis with get, set
                 abstract member data: ResizeArray<'TElement> with get, set
                 abstract member dataset: 'TDatasetElement option with get, set
                 abstract member hidden: bool with get, set
@@ -12243,7 +12243,7 @@ module ChartJs =
                 abstract member _parsed: ResizeArray<obj> with get, set
                 abstract member _clip: ChartJs.dist.types.ChartMetaClip with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (``type``: string, controller: ChartJs.DatasetController, order: float, label: string, index: float, visible: bool, stack: float, indexAxis: ChartJs.dist.types.ChartMetaCommon.indexAxis, data: ResizeArray<'TElement>, hidden: bool, iAxisID: string, vAxisID: string, _sorted: bool, _stacked: ChartJs.dist.types.ChartMetaCommon._stacked, _parsed: ResizeArray<obj>, _clip: ChartJs.dist.types.ChartMetaClip, ?dataset: 'TDatasetElement, ?xAxisID: string, ?yAxisID: string, ?rAxisID: string, ?xScale: ChartJs.Scale, ?yScale: ChartJs.Scale, ?rScale: ChartJs.Scale, ?iScale: ChartJs.Scale, ?vScale: ChartJs.Scale) : ChartMetaCommon<'TElement, 'TDatasetElement> = nativeOnly
+                static member Create (``type``: string, controller: ChartJs.DatasetController, order: float, label: string, index: float, visible: bool, stack: float, indexAxis: ChartJs.dist.types.ChartMetaCommon.IndexAxis, data: ResizeArray<'TElement>, hidden: bool, iAxisID: string, vAxisID: string, _sorted: bool, _stacked: ChartJs.dist.types.ChartMetaCommon._stacked, _parsed: ResizeArray<obj>, _clip: ChartJs.dist.types.ChartMetaClip, ?dataset: 'TDatasetElement, ?xAxisID: string, ?yAxisID: string, ?rAxisID: string, ?xScale: ChartJs.Scale, ?yScale: ChartJs.Scale, ?rScale: ChartJs.Scale, ?iScale: ChartJs.Scale, ?vScale: ChartJs.Scale) : ChartMetaCommon<'TElement, 'TDatasetElement> = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -12260,7 +12260,7 @@ module ChartJs =
                 abstract member boxes: ResizeArray<ChartJs.LayoutItem> with get
                 abstract member currentDevicePixelRatio: float with get
                 abstract member chartArea: ChartJs.ChartArea with get
-                abstract member scales: ChartJs.dist.types.Chart.scales with get
+                abstract member scales: ChartJs.dist.types.Chart.Scales with get
                 abstract member attached: bool with get
                 abstract member legend: ChartJs.LegendElement<'TType> option with get
                 abstract member tooltip: ChartJs.TooltipModel<'TType> option with get
@@ -12275,7 +12275,7 @@ module ChartJs =
                 abstract member reset: unit -> unit
                 abstract member update: unit -> unit
                 abstract member update: mode: ChartJs.UpdateMode -> unit
-                abstract member update: mode: (ChartJs.dist.types.Chart.update.mode.ctx -> ChartJs.UpdateMode) -> unit
+                abstract member update: mode: (ChartJs.dist.types.Chart.Update.Mode.Ctx -> ChartJs.UpdateMode) -> unit
                 abstract member render: unit -> unit
                 abstract member draw: unit -> unit
                 abstract member isPointInArea: point: ChartJs.Point -> bool
@@ -12298,7 +12298,7 @@ module ChartJs =
                 abstract member updateHoverStyle: items: ResizeArray<ChartJs.InteractionItem> * mode: string * enabled: bool -> unit
                 abstract member notifyPlugins: hook: string * ?args: ChartJs.AnyObject -> U2<bool, unit>
                 abstract member isPluginEnabled: pluginId: string -> bool
-                abstract member getContext: unit -> ChartJs.dist.types.Chart.getContext
+                abstract member getContext: unit -> ChartJs.dist.types.Chart.GetContext
                 [<Emit("import { Chart } from \"chart.js\";\nChart.defaults{{=$0}}")>]
                 static member inline defaults
                     with get () : ChartJs.Defaults =
@@ -12313,7 +12313,7 @@ module ChartJs =
                         nativeOnly
                 [<Emit("import { Chart } from \"chart.js\";\nChart.instances{{=$0}}")>]
                 static member inline instances
-                    with get () : ChartJs.dist.types.Chart.instances__ =
+                    with get () : ChartJs.dist.types.Chart.Instances =
                         nativeOnly
                 [<Emit("import { Chart } from \"chart.js\";\nChart.registry{{=$0}}")>]
                 static member inline registry
@@ -12351,18 +12351,18 @@ module ChartJs =
             [<Interface>]
             type LttbDecimationOptions =
                 inherit ChartJs.dist.types.BaseDecimationOptions
-                abstract member algorithm: ChartJs.dist.types.LttbDecimationOptions.algorithm with get, set
+                abstract member algorithm: ChartJs.dist.types.LttbDecimationOptions.Algorithm with get, set
                 abstract member samples: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (enabled: bool, algorithm: ChartJs.dist.types.LttbDecimationOptions.algorithm, ?threshold: float, ?samples: float) : LttbDecimationOptions = nativeOnly
+                static member Create (enabled: bool, algorithm: ChartJs.dist.types.LttbDecimationOptions.Algorithm, ?threshold: float, ?samples: float) : LttbDecimationOptions = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
             type MinMaxDecimationOptions =
                 inherit ChartJs.dist.types.BaseDecimationOptions
-                abstract member algorithm: ChartJs.dist.types.MinMaxDecimationOptions.algorithm with get, set
+                abstract member algorithm: ChartJs.dist.types.MinMaxDecimationOptions.Algorithm with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (enabled: bool, algorithm: ChartJs.dist.types.MinMaxDecimationOptions.algorithm, ?threshold: float) : MinMaxDecimationOptions = nativeOnly
+                static member Create (enabled: bool, algorithm: ChartJs.dist.types.MinMaxDecimationOptions.Algorithm, ?threshold: float) : MinMaxDecimationOptions = nativeOnly
 
             module animation =
 
@@ -12388,7 +12388,7 @@ module ChartJs =
                 [<Interface>]
                 [<Import("Animator", "chart.js")>]
                 type Animator =
-                    abstract member listen: chart: ChartJs.dist.types.Chart * event: ChartJs.dist.types.animation.Animator.listen.event * cb: (ChartJs.AnimationEvent -> unit) -> unit
+                    abstract member listen: chart: ChartJs.dist.types.Chart * event: ChartJs.dist.types.animation.Animator.Listen.Event * cb: (ChartJs.AnimationEvent -> unit) -> unit
                     abstract member add: chart: ChartJs.dist.types.Chart * items: ResizeArray<ChartJs.dist.types.animation.Animation> -> unit
                     abstract member has: chart: ChartJs.dist.types.Chart -> bool
                     abstract member start: chart: ChartJs.dist.types.Chart -> unit
@@ -12398,11 +12398,11 @@ module ChartJs =
 
                 module Animator =
 
-                    module listen =
+                    module Listen =
 
                         [<RequireQualifiedAccess>]
                         [<StringEnum(CaseRules.None)>]
-                        type event =
+                        type Event =
                             | complete
                             | progress
 
@@ -12416,7 +12416,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type indexAxis =
+                type IndexAxis =
                     | x
                     | y
 
@@ -12431,52 +12431,52 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type scales =
+                type Scales =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> ChartJs.Scale with get, set
                     [<Emit("Object.fromEntries($0)")>]
-                    static member Create (entries: seq<string * ChartJs.Scale>) : scales = nativeOnly
+                    static member Create (entries: seq<string * ChartJs.Scale>) : Scales = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type getContext =
+                type GetContext =
                     abstract member chart: ChartJs.dist.types.Chart with get, set
                     abstract member ``type``: string with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (chart: ChartJs.dist.types.Chart, ``type``: string) : getContext = nativeOnly
+                    static member Create (chart: ChartJs.dist.types.Chart, ``type``: string) : GetContext = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type instances__ =
+                type Instances =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> ChartJs.dist.types.Chart with get, set
                     [<Emit("Object.fromEntries($0)")>]
-                    static member Create (entries: seq<string * ChartJs.dist.types.Chart>) : instances__ = nativeOnly
+                    static member Create (entries: seq<string * ChartJs.dist.types.Chart>) : Instances = nativeOnly
 
-                module update =
+                module Update =
 
-                    module mode =
+                    module Mode =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type ctx =
+                        type Ctx =
                             abstract member datasetIndex: float with get, set
                             [<ParamObject; Emit("$0")>]
-                            static member Create (datasetIndex: float) : ctx = nativeOnly
+                            static member Create (datasetIndex: float) : Ctx = nativeOnly
 
             module LttbDecimationOptions =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type algorithm =
+                type Algorithm =
                     | lttb
                     | Case1 of ChartJs.DecimationAlgorithm
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: ChartJs.DecimationAlgorithm) : algorithm = nativeOnly
+                    static member op_Implicit(value: ChartJs.DecimationAlgorithm) : Algorithm = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: ChartJs.DecimationAlgorithm) : algorithm = nativeOnly
+                    static member op_ErasedCast(value: ChartJs.DecimationAlgorithm) : Algorithm = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
@@ -12486,15 +12486,15 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type algorithm =
+                type Algorithm =
                     | ``min-max``
                     | Case1 of ChartJs.DecimationAlgorithm
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: ChartJs.DecimationAlgorithm) : algorithm = nativeOnly
+                    static member op_Implicit(value: ChartJs.DecimationAlgorithm) : Algorithm = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: ChartJs.DecimationAlgorithm) : algorithm = nativeOnly
+                    static member op_ErasedCast(value: ChartJs.DecimationAlgorithm) : Algorithm = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
@@ -12506,10 +12506,10 @@ module ChartJs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type item =
+                    type Item =
                         abstract member canvas: Glutinum.Web.HTMLCanvasElement with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (canvas: Glutinum.Web.HTMLCanvasElement) : item = nativeOnly
+                        static member Create (canvas: Glutinum.Web.HTMLCanvasElement) : Item = nativeOnly
 
     module helpers =
 
@@ -12528,9 +12528,9 @@ module ChartJs =
             [<Import("toFontString", "chart.js/helpers")>]
             static member toFontString (font: ChartJs.FontSpec) : string = nativeOnly
             [<Import("_measureText", "chart.js/helpers")>]
-            static member _measureText (ctx: Glutinum.Web.CanvasRenderingContext2D, data: ChartJs.helpers.Exports._measureText__.data, gc: ResizeArray<string>, longest: float, string: string) : float = nativeOnly
+            static member _measureText (ctx: Glutinum.Web.CanvasRenderingContext2D, data: ChartJs.helpers.Exports._measureText__.Data, gc: ResizeArray<string>, longest: float, string: string) : float = nativeOnly
             [<Import("_longestText", "chart.js/helpers")>]
-            static member _longestText (ctx: Glutinum.Web.CanvasRenderingContext2D, font: string, arrayOfThings: ChartJs.helpers.Things, ?cache: ChartJs.helpers.Exports._longestText__.cache) : float = nativeOnly
+            static member _longestText (ctx: Glutinum.Web.CanvasRenderingContext2D, font: string, arrayOfThings: ChartJs.helpers.Things, ?cache: ChartJs.helpers.Exports._longestText__.Cache) : float = nativeOnly
             /// <summary>
             /// Returns the aligned pixel value to avoid anti-aliasing blur
             /// </summary>
@@ -12599,7 +12599,7 @@ module ChartJs =
             /// Bounding rect
             /// </param>
             [<Import("addRoundedRectPath", "chart.js/helpers")>]
-            static member addRoundedRectPath (ctx: Glutinum.Web.CanvasRenderingContext2D, rect: ChartJs.helpers.Exports.addRoundedRectPath__.rect) : unit = nativeOnly
+            static member addRoundedRectPath (ctx: Glutinum.Web.CanvasRenderingContext2D, rect: ChartJs.helpers.Exports.AddRoundedRectPath.Rect) : unit = nativeOnly
             /// <summary>
             /// Binary search
             /// </summary>
@@ -12632,7 +12632,7 @@ module ChartJs =
             /// lookup last index
             /// </param>
             [<Import("_lookupByKey", "chart.js/helpers")>]
-            static member _lookupByKey (table: ResizeArray<ChartJs.helpers.Exports._lookupByKey__.table.Item>, key: string, value: float, ?last: bool) : ChartJs.helpers.Exports._lookupByKey__ = nativeOnly
+            static member _lookupByKey (table: ResizeArray<ChartJs.helpers.Exports._lookupByKey__.Table.Item>, key: string, value: float, ?last: bool) : ChartJs.helpers.Exports._lookupByKey__ = nativeOnly
             /// <summary>
             /// Reverse binary search
             /// </summary>
@@ -12646,7 +12646,7 @@ module ChartJs =
             /// value to find
             /// </param>
             [<Import("_rlookupByKey", "chart.js/helpers")>]
-            static member _rlookupByKey (table: ResizeArray<ChartJs.helpers.Exports._rlookupByKey__.table.Item>, key: string, value: float) : ChartJs.helpers.Exports._rlookupByKey__ = nativeOnly
+            static member _rlookupByKey (table: ResizeArray<ChartJs.helpers.Exports._rlookupByKey__.Table.Item>, key: string, value: float) : ChartJs.helpers.Exports._rlookupByKey__ = nativeOnly
             /// <summary>
             /// Return subset of <c>values</c> between <c>min</c> and <c>max</c> inclusive.
             /// Values are assumed to be in sorted order.
@@ -12689,7 +12689,7 @@ module ChartJs =
             [<Import("color", "chart.js/helpers")>]
             static member color (value: string) : KurkleColor.Color = nativeOnly
             [<Import("color", "chart.js/helpers")>]
-            static member color (value: ChartJs.helpers.Exports.color__.value) : KurkleColor.Color = nativeOnly
+            static member color (value: ChartJs.helpers.Exports.Color.Value) : KurkleColor.Color = nativeOnly
             [<Import("color", "chart.js/helpers")>]
             static member color (value: (float * float * float)) : KurkleColor.Color = nativeOnly
             [<Import("color", "chart.js/helpers")>]
@@ -12881,9 +12881,9 @@ module ChartJs =
             /// If true, iterates backward on the loopable.
             /// </param>
             [<Import("each", "chart.js/helpers")>]
-            static member each<'T, 'TA> (loopable: ChartJs.helpers.Exports.each__.loopable<'T>, fn: ChartJs.helpers.Exports.each__.fn<'T>, ?thisArg: 'TA, ?reverse: bool) : unit = nativeOnly
+            static member each<'T, 'TA> (loopable: ChartJs.helpers.Exports.Each.Loopable<'T>, fn: ChartJs.helpers.Exports.Each.Fn<'T>, ?thisArg: 'TA, ?reverse: bool) : unit = nativeOnly
             [<Import("each", "chart.js/helpers")>]
-            static member each<'T, 'TA> (loopable: ResizeArray<'T>, fn: ChartJs.helpers.Exports.each__.fn_1<'T>, ?thisArg: 'TA, ?reverse: bool) : unit = nativeOnly
+            static member each<'T, 'TA> (loopable: ResizeArray<'T>, fn: ChartJs.helpers.Exports.Each.Fn_1<'T>, ?thisArg: 'TA, ?reverse: bool) : unit = nativeOnly
             /// <summary>
             /// Returns true if the <c>a0</c> and <c>a1</c> arrays have the same content, else returns false.
             /// </summary>
@@ -12990,7 +12990,7 @@ module ChartJs =
             [<Import("_isClickEvent", "chart.js/helpers")>]
             static member _isClickEvent (e: ChartJs.ChartEvent) : bool = nativeOnly
             [<Import("splineCurve", "chart.js/helpers")>]
-            static member splineCurve (firstPoint: ChartJs.SplinePoint, middlePoint: ChartJs.SplinePoint, afterPoint: ChartJs.SplinePoint, t: float) : ChartJs.helpers.Exports.splineCurve__ = nativeOnly
+            static member splineCurve (firstPoint: ChartJs.SplinePoint, middlePoint: ChartJs.SplinePoint, afterPoint: ChartJs.SplinePoint, t: float) : ChartJs.helpers.Exports.SplineCurve = nativeOnly
             /// <summary>
             /// This function calculates Bézier control points in a similar way than |splineCurve|,
             /// but preserves monotonicity of the provided data and ensures no local extremums are added
@@ -12998,9 +12998,9 @@ module ChartJs =
             /// See : https://en.wikipedia.org/wiki/Monotone_cubic_interpolation
             /// </summary>
             [<Import("splineCurveMonotone", "chart.js/helpers")>]
-            static member splineCurveMonotone (points: ResizeArray<ChartJs.SplinePoint>, ?indexAxis: ChartJs.helpers.Exports.splineCurveMonotone__.indexAxis) : unit = nativeOnly
+            static member splineCurveMonotone (points: ResizeArray<ChartJs.SplinePoint>, ?indexAxis: ChartJs.helpers.Exports.SplineCurveMonotone.IndexAxis) : unit = nativeOnly
             [<Import("_updateBezierControlPoints", "chart.js/helpers")>]
-            static member _updateBezierControlPoints (points: ResizeArray<ChartJs.SplinePoint>, options: obj, area: ChartJs.ChartArea, loop: bool, indexAxis: ChartJs.helpers.Exports._updateBezierControlPoints__.indexAxis) : unit = nativeOnly
+            static member _updateBezierControlPoints (points: ResizeArray<ChartJs.SplinePoint>, options: obj, area: ChartJs.ChartArea, loop: bool, indexAxis: ChartJs.helpers.Exports._updateBezierControlPoints__.IndexAxis) : unit = nativeOnly
             [<Import("getDatasetClipArea", "chart.js/helpers")>]
             static member getDatasetClipArea (chart: ChartJs.dist.types.Chart, meta: ChartJs.ChartMeta) : U2<ChartJs.TRBL, bool> = nativeOnly
             [<Import("_isDomSupported", "chart.js/helpers")>]
@@ -13022,7 +13022,7 @@ module ChartJs =
             /// x and y coordinates of the event
             /// </returns>
             [<Import("getRelativePosition", "chart.js/helpers")>]
-            static member getRelativePosition (event: Glutinum.Web.Event, chart: ChartJs.dist.types.Chart) : ChartJs.helpers.Exports.getRelativePosition__ = nativeOnly
+            static member getRelativePosition (event: Glutinum.Web.Event, chart: ChartJs.dist.types.Chart) : ChartJs.helpers.Exports.GetRelativePosition = nativeOnly
             /// <summary>
             /// Gets an event's x, y coordinates, relative to the chart area
             /// </summary>
@@ -13036,7 +13036,7 @@ module ChartJs =
             /// x and y coordinates of the event
             /// </returns>
             [<Import("getRelativePosition", "chart.js/helpers")>]
-            static member getRelativePosition (event: Glutinum.Web.Event, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.helpers.Exports.getRelativePosition__ = nativeOnly
+            static member getRelativePosition (event: Glutinum.Web.Event, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.helpers.Exports.GetRelativePosition = nativeOnly
             /// <summary>
             /// Gets an event's x, y coordinates, relative to the chart area
             /// </summary>
@@ -13050,7 +13050,7 @@ module ChartJs =
             /// x and y coordinates of the event
             /// </returns>
             [<Import("getRelativePosition", "chart.js/helpers")>]
-            static member getRelativePosition (event: ChartJs.ChartEvent, chart: ChartJs.dist.types.Chart) : ChartJs.helpers.Exports.getRelativePosition__ = nativeOnly
+            static member getRelativePosition (event: ChartJs.ChartEvent, chart: ChartJs.dist.types.Chart) : ChartJs.helpers.Exports.GetRelativePosition = nativeOnly
             /// <summary>
             /// Gets an event's x, y coordinates, relative to the chart area
             /// </summary>
@@ -13064,7 +13064,7 @@ module ChartJs =
             /// x and y coordinates of the event
             /// </returns>
             [<Import("getRelativePosition", "chart.js/helpers")>]
-            static member getRelativePosition (event: ChartJs.ChartEvent, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.helpers.Exports.getRelativePosition__ = nativeOnly
+            static member getRelativePosition (event: ChartJs.ChartEvent, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.helpers.Exports.GetRelativePosition = nativeOnly
             /// <summary>
             /// Gets an event's x, y coordinates, relative to the chart area
             /// </summary>
@@ -13078,7 +13078,7 @@ module ChartJs =
             /// x and y coordinates of the event
             /// </returns>
             [<Import("getRelativePosition", "chart.js/helpers")>]
-            static member getRelativePosition (event: Glutinum.Web.TouchEvent, chart: ChartJs.dist.types.Chart) : ChartJs.helpers.Exports.getRelativePosition__ = nativeOnly
+            static member getRelativePosition (event: Glutinum.Web.TouchEvent, chart: ChartJs.dist.types.Chart) : ChartJs.helpers.Exports.GetRelativePosition = nativeOnly
             /// <summary>
             /// Gets an event's x, y coordinates, relative to the chart area
             /// </summary>
@@ -13092,7 +13092,7 @@ module ChartJs =
             /// x and y coordinates of the event
             /// </returns>
             [<Import("getRelativePosition", "chart.js/helpers")>]
-            static member getRelativePosition (event: Glutinum.Web.TouchEvent, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.helpers.Exports.getRelativePosition__ = nativeOnly
+            static member getRelativePosition (event: Glutinum.Web.TouchEvent, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.helpers.Exports.GetRelativePosition = nativeOnly
             /// <summary>
             /// Gets an event's x, y coordinates, relative to the chart area
             /// </summary>
@@ -13106,7 +13106,7 @@ module ChartJs =
             /// x and y coordinates of the event
             /// </returns>
             [<Import("getRelativePosition", "chart.js/helpers")>]
-            static member getRelativePosition (event: Glutinum.Web.MouseEvent, chart: ChartJs.dist.types.Chart) : ChartJs.helpers.Exports.getRelativePosition__ = nativeOnly
+            static member getRelativePosition (event: Glutinum.Web.MouseEvent, chart: ChartJs.dist.types.Chart) : ChartJs.helpers.Exports.GetRelativePosition = nativeOnly
             /// <summary>
             /// Gets an event's x, y coordinates, relative to the chart area
             /// </summary>
@@ -13120,9 +13120,9 @@ module ChartJs =
             /// x and y coordinates of the event
             /// </returns>
             [<Import("getRelativePosition", "chart.js/helpers")>]
-            static member getRelativePosition (event: Glutinum.Web.MouseEvent, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.helpers.Exports.getRelativePosition__ = nativeOnly
+            static member getRelativePosition (event: Glutinum.Web.MouseEvent, chart: ChartJs.dist.core.core_controller.Chart) : ChartJs.helpers.Exports.GetRelativePosition = nativeOnly
             [<Import("getMaximumSize", "chart.js/helpers")>]
-            static member getMaximumSize (canvas: Glutinum.Web.HTMLCanvasElement, ?bbWidth: float, ?bbHeight: float, ?aspectRatio: float) : ChartJs.helpers.Exports.getMaximumSize__ = nativeOnly
+            static member getMaximumSize (canvas: Glutinum.Web.HTMLCanvasElement, ?bbWidth: float, ?bbHeight: float, ?aspectRatio: float) : ChartJs.helpers.Exports.GetMaximumSize = nativeOnly
             /// <param name="chart">
             ///
             /// </param>
@@ -13168,7 +13168,7 @@ module ChartJs =
             /// Size in pixels or undefined if unknown.
             /// </returns>
             [<Import("readUsedSize", "chart.js/helpers")>]
-            static member readUsedSize (element: Glutinum.Web.HTMLElement, property: ChartJs.helpers.Exports.readUsedSize__.property) : float option = nativeOnly
+            static member readUsedSize (element: Glutinum.Web.HTMLElement, property: ChartJs.helpers.Exports.ReadUsedSize.Property) : float option = nativeOnly
             [<Import("fontString", "chart.js/helpers")>]
             static member fontString (pixelSize: float, fontStyle: string, fontFamily: string) : string = nativeOnly
             /// <summary>
@@ -13191,17 +13191,17 @@ module ChartJs =
             /// Converts 'start' to 'left', 'end' to 'right' and others to 'center'
             /// </summary>
             [<Import("_toLeftRightCenter", "chart.js/helpers")>]
-            static member _toLeftRightCenter (align: ChartJs.helpers.Exports._toLeftRightCenter__.align) : ChartJs.helpers.Exports._toLeftRightCenter__ = nativeOnly
+            static member _toLeftRightCenter (align: ChartJs.helpers.Exports._toLeftRightCenter__.Align) : ChartJs.helpers.Exports._toLeftRightCenter__ = nativeOnly
             /// <summary>
             /// Returns <c>start</c>, <c>end</c> or <c>(start + end) / 2</c> depending on <c>align</c>. Defaults to <c>center</c>
             /// </summary>
             [<Import("_alignStartEnd", "chart.js/helpers")>]
-            static member _alignStartEnd (align: ChartJs.helpers.Exports._alignStartEnd__.align, start: float, ``end``: float) : float = nativeOnly
+            static member _alignStartEnd (align: ChartJs.helpers.Exports._alignStartEnd__.Align, start: float, ``end``: float) : float = nativeOnly
             /// <summary>
             /// Returns <c>left</c>, <c>right</c> or <c>(left + right) / 2</c> depending on <c>align</c>. Defaults to <c>left</c>
             /// </summary>
             [<Import("_textX", "chart.js/helpers")>]
-            static member _textX (align: ChartJs.helpers.Exports._textX__.align, left: float, right: float, rtl: bool) : float = nativeOnly
+            static member _textX (align: ChartJs.helpers.Exports._textX__.Align, left: float, right: float, rtl: bool) : float = nativeOnly
             /// <summary>
             /// Return start and count of visible points.
             /// </summary>
@@ -13218,7 +13218,7 @@ module ChartJs =
             [<Import("_pointInLine", "chart.js/helpers")>]
             static member _pointInLine (p1: ChartJs.Point, p2: ChartJs.Point, t: float, ?mode: obj) : ChartJs.helpers.Exports._pointInLine__ = nativeOnly
             [<Import("_steppedInterpolation", "chart.js/helpers")>]
-            static member _steppedInterpolation (p1: ChartJs.Point, p2: ChartJs.Point, t: float, mode: ChartJs.helpers.Exports._steppedInterpolation__.mode) : ChartJs.helpers.Exports._steppedInterpolation__ = nativeOnly
+            static member _steppedInterpolation (p1: ChartJs.Point, p2: ChartJs.Point, t: float, mode: ChartJs.helpers.Exports._steppedInterpolation__.Mode) : ChartJs.helpers.Exports._steppedInterpolation__ = nativeOnly
             [<Import("_bezierInterpolation", "chart.js/helpers")>]
             static member _bezierInterpolation (p1: ChartJs.SplinePoint, p2: ChartJs.SplinePoint, t: float, ?mode: obj) : ChartJs.helpers.Exports._bezierInterpolation__ = nativeOnly
             [<Import("formatNumber", "chart.js/helpers")>]
@@ -13260,7 +13260,7 @@ module ChartJs =
             [<Import("almostWhole", "chart.js/helpers")>]
             static member almostWhole (x: float, epsilon: float) : bool = nativeOnly
             [<Import("_setMinAndMaxByKey", "chart.js/helpers")>]
-            static member _setMinAndMaxByKey (array: ResizeArray<ChartJs.helpers.Exports._setMinAndMaxByKey__.array.Item>, target: ChartJs.helpers.Exports._setMinAndMaxByKey__.target, property: string) : unit = nativeOnly
+            static member _setMinAndMaxByKey (array: ResizeArray<ChartJs.helpers.Exports._setMinAndMaxByKey__.Array.Item>, target: ChartJs.helpers.Exports._setMinAndMaxByKey__.Target, property: string) : unit = nativeOnly
             [<Import("toRadians", "chart.js/helpers")>]
             static member toRadians (degrees: float) : float = nativeOnly
             [<Import("toDegrees", "chart.js/helpers")>]
@@ -13278,7 +13278,7 @@ module ChartJs =
             [<Import("_decimalPlaces", "chart.js/helpers")>]
             static member _decimalPlaces (x: float) : float = nativeOnly
             [<Import("getAngleFromPoint", "chart.js/helpers")>]
-            static member getAngleFromPoint (centrePoint: ChartJs.Point, anglePoint: ChartJs.Point) : ChartJs.helpers.Exports.getAngleFromPoint__ = nativeOnly
+            static member getAngleFromPoint (centrePoint: ChartJs.Point, anglePoint: ChartJs.Point) : ChartJs.helpers.Exports.GetAngleFromPoint = nativeOnly
             [<Import("distanceBetweenPoints", "chart.js/helpers")>]
             static member distanceBetweenPoints (pt1: ChartJs.Point, pt2: ChartJs.Point) : float = nativeOnly
             /// <summary>
@@ -13369,11 +13369,11 @@ module ChartJs =
             ///
             /// </param>
             [<Import("_readValueToProps", "chart.js/helpers")>]
-            static member _readValueToProps (value: ChartJs.helpers.Exports._readValueToProps__.value<string>, props: ResizeArray<string>) : ChartJs.helpers.Exports._readValueToProps__<string> = nativeOnly
+            static member _readValueToProps (value: ChartJs.helpers.Exports._readValueToProps__.Value<string>, props: ResizeArray<string>) : ChartJs.helpers.Exports._readValueToProps__<string> = nativeOnly
             [<Import("_readValueToProps", "chart.js/helpers")>]
-            static member _readValueToProps (value: float, props: ChartJs.helpers.Exports._readValueToProps__.props<string, string>) : ChartJs.helpers.Exports._readValueToProps___1<string> = nativeOnly
+            static member _readValueToProps (value: float, props: ChartJs.helpers.Exports._readValueToProps__.Props<string, string>) : ChartJs.helpers.Exports._readValueToProps___1<string> = nativeOnly
             [<Import("_readValueToProps", "chart.js/helpers")>]
-            static member _readValueToProps (value: ChartJs.helpers.Exports._readValueToProps__.value_1, props: ChartJs.helpers.Exports._readValueToProps__.props<string, string>) : ChartJs.helpers.Exports._readValueToProps___1<string> = nativeOnly
+            static member _readValueToProps (value: ChartJs.helpers.Exports._readValueToProps__.Value_1, props: ChartJs.helpers.Exports._readValueToProps__.Props<string, string>) : ChartJs.helpers.Exports._readValueToProps___1<string> = nativeOnly
             /// <summary>
             /// Converts the given value into a TRBL object.
             /// </summary>
@@ -13386,7 +13386,7 @@ module ChartJs =
             /// The padding values (top, right, bottom, left)
             /// </returns>
             [<Import("toTRBL", "chart.js/helpers")>]
-            static member toTRBL (value: float) : ChartJs.helpers.Exports.toTRBL__ = nativeOnly
+            static member toTRBL (value: float) : ChartJs.helpers.Exports.ToTRBL = nativeOnly
             /// <summary>
             /// Converts the given value into a TRBL object.
             /// </summary>
@@ -13399,7 +13399,7 @@ module ChartJs =
             /// The padding values (top, right, bottom, left)
             /// </returns>
             [<Import("toTRBL", "chart.js/helpers")>]
-            static member toTRBL (value: ChartJs.TRBL) : ChartJs.helpers.Exports.toTRBL___1 = nativeOnly
+            static member toTRBL (value: ChartJs.TRBL) : ChartJs.helpers.Exports.ToTRBL_1 = nativeOnly
             /// <summary>
             /// Converts the given value into a TRBL object.
             /// </summary>
@@ -13412,7 +13412,7 @@ module ChartJs =
             /// The padding values (top, right, bottom, left)
             /// </returns>
             [<Import("toTRBL", "chart.js/helpers")>]
-            static member toTRBL (value: ChartJs.Point) : ChartJs.helpers.Exports.toTRBL___2 = nativeOnly
+            static member toTRBL (value: ChartJs.Point) : ChartJs.helpers.Exports.ToTRBL_2 = nativeOnly
             /// <summary>
             /// Converts the given value into a TRBL corners object (similar with css border-radius).
             /// </summary>
@@ -13424,7 +13424,7 @@ module ChartJs =
             /// The TRBL corner values (topLeft, topRight, bottomLeft, bottomRight)
             /// </returns>
             [<Import("toTRBLCorners", "chart.js/helpers")>]
-            static member toTRBLCorners (value: float) : ChartJs.helpers.Exports.toTRBLCorners__ = nativeOnly
+            static member toTRBLCorners (value: float) : ChartJs.helpers.Exports.ToTRBLCorners = nativeOnly
             /// <summary>
             /// Converts the given value into a TRBL corners object (similar with css border-radius).
             /// </summary>
@@ -13436,7 +13436,7 @@ module ChartJs =
             /// The TRBL corner values (topLeft, topRight, bottomLeft, bottomRight)
             /// </returns>
             [<Import("toTRBLCorners", "chart.js/helpers")>]
-            static member toTRBLCorners (value: ChartJs.TRBLCorners) : ChartJs.helpers.Exports.toTRBLCorners___1 = nativeOnly
+            static member toTRBLCorners (value: ChartJs.TRBLCorners) : ChartJs.helpers.Exports.ToTRBLCorners_1 = nativeOnly
             /// <summary>
             /// Converts the given value into a padding object with pre-computed width/height.
             /// </summary>
@@ -13489,7 +13489,7 @@ module ChartJs =
             /// The font object.
             /// </returns>
             [<Import("toFont", "chart.js/helpers")>]
-            static member toFont (options: ChartJs.helpers.Exports.toFont__.options, ?fallback: ChartJs.helpers.Exports.toFont__.fallback) : ChartJs.helpers.Exports.toFont__ = nativeOnly
+            static member toFont (options: ChartJs.helpers.Exports.ToFont.Options, ?fallback: ChartJs.helpers.Exports.ToFont.Fallback) : ChartJs.helpers.Exports.ToFont = nativeOnly
             /// <summary>
             /// Evaluates the given <c>inputs</c> sequentially and returns the first defined value.
             /// </summary>
@@ -13511,7 +13511,7 @@ module ChartJs =
             /// Will be set to <c>false</c> if option is not cacheable.
             /// </param>
             [<Import("resolve", "chart.js/helpers")>]
-            static member resolve (inputs: ResizeArray<obj>, ?context: obj, ?index: float, ?info: ChartJs.helpers.Exports.resolve__.info) : obj = nativeOnly
+            static member resolve (inputs: ResizeArray<obj>, ?context: obj, ?index: float, ?info: ChartJs.helpers.Exports.Resolve.Info) : obj = nativeOnly
             /// <param name="minmax">
             ///
             /// </param>
@@ -13522,7 +13522,7 @@ module ChartJs =
             ///
             /// </param>
             [<Import("_addGrace", "chart.js/helpers")>]
-            static member _addGrace (minmax: ChartJs.helpers.Exports._addGrace__.minmax, grace: float, beginAtZero: bool) : ChartJs.helpers.Exports._addGrace__ = nativeOnly
+            static member _addGrace (minmax: ChartJs.helpers.Exports._addGrace__.Minmax, grace: float, beginAtZero: bool) : ChartJs.helpers.Exports._addGrace__ = nativeOnly
             /// <param name="minmax">
             ///
             /// </param>
@@ -13533,7 +13533,7 @@ module ChartJs =
             ///
             /// </param>
             [<Import("_addGrace", "chart.js/helpers")>]
-            static member _addGrace (minmax: ChartJs.helpers.Exports._addGrace__.minmax, grace: string, beginAtZero: bool) : ChartJs.helpers.Exports._addGrace__ = nativeOnly
+            static member _addGrace (minmax: ChartJs.helpers.Exports._addGrace__.Minmax, grace: string, beginAtZero: bool) : ChartJs.helpers.Exports._addGrace__ = nativeOnly
             /// <summary>
             /// Create a context inheriting parentContext
             /// </summary>
@@ -13548,7 +13548,7 @@ module ChartJs =
             [<Import("getRtlAdapter", "chart.js/helpers")>]
             static member getRtlAdapter (rtl: bool, rectX: float, width: float) : ChartJs.helpers.RTLAdapter = nativeOnly
             [<Import("overrideTextDirection", "chart.js/helpers")>]
-            static member overrideTextDirection (ctx: Glutinum.Web.CanvasRenderingContext2D, direction: ChartJs.helpers.Exports.overrideTextDirection__.direction) : unit = nativeOnly
+            static member overrideTextDirection (ctx: Glutinum.Web.CanvasRenderingContext2D, direction: ChartJs.helpers.Exports.OverrideTextDirection.Direction) : unit = nativeOnly
             [<Import("restoreTextDirection", "chart.js/helpers")>]
             static member restoreTextDirection (ctx: Glutinum.Web.CanvasRenderingContext2D, ?original: (string * string)) : unit = nativeOnly
             /// <summary>
@@ -13564,7 +13564,7 @@ module ChartJs =
             ///
             /// </param>
             [<Import("_boundSegment", "chart.js/helpers")>]
-            static member _boundSegment (segment: ChartJs.helpers.Exports._boundSegment__.segment, points: ResizeArray<ChartJs.helpers.PointElement>, ?bounds: ChartJs.helpers.Exports._boundSegment__.bounds) : ResizeArray<ChartJs.helpers.Exports._boundSegment__.Item> = nativeOnly
+            static member _boundSegment (segment: ChartJs.helpers.Exports._boundSegment__.Segment, points: ResizeArray<ChartJs.helpers.PointElement>, ?bounds: ChartJs.helpers.Exports._boundSegment__.Bounds) : ResizeArray<ChartJs.helpers.Exports._boundSegment__.Item> = nativeOnly
             /// <summary>
             /// Returns the segments of the line that are inside given bounds
             /// </summary>
@@ -13575,7 +13575,7 @@ module ChartJs =
             ///
             /// </param>
             [<Import("_boundSegments", "chart.js/helpers")>]
-            static member _boundSegments (line: ChartJs.helpers.LineElement, ?bounds: ChartJs.helpers.Exports._boundSegments__.bounds) : ResizeArray<ChartJs.helpers.Exports._boundSegments__.Item> = nativeOnly
+            static member _boundSegments (line: ChartJs.helpers.LineElement, ?bounds: ChartJs.helpers.Exports._boundSegments__.Bounds) : ResizeArray<ChartJs.helpers.Exports._boundSegments__.Item> = nativeOnly
             /// <summary>
             /// Compute the continuous segments that define the whole line
             /// There can be skipped points within a segment, if spanGaps is true.
@@ -13725,16 +13725,16 @@ module ChartJs =
         [<AllowNullLiteral>]
         [<Interface>]
         type MergeOptions =
-            abstract member merger: ChartJs.helpers.MergeOptions.merger option with get, set
+            abstract member merger: ChartJs.helpers.MergeOptions.Merger option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?merger: ChartJs.helpers.MergeOptions.merger) : MergeOptions = nativeOnly
+            static member Create (?merger: ChartJs.helpers.MergeOptions.Merger) : MergeOptions = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
         type RTLAdapter =
             abstract member x: x: float -> float
             abstract member setWidth: w: float -> unit
-            abstract member textAlign: align: ChartJs.helpers.RTLAdapter.textAlign.align -> ChartJs.helpers.RTLAdapter.textAlign
+            abstract member textAlign: align: ChartJs.helpers.RTLAdapter.TextAlign.Align -> ChartJs.helpers.RTLAdapter.TextAlign
             abstract member xPlus: x: float * value: float -> float
             abstract member leftForLtr: x: float * itemWidth: float -> float
 
@@ -13785,23 +13785,23 @@ module ChartJs =
 
         module MergeOptions =
 
-            type merger =
+            type Merger =
                 delegate of key: string * target: ChartJs.AnyObject * source: ChartJs.AnyObject * ?options: ChartJs.AnyObject -> unit
 
         module RTLAdapter =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type textAlign =
+            type TextAlign =
                 | center
                 | left
                 | right
 
-            module textAlign =
+            module TextAlign =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type align =
+                type Align =
                     | center
                     | left
                     | right
@@ -13834,27 +13834,27 @@ module ChartJs =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type splineCurve__ =
+            type SplineCurve =
                 abstract member previous: ChartJs.SplinePoint with get, set
                 abstract member next: ChartJs.SplinePoint with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (previous: ChartJs.SplinePoint, next: ChartJs.SplinePoint) : splineCurve__ = nativeOnly
+                static member Create (previous: ChartJs.SplinePoint, next: ChartJs.SplinePoint) : SplineCurve = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type getRelativePosition__ =
+            type GetRelativePosition =
                 abstract member x: float with get, set
                 abstract member y: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (x: float, y: float) : getRelativePosition__ = nativeOnly
+                static member Create (x: float, y: float) : GetRelativePosition = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type getMaximumSize__ =
+            type GetMaximumSize =
                 abstract member width: float with get, set
                 abstract member height: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (width: float, height: float) : getMaximumSize__ = nativeOnly
+                static member Create (width: float, height: float) : GetMaximumSize = nativeOnly
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
@@ -13897,11 +13897,11 @@ module ChartJs =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type getAngleFromPoint__ =
+            type GetAngleFromPoint =
                 abstract member angle: float with get, set
                 abstract member distance: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (angle: float, distance: float) : getAngleFromPoint__ = nativeOnly
+                static member Create (angle: float, distance: float) : GetAngleFromPoint = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -13917,45 +13917,45 @@ module ChartJs =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type toTRBL__ =
+            type ToTRBL =
                 [<EmitIndexer>]
-                abstract member Item: key: ChartJs.helpers.Exports.toTRBL__.toTRBL__.key -> float with get, set
+                abstract member Item: key: ChartJs.helpers.Exports.ToTRBL.ToTRBL.Key -> float with get, set
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type toTRBL___1 =
+            type ToTRBL_1 =
                 [<EmitIndexer>]
-                abstract member Item: key: ChartJs.helpers.Exports.toTRBL__.toTRBL___1.key -> float with get, set
+                abstract member Item: key: ChartJs.helpers.Exports.ToTRBL.ToTRBL_1.Key -> float with get, set
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type toTRBL___2 =
+            type ToTRBL_2 =
                 [<EmitIndexer>]
-                abstract member Item: key: ChartJs.helpers.Exports.toTRBL__.toTRBL___2.key -> float with get, set
+                abstract member Item: key: ChartJs.helpers.Exports.ToTRBL.ToTRBL_2.Key -> float with get, set
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type toTRBLCorners__ =
+            type ToTRBLCorners =
                 [<EmitIndexer>]
-                abstract member Item: key: ChartJs.helpers.Exports.toTRBLCorners__.toTRBLCorners__.key -> float with get, set
+                abstract member Item: key: ChartJs.helpers.Exports.ToTRBLCorners.ToTRBLCorners.Key -> float with get, set
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type toTRBLCorners___1 =
+            type ToTRBLCorners_1 =
                 [<EmitIndexer>]
-                abstract member Item: key: ChartJs.helpers.Exports.toTRBLCorners__.toTRBLCorners___1.key -> float with get, set
+                abstract member Item: key: ChartJs.helpers.Exports.ToTRBLCorners.ToTRBLCorners_1.Key -> float with get, set
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type toFont__ =
+            type ToFont =
                 abstract member family: string with get, set
                 abstract member lineHeight: float with get, set
                 abstract member size: float with get, set
-                abstract member style: ChartJs.helpers.Exports.toFont__.style with get, set
-                abstract member weight: ChartJs.helpers.Exports.toFont__.weight with get, set
+                abstract member style: ChartJs.helpers.Exports.ToFont.Style with get, set
+                abstract member weight: ChartJs.helpers.Exports.ToFont.Weight with get, set
                 abstract member string: string with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (family: string, lineHeight: float, size: float, style: ChartJs.helpers.Exports.toFont__.style, weight: ChartJs.helpers.Exports.toFont__.weight, string: string) : toFont__ = nativeOnly
+                static member Create (family: string, lineHeight: float, size: float, style: ChartJs.helpers.Exports.ToFont.Style, weight: ChartJs.helpers.Exports.ToFont.Weight, string: string) : ToFont = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -13969,7 +13969,7 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type data =
+                type Data =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> float with get, set
 
@@ -13977,37 +13977,37 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type cache =
-                    abstract member data: ChartJs.helpers.Exports._longestText__.cache.data option with get, set
+                type Cache =
+                    abstract member data: ChartJs.helpers.Exports._longestText__.Cache.Data option with get, set
                     abstract member garbageCollect: ResizeArray<string> option with get, set
                     abstract member font: string option with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (?data: ChartJs.helpers.Exports._longestText__.cache.data, ?garbageCollect: ResizeArray<string>, ?font: string) : cache = nativeOnly
+                    static member Create (?data: ChartJs.helpers.Exports._longestText__.Cache.Data, ?garbageCollect: ResizeArray<string>, ?font: string) : Cache = nativeOnly
 
-                module cache =
+                module Cache =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type data =
+                    type Data =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> float with get, set
 
-            module addRoundedRectPath__ =
+            module AddRoundedRectPath =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type rect =
+                type Rect =
                     abstract member x: float with get, set
                     abstract member y: float with get, set
                     abstract member w: float with get, set
                     abstract member h: float with get, set
                     abstract member radius: obj with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (x: float, y: float, w: float, h: float, radius: obj) : rect = nativeOnly
+                    static member Create (x: float, y: float, w: float, h: float, radius: obj) : Rect = nativeOnly
 
             module _lookupByKey__ =
 
-                module table =
+                module Table =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
@@ -14017,7 +14017,7 @@ module ChartJs =
 
             module _rlookupByKey__ =
 
-                module table =
+                module Table =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
@@ -14025,17 +14025,17 @@ module ChartJs =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> float with get, set
 
-            module color__ =
+            module Color =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type value =
+                type Value =
                     abstract member r: float with get, set
                     abstract member g: float with get, set
                     abstract member b: float with get, set
                     abstract member a: float with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (r: float, g: float, b: float, a: float) : value = nativeOnly
+                    static member Create (r: float, g: float, b: float, a: float) : Value = nativeOnly
 
             module _parseObjectDataRadialScale__ =
 
@@ -14046,25 +14046,25 @@ module ChartJs =
                     [<ParamObject; Emit("$0")>]
                     static member Create (r: obj) : Item = nativeOnly
 
-            module each__ =
+            module Each =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type loopable<'T> =
+                type Loopable<'T> =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> 'T with get, set
 
-                type fn<'T> =
+                type Fn<'T> =
                     delegate of v: 'T * i: string -> unit
 
-                type fn_1<'T> =
+                type Fn_1<'T> =
                     delegate of v: 'T * i: float -> unit
 
-            module splineCurveMonotone__ =
+            module SplineCurveMonotone =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type indexAxis =
+                type IndexAxis =
                     | x
                     | y
 
@@ -14072,15 +14072,15 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type indexAxis =
+                type IndexAxis =
                     | x
                     | y
 
-            module readUsedSize__ =
+            module ReadUsedSize =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type property =
+                type Property =
                     | width
                     | height
 
@@ -14088,7 +14088,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type align =
+                type Align =
                     | start
                     | ``end``
                     | center
@@ -14097,7 +14097,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type align =
+                type Align =
                     | start
                     | ``end``
                     | center
@@ -14106,7 +14106,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type align =
+                type Align =
                     | left
                     | right
                     | center
@@ -14115,16 +14115,16 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type mode =
+                type Mode =
                     | middle
                     | after
                     | Case1 of obj
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: obj) : mode = nativeOnly
+                    static member op_Implicit(value: obj) : Mode = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: obj) : mode = nativeOnly
+                    static member op_ErasedCast(value: obj) : Mode = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
@@ -14134,13 +14134,13 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type target =
+                type Target =
                     abstract member min: float with get, set
                     abstract member max: float with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (min: float, max: float) : target = nativeOnly
+                    static member Create (min: float, max: float) : Target = nativeOnly
 
-                module array =
+                module Array =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
@@ -14152,81 +14152,81 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type value<'K> =
+                type Value<'K> =
                     [<EmitIndexer>]
                     abstract member Item: key: 'K -> float with get, set
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type props<'T, 'K> =
+                type Props<'T, 'K> =
                     [<EmitIndexer>]
                     abstract member Item: key: 'T -> 'K with get, set
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type value_1 =
+                type Value_1 =
                     [<EmitIndexer>]
                     abstract member Item: key: obj -> float with get, set
 
-            module toTRBL__ =
+            module ToTRBL =
 
-                module toTRBL__ =
+                module ToTRBL =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type key =
+                    type Key =
                         | left
                         | top
                         | bottom
                         | right
 
-                module toTRBL___1 =
+                module ToTRBL_1 =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type key =
+                    type Key =
                         | left
                         | top
                         | bottom
                         | right
 
-                module toTRBL___2 =
+                module ToTRBL_2 =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type key =
+                    type Key =
                         | left
                         | top
                         | bottom
                         | right
 
-            module toTRBLCorners__ =
+            module ToTRBLCorners =
 
-                module toTRBLCorners__ =
+                module ToTRBLCorners =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type key =
+                    type Key =
                         | topLeft
                         | topRight
                         | bottomLeft
                         | bottomRight
 
-                module toTRBLCorners___1 =
+                module ToTRBLCorners_1 =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type key =
+                    type Key =
                         | topLeft
                         | topRight
                         | bottomLeft
                         | bottomRight
 
-            module toFont__ =
+            module ToFont =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type options =
+                type Options =
                     /// <summary>
                     /// Default font family for all text, follows CSS font-family options.
                     /// </summary>
@@ -14238,11 +14238,11 @@ module ChartJs =
                     /// <summary>
                     /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
                     /// </summary>
-                    abstract member style: ChartJs.helpers.Exports.toFont__.options.Partial.style option with get, set
+                    abstract member style: ChartJs.helpers.Exports.ToFont.Options.Partial.Style option with get, set
                     /// <summary>
                     /// Default font weight (boldness). (see MDN).
                     /// </summary>
-                    abstract member weight: ChartJs.helpers.Exports.toFont__.options.Partial.weight option with get, set
+                    abstract member weight: ChartJs.helpers.Exports.ToFont.Options.Partial.Weight option with get, set
                     /// <summary>
                     /// Height of an individual line of text (see MDN).
                     /// </summary>
@@ -14250,7 +14250,7 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type fallback =
+                type Fallback =
                     /// <summary>
                     /// Default font family for all text, follows CSS font-family options.
                     /// </summary>
@@ -14262,11 +14262,11 @@ module ChartJs =
                     /// <summary>
                     /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
                     /// </summary>
-                    abstract member style: ChartJs.helpers.Exports.toFont__.fallback.Partial.style option with get, set
+                    abstract member style: ChartJs.helpers.Exports.ToFont.Fallback.Partial.Style option with get, set
                     /// <summary>
                     /// Default font weight (boldness). (see MDN).
                     /// </summary>
-                    abstract member weight: ChartJs.helpers.Exports.toFont__.fallback.Partial.weight option with get, set
+                    abstract member weight: ChartJs.helpers.Exports.ToFont.Fallback.Partial.Weight option with get, set
                     /// <summary>
                     /// Height of an individual line of text (see MDN).
                     /// </summary>
@@ -14274,7 +14274,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type style =
+                type Style =
                     | normal
                     | ``inherit``
                     | italic
@@ -14283,7 +14283,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type weight =
+                type Weight =
                     | bold
                     | normal
                     | lighter
@@ -14291,22 +14291,22 @@ module ChartJs =
                     | Case1 of float
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: float) : weight = nativeOnly
+                    static member op_Implicit(value: float) : Weight = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: float) : weight = nativeOnly
+                    static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
                     member _.AsCase1: float = nativeOnly
 
-                module options =
+                module Options =
 
                     module Partial =
 
                         [<RequireQualifiedAccess>]
                         [<StringEnum(CaseRules.None)>]
-                        type style =
+                        type Style =
                             | normal
                             | italic
                             | oblique
@@ -14315,7 +14315,7 @@ module ChartJs =
 
                         [<RequireQualifiedAccess>]
                         [<Erase(CaseRules.None)>]
-                        type weight =
+                        type Weight =
                             | normal
                             | bold
                             | lighter
@@ -14323,22 +14323,22 @@ module ChartJs =
                             | Case1 of float
 
                             [<Emit("$0")>]
-                            static member op_Implicit(value: float) : weight = nativeOnly
+                            static member op_Implicit(value: float) : Weight = nativeOnly
 
                             [<Emit("$0")>]
-                            static member op_ErasedCast(value: float) : weight = nativeOnly
+                            static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                             /// Unchecked, the value as <c>Case1</c> whatever case it holds
                             [<Emit("$0")>]
                             member _.AsCase1: float = nativeOnly
 
-                module fallback =
+                module Fallback =
 
                     module Partial =
 
                         [<RequireQualifiedAccess>]
                         [<StringEnum(CaseRules.None)>]
-                        type style =
+                        type Style =
                             | normal
                             | italic
                             | oblique
@@ -14347,7 +14347,7 @@ module ChartJs =
 
                         [<RequireQualifiedAccess>]
                         [<Erase(CaseRules.None)>]
-                        type weight =
+                        type Weight =
                             | normal
                             | bold
                             | lighter
@@ -14355,39 +14355,39 @@ module ChartJs =
                             | Case1 of float
 
                             [<Emit("$0")>]
-                            static member op_Implicit(value: float) : weight = nativeOnly
+                            static member op_Implicit(value: float) : Weight = nativeOnly
 
                             [<Emit("$0")>]
-                            static member op_ErasedCast(value: float) : weight = nativeOnly
+                            static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                             /// Unchecked, the value as <c>Case1</c> whatever case it holds
                             [<Emit("$0")>]
                             member _.AsCase1: float = nativeOnly
 
-            module resolve__ =
+            module Resolve =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type info =
+                type Info =
                     abstract member cacheable: bool with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (cacheable: bool) : info = nativeOnly
+                    static member Create (cacheable: bool) : Info = nativeOnly
 
             module _addGrace__ =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type minmax =
+                type Minmax =
                     abstract member min: float with get, set
                     abstract member max: float with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (min: float, max: float) : minmax = nativeOnly
+                    static member Create (min: float, max: float) : Minmax = nativeOnly
 
-            module overrideTextDirection__ =
+            module OverrideTextDirection =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type direction =
+                type Direction =
                     | ltr
                     | rtl
 
@@ -14395,22 +14395,22 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type segment =
+                type Segment =
                     abstract member start: float with get, set
                     abstract member ``end``: float with get, set
                     abstract member loop: bool with get, set
                     abstract member style: obj option with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (start: float, ``end``: float, loop: bool, ?style: obj) : segment = nativeOnly
+                    static member Create (start: float, ``end``: float, loop: bool, ?style: obj) : Segment = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type bounds =
+                type Bounds =
                     abstract member property: string with get, set
                     abstract member start: float with get, set
                     abstract member ``end``: float with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (property: string, start: float, ``end``: float) : bounds = nativeOnly
+                    static member Create (property: string, start: float, ``end``: float) : Bounds = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -14426,12 +14426,12 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type bounds =
+                type Bounds =
                     abstract member property: string with get, set
                     abstract member start: float with get, set
                     abstract member ``end``: float with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (property: string, start: float, ``end``: float) : bounds = nativeOnly
+                    static member Create (property: string, start: float, ``end``: float) : Bounds = nativeOnly
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -14588,17 +14588,17 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type formats =
+        type Formats =
             [<EmitIndexer>]
-            abstract member Item: key: DateAdapter.formats.formats.key -> string with get, set
+            abstract member Item: key: DateAdapter.Formats.Formats.Key -> string with get, set
 
-        module formats =
+        module Formats =
 
-            module formats =
+            module Formats =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type key =
+                type Key =
                     | millisecond
                     | second
                     | minute
@@ -14610,11 +14610,11 @@ module ChartJs =
                     | year
                     | datetime
 
-        module startOf =
+        module StartOf =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type unit =
+            type Unit =
                 | millisecond
                 | second
                 | minute
@@ -14628,26 +14628,26 @@ module ChartJs =
 
     module Config =
 
-        module pluginScopeKeys =
+        module PluginScopeKeys =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type plugin =
+            type Plugin =
                 abstract member id: string with get, set
                 abstract member additionalOptionScopes: ResizeArray<string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, ?additionalOptionScopes: ResizeArray<string>) : plugin = nativeOnly
+                static member Create (id: string, ?additionalOptionScopes: ResizeArray<string>) : Plugin = nativeOnly
 
-        module createResolver =
+        module CreateResolver =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type descriptorDefaults =
+            type DescriptorDefaults =
                 abstract member scriptable: bool with get, set
                 abstract member indexable: bool with get, set
                 abstract member allKeys: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (scriptable: bool, indexable: bool, ?allKeys: bool) : descriptorDefaults = nativeOnly
+                static member Create (scriptable: bool, indexable: bool, ?allKeys: bool) : DescriptorDefaults = nativeOnly
 
     module Element =
 
@@ -14667,7 +14667,7 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getProps =
+        type GetProps =
             interface end
 
     module PluginService =
@@ -14716,17 +14716,17 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type value =
+        type Value =
             abstract member plugin: obj with get, set
             abstract member options: obj with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (plugin: obj, options: obj) : value = nativeOnly
+            static member Create (plugin: obj, options: obj) : Value = nativeOnly
 
     module ArcElement =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type defaults__ =
+        type Defaults =
             abstract member borderAlign: string with get, set
             abstract member borderColor: string with get, set
             abstract member borderDash: ResizeArray<obj> with get, set
@@ -14740,38 +14740,38 @@ module ChartJs =
             abstract member circular: bool with get, set
             abstract member selfJoin: bool with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (borderAlign: string, borderColor: string, borderDash: ResizeArray<obj>, borderDashOffset: float, borderJoinStyle: obj, borderRadius: float, borderWidth: float, offset: float, spacing: float, angle: obj, circular: bool, selfJoin: bool) : defaults__ = nativeOnly
+            static member Create (borderAlign: string, borderColor: string, borderDash: ResizeArray<obj>, borderDashOffset: float, borderJoinStyle: obj, borderRadius: float, borderWidth: float, offset: float, spacing: float, angle: obj, circular: bool, selfJoin: bool) : Defaults = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type defaultRoutes__ =
+        type DefaultRoutes =
             abstract member backgroundColor: string with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (backgroundColor: string) : defaultRoutes__ = nativeOnly
+            static member Create (backgroundColor: string) : DefaultRoutes = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type descriptors__ =
+        type Descriptors =
             abstract member _scriptable: bool with get, set
             abstract member _indexable: (obj -> bool) with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (_scriptable: bool, _indexable: (obj -> bool)) : descriptors__ = nativeOnly
+            static member Create (_scriptable: bool, _indexable: (obj -> bool)) : Descriptors = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getCenterPoint =
+        type GetCenterPoint =
             abstract member x: float with get, set
             abstract member y: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (x: float, y: float) : getCenterPoint = nativeOnly
+            static member Create (x: float, y: float) : GetCenterPoint = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type tooltipPosition =
+        type TooltipPosition =
             abstract member x: float with get, set
             abstract member y: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (x: float, y: float) : tooltipPosition = nativeOnly
+            static member Create (x: float, y: float) : TooltipPosition = nativeOnly
 
     module PointElement =
 
@@ -14813,7 +14813,7 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type defaults__ =
+        type Defaults =
             abstract member borderWidth: float with get, set
             abstract member hitRadius: float with get, set
             abstract member hoverBorderWidth: float with get, set
@@ -14822,29 +14822,29 @@ module ChartJs =
             abstract member radius: float with get, set
             abstract member rotation: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (borderWidth: float, hitRadius: float, hoverBorderWidth: float, hoverRadius: float, pointStyle: string, radius: float, rotation: float) : defaults__ = nativeOnly
+            static member Create (borderWidth: float, hitRadius: float, hoverBorderWidth: float, hoverRadius: float, pointStyle: string, radius: float, rotation: float) : Defaults = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type defaultRoutes__ =
+        type DefaultRoutes =
             abstract member backgroundColor: string with get, set
             abstract member borderColor: string with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (backgroundColor: string, borderColor: string) : defaultRoutes__ = nativeOnly
+            static member Create (backgroundColor: string, borderColor: string) : DefaultRoutes = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getCenterPoint =
+        type GetCenterPoint =
             abstract member x: float with get, set
             abstract member y: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (x: float, y: float) : getCenterPoint = nativeOnly
+            static member Create (x: float, y: float) : GetCenterPoint = nativeOnly
 
-        module size =
+        module Size =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// Point radius
                 /// </summary>
@@ -14892,7 +14892,7 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type radius =
+        type Radius =
             abstract member topLeft: float option with get, set
             abstract member topRight: float option with get, set
             abstract member bottomLeft: float option with get, set
@@ -14919,7 +14919,7 @@ module ChartJs =
 
     module ParsingOptions =
 
-        module parsing =
+        module Parsing =
 
             module U2 =
 
@@ -14935,7 +14935,7 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type indexAxis =
+        type IndexAxis =
             | x
             | y
 
@@ -14943,15 +14943,15 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type barThickness =
+        type BarThickness =
             | flex
             | Case1 of float
 
             [<Emit("$0")>]
-            static member op_Implicit(value: float) : barThickness = nativeOnly
+            static member op_Implicit(value: float) : BarThickness = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: float) : barThickness = nativeOnly
+            static member op_ErasedCast(value: float) : BarThickness = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
@@ -14985,7 +14985,7 @@ module ChartJs =
             /// <summary>
             /// Interpolation mode to apply.
             /// </summary>
-            abstract member cubicInterpolationMode: LineControllerDatasetOptions.Extends.cubicInterpolationMode with get, set
+            abstract member cubicInterpolationMode: LineControllerDatasetOptions.Extends.CubicInterpolationMode with get, set
             /// <summary>
             /// Bézier curve tension (0 for no Bézier curves).
             /// </summary>
@@ -14993,7 +14993,7 @@ module ChartJs =
             /// <summary>
             /// true to show the line as a stepped line (tension will be ignored).
             /// </summary>
-            abstract member stepped: LineControllerDatasetOptions.Extends.stepped with get, set
+            abstract member stepped: LineControllerDatasetOptions.Extends.Stepped with get, set
             /// <summary>
             /// Both line and radar charts support a fill option on the dataset object which can be used to create area between two datasets or a dataset and a boundary, i.e. the scale origin, start or end
             /// </summary>
@@ -15002,15 +15002,15 @@ module ChartJs =
             /// If true, lines will be drawn between points with no or null data. If false, points with NaN data will create a break in the line. Can also be a number specifying the maximum gap length to span. The unit of the value depends on the scale used.
             /// </summary>
             abstract member spanGaps: U2<bool, float> with get, set
-            abstract member segment: LineControllerDatasetOptions.Extends.segment with get, set
+            abstract member segment: LineControllerDatasetOptions.Extends.Segment with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, borderCapStyle: Glutinum.Web.CanvasLineCap, capBezierPoints: bool, cubicInterpolationMode: LineControllerDatasetOptions.Extends.cubicInterpolationMode, tension: float, stepped: LineControllerDatasetOptions.Extends.stepped, fill: ChartJs.FillTarget, spanGaps: bool, segment: LineControllerDatasetOptions.Extends.segment) : Extends = nativeOnly
+            static member Create (borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, borderCapStyle: Glutinum.Web.CanvasLineCap, capBezierPoints: bool, cubicInterpolationMode: LineControllerDatasetOptions.Extends.CubicInterpolationMode, tension: float, stepped: LineControllerDatasetOptions.Extends.Stepped, fill: ChartJs.FillTarget, spanGaps: bool, segment: LineControllerDatasetOptions.Extends.Segment) : Extends = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, borderCapStyle: Glutinum.Web.CanvasLineCap, capBezierPoints: bool, cubicInterpolationMode: LineControllerDatasetOptions.Extends.cubicInterpolationMode, tension: float, stepped: LineControllerDatasetOptions.Extends.stepped, fill: ChartJs.FillTarget, spanGaps: float, segment: LineControllerDatasetOptions.Extends.segment) : Extends = nativeOnly
+            static member Create (borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, borderCapStyle: Glutinum.Web.CanvasLineCap, capBezierPoints: bool, cubicInterpolationMode: LineControllerDatasetOptions.Extends.CubicInterpolationMode, tension: float, stepped: LineControllerDatasetOptions.Extends.Stepped, fill: ChartJs.FillTarget, spanGaps: float, segment: LineControllerDatasetOptions.Extends.Segment) : Extends = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, borderCapStyle: Glutinum.Web.CanvasLineCap, capBezierPoints: bool, cubicInterpolationMode: LineControllerDatasetOptions.Extends.cubicInterpolationMode, tension: float, stepped: LineControllerDatasetOptions.Extends.stepped, fill: ChartJs.ComplexFillTarget, spanGaps: bool, segment: LineControllerDatasetOptions.Extends.segment) : Extends = nativeOnly
+            static member Create (borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, borderCapStyle: Glutinum.Web.CanvasLineCap, capBezierPoints: bool, cubicInterpolationMode: LineControllerDatasetOptions.Extends.CubicInterpolationMode, tension: float, stepped: LineControllerDatasetOptions.Extends.Stepped, fill: ChartJs.ComplexFillTarget, spanGaps: bool, segment: LineControllerDatasetOptions.Extends.Segment) : Extends = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, borderCapStyle: Glutinum.Web.CanvasLineCap, capBezierPoints: bool, cubicInterpolationMode: LineControllerDatasetOptions.Extends.cubicInterpolationMode, tension: float, stepped: LineControllerDatasetOptions.Extends.stepped, fill: ChartJs.ComplexFillTarget, spanGaps: float, segment: LineControllerDatasetOptions.Extends.segment) : Extends = nativeOnly
+            static member Create (borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, borderCapStyle: Glutinum.Web.CanvasLineCap, capBezierPoints: bool, cubicInterpolationMode: LineControllerDatasetOptions.Extends.CubicInterpolationMode, tension: float, stepped: LineControllerDatasetOptions.Extends.Stepped, fill: ChartJs.ComplexFillTarget, spanGaps: float, segment: LineControllerDatasetOptions.Extends.Segment) : Extends = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -15026,13 +15026,13 @@ module ChartJs =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type cubicInterpolationMode =
+            type CubicInterpolationMode =
                 | ``default``
                 | monotone
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type stepped =
+            type Stepped =
                 | before
                 | after
                 | middle
@@ -15041,7 +15041,7 @@ module ChartJs =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type segment =
+            type Segment =
                 abstract member backgroundColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext> with get, set
                 abstract member borderColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext> with get, set
                 abstract member borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap option, ChartJs.ScriptableLineSegmentContext> with get, set
@@ -15050,7 +15050,7 @@ module ChartJs =
                 abstract member borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin option, ChartJs.ScriptableLineSegmentContext> with get, set
                 abstract member borderWidth: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext> with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (backgroundColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap option, ChartJs.ScriptableLineSegmentContext>, borderDash: ChartJs.Scriptable<ResizeArray<float> option, ChartJs.ScriptableLineSegmentContext>, borderDashOffset: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>, borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin option, ChartJs.ScriptableLineSegmentContext>, borderWidth: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>) : segment = nativeOnly
+                static member Create (backgroundColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap option, ChartJs.ScriptableLineSegmentContext>, borderDash: ChartJs.Scriptable<ResizeArray<float> option, ChartJs.ScriptableLineSegmentContext>, borderDashOffset: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>, borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin option, ChartJs.ScriptableLineSegmentContext>, borderWidth: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>) : Segment = nativeOnly
 
     module RadarControllerDatasetOptions =
 
@@ -15153,7 +15153,7 @@ module ChartJs =
             /// <summary>
             /// Interpolation mode to apply.
             /// </summary>
-            abstract member cubicInterpolationMode: RadarControllerDatasetOptions.Extends.cubicInterpolationMode with get, set
+            abstract member cubicInterpolationMode: RadarControllerDatasetOptions.Extends.CubicInterpolationMode with get, set
             /// <summary>
             /// Bézier curve tension (0 for no Bézier curves).
             /// </summary>
@@ -15161,7 +15161,7 @@ module ChartJs =
             /// <summary>
             /// true to show the line as a stepped line (tension will be ignored).
             /// </summary>
-            abstract member stepped: RadarControllerDatasetOptions.Extends.stepped with get, set
+            abstract member stepped: RadarControllerDatasetOptions.Extends.Stepped with get, set
             /// <summary>
             /// Both line and radar charts support a fill option on the dataset object which can be used to create area between two datasets or a dataset and a boundary, i.e. the scale origin, start or end
             /// </summary>
@@ -15170,7 +15170,7 @@ module ChartJs =
             /// If true, lines will be drawn between points with no or null data. If false, points with NaN data will create a break in the line. Can also be a number specifying the maximum gap length to span. The unit of the value depends on the scale used.
             /// </summary>
             abstract member spanGaps: U2<bool, float> with get, set
-            abstract member segment: LineControllerDatasetOptions.Extends.segment with get, set
+            abstract member segment: LineControllerDatasetOptions.Extends.Segment with get, set
             abstract member borderWidth: float with get, set
             abstract member borderColor: ChartJs.Color with get, set
             abstract member backgroundColor: ChartJs.Color with get, set
@@ -15182,19 +15182,19 @@ module ChartJs =
             abstract member hoverBorderColor: ChartJs.Color with get, set
             abstract member hoverBackgroundColor: ChartJs.Color with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (borderCapStyle: Glutinum.Web.CanvasLineCap, borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, capBezierPoints: bool, cubicInterpolationMode: RadarControllerDatasetOptions.Extends.cubicInterpolationMode, tension: float, stepped: RadarControllerDatasetOptions.Extends.stepped, fill: U2<ChartJs.FillTarget, ChartJs.ComplexFillTarget>, spanGaps: U2<bool, float>, segment: LineControllerDatasetOptions.Extends.segment, borderWidth: float, borderColor: ChartJs.Color, backgroundColor: ChartJs.Color, hoverBorderCapStyle: Glutinum.Web.CanvasLineCap, hoverBorderDash: ResizeArray<float>, hoverBorderDashOffset: float, hoverBorderJoinStyle: Glutinum.Web.CanvasLineJoin, hoverBorderWidth: float, hoverBorderColor: ChartJs.Color, hoverBackgroundColor: ChartJs.Color) : Extends_1 = nativeOnly
+            static member Create (borderCapStyle: Glutinum.Web.CanvasLineCap, borderDash: ResizeArray<float>, borderDashOffset: float, borderJoinStyle: Glutinum.Web.CanvasLineJoin, capBezierPoints: bool, cubicInterpolationMode: RadarControllerDatasetOptions.Extends.CubicInterpolationMode, tension: float, stepped: RadarControllerDatasetOptions.Extends.Stepped, fill: U2<ChartJs.FillTarget, ChartJs.ComplexFillTarget>, spanGaps: U2<bool, float>, segment: LineControllerDatasetOptions.Extends.Segment, borderWidth: float, borderColor: ChartJs.Color, backgroundColor: ChartJs.Color, hoverBorderCapStyle: Glutinum.Web.CanvasLineCap, hoverBorderDash: ResizeArray<float>, hoverBorderDashOffset: float, hoverBorderJoinStyle: Glutinum.Web.CanvasLineJoin, hoverBorderWidth: float, hoverBorderColor: ChartJs.Color, hoverBackgroundColor: ChartJs.Color) : Extends_1 = nativeOnly
 
         module Extends =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type cubicInterpolationMode =
+            type CubicInterpolationMode =
                 | ``default``
                 | monotone
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type stepped =
+            type Stepped =
                 | before
                 | after
                 | middle
@@ -15216,17 +15216,17 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type defaults =
+        type Defaults =
             abstract member datasetElementType: U2<string, bool> option with get, set
             abstract member dataElementType: U2<string, bool> option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?datasetElementType: U2<string, bool>, ?dataElementType: U2<string, bool>) : defaults = nativeOnly
+            static member Create (?datasetElementType: U2<string, bool>, ?dataElementType: U2<string, bool>) : Defaults = nativeOnly
 
     module Defaults =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type scales =
+        type Scales =
             [<EmitIndexer>]
             abstract member Item: key: string -> ChartJs.ScaleOptionsByType<string> with get, set
 
@@ -15235,11 +15235,11 @@ module ChartJs =
         [<AllowNullLiteral>]
         [<Interface>]
         type Item =
-            abstract member datasets: Overrides.Item.datasets with get, set
+            abstract member datasets: Overrides.Item.Datasets with get, set
             /// <summary>
             /// The base axis of the chart. 'x' for vertical charts and 'y' for horizontal charts.
             /// </summary>
-            abstract member indexAxis: Overrides.Item.indexAxis with get, set
+            abstract member indexAxis: Overrides.Item.IndexAxis with get, set
             /// <summary>
             /// How to clip relative to chartArea. Positive value allows overflow, negative value clips that many pixels inside chartArea. 0 = clip at chartArea. Clipping can also be configured per side: <c>clip: {left: 5, top: false, right: -2, bottom: 0}</c>
             /// </summary>
@@ -15267,7 +15267,7 @@ module ChartJs =
             /// <summary>
             /// base font
             /// </summary>
-            abstract member font: Overrides.Item.font with get, set
+            abstract member font: Overrides.Item.Font with get, set
             /// <summary>
             /// Resizes the chart canvas when its container does (important note...).
             /// </summary>
@@ -15291,7 +15291,7 @@ module ChartJs =
             /// <summary>
             /// Called when a resize occurs. Gets passed two arguments: the chart instance and the new size.
             /// </summary>
-            abstract member onResize: chart: ChartJs.dist.types.Chart * size: Overrides.Item.onResize.size -> unit
+            abstract member onResize: chart: ChartJs.dist.types.Chart * size: Overrides.Item.OnResize.Size -> unit
             /// <summary>
             /// Override the window's default devicePixelRatio.
             /// </summary>
@@ -15310,11 +15310,11 @@ module ChartJs =
             /// Called if the event is of type 'mouseup' or 'click'. Passed the event, an array of active elements, and the chart.
             /// </summary>
             abstract member onClick: event: ChartJs.ChartEvent * elements: ResizeArray<ChartJs.ActiveElement> * chart: ChartJs.dist.types.Chart -> unit
-            abstract member layout: Overrides.Item.layout with get, set
+            abstract member layout: Overrides.Item.Layout with get, set
             /// <summary>
             /// How to parse the dataset. The parsing can be disabled by specifying parsing: false at chart options or dataset. If parsing is disabled, data must be sorted and in the formats the associated chart type and scales use internally.
             /// </summary>
-            abstract member parsing: U2<ParsingOptions.parsing.U2.Case1, bool> with get, set
+            abstract member parsing: U2<ParsingOptions.Parsing.U2.Case1, bool> with get, set
             /// <summary>
             /// Chart.js is fastest if you provide data with indices that are unique, sorted, and consistent across datasets and provide the normalized: true option to let Chart.js know that you have done so.
             /// </summary>
@@ -15324,35 +15324,35 @@ module ChartJs =
             abstract member transitions: ChartJs.TransitionsSpec<string> with get, set
             abstract member elements: ChartJs.ElementOptionsByType<string> with get, set
             abstract member plugins: ChartJs.PluginOptionsByType<string> with get, set
-            abstract member line: Overrides.Item.line with get, set
-            abstract member bar: Overrides.Item.bar with get, set
-            abstract member scatter: Overrides.Item.scatter with get, set
-            abstract member bubble: Overrides.Item.bubble with get, set
-            abstract member pie: Overrides.Item.pie with get, set
-            abstract member doughnut: Overrides.Item.doughnut with get, set
-            abstract member polarArea: Overrides.Item.polarArea with get, set
-            abstract member radar: Overrides.Item.radar with get, set
-            abstract member scales: Overrides.Item.scales_1 with get, set
+            abstract member line: Overrides.Item.Line with get, set
+            abstract member bar: Overrides.Item.Bar with get, set
+            abstract member scatter: Overrides.Item.Scatter with get, set
+            abstract member bubble: Overrides.Item.Bubble with get, set
+            abstract member pie: Overrides.Item.Pie with get, set
+            abstract member doughnut: Overrides.Item.Doughnut with get, set
+            abstract member polarArea: Overrides.Item.PolarArea with get, set
+            abstract member radar: Overrides.Item.Radar with get, set
+            abstract member scales: Overrides.Item.Scales_1 with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (datasets: Overrides.Item.datasets, indexAxis: Overrides.Item.indexAxis, clip: U3<float, ChartJs.ChartArea, bool>, color: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableContext<string>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, font: Overrides.Item.font, responsive: bool, maintainAspectRatio: bool, resizeDelay: float, aspectRatio: float, locale: string, onResize: Overrides.Item.onResize, devicePixelRatio: float, interaction: ChartJs.CoreInteractionOptions, hover: ChartJs.CoreInteractionOptions, events: ResizeArray<obj>, onHover: Overrides.Item.onHover, onClick: Overrides.Item.onClick, layout: Overrides.Item.layout, parsing: U2<ParsingOptions.parsing.U2.Case1, bool>, normalized: bool, animation: U2<bool, obj>, animations: ChartJs.AnimationsSpec<string>, transitions: ChartJs.TransitionsSpec<string>, elements: ChartJs.ElementOptionsByType<string>, plugins: ChartJs.PluginOptionsByType<string>, line: Overrides.Item.line, bar: Overrides.Item.bar, scatter: Overrides.Item.scatter, bubble: Overrides.Item.bubble, pie: Overrides.Item.pie, doughnut: Overrides.Item.doughnut, polarArea: Overrides.Item.polarArea, radar: Overrides.Item.radar, scales: Overrides.Item.scales) : Item = nativeOnly
+            static member Create (datasets: Overrides.Item.Datasets, indexAxis: Overrides.Item.IndexAxis, clip: U3<float, ChartJs.ChartArea, bool>, color: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableContext<string>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, font: Overrides.Item.Font, responsive: bool, maintainAspectRatio: bool, resizeDelay: float, aspectRatio: float, locale: string, onResize: Overrides.Item.OnResize, devicePixelRatio: float, interaction: ChartJs.CoreInteractionOptions, hover: ChartJs.CoreInteractionOptions, events: ResizeArray<obj>, onHover: Overrides.Item.OnHover, onClick: Overrides.Item.OnClick, layout: Overrides.Item.Layout, parsing: U2<ParsingOptions.Parsing.U2.Case1, bool>, normalized: bool, animation: U2<bool, obj>, animations: ChartJs.AnimationsSpec<string>, transitions: ChartJs.TransitionsSpec<string>, elements: ChartJs.ElementOptionsByType<string>, plugins: ChartJs.PluginOptionsByType<string>, line: Overrides.Item.Line, bar: Overrides.Item.Bar, scatter: Overrides.Item.Scatter, bubble: Overrides.Item.Bubble, pie: Overrides.Item.Pie, doughnut: Overrides.Item.Doughnut, polarArea: Overrides.Item.PolarArea, radar: Overrides.Item.Radar, scales: Overrides.Item.Scales) : Item = nativeOnly
 
         module Item =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type datasets =
+            type Datasets =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> U6<ChartJs.LineControllerDatasetOptions, obj, ChartJs.BarControllerDatasetOptions, ChartJs.BubbleControllerDatasetOptions, ChartJs.DoughnutControllerDatasetOptions, ChartJs.PolarAreaControllerDatasetOptions> with get, set
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type indexAxis =
+            type IndexAxis =
                 | x
                 | y
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type font =
+            type Font =
                 /// <summary>
                 /// Default font family for all text, follows CSS font-family options.
                 /// </summary>
@@ -15364,110 +15364,110 @@ module ChartJs =
                 /// <summary>
                 /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
                 /// </summary>
-                abstract member style: Overrides.Item.font.Partial.style option with get, set
+                abstract member style: Overrides.Item.Font.Partial.Style option with get, set
                 /// <summary>
                 /// Default font weight (boldness). (see MDN).
                 /// </summary>
-                abstract member weight: Overrides.Item.font.Partial.weight option with get, set
+                abstract member weight: Overrides.Item.Font.Partial.Weight option with get, set
                 /// <summary>
                 /// Height of an individual line of text (see MDN).
                 /// </summary>
                 abstract member lineHeight: U2<float, string> option with get, set
 
-            type onResize =
-                delegate of chart: ChartJs.dist.types.Chart * size: Overrides.Item.onResize.size -> unit
+            type OnResize =
+                delegate of chart: ChartJs.dist.types.Chart * size: Overrides.Item.OnResize.Size -> unit
 
-            type onHover =
+            type OnHover =
                 delegate of event: ChartJs.ChartEvent * elements: ResizeArray<ChartJs.ActiveElement> * chart: ChartJs.dist.types.Chart -> unit
 
-            type onClick =
+            type OnClick =
                 delegate of event: ChartJs.ChartEvent * elements: ResizeArray<ChartJs.ActiveElement> * chart: ChartJs.dist.types.Chart -> unit
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type layout =
+            type Layout =
                 abstract member autoPadding: bool option with get, set
                 abstract member padding: ChartJs.Scriptable<ChartJs.Padding, ChartJs.ScriptableContext<obj>> option with get, set
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type line =
+            type Line =
                 abstract member datasets: obj with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (datasets: obj) : line = nativeOnly
+                static member Create (datasets: obj) : Line = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type bar =
+            type Bar =
                 abstract member datasets: ChartJs.BarControllerDatasetOptions with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (datasets: ChartJs.BarControllerDatasetOptions) : bar = nativeOnly
+                static member Create (datasets: ChartJs.BarControllerDatasetOptions) : Bar = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type scatter =
+            type Scatter =
                 abstract member datasets: ChartJs.LineControllerDatasetOptions with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (datasets: ChartJs.LineControllerDatasetOptions) : scatter = nativeOnly
+                static member Create (datasets: ChartJs.LineControllerDatasetOptions) : Scatter = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type bubble =
+            type Bubble =
                 abstract member datasets: ChartJs.BubbleControllerDatasetOptions with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (datasets: ChartJs.BubbleControllerDatasetOptions) : bubble = nativeOnly
+                static member Create (datasets: ChartJs.BubbleControllerDatasetOptions) : Bubble = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type pie =
+            type Pie =
                 abstract member datasets: ChartJs.DoughnutControllerDatasetOptions with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (datasets: ChartJs.DoughnutControllerDatasetOptions) : pie = nativeOnly
+                static member Create (datasets: ChartJs.DoughnutControllerDatasetOptions) : Pie = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type doughnut =
+            type Doughnut =
                 abstract member datasets: ChartJs.DoughnutControllerDatasetOptions with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (datasets: ChartJs.DoughnutControllerDatasetOptions) : doughnut = nativeOnly
+                static member Create (datasets: ChartJs.DoughnutControllerDatasetOptions) : Doughnut = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type polarArea =
+            type PolarArea =
                 abstract member datasets: ChartJs.PolarAreaControllerDatasetOptions with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (datasets: ChartJs.PolarAreaControllerDatasetOptions) : polarArea = nativeOnly
+                static member Create (datasets: ChartJs.PolarAreaControllerDatasetOptions) : PolarArea = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type radar =
+            type Radar =
                 abstract member datasets: obj with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (datasets: obj) : radar = nativeOnly
+                static member Create (datasets: obj) : Radar = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type scales =
+            type Scales =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> ChartJs.ScaleOptionsByType<obj> with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * ChartJs.ScaleOptionsByType<obj>>) : scales = nativeOnly
+                static member Create (entries: seq<string * ChartJs.ScaleOptionsByType<obj>>) : Scales = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type scales_1 =
+            type Scales_1 =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> ChartJs.ScaleOptionsByType<obj> with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * ChartJs.ScaleOptionsByType<obj>>) : scales_1 = nativeOnly
+                static member Create (entries: seq<string * ChartJs.ScaleOptionsByType<obj>>) : Scales_1 = nativeOnly
 
-            module font =
+            module Font =
 
                 module Partial =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type style =
+                    type Style =
                         | normal
                         | italic
                         | oblique
@@ -15476,7 +15476,7 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<Erase(CaseRules.None)>]
-                    type weight =
+                    type Weight =
                         | normal
                         | bold
                         | lighter
@@ -15484,329 +15484,329 @@ module ChartJs =
                         | Case1 of float
 
                         [<Emit("$0")>]
-                        static member op_Implicit(value: float) : weight = nativeOnly
+                        static member op_Implicit(value: float) : Weight = nativeOnly
 
                         [<Emit("$0")>]
-                        static member op_ErasedCast(value: float) : weight = nativeOnly
+                        static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                         /// Unchecked, the value as <c>Case1</c> whatever case it holds
                         [<Emit("$0")>]
                         member _.AsCase1: float = nativeOnly
 
-            module onResize =
+            module OnResize =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type size =
+                type Size =
                     abstract member width: float with get, set
                     abstract member height: float with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (width: float, height: float) : size = nativeOnly
+                    static member Create (width: float, height: float) : Size = nativeOnly
 
     module Plugin =
 
-        type install =
+        type Install =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
-        type start =
+        type Start =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
-        type stop =
+        type Stop =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
-        type beforeInit =
+        type BeforeInit =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
-        type afterInit =
+        type AfterInit =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
-        type beforeUpdate =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.beforeUpdate.args * options: obj -> U2<bool, unit>
+        type BeforeUpdate =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.BeforeUpdate.Args * options: obj -> U2<bool, unit>
 
-        type afterUpdate =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.afterUpdate.args * options: obj -> unit
+        type AfterUpdate =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.AfterUpdate.Args * options: obj -> unit
 
-        type beforeElementsUpdate =
+        type BeforeElementsUpdate =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
-        type reset =
+        type Reset =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
-        type beforeDatasetsUpdate =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.beforeDatasetsUpdate.args * options: obj -> U2<bool, unit>
+        type BeforeDatasetsUpdate =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.BeforeDatasetsUpdate.Args * options: obj -> U2<bool, unit>
 
-        type afterDatasetsUpdate =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.afterDatasetsUpdate.args * options: obj -> unit
+        type AfterDatasetsUpdate =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.AfterDatasetsUpdate.Args * options: obj -> unit
 
-        type beforeDatasetUpdate =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.beforeDatasetUpdate.args * options: obj -> U2<bool, unit>
+        type BeforeDatasetUpdate =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.BeforeDatasetUpdate.Args * options: obj -> U2<bool, unit>
 
-        type afterDatasetUpdate =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.afterDatasetUpdate.args * options: obj -> unit
+        type AfterDatasetUpdate =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.AfterDatasetUpdate.Args * options: obj -> unit
 
-        type beforeLayout =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.beforeLayout.args * options: obj -> U2<bool, unit>
+        type BeforeLayout =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.BeforeLayout.Args * options: obj -> U2<bool, unit>
 
-        type beforeDataLimits =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.beforeDataLimits.args * options: obj -> unit
+        type BeforeDataLimits =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.BeforeDataLimits.Args * options: obj -> unit
 
-        type afterDataLimits =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.afterDataLimits.args * options: obj -> unit
+        type AfterDataLimits =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.AfterDataLimits.Args * options: obj -> unit
 
-        type beforeBuildTicks =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.beforeBuildTicks.args * options: obj -> unit
+        type BeforeBuildTicks =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.BeforeBuildTicks.Args * options: obj -> unit
 
-        type afterBuildTicks =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.afterBuildTicks.args * options: obj -> unit
+        type AfterBuildTicks =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.AfterBuildTicks.Args * options: obj -> unit
 
-        type afterLayout =
+        type AfterLayout =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
-        type beforeRender =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.beforeRender.args * options: obj -> U2<bool, unit>
+        type BeforeRender =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.BeforeRender.Args * options: obj -> U2<bool, unit>
 
-        type afterRender =
+        type AfterRender =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
-        type beforeDraw =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.beforeDraw.args * options: obj -> U2<bool, unit>
+        type BeforeDraw =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.BeforeDraw.Args * options: obj -> U2<bool, unit>
 
-        type afterDraw =
+        type AfterDraw =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
-        type beforeDatasetsDraw =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.beforeDatasetsDraw.args * options: obj -> U2<bool, unit>
+        type BeforeDatasetsDraw =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.BeforeDatasetsDraw.Args * options: obj -> U2<bool, unit>
 
-        type afterDatasetsDraw =
+        type AfterDatasetsDraw =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj * cancelable: bool -> unit
 
-        type beforeDatasetDraw =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.beforeDatasetDraw.args * options: obj -> U2<bool, unit>
+        type BeforeDatasetDraw =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.BeforeDatasetDraw.Args * options: obj -> U2<bool, unit>
 
-        type afterDatasetDraw =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.afterDatasetDraw.args * options: obj -> unit
+        type AfterDatasetDraw =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.AfterDatasetDraw.Args * options: obj -> unit
 
-        type beforeEvent =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.beforeEvent.args * options: obj -> U2<bool, unit>
+        type BeforeEvent =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.BeforeEvent.Args * options: obj -> U2<bool, unit>
 
-        type afterEvent =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.afterEvent.args * options: obj -> unit
+        type AfterEvent =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.AfterEvent.Args * options: obj -> unit
 
-        type resize =
-            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.resize.args * options: obj -> unit
+        type Resize =
+            delegate of chart: ChartJs.dist.types.Chart<obj> * args: Plugin.Resize.Args * options: obj -> unit
 
-        type beforeDestroy =
+        type BeforeDestroy =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
-        type afterDestroy =
+        type AfterDestroy =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
-        type uninstall =
+        type Uninstall =
             delegate of chart: ChartJs.dist.types.Chart<obj> * args: ChartJs.EmptyObject * options: obj -> unit
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type defaults =
+        type Defaults =
             interface end
 
-        module beforeUpdate =
+        module BeforeUpdate =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member mode: ChartJs.UpdateMode with get, set
                 abstract member cancelable: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (mode: ChartJs.UpdateMode, cancelable: bool) : args = nativeOnly
+                static member Create (mode: ChartJs.UpdateMode, cancelable: bool) : Args = nativeOnly
 
-        module afterUpdate =
+        module AfterUpdate =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member mode: ChartJs.UpdateMode with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (mode: ChartJs.UpdateMode) : args = nativeOnly
+                static member Create (mode: ChartJs.UpdateMode) : Args = nativeOnly
 
-        module beforeDatasetsUpdate =
+        module BeforeDatasetsUpdate =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member mode: ChartJs.UpdateMode with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (mode: ChartJs.UpdateMode) : args = nativeOnly
+                static member Create (mode: ChartJs.UpdateMode) : Args = nativeOnly
 
-        module afterDatasetsUpdate =
+        module AfterDatasetsUpdate =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member mode: ChartJs.UpdateMode with get, set
                 abstract member cancelable: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (mode: ChartJs.UpdateMode, cancelable: bool) : args = nativeOnly
+                static member Create (mode: ChartJs.UpdateMode, cancelable: bool) : Args = nativeOnly
 
-        module beforeDatasetUpdate =
+        module BeforeDatasetUpdate =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member index: float with get, set
                 abstract member meta: ChartJs.ChartMeta with get, set
                 abstract member mode: ChartJs.UpdateMode with get, set
                 abstract member cancelable: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (index: float, meta: ChartJs.ChartMeta, mode: ChartJs.UpdateMode, cancelable: bool) : args = nativeOnly
+                static member Create (index: float, meta: ChartJs.ChartMeta, mode: ChartJs.UpdateMode, cancelable: bool) : Args = nativeOnly
 
-        module afterDatasetUpdate =
+        module AfterDatasetUpdate =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member index: float with get, set
                 abstract member meta: ChartJs.ChartMeta with get, set
                 abstract member mode: ChartJs.UpdateMode with get, set
                 abstract member cancelable: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (index: float, meta: ChartJs.ChartMeta, mode: ChartJs.UpdateMode, cancelable: bool) : args = nativeOnly
+                static member Create (index: float, meta: ChartJs.ChartMeta, mode: ChartJs.UpdateMode, cancelable: bool) : Args = nativeOnly
 
-        module beforeLayout =
+        module BeforeLayout =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member cancelable: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (cancelable: bool) : args = nativeOnly
+                static member Create (cancelable: bool) : Args = nativeOnly
 
-        module beforeDataLimits =
+        module BeforeDataLimits =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member scale: ChartJs.Scale with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (scale: ChartJs.Scale) : args = nativeOnly
+                static member Create (scale: ChartJs.Scale) : Args = nativeOnly
 
-        module afterDataLimits =
+        module AfterDataLimits =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member scale: ChartJs.Scale with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (scale: ChartJs.Scale) : args = nativeOnly
+                static member Create (scale: ChartJs.Scale) : Args = nativeOnly
 
-        module beforeBuildTicks =
+        module BeforeBuildTicks =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member scale: ChartJs.Scale with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (scale: ChartJs.Scale) : args = nativeOnly
+                static member Create (scale: ChartJs.Scale) : Args = nativeOnly
 
-        module afterBuildTicks =
+        module AfterBuildTicks =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member scale: ChartJs.Scale with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (scale: ChartJs.Scale) : args = nativeOnly
+                static member Create (scale: ChartJs.Scale) : Args = nativeOnly
 
-        module beforeRender =
+        module BeforeRender =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member cancelable: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (cancelable: bool) : args = nativeOnly
+                static member Create (cancelable: bool) : Args = nativeOnly
 
-        module beforeDraw =
+        module BeforeDraw =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member cancelable: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (cancelable: bool) : args = nativeOnly
+                static member Create (cancelable: bool) : Args = nativeOnly
 
-        module beforeDatasetsDraw =
+        module BeforeDatasetsDraw =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member cancelable: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (cancelable: bool) : args = nativeOnly
+                static member Create (cancelable: bool) : Args = nativeOnly
 
-        module beforeDatasetDraw =
+        module BeforeDatasetDraw =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member index: float with get, set
                 abstract member meta: ChartJs.ChartMeta with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (index: float, meta: ChartJs.ChartMeta) : args = nativeOnly
+                static member Create (index: float, meta: ChartJs.ChartMeta) : Args = nativeOnly
 
-        module afterDatasetDraw =
+        module AfterDatasetDraw =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member index: float with get, set
                 abstract member meta: ChartJs.ChartMeta with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (index: float, meta: ChartJs.ChartMeta) : args = nativeOnly
+                static member Create (index: float, meta: ChartJs.ChartMeta) : Args = nativeOnly
 
-        module beforeEvent =
+        module BeforeEvent =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member event: ChartJs.ChartEvent with get, set
                 abstract member replay: bool with get, set
                 abstract member changed: bool option with get, set
                 abstract member cancelable: bool with get, set
                 abstract member inChartArea: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (event: ChartJs.ChartEvent, replay: bool, cancelable: bool, inChartArea: bool, ?changed: bool) : args = nativeOnly
+                static member Create (event: ChartJs.ChartEvent, replay: bool, cancelable: bool, inChartArea: bool, ?changed: bool) : Args = nativeOnly
 
-        module afterEvent =
+        module AfterEvent =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
+            type Args =
                 abstract member event: ChartJs.ChartEvent with get, set
                 abstract member replay: bool with get, set
                 abstract member changed: bool option with get, set
                 abstract member cancelable: bool with get, set
                 abstract member inChartArea: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (event: ChartJs.ChartEvent, replay: bool, cancelable: bool, inChartArea: bool, ?changed: bool) : args = nativeOnly
+                static member Create (event: ChartJs.ChartEvent, replay: bool, cancelable: bool, inChartArea: bool, ?changed: bool) : Args = nativeOnly
 
-        module resize =
+        module Resize =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args =
-                abstract member size: Plugin.resize.args.size with get, set
+            type Args =
+                abstract member size: Plugin.Resize.Args.Size with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (size: Plugin.resize.args.size) : args = nativeOnly
+                static member Create (size: Plugin.Resize.Args.Size) : Args = nativeOnly
 
-            module args =
+            module Args =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type size =
+                type Size =
                     abstract member width: float with get, set
                     abstract member height: float with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (width: float, height: float) : size = nativeOnly
+                    static member Create (width: float, height: float) : Size = nativeOnly
 
     module ChartComponentLike =
 
@@ -15824,7 +15824,7 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type display =
+        type Display =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | auto
@@ -15833,27 +15833,27 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getUserBounds =
+        type GetUserBounds =
             abstract member min: float with get, set
             abstract member max: float with get, set
             abstract member minDefined: bool with get, set
             abstract member maxDefined: bool with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (min: float, max: float, minDefined: bool, maxDefined: bool) : getUserBounds = nativeOnly
+            static member Create (min: float, max: float, minDefined: bool, maxDefined: bool) : GetUserBounds = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getMinMax =
+        type GetMinMax =
             abstract member min: float with get, set
             abstract member max: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (min: float, max: float) : getMinMax = nativeOnly
+            static member Create (min: float, max: float) : GetMinMax = nativeOnly
 
     module ChartEvent =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type ``type`` =
+        type Type =
             | contextmenu
             | mouseenter
             | mousedown
@@ -15871,29 +15871,29 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type defaultRoutes =
+        type DefaultRoutes =
             [<EmitIndexer>]
             abstract member Item: property: string -> string with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * string>) : defaultRoutes = nativeOnly
+            static member Create (entries: seq<string * string>) : DefaultRoutes = nativeOnly
 
     module CoreChartOptions =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type datasets =
+        type Datasets =
             [<EmitIndexer>]
             abstract member Item: key: string -> U6<ChartJs.LineControllerDatasetOptions, obj, ChartJs.BarControllerDatasetOptions, ChartJs.BubbleControllerDatasetOptions, ChartJs.DoughnutControllerDatasetOptions, ChartJs.PolarAreaControllerDatasetOptions> with get, set
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type indexAxis =
+        type IndexAxis =
             | x
             | y
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type font =
+        type Font =
             /// <summary>
             /// Default font family for all text, follows CSS font-family options.
             /// </summary>
@@ -15905,11 +15905,11 @@ module ChartJs =
             /// <summary>
             /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
             /// </summary>
-            abstract member style: CoreChartOptions.font.Partial.style option with get, set
+            abstract member style: CoreChartOptions.Font.Partial.Style option with get, set
             /// <summary>
             /// Default font weight (boldness). (see MDN).
             /// </summary>
-            abstract member weight: CoreChartOptions.font.Partial.weight option with get, set
+            abstract member weight: CoreChartOptions.Font.Partial.Weight option with get, set
             /// <summary>
             /// Height of an individual line of text (see MDN).
             /// </summary>
@@ -15917,17 +15917,17 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type layout<'TType> =
+        type Layout<'TType> =
             abstract member autoPadding: bool option with get, set
             abstract member padding: ChartJs.Scriptable<ChartJs.Padding, ChartJs.ScriptableContext<'TType>> option with get, set
 
-        module font =
+        module Font =
 
             module Partial =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type style =
+                type Style =
                     | normal
                     | italic
                     | oblique
@@ -15936,7 +15936,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type weight =
+                type Weight =
                     | normal
                     | bold
                     | lighter
@@ -15944,10 +15944,10 @@ module ChartJs =
                     | Case1 of float
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: float) : weight = nativeOnly
+                    static member op_Implicit(value: float) : Weight = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: float) : weight = nativeOnly
+                    static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
@@ -15969,7 +15969,7 @@ module ChartJs =
                     /// <summary>
                     /// Easing function to use
                     /// </summary>
-                    abstract member easing: ChartJs.Scriptable<AnimationsSpec.Item.U2.Case2.easing, ChartJs.ScriptableContext<'TType>> option with get, set
+                    abstract member easing: ChartJs.Scriptable<AnimationsSpec.Item.U2.Case2.Easing, ChartJs.ScriptableContext<'TType>> option with get, set
                     /// <summary>
                     /// Delay before starting the animations.
                     /// </summary>
@@ -15982,21 +15982,21 @@ module ChartJs =
                     /// <summary>
                     /// Type of property, determines the interpolator used. Possible values: 'number', 'color' and 'boolean'. Only really needed for 'color', because typeof does not get that right.
                     /// </summary>
-                    abstract member ``type``: AnimationsSpec.Item.U2.Case2.``type`` with get, set
-                    abstract member fn: AnimationsSpec.Item.U2.Case2.fn<obj> with get, set
+                    abstract member ``type``: AnimationsSpec.Item.U2.Case2.Type with get, set
+                    abstract member fn: AnimationsSpec.Item.U2.Case2.Fn<obj> with get, set
                     /// <summary>
                     /// Start value for the animation. Current value is used when undefined
                     /// </summary>
                     abstract member from: ChartJs.Scriptable<U3<ChartJs.Color, float, bool>, ChartJs.ScriptableContext<'TType>> with get, set
                     abstract member ``to``: ChartJs.Scriptable<U3<ChartJs.Color, float, bool>, ChartJs.ScriptableContext<'TType>> with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (properties: ResizeArray<string>, ``type``: AnimationsSpec.Item.U2.Case2.``type``, fn: AnimationsSpec.Item.U2.Case2.fn<obj>, from: ChartJs.Scriptable<U3<ChartJs.Color, float, bool>, ChartJs.ScriptableContext<'TType>>, ``to``: ChartJs.Scriptable<U3<ChartJs.Color, float, bool>, ChartJs.ScriptableContext<'TType>>, ?duration: ChartJs.Scriptable<float, ChartJs.ScriptableContext<'TType>>, ?easing: ChartJs.Scriptable<AnimationsSpec.Item.U2.Case2.easing, ChartJs.ScriptableContext<'TType>>, ?delay: ChartJs.Scriptable<float, ChartJs.ScriptableContext<'TType>>, ?loop: ChartJs.Scriptable<bool, ChartJs.ScriptableContext<'TType>>) : Case2<'TType> = nativeOnly
+                    static member Create (properties: ResizeArray<string>, ``type``: AnimationsSpec.Item.U2.Case2.Type, fn: AnimationsSpec.Item.U2.Case2.Fn<obj>, from: ChartJs.Scriptable<U3<ChartJs.Color, float, bool>, ChartJs.ScriptableContext<'TType>>, ``to``: ChartJs.Scriptable<U3<ChartJs.Color, float, bool>, ChartJs.ScriptableContext<'TType>>, ?duration: ChartJs.Scriptable<float, ChartJs.ScriptableContext<'TType>>, ?easing: ChartJs.Scriptable<AnimationsSpec.Item.U2.Case2.Easing, ChartJs.ScriptableContext<'TType>>, ?delay: ChartJs.Scriptable<float, ChartJs.ScriptableContext<'TType>>, ?loop: ChartJs.Scriptable<bool, ChartJs.ScriptableContext<'TType>>) : Case2<'TType> = nativeOnly
 
                 module Case2 =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type easing =
+                    type Easing =
                         | linear
                         | easeInQuad
                         | easeOutQuad
@@ -16031,17 +16031,17 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type ``type`` =
+                    type Type =
                         | color
                         | number
                         | boolean
 
-                    type fn<'T> =
+                    type Fn<'T> =
                         delegate of from: 'T * ``to``: 'T * factor: float -> 'T
 
     module AnimationOptions =
 
-        module animation =
+        module Animation =
 
             module U2 =
 
@@ -16055,7 +16055,7 @@ module ChartJs =
                     /// <summary>
                     /// Easing function to use
                     /// </summary>
-                    abstract member easing: ChartJs.Scriptable<AnimationOptions.animation.U2.Case2.easing, ChartJs.ScriptableContext<'TType>> option with get, set
+                    abstract member easing: ChartJs.Scriptable<AnimationOptions.Animation.U2.Case2.Easing, ChartJs.ScriptableContext<'TType>> option with get, set
                     /// <summary>
                     /// Delay before starting the animations.
                     /// </summary>
@@ -16073,13 +16073,13 @@ module ChartJs =
                     /// </summary>
                     abstract member onComplete: (ChartJs.AnimationEvent -> unit) option with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (?duration: ChartJs.Scriptable<float, ChartJs.ScriptableContext<'TType>>, ?easing: ChartJs.Scriptable<AnimationOptions.animation.U2.Case2.easing, ChartJs.ScriptableContext<'TType>>, ?delay: ChartJs.Scriptable<float, ChartJs.ScriptableContext<'TType>>, ?loop: ChartJs.Scriptable<bool, ChartJs.ScriptableContext<'TType>>, ?onProgress: (ChartJs.AnimationEvent -> unit), ?onComplete: (ChartJs.AnimationEvent -> unit)) : Case2<'TType> = nativeOnly
+                    static member Create (?duration: ChartJs.Scriptable<float, ChartJs.ScriptableContext<'TType>>, ?easing: ChartJs.Scriptable<AnimationOptions.Animation.U2.Case2.Easing, ChartJs.ScriptableContext<'TType>>, ?delay: ChartJs.Scriptable<float, ChartJs.ScriptableContext<'TType>>, ?loop: ChartJs.Scriptable<bool, ChartJs.ScriptableContext<'TType>>, ?onProgress: (ChartJs.AnimationEvent -> unit), ?onComplete: (ChartJs.AnimationEvent -> unit)) : Case2<'TType> = nativeOnly
 
                 module Case2 =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type easing =
+                    type Easing =
                         | linear
                         | easeInQuad
                         | easeOutQuad
@@ -16116,7 +16116,7 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type style =
+        type Style =
             | normal
             | italic
             | oblique
@@ -16125,7 +16125,7 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type weight =
+        type Weight =
             | normal
             | bold
             | lighter
@@ -16133,10 +16133,10 @@ module ChartJs =
             | Case1 of float
 
             [<Emit("$0")>]
-            static member op_Implicit(value: float) : weight = nativeOnly
+            static member op_Implicit(value: float) : Weight = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: float) : weight = nativeOnly
+            static member op_ErasedCast(value: float) : Weight = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
@@ -16146,7 +16146,7 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type style =
+        type Style =
             | normal
             | italic
             | oblique
@@ -16155,7 +16155,7 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type weight =
+        type Weight =
             | normal
             | bold
             | lighter
@@ -16163,10 +16163,10 @@ module ChartJs =
             | Case1 of float
 
             [<Emit("$0")>]
-            static member op_Implicit(value: float) : weight = nativeOnly
+            static member op_Implicit(value: float) : Weight = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: float) : weight = nativeOnly
+            static member op_ErasedCast(value: float) : Weight = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
@@ -16174,11 +16174,11 @@ module ChartJs =
 
     module VisualElement =
 
-        module getRange =
+        module GetRange =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type axis =
+            type Axis =
                 | x
                 | y
 
@@ -16186,7 +16186,7 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type borderAlign =
+        type BorderAlign =
             | center
             | inner
 
@@ -16194,13 +16194,13 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type cubicInterpolationMode =
+        type CubicInterpolationMode =
             | ``default``
             | monotone
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type stepped =
+        type Stepped =
             | before
             | after
             | middle
@@ -16209,19 +16209,19 @@ module ChartJs =
 
     module LineElement =
 
-        module updateControlPoints =
+        module UpdateControlPoints =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type indexAxis =
+            type IndexAxis =
                 | x
                 | y
 
-        module interpolate =
+        module Interpolate =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type property =
+            type Property =
                 | x
                 | y
 
@@ -16229,7 +16229,7 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type borderSkipped =
+        type BorderSkipped =
             | start
             | ``end``
             | left
@@ -16242,21 +16242,21 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type inflateAmount =
+        type InflateAmount =
             | auto
             | Case1 of float
 
             [<Emit("$0")>]
-            static member op_Implicit(value: float) : inflateAmount = nativeOnly
+            static member op_Implicit(value: float) : InflateAmount = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: float) : inflateAmount = nativeOnly
+            static member op_ErasedCast(value: float) : InflateAmount = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
             member _.AsCase1: float = nativeOnly
 
-        module borderWidth =
+        module BorderWidth =
 
             module U2 =
 
@@ -16274,7 +16274,7 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type arc<'TType> =
+        type Arc<'TType> =
             /// <summary>
             /// If true, Arc can take up 100% of a circular graph without any visual split or cut. This option doesn't support borderRadius and borderJoinStyle miter
             /// </summary>
@@ -16282,7 +16282,7 @@ module ChartJs =
             /// <summary>
             /// Arc stroke alignment.
             /// </summary>
-            abstract member borderAlign: ChartJs.ScriptableAndArray<ElementOptionsByType.arc.borderAlign, ChartJs.ScriptableContext<'TType>> with get, set
+            abstract member borderAlign: ChartJs.ScriptableAndArray<ElementOptionsByType.Arc.BorderAlign, ChartJs.ScriptableContext<'TType>> with get, set
             /// <summary>
             /// Line dash. See MDN.
             /// </summary>
@@ -16321,11 +16321,11 @@ module ChartJs =
             abstract member hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>> with get, set
             abstract member hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>> with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (selfJoin: ChartJs.ScriptableAndArray<bool, ChartJs.ScriptableContext<'TType>>, borderAlign: ChartJs.ScriptableAndArray<ElementOptionsByType.arc.borderAlign, ChartJs.ScriptableContext<'TType>>, borderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<'TType>>, borderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderJoinStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<'TType>>, borderRadius: ChartJs.ScriptableAndArray<U2<float, ChartJs.ArcBorderRadius>, ChartJs.ScriptableContext<'TType>>, offset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, circular: ChartJs.ScriptableAndArray<bool, ChartJs.ScriptableContext<'TType>>, spacing: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBorderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<'TType>>, hoverBorderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>) : arc<'TType> = nativeOnly
+            static member Create (selfJoin: ChartJs.ScriptableAndArray<bool, ChartJs.ScriptableContext<'TType>>, borderAlign: ChartJs.ScriptableAndArray<ElementOptionsByType.Arc.BorderAlign, ChartJs.ScriptableContext<'TType>>, borderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<'TType>>, borderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderJoinStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<'TType>>, borderRadius: ChartJs.ScriptableAndArray<U2<float, ChartJs.ArcBorderRadius>, ChartJs.ScriptableContext<'TType>>, offset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, circular: ChartJs.ScriptableAndArray<bool, ChartJs.ScriptableContext<'TType>>, spacing: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBorderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<'TType>>, hoverBorderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>) : Arc<'TType> = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type bar<'TType> =
+        type Bar<'TType> =
             /// <summary>
             /// The base value for the bar in data units along the value axis.
             /// </summary>
@@ -16333,7 +16333,7 @@ module ChartJs =
             /// <summary>
             /// Skipped (excluded) border: 'start', 'end', 'left',  'right', 'bottom', 'top', 'middle', false (none) or true (all).
             /// </summary>
-            abstract member borderSkipped: ChartJs.ScriptableAndArray<ElementOptionsByType.bar.borderSkipped, ChartJs.ScriptableContext<'TType>> with get, set
+            abstract member borderSkipped: ChartJs.ScriptableAndArray<ElementOptionsByType.Bar.BorderSkipped, ChartJs.ScriptableContext<'TType>> with get, set
             /// <summary>
             /// Border radius
             /// </summary>
@@ -16342,11 +16342,11 @@ module ChartJs =
             /// Amount to inflate the rectangle(s). This can be used to hide artifacts between bars.
             /// Unit is pixels. 'auto' translates to 0.33 pixels when barPercentage * categoryPercentage is 1, else 0.
             /// </summary>
-            abstract member inflateAmount: ChartJs.ScriptableAndArray<ElementOptionsByType.bar.inflateAmount, ChartJs.ScriptableContext<'TType>> with get, set
+            abstract member inflateAmount: ChartJs.ScriptableAndArray<ElementOptionsByType.Bar.InflateAmount, ChartJs.ScriptableContext<'TType>> with get, set
             /// <summary>
             /// Width of the border, number for all sides, object to specify width for each side specifically
             /// </summary>
-            abstract member borderWidth: ChartJs.ScriptableAndArray<U2<float, ElementOptionsByType.bar.borderWidth.U2.Case2>, ChartJs.ScriptableContext<'TType>> with get, set
+            abstract member borderWidth: ChartJs.ScriptableAndArray<U2<float, ElementOptionsByType.Bar.BorderWidth.U2.Case2>, ChartJs.ScriptableContext<'TType>> with get, set
             abstract member backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>> with get, set
             abstract member borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>> with get, set
             abstract member hoverBorderRadius: ChartJs.ScriptableAndArray<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableContext<'TType>> with get, set
@@ -16354,11 +16354,11 @@ module ChartJs =
             abstract member hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>> with get, set
             abstract member hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>> with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (``base``: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderSkipped: ChartJs.ScriptableAndArray<ElementOptionsByType.bar.borderSkipped, ChartJs.ScriptableContext<'TType>>, borderRadius: ChartJs.ScriptableAndArray<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableContext<'TType>>, inflateAmount: ChartJs.ScriptableAndArray<ElementOptionsByType.bar.inflateAmount, ChartJs.ScriptableContext<'TType>>, borderWidth: ChartJs.ScriptableAndArray<U2<float, ElementOptionsByType.bar.borderWidth.U2.Case2>, ChartJs.ScriptableContext<'TType>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBorderRadius: ChartJs.ScriptableAndArray<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableContext<'TType>>, hoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>) : bar<'TType> = nativeOnly
+            static member Create (``base``: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderSkipped: ChartJs.ScriptableAndArray<ElementOptionsByType.Bar.BorderSkipped, ChartJs.ScriptableContext<'TType>>, borderRadius: ChartJs.ScriptableAndArray<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableContext<'TType>>, inflateAmount: ChartJs.ScriptableAndArray<ElementOptionsByType.Bar.InflateAmount, ChartJs.ScriptableContext<'TType>>, borderWidth: ChartJs.ScriptableAndArray<U2<float, ElementOptionsByType.Bar.BorderWidth.U2.Case2>, ChartJs.ScriptableContext<'TType>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBorderRadius: ChartJs.ScriptableAndArray<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableContext<'TType>>, hoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>) : Bar<'TType> = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type line<'TType> =
+        type Line<'TType> =
             /// <summary>
             /// Line cap style. See MDN.
             /// </summary>
@@ -16382,7 +16382,7 @@ module ChartJs =
             /// <summary>
             /// Interpolation mode to apply.
             /// </summary>
-            abstract member cubicInterpolationMode: ChartJs.ScriptableAndArray<ElementOptionsByType.line.cubicInterpolationMode, ChartJs.ScriptableContext<'TType>> with get, set
+            abstract member cubicInterpolationMode: ChartJs.ScriptableAndArray<ElementOptionsByType.Line.CubicInterpolationMode, ChartJs.ScriptableContext<'TType>> with get, set
             /// <summary>
             /// Bézier curve tension (0 for no Bézier curves).
             /// </summary>
@@ -16390,7 +16390,7 @@ module ChartJs =
             /// <summary>
             /// true to show the line as a stepped line (tension will be ignored).
             /// </summary>
-            abstract member stepped: ChartJs.ScriptableAndArray<ElementOptionsByType.line.stepped, ChartJs.ScriptableContext<'TType>> with get, set
+            abstract member stepped: ChartJs.ScriptableAndArray<ElementOptionsByType.Line.Stepped, ChartJs.ScriptableContext<'TType>> with get, set
             /// <summary>
             /// Both line and radar charts support a fill option on the dataset object which can be used to create area between two datasets or a dataset and a boundary, i.e. the scale origin, start or end
             /// </summary>
@@ -16399,7 +16399,7 @@ module ChartJs =
             /// If true, lines will be drawn between points with no or null data. If false, points with NaN data will create a break in the line. Can also be a number specifying the maximum gap length to span. The unit of the value depends on the scale used.
             /// </summary>
             abstract member spanGaps: ChartJs.ScriptableAndArray<U2<float, bool>, ChartJs.ScriptableContext<'TType>> with get, set
-            abstract member segment: ChartJs.ScriptableAndArray<ElementOptionsByType.line.segment, ChartJs.ScriptableContext<'TType>> with get, set
+            abstract member segment: ChartJs.ScriptableAndArray<ElementOptionsByType.Line.Segment, ChartJs.ScriptableContext<'TType>> with get, set
             abstract member borderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>> with get, set
             abstract member borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>> with get, set
             abstract member backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>> with get, set
@@ -16411,11 +16411,11 @@ module ChartJs =
             abstract member hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>> with get, set
             abstract member hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>> with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (borderCapStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<'TType>>, borderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<'TType>>, borderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderJoinStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<'TType>>, capBezierPoints: ChartJs.ScriptableAndArray<bool, ChartJs.ScriptableContext<'TType>>, cubicInterpolationMode: ChartJs.ScriptableAndArray<ElementOptionsByType.line.cubicInterpolationMode, ChartJs.ScriptableContext<'TType>>, tension: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, stepped: ChartJs.ScriptableAndArray<ElementOptionsByType.line.stepped, ChartJs.ScriptableContext<'TType>>, fill: ChartJs.ScriptableAndArray<U2<ChartJs.FillTarget, ChartJs.ComplexFillTarget>, ChartJs.ScriptableContext<'TType>>, spanGaps: ChartJs.ScriptableAndArray<U2<float, bool>, ChartJs.ScriptableContext<'TType>>, segment: ChartJs.ScriptableAndArray<ElementOptionsByType.line.segment, ChartJs.ScriptableContext<'TType>>, borderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBorderCapStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<'TType>>, hoverBorderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<'TType>>, hoverBorderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderJoinStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<'TType>>, hoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>) : line<'TType> = nativeOnly
+            static member Create (borderCapStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<'TType>>, borderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<'TType>>, borderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderJoinStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<'TType>>, capBezierPoints: ChartJs.ScriptableAndArray<bool, ChartJs.ScriptableContext<'TType>>, cubicInterpolationMode: ChartJs.ScriptableAndArray<ElementOptionsByType.Line.CubicInterpolationMode, ChartJs.ScriptableContext<'TType>>, tension: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, stepped: ChartJs.ScriptableAndArray<ElementOptionsByType.Line.Stepped, ChartJs.ScriptableContext<'TType>>, fill: ChartJs.ScriptableAndArray<U2<ChartJs.FillTarget, ChartJs.ComplexFillTarget>, ChartJs.ScriptableContext<'TType>>, spanGaps: ChartJs.ScriptableAndArray<U2<float, bool>, ChartJs.ScriptableContext<'TType>>, segment: ChartJs.ScriptableAndArray<ElementOptionsByType.Line.Segment, ChartJs.ScriptableContext<'TType>>, borderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBorderCapStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<'TType>>, hoverBorderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<'TType>>, hoverBorderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderJoinStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<'TType>>, hoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>) : Line<'TType> = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type point<'TType> =
+        type Point<'TType> =
             /// <summary>
             /// Point radius
             /// </summary>
@@ -16447,21 +16447,21 @@ module ChartJs =
             abstract member hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>> with get, set
             abstract member hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>> with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (radius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hitRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, pointStyle: ChartJs.ScriptableAndArray<ChartJs.PointStyle, ChartJs.ScriptableContext<'TType>>, rotation: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, drawActiveElementsOnTop: ChartJs.ScriptableAndArray<bool, ChartJs.ScriptableContext<'TType>>, borderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>) : point<'TType> = nativeOnly
+            static member Create (radius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hitRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, pointStyle: ChartJs.ScriptableAndArray<ChartJs.PointStyle, ChartJs.ScriptableContext<'TType>>, rotation: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, drawActiveElementsOnTop: ChartJs.ScriptableAndArray<bool, ChartJs.ScriptableContext<'TType>>, borderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<'TType>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<'TType>>) : Point<'TType> = nativeOnly
 
-        module arc =
+        module Arc =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type borderAlign =
+            type BorderAlign =
                 | center
                 | inner
 
-        module bar =
+        module Bar =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type borderSkipped =
+            type BorderSkipped =
                 | [<CompiledValue(true)>] True
                 | [<CompiledValue(false)>] False
                 | start
@@ -16474,21 +16474,21 @@ module ChartJs =
 
             [<RequireQualifiedAccess>]
             [<Erase(CaseRules.None)>]
-            type inflateAmount =
+            type InflateAmount =
                 | auto
                 | Case1 of float
 
                 [<Emit("$0")>]
-                static member op_Implicit(value: float) : inflateAmount = nativeOnly
+                static member op_Implicit(value: float) : InflateAmount = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_ErasedCast(value: float) : inflateAmount = nativeOnly
+                static member op_ErasedCast(value: float) : InflateAmount = nativeOnly
 
                 /// Unchecked, the value as <c>Case1</c> whatever case it holds
                 [<Emit("$0")>]
                 member _.AsCase1: float = nativeOnly
 
-            module borderWidth =
+            module BorderWidth =
 
                 module U2 =
 
@@ -16502,17 +16502,17 @@ module ChartJs =
                         [<ParamObject; Emit("$0")>]
                         static member Create (?top: float, ?right: float, ?bottom: float, ?left: float) : Case2 = nativeOnly
 
-        module line =
+        module Line =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type cubicInterpolationMode =
+            type CubicInterpolationMode =
                 | ``default``
                 | monotone
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type stepped =
+            type Stepped =
                 | [<CompiledValue(true)>] True
                 | [<CompiledValue(false)>] False
                 | middle
@@ -16521,7 +16521,7 @@ module ChartJs =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type segment =
+            type Segment =
                 abstract member backgroundColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext> with get, set
                 abstract member borderColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext> with get, set
                 abstract member borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap option, ChartJs.ScriptableLineSegmentContext> with get, set
@@ -16530,7 +16530,7 @@ module ChartJs =
                 abstract member borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin option, ChartJs.ScriptableLineSegmentContext> with get, set
                 abstract member borderWidth: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext> with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (backgroundColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap option, ChartJs.ScriptableLineSegmentContext>, borderDash: ChartJs.Scriptable<ResizeArray<float> option, ChartJs.ScriptableLineSegmentContext>, borderDashOffset: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>, borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin option, ChartJs.ScriptableLineSegmentContext>, borderWidth: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>) : segment = nativeOnly
+                static member Create (backgroundColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap option, ChartJs.ScriptableLineSegmentContext>, borderDash: ChartJs.Scriptable<ResizeArray<float> option, ChartJs.ScriptableLineSegmentContext>, borderDashOffset: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>, borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin option, ChartJs.ScriptableLineSegmentContext>, borderWidth: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>) : Segment = nativeOnly
 
     module BasePlatform =
 
@@ -16542,17 +16542,17 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getMaximumSize =
+        type GetMaximumSize =
             abstract member width: float with get, set
             abstract member height: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (width: float, height: float) : getMaximumSize = nativeOnly
+            static member Create (width: float, height: float) : GetMaximumSize = nativeOnly
 
     module FillerOptions =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type drawTime =
+        type DrawTime =
             | beforeDraw
             | beforeDatasetDraw
             | beforeDatasetsDraw
@@ -16572,7 +16572,7 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type labels =
+        type Labels =
             /// <summary>
             /// Width of colored box.
             /// </summary>
@@ -16588,7 +16588,7 @@ module ChartJs =
             /// <summary>
             /// Font of label
             /// </summary>
-            abstract member font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.labels.font, ChartJs.ScriptableChartContext> with get, set
+            abstract member font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Labels.Font, ChartJs.ScriptableChartContext> with get, set
             /// <summary>
             /// Padding between rows of colored boxes.
             /// </summary>
@@ -16630,15 +16630,15 @@ module ChartJs =
             /// </summary>
             abstract member borderRadius: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (boxWidth: float, boxHeight: float, color: string, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.labels.font, ChartJs.ScriptableChartContext>, padding: float, pointStyleWidth: float, generateLabels: (ChartJs.dist.types.Chart -> ResizeArray<ChartJs.LegendItem>), filter: LegendOptions.labels.filter, sort: LegendOptions.labels.sort, pointStyle: ChartJs.PointStyle, usePointStyle: bool, useBorderRadius: bool, borderRadius: float, ?textAlign: ChartJs.TextAlign) : labels = nativeOnly
+            static member Create (boxWidth: float, boxHeight: float, color: string, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Labels.Font, ChartJs.ScriptableChartContext>, padding: float, pointStyleWidth: float, generateLabels: (ChartJs.dist.types.Chart -> ResizeArray<ChartJs.LegendItem>), filter: LegendOptions.Labels.Filter, sort: LegendOptions.Labels.Sort, pointStyle: ChartJs.PointStyle, usePointStyle: bool, useBorderRadius: bool, borderRadius: float, ?textAlign: ChartJs.TextAlign) : Labels = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (boxWidth: float, boxHeight: float, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.labels.font, ChartJs.ScriptableChartContext>, padding: float, pointStyleWidth: float, generateLabels: (ChartJs.dist.types.Chart -> ResizeArray<ChartJs.LegendItem>), filter: LegendOptions.labels.filter, sort: LegendOptions.labels.sort, pointStyle: ChartJs.PointStyle, usePointStyle: bool, useBorderRadius: bool, borderRadius: float, ?textAlign: ChartJs.TextAlign) : labels = nativeOnly
+            static member Create (boxWidth: float, boxHeight: float, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Labels.Font, ChartJs.ScriptableChartContext>, padding: float, pointStyleWidth: float, generateLabels: (ChartJs.dist.types.Chart -> ResizeArray<ChartJs.LegendItem>), filter: LegendOptions.Labels.Filter, sort: LegendOptions.Labels.Sort, pointStyle: ChartJs.PointStyle, usePointStyle: bool, useBorderRadius: bool, borderRadius: float, ?textAlign: ChartJs.TextAlign) : Labels = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (boxWidth: float, boxHeight: float, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.labels.font, ChartJs.ScriptableChartContext>, padding: float, pointStyleWidth: float, generateLabels: (ChartJs.dist.types.Chart -> ResizeArray<ChartJs.LegendItem>), filter: LegendOptions.labels.filter, sort: LegendOptions.labels.sort, pointStyle: ChartJs.PointStyle, usePointStyle: bool, useBorderRadius: bool, borderRadius: float, ?textAlign: ChartJs.TextAlign) : labels = nativeOnly
+            static member Create (boxWidth: float, boxHeight: float, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Labels.Font, ChartJs.ScriptableChartContext>, padding: float, pointStyleWidth: float, generateLabels: (ChartJs.dist.types.Chart -> ResizeArray<ChartJs.LegendItem>), filter: LegendOptions.Labels.Filter, sort: LegendOptions.Labels.Sort, pointStyle: ChartJs.PointStyle, usePointStyle: bool, useBorderRadius: bool, borderRadius: float, ?textAlign: ChartJs.TextAlign) : Labels = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type title =
+        type Title =
             /// <summary>
             /// Is the legend title displayed.
             /// </summary>
@@ -16650,37 +16650,37 @@ module ChartJs =
             /// <summary>
             /// see Fonts
             /// </summary>
-            abstract member font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.title.font, ChartJs.ScriptableChartContext> with get, set
-            abstract member position: LegendOptions.title.position with get, set
+            abstract member font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Title.Font, ChartJs.ScriptableChartContext> with get, set
+            abstract member position: LegendOptions.Title.Position with get, set
             abstract member padding: U2<float, ChartJs.ChartArea> option with get, set
             /// <summary>
             /// The string title.
             /// </summary>
             abstract member text: string with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, color: string, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.title.font, ChartJs.ScriptableChartContext>, position: LegendOptions.title.position, text: string) : title = nativeOnly
+            static member Create (display: bool, color: string, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Title.Font, ChartJs.ScriptableChartContext>, position: LegendOptions.Title.Position, text: string) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, color: string, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.title.font, ChartJs.ScriptableChartContext>, position: LegendOptions.title.position, text: string, padding: float) : title = nativeOnly
+            static member Create (display: bool, color: string, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Title.Font, ChartJs.ScriptableChartContext>, position: LegendOptions.Title.Position, text: string, padding: float) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, color: string, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.title.font, ChartJs.ScriptableChartContext>, position: LegendOptions.title.position, text: string, padding: ChartJs.ChartArea) : title = nativeOnly
+            static member Create (display: bool, color: string, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Title.Font, ChartJs.ScriptableChartContext>, position: LegendOptions.Title.Position, text: string, padding: ChartJs.ChartArea) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.title.font, ChartJs.ScriptableChartContext>, position: LegendOptions.title.position, text: string) : title = nativeOnly
+            static member Create (display: bool, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Title.Font, ChartJs.ScriptableChartContext>, position: LegendOptions.Title.Position, text: string) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.title.font, ChartJs.ScriptableChartContext>, position: LegendOptions.title.position, text: string, padding: float) : title = nativeOnly
+            static member Create (display: bool, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Title.Font, ChartJs.ScriptableChartContext>, position: LegendOptions.Title.Position, text: string, padding: float) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.title.font, ChartJs.ScriptableChartContext>, position: LegendOptions.title.position, text: string, padding: ChartJs.ChartArea) : title = nativeOnly
+            static member Create (display: bool, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Title.Font, ChartJs.ScriptableChartContext>, position: LegendOptions.Title.Position, text: string, padding: ChartJs.ChartArea) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.title.font, ChartJs.ScriptableChartContext>, position: LegendOptions.title.position, text: string) : title = nativeOnly
+            static member Create (display: bool, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Title.Font, ChartJs.ScriptableChartContext>, position: LegendOptions.Title.Position, text: string) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.title.font, ChartJs.ScriptableChartContext>, position: LegendOptions.title.position, text: string, padding: float) : title = nativeOnly
+            static member Create (display: bool, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Title.Font, ChartJs.ScriptableChartContext>, position: LegendOptions.Title.Position, text: string, padding: float) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.title.font, ChartJs.ScriptableChartContext>, position: LegendOptions.title.position, text: string, padding: ChartJs.ChartArea) : title = nativeOnly
+            static member Create (display: bool, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<LegendOptions.Title.Font, ChartJs.ScriptableChartContext>, position: LegendOptions.Title.Position, text: string, padding: ChartJs.ChartArea) : Title = nativeOnly
 
-        module labels =
+        module Labels =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type font =
+            type Font =
                 /// <summary>
                 /// Default font family for all text, follows CSS font-family options.
                 /// </summary>
@@ -16692,29 +16692,29 @@ module ChartJs =
                 /// <summary>
                 /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
                 /// </summary>
-                abstract member style: LegendOptions.labels.font.Partial.style option with get, set
+                abstract member style: LegendOptions.Labels.Font.Partial.Style option with get, set
                 /// <summary>
                 /// Default font weight (boldness). (see MDN).
                 /// </summary>
-                abstract member weight: LegendOptions.labels.font.Partial.weight option with get, set
+                abstract member weight: LegendOptions.Labels.Font.Partial.Weight option with get, set
                 /// <summary>
                 /// Height of an individual line of text (see MDN).
                 /// </summary>
                 abstract member lineHeight: U2<float, string> option with get, set
 
-            type filter =
+            type Filter =
                 delegate of item: ChartJs.LegendItem * data: ChartJs.ChartData -> bool
 
-            type sort =
+            type Sort =
                 delegate of a: ChartJs.LegendItem * b: ChartJs.LegendItem * data: ChartJs.ChartData -> float
 
-            module font =
+            module Font =
 
                 module Partial =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type style =
+                    type Style =
                         | normal
                         | italic
                         | oblique
@@ -16723,7 +16723,7 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<Erase(CaseRules.None)>]
-                    type weight =
+                    type Weight =
                         | normal
                         | bold
                         | lighter
@@ -16731,20 +16731,20 @@ module ChartJs =
                         | Case1 of float
 
                         [<Emit("$0")>]
-                        static member op_Implicit(value: float) : weight = nativeOnly
+                        static member op_Implicit(value: float) : Weight = nativeOnly
 
                         [<Emit("$0")>]
-                        static member op_ErasedCast(value: float) : weight = nativeOnly
+                        static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                         /// Unchecked, the value as <c>Case1</c> whatever case it holds
                         [<Emit("$0")>]
                         member _.AsCase1: float = nativeOnly
 
-        module title =
+        module Title =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type font =
+            type Font =
                 /// <summary>
                 /// Default font family for all text, follows CSS font-family options.
                 /// </summary>
@@ -16756,11 +16756,11 @@ module ChartJs =
                 /// <summary>
                 /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
                 /// </summary>
-                abstract member style: LegendOptions.title.font.Partial.style option with get, set
+                abstract member style: LegendOptions.Title.Font.Partial.Style option with get, set
                 /// <summary>
                 /// Default font weight (boldness). (see MDN).
                 /// </summary>
-                abstract member weight: LegendOptions.title.font.Partial.weight option with get, set
+                abstract member weight: LegendOptions.Title.Font.Partial.Weight option with get, set
                 /// <summary>
                 /// Height of an individual line of text (see MDN).
                 /// </summary>
@@ -16768,18 +16768,18 @@ module ChartJs =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type position =
+            type Position =
                 | center
                 | start
                 | ``end``
 
-            module font =
+            module Font =
 
                 module Partial =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type style =
+                    type Style =
                         | normal
                         | italic
                         | oblique
@@ -16788,7 +16788,7 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<Erase(CaseRules.None)>]
-                    type weight =
+                    type Weight =
                         | normal
                         | bold
                         | lighter
@@ -16796,29 +16796,29 @@ module ChartJs =
                         | Case1 of float
 
                         [<Emit("$0")>]
-                        static member op_Implicit(value: float) : weight = nativeOnly
+                        static member op_Implicit(value: float) : Weight = nativeOnly
 
                         [<Emit("$0")>]
-                        static member op_ErasedCast(value: float) : weight = nativeOnly
+                        static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                         /// Unchecked, the value as <c>Case1</c> whatever case it holds
                         [<Emit("$0")>]
                         member _.AsCase1: float = nativeOnly
 
-        type onClick<'TType> =
+        type OnClick<'TType> =
             delegate of e: ChartJs.ChartEvent * legendItem: ChartJs.LegendItem * legend: ChartJs.LegendElement<'TType> -> unit
 
-        type onHover<'TType> =
+        type OnHover<'TType> =
             delegate of e: ChartJs.ChartEvent * legendItem: ChartJs.LegendItem * legend: ChartJs.LegendElement<'TType> -> unit
 
-        type onLeave<'TType> =
+        type OnLeave<'TType> =
             delegate of e: ChartJs.ChartEvent * legendItem: ChartJs.LegendItem * legend: ChartJs.LegendElement<'TType> -> unit
 
     module TitleOptions =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type position =
+        type Position =
             | top
             | left
             | bottom
@@ -16826,7 +16826,7 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type font =
+        type Font =
             /// <summary>
             /// Default font family for all text, follows CSS font-family options.
             /// </summary>
@@ -16838,23 +16838,23 @@ module ChartJs =
             /// <summary>
             /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
             /// </summary>
-            abstract member style: TitleOptions.font.Partial.style option with get, set
+            abstract member style: TitleOptions.Font.Partial.Style option with get, set
             /// <summary>
             /// Default font weight (boldness). (see MDN).
             /// </summary>
-            abstract member weight: TitleOptions.font.Partial.weight option with get, set
+            abstract member weight: TitleOptions.Font.Partial.Weight option with get, set
             /// <summary>
             /// Height of an individual line of text (see MDN).
             /// </summary>
             abstract member lineHeight: U2<float, string> option with get, set
 
-        module font =
+        module Font =
 
             module Partial =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type style =
+                type Style =
                     | normal
                     | italic
                     | oblique
@@ -16863,7 +16863,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type weight =
+                type Weight =
                     | normal
                     | bold
                     | lighter
@@ -16871,16 +16871,16 @@ module ChartJs =
                     | Case1 of float
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: float) : weight = nativeOnly
+                    static member op_Implicit(value: float) : Weight = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: float) : weight = nativeOnly
+                    static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
                     member _.AsCase1: float = nativeOnly
 
-        module padding =
+        module Padding =
 
             module U2 =
 
@@ -16894,7 +16894,7 @@ module ChartJs =
 
     module TooltipModel =
 
-        module body =
+        module Body =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -16905,7 +16905,7 @@ module ChartJs =
                 [<ParamObject; Emit("$0")>]
                 static member Create (before: ResizeArray<string>, lines: ResizeArray<string>, after: ResizeArray<string>) : Item = nativeOnly
 
-        module labelPointStyles =
+        module LabelPointStyles =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -16917,7 +16917,7 @@ module ChartJs =
 
     module TooltipDatasetCallbacks =
 
-        module labelPointStyle =
+        module LabelPointStyle =
 
             module U2 =
 
@@ -16931,7 +16931,7 @@ module ChartJs =
 
     module TooltipCallbacks =
 
-        module labelPointStyle =
+        module LabelPointStyle =
 
             module U2 =
 
@@ -16945,42 +16945,42 @@ module ChartJs =
 
     module ExtendedPlugin =
 
-        type beforeTooltipDraw =
-            delegate of chart: ChartJs.dist.types.Chart * args: ExtendedPlugin.beforeTooltipDraw.args<obj> * options: obj -> U2<bool, unit>
+        type BeforeTooltipDraw =
+            delegate of chart: ChartJs.dist.types.Chart * args: ExtendedPlugin.BeforeTooltipDraw.Args<obj> * options: obj -> U2<bool, unit>
 
-        type afterTooltipDraw =
-            delegate of chart: ChartJs.dist.types.Chart * args: ExtendedPlugin.afterTooltipDraw.args<obj> * options: obj -> unit
+        type AfterTooltipDraw =
+            delegate of chart: ChartJs.dist.types.Chart * args: ExtendedPlugin.AfterTooltipDraw.Args<obj> * options: obj -> unit
 
-        module beforeTooltipDraw =
+        module BeforeTooltipDraw =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args<'Model> =
+            type Args<'Model> =
                 abstract member tooltip: 'Model with get, set
                 abstract member cancelable: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (tooltip: 'Model, cancelable: bool) : args<'Model> = nativeOnly
+                static member Create (tooltip: 'Model, cancelable: bool) : Args<'Model> = nativeOnly
 
-        module afterTooltipDraw =
+        module AfterTooltipDraw =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args<'Model> =
+            type Args<'Model> =
                 abstract member tooltip: 'Model with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (tooltip: 'Model) : args<'Model> = nativeOnly
+                static member Create (tooltip: 'Model) : Args<'Model> = nativeOnly
 
     module TooltipOptions =
 
-        type itemSort<'TType> =
+        type ItemSort<'TType> =
             delegate of a: ChartJs.TooltipItem<'TType> * b: ChartJs.TooltipItem<'TType> * data: ChartJs.ChartData -> float
 
-        type filter<'TType> =
+        type Filter<'TType> =
             delegate of e: ChartJs.TooltipItem<'TType> * index: float * array: ResizeArray<ChartJs.TooltipItem<'TType>> * data: ChartJs.ChartData -> bool
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type titleFont =
+        type TitleFont =
             /// <summary>
             /// Default font family for all text, follows CSS font-family options.
             /// </summary>
@@ -16992,11 +16992,11 @@ module ChartJs =
             /// <summary>
             /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
             /// </summary>
-            abstract member style: TooltipOptions.titleFont.Partial.style option with get, set
+            abstract member style: TooltipOptions.TitleFont.Partial.Style option with get, set
             /// <summary>
             /// Default font weight (boldness). (see MDN).
             /// </summary>
-            abstract member weight: TooltipOptions.titleFont.Partial.weight option with get, set
+            abstract member weight: TooltipOptions.TitleFont.Partial.Weight option with get, set
             /// <summary>
             /// Height of an individual line of text (see MDN).
             /// </summary>
@@ -17004,7 +17004,7 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type bodyFont =
+        type BodyFont =
             /// <summary>
             /// Default font family for all text, follows CSS font-family options.
             /// </summary>
@@ -17016,11 +17016,11 @@ module ChartJs =
             /// <summary>
             /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
             /// </summary>
-            abstract member style: TooltipOptions.bodyFont.Partial.style option with get, set
+            abstract member style: TooltipOptions.BodyFont.Partial.Style option with get, set
             /// <summary>
             /// Default font weight (boldness). (see MDN).
             /// </summary>
-            abstract member weight: TooltipOptions.bodyFont.Partial.weight option with get, set
+            abstract member weight: TooltipOptions.BodyFont.Partial.Weight option with get, set
             /// <summary>
             /// Height of an individual line of text (see MDN).
             /// </summary>
@@ -17028,7 +17028,7 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type footerFont =
+        type FooterFont =
             /// <summary>
             /// Default font family for all text, follows CSS font-family options.
             /// </summary>
@@ -17040,33 +17040,33 @@ module ChartJs =
             /// <summary>
             /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
             /// </summary>
-            abstract member style: TooltipOptions.footerFont.Partial.style option with get, set
+            abstract member style: TooltipOptions.FooterFont.Partial.Style option with get, set
             /// <summary>
             /// Default font weight (boldness). (see MDN).
             /// </summary>
-            abstract member weight: TooltipOptions.footerFont.Partial.weight option with get, set
+            abstract member weight: TooltipOptions.FooterFont.Partial.Weight option with get, set
             /// <summary>
             /// Height of an individual line of text (see MDN).
             /// </summary>
             abstract member lineHeight: U2<float, string> option with get, set
 
-        module external =
+        module External =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type args<'TType> =
+            type Args<'TType> =
                 abstract member chart: ChartJs.dist.types.Chart with get, set
                 abstract member tooltip: ChartJs.TooltipModel<'TType> with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (chart: ChartJs.dist.types.Chart, tooltip: ChartJs.TooltipModel<'TType>) : args<'TType> = nativeOnly
+                static member Create (chart: ChartJs.dist.types.Chart, tooltip: ChartJs.TooltipModel<'TType>) : Args<'TType> = nativeOnly
 
-        module titleFont =
+        module TitleFont =
 
             module Partial =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type style =
+                type Style =
                     | normal
                     | italic
                     | oblique
@@ -17075,7 +17075,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type weight =
+                type Weight =
                     | normal
                     | bold
                     | lighter
@@ -17083,22 +17083,22 @@ module ChartJs =
                     | Case1 of float
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: float) : weight = nativeOnly
+                    static member op_Implicit(value: float) : Weight = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: float) : weight = nativeOnly
+                    static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
                     member _.AsCase1: float = nativeOnly
 
-        module bodyFont =
+        module BodyFont =
 
             module Partial =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type style =
+                type Style =
                     | normal
                     | italic
                     | oblique
@@ -17107,7 +17107,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type weight =
+                type Weight =
                     | normal
                     | bold
                     | lighter
@@ -17115,22 +17115,22 @@ module ChartJs =
                     | Case1 of float
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: float) : weight = nativeOnly
+                    static member op_Implicit(value: float) : Weight = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: float) : weight = nativeOnly
+                    static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
                     member _.AsCase1: float = nativeOnly
 
-        module footerFont =
+        module FooterFont =
 
             module Partial =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type style =
+                type Style =
                     | normal
                     | italic
                     | oblique
@@ -17139,7 +17139,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type weight =
+                type Weight =
                     | normal
                     | bold
                     | lighter
@@ -17147,10 +17147,10 @@ module ChartJs =
                     | Case1 of float
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: float) : weight = nativeOnly
+                    static member op_Implicit(value: float) : Weight = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: float) : weight = nativeOnly
+                    static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
@@ -17158,12 +17158,12 @@ module ChartJs =
 
     module TickOptions =
 
-        type callback =
+        type Callback =
             delegate of tickValue: U2<float, string> * index: float * ticks: ResizeArray<ChartJs.Tick> -> U4<string, ResizeArray<string>, float, ResizeArray<float>> option
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type font =
+        type Font =
             /// <summary>
             /// Default font family for all text, follows CSS font-family options.
             /// </summary>
@@ -17175,11 +17175,11 @@ module ChartJs =
             /// <summary>
             /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
             /// </summary>
-            abstract member style: TickOptions.font.Partial.style option with get, set
+            abstract member style: TickOptions.Font.Partial.Style option with get, set
             /// <summary>
             /// Default font weight (boldness). (see MDN).
             /// </summary>
-            abstract member weight: TickOptions.font.Partial.weight option with get, set
+            abstract member weight: TickOptions.Font.Partial.Weight option with get, set
             /// <summary>
             /// Height of an individual line of text (see MDN).
             /// </summary>
@@ -17187,21 +17187,21 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type major =
+        type Major =
             /// <summary>
             /// If true, major ticks are generated. A major tick will affect autoskipping and major will be defined on ticks in the scriptable options context.
             /// </summary>
             abstract member enabled: bool with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (enabled: bool) : major = nativeOnly
+            static member Create (enabled: bool) : Major = nativeOnly
 
-        module font =
+        module Font =
 
             module Partial =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type style =
+                type Style =
                     | normal
                     | italic
                     | oblique
@@ -17210,7 +17210,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type weight =
+                type Weight =
                     | normal
                     | bold
                     | lighter
@@ -17218,10 +17218,10 @@ module ChartJs =
                     | Case1 of float
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: float) : weight = nativeOnly
+                    static member op_Implicit(value: float) : Weight = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: float) : weight = nativeOnly
+                    static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
@@ -17229,12 +17229,12 @@ module ChartJs =
 
     module CartesianTickOptions =
 
-        type callback =
+        type Callback =
             delegate of tickValue: U2<float, string> * index: float * ticks: ResizeArray<ChartJs.Tick> -> U4<string, ResizeArray<string>, float, ResizeArray<float>> option
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type font =
+        type Font =
             /// <summary>
             /// Default font family for all text, follows CSS font-family options.
             /// </summary>
@@ -17246,11 +17246,11 @@ module ChartJs =
             /// <summary>
             /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
             /// </summary>
-            abstract member style: CartesianTickOptions.font.Partial.style option with get, set
+            abstract member style: CartesianTickOptions.Font.Partial.Style option with get, set
             /// <summary>
             /// Default font weight (boldness). (see MDN).
             /// </summary>
-            abstract member weight: CartesianTickOptions.font.Partial.weight option with get, set
+            abstract member weight: CartesianTickOptions.Font.Partial.Weight option with get, set
             /// <summary>
             /// Height of an individual line of text (see MDN).
             /// </summary>
@@ -17258,7 +17258,7 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type align =
+        type Align =
             | start
             | center
             | ``end``
@@ -17266,18 +17266,18 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type crossAlign =
+        type CrossAlign =
             | near
             | center
             | far
 
-        module font =
+        module Font =
 
             module Partial =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type style =
+                type Style =
                     | normal
                     | italic
                     | oblique
@@ -17286,7 +17286,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type weight =
+                type Weight =
                     | normal
                     | bold
                     | lighter
@@ -17294,10 +17294,10 @@ module ChartJs =
                     | Case1 of float
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: float) : weight = nativeOnly
+                    static member op_Implicit(value: float) : Weight = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: float) : weight = nativeOnly
+                    static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
@@ -17307,7 +17307,7 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type scale =
+        type Scale =
             | linear
             | logarithmic
             | category
@@ -17318,40 +17318,40 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type bounds =
+        type Bounds =
             | ticks
             | data
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type position =
+        type Position =
             | left
             | top
             | right
             | bottom
             | center
-            | Case1 of CartesianScaleOptions.position.Cases.Case1
+            | Case1 of CartesianScaleOptions.Position.Cases.Case1
 
             [<Emit("$0")>]
-            static member op_Implicit(value: CartesianScaleOptions.position.Cases.Case1) : position = nativeOnly
+            static member op_Implicit(value: CartesianScaleOptions.Position.Cases.Case1) : Position = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: CartesianScaleOptions.position.Cases.Case1) : position = nativeOnly
+            static member op_ErasedCast(value: CartesianScaleOptions.Position.Cases.Case1) : Position = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: CartesianScaleOptions.position.Cases.Case1 = nativeOnly
+            member _.AsCase1: CartesianScaleOptions.Position.Cases.Case1 = nativeOnly
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type axis =
+        type Axis =
             | x
             | y
             | r
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type grid =
+        type Grid =
             abstract member display: bool option with get, set
             abstract member circular: bool option with get, set
             abstract member color: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableScaleContext> option with get, set
@@ -17368,7 +17368,7 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type title =
+        type Title =
             /// <summary>
             /// If true, displays the axis title.
             /// </summary>
@@ -17388,44 +17388,44 @@ module ChartJs =
             /// <summary>
             /// Information about the axis title font.
             /// </summary>
-            abstract member font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext> with get, set
+            abstract member font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext> with get, set
             /// <summary>
             /// Padding to apply around scale labels.
             /// </summary>
-            abstract member padding: U2<float, CartesianScaleOptions.title.padding.U2.Case2> with get, set
+            abstract member padding: U2<float, CartesianScaleOptions.Title.Padding.U2.Case2> with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, align: ChartJs.Align, text: string, color: string, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext>, padding: float) : title = nativeOnly
+            static member Create (display: bool, align: ChartJs.Align, text: string, color: string, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext>, padding: float) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, align: ChartJs.Align, text: string, color: string, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext>, padding: CartesianScaleOptions.title.padding.U2.Case2) : title = nativeOnly
+            static member Create (display: bool, align: ChartJs.Align, text: string, color: string, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext>, padding: CartesianScaleOptions.Title.Padding.U2.Case2) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, align: ChartJs.Align, text: string, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext>, padding: float) : title = nativeOnly
+            static member Create (display: bool, align: ChartJs.Align, text: string, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext>, padding: float) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, align: ChartJs.Align, text: string, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext>, padding: CartesianScaleOptions.title.padding.U2.Case2) : title = nativeOnly
+            static member Create (display: bool, align: ChartJs.Align, text: string, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext>, padding: CartesianScaleOptions.Title.Padding.U2.Case2) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, align: ChartJs.Align, text: string, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext>, padding: float) : title = nativeOnly
+            static member Create (display: bool, align: ChartJs.Align, text: string, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext>, padding: float) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, align: ChartJs.Align, text: string, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext>, padding: CartesianScaleOptions.title.padding.U2.Case2) : title = nativeOnly
+            static member Create (display: bool, align: ChartJs.Align, text: string, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext>, padding: CartesianScaleOptions.Title.Padding.U2.Case2) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, align: ChartJs.Align, text: ResizeArray<string>, color: string, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext>, padding: float) : title = nativeOnly
+            static member Create (display: bool, align: ChartJs.Align, text: ResizeArray<string>, color: string, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext>, padding: float) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, align: ChartJs.Align, text: ResizeArray<string>, color: string, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext>, padding: CartesianScaleOptions.title.padding.U2.Case2) : title = nativeOnly
+            static member Create (display: bool, align: ChartJs.Align, text: ResizeArray<string>, color: string, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext>, padding: CartesianScaleOptions.Title.Padding.U2.Case2) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, align: ChartJs.Align, text: ResizeArray<string>, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext>, padding: float) : title = nativeOnly
+            static member Create (display: bool, align: ChartJs.Align, text: ResizeArray<string>, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext>, padding: float) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, align: ChartJs.Align, text: ResizeArray<string>, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext>, padding: CartesianScaleOptions.title.padding.U2.Case2) : title = nativeOnly
+            static member Create (display: bool, align: ChartJs.Align, text: ResizeArray<string>, color: Glutinum.Web.CanvasGradient, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext>, padding: CartesianScaleOptions.Title.Padding.U2.Case2) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, align: ChartJs.Align, text: ResizeArray<string>, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext>, padding: float) : title = nativeOnly
+            static member Create (display: bool, align: ChartJs.Align, text: ResizeArray<string>, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext>, padding: float) : Title = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, align: ChartJs.Align, text: ResizeArray<string>, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.title.font, ChartJs.ScriptableCartesianScaleContext>, padding: CartesianScaleOptions.title.padding.U2.Case2) : title = nativeOnly
+            static member Create (display: bool, align: ChartJs.Align, text: ResizeArray<string>, color: Glutinum.Web.CanvasPattern, font: ChartJs.ScriptableAndScriptableOptions<CartesianScaleOptions.Title.Font, ChartJs.ScriptableCartesianScaleContext>, padding: CartesianScaleOptions.Title.Padding.U2.Case2) : Title = nativeOnly
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type stacked =
+        type Stacked =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | single
 
-        module position =
+        module Position =
 
             module Cases =
 
@@ -17437,11 +17437,11 @@ module ChartJs =
                     [<Emit("Object.fromEntries($0)")>]
                     static member Create (entries: seq<string * float>) : Case1 = nativeOnly
 
-        module title =
+        module Title =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type font =
+            type Font =
                 /// <summary>
                 /// Default font family for all text, follows CSS font-family options.
                 /// </summary>
@@ -17453,23 +17453,23 @@ module ChartJs =
                 /// <summary>
                 /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
                 /// </summary>
-                abstract member style: CartesianScaleOptions.title.font.Partial.style option with get, set
+                abstract member style: CartesianScaleOptions.Title.Font.Partial.Style option with get, set
                 /// <summary>
                 /// Default font weight (boldness). (see MDN).
                 /// </summary>
-                abstract member weight: CartesianScaleOptions.title.font.Partial.weight option with get, set
+                abstract member weight: CartesianScaleOptions.Title.Font.Partial.Weight option with get, set
                 /// <summary>
                 /// Height of an individual line of text (see MDN).
                 /// </summary>
                 abstract member lineHeight: U2<float, string> option with get, set
 
-            module font =
+            module Font =
 
                 module Partial =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type style =
+                    type Style =
                         | normal
                         | italic
                         | oblique
@@ -17478,7 +17478,7 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<Erase(CaseRules.None)>]
-                    type weight =
+                    type Weight =
                         | normal
                         | bold
                         | lighter
@@ -17486,16 +17486,16 @@ module ChartJs =
                         | Case1 of float
 
                         [<Emit("$0")>]
-                        static member op_Implicit(value: float) : weight = nativeOnly
+                        static member op_Implicit(value: float) : Weight = nativeOnly
 
                         [<Emit("$0")>]
-                        static member op_ErasedCast(value: float) : weight = nativeOnly
+                        static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                         /// Unchecked, the value as <c>Case1</c> whatever case it holds
                         [<Emit("$0")>]
                         member _.AsCase1: float = nativeOnly
 
-            module padding =
+            module Padding =
 
                 module U2 =
 
@@ -17521,40 +17521,40 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type bounds =
+        type Bounds =
             | ticks
             | data
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type position =
+        type Position =
             | left
             | top
             | right
             | bottom
             | center
-            | Case1 of CartesianScaleOptions.position.Cases.Case1
+            | Case1 of CartesianScaleOptions.Position.Cases.Case1
 
             [<Emit("$0")>]
-            static member op_Implicit(value: CartesianScaleOptions.position.Cases.Case1) : position = nativeOnly
+            static member op_Implicit(value: CartesianScaleOptions.Position.Cases.Case1) : Position = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: CartesianScaleOptions.position.Cases.Case1) : position = nativeOnly
+            static member op_ErasedCast(value: CartesianScaleOptions.Position.Cases.Case1) : Position = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: CartesianScaleOptions.position.Cases.Case1 = nativeOnly
+            member _.AsCase1: CartesianScaleOptions.Position.Cases.Case1 = nativeOnly
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type axis =
+        type Axis =
             | x
             | y
             | r
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type grid =
+        type Grid =
             abstract member display: bool option with get, set
             abstract member circular: bool option with get, set
             abstract member color: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableScaleContext> option with get, set
@@ -17571,14 +17571,14 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type stacked =
+        type Stacked =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | single
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type display =
+        type Display =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | auto
@@ -17587,40 +17587,40 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type bounds =
+        type Bounds =
             | ticks
             | data
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type position =
+        type Position =
             | left
             | top
             | right
             | bottom
             | center
-            | Case1 of CartesianScaleOptions.position.Cases.Case1
+            | Case1 of CartesianScaleOptions.Position.Cases.Case1
 
             [<Emit("$0")>]
-            static member op_Implicit(value: CartesianScaleOptions.position.Cases.Case1) : position = nativeOnly
+            static member op_Implicit(value: CartesianScaleOptions.Position.Cases.Case1) : Position = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: CartesianScaleOptions.position.Cases.Case1) : position = nativeOnly
+            static member op_ErasedCast(value: CartesianScaleOptions.Position.Cases.Case1) : Position = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: CartesianScaleOptions.position.Cases.Case1 = nativeOnly
+            member _.AsCase1: CartesianScaleOptions.Position.Cases.Case1 = nativeOnly
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type axis =
+        type Axis =
             | x
             | y
             | r
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type grid =
+        type Grid =
             abstract member display: bool option with get, set
             abstract member circular: bool option with get, set
             abstract member color: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableScaleContext> option with get, set
@@ -17637,14 +17637,14 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type stacked =
+        type Stacked =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | single
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type display =
+        type Display =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | auto
@@ -17653,40 +17653,40 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type bounds =
+        type Bounds =
             | ticks
             | data
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type position =
+        type Position =
             | left
             | top
             | right
             | bottom
             | center
-            | Case1 of CartesianScaleOptions.position.Cases.Case1
+            | Case1 of CartesianScaleOptions.Position.Cases.Case1
 
             [<Emit("$0")>]
-            static member op_Implicit(value: CartesianScaleOptions.position.Cases.Case1) : position = nativeOnly
+            static member op_Implicit(value: CartesianScaleOptions.Position.Cases.Case1) : Position = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: CartesianScaleOptions.position.Cases.Case1) : position = nativeOnly
+            static member op_ErasedCast(value: CartesianScaleOptions.Position.Cases.Case1) : Position = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: CartesianScaleOptions.position.Cases.Case1 = nativeOnly
+            member _.AsCase1: CartesianScaleOptions.Position.Cases.Case1 = nativeOnly
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type axis =
+        type Axis =
             | x
             | y
             | r
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type grid =
+        type Grid =
             abstract member display: bool option with get, set
             abstract member circular: bool option with get, set
             abstract member color: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableScaleContext> option with get, set
@@ -17703,14 +17703,14 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type stacked =
+        type Stacked =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | single
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type display =
+        type Display =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | auto
@@ -17719,7 +17719,7 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type round =
+        type Round =
             | [<CompiledValue(false)>] False
             | millisecond
             | second
@@ -17733,15 +17733,15 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type displayFormats =
+        type DisplayFormats =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * string>) : displayFormats = nativeOnly
+            static member Create (entries: seq<string * string>) : DisplayFormats = nativeOnly
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type unit =
+        type Unit =
             | [<CompiledValue(false)>] False
             | millisecond
             | second
@@ -17757,7 +17757,7 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type source =
+        type Source =
             | labels
             | auto
             | data
@@ -17766,40 +17766,40 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type bounds =
+        type Bounds =
             | data
             | ticks
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type position =
+        type Position =
             | left
             | top
             | right
             | bottom
             | center
-            | Case1 of CartesianScaleOptions.position.Cases.Case1
+            | Case1 of CartesianScaleOptions.Position.Cases.Case1
 
             [<Emit("$0")>]
-            static member op_Implicit(value: CartesianScaleOptions.position.Cases.Case1) : position = nativeOnly
+            static member op_Implicit(value: CartesianScaleOptions.Position.Cases.Case1) : Position = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: CartesianScaleOptions.position.Cases.Case1) : position = nativeOnly
+            static member op_ErasedCast(value: CartesianScaleOptions.Position.Cases.Case1) : Position = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: CartesianScaleOptions.position.Cases.Case1 = nativeOnly
+            member _.AsCase1: CartesianScaleOptions.Position.Cases.Case1 = nativeOnly
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type axis =
+        type Axis =
             | x
             | y
             | r
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type grid =
+        type Grid =
             abstract member display: bool option with get, set
             abstract member circular: bool option with get, set
             abstract member color: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableScaleContext> option with get, set
@@ -17816,33 +17816,33 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type stacked =
+        type Stacked =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | single
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type display =
+        type Display =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | auto
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type adapters =
+        type Adapters =
             abstract member date: obj with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (date: obj) : adapters = nativeOnly
+            static member Create (date: obj) : Adapters = nativeOnly
 
     module RadialTickOptions =
 
-        type callback =
+        type Callback =
             delegate of tickValue: U2<float, string> * index: float * ticks: ResizeArray<ChartJs.Tick> -> U4<string, ResizeArray<string>, float, ResizeArray<float>> option
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type font =
+        type Font =
             /// <summary>
             /// Default font family for all text, follows CSS font-family options.
             /// </summary>
@@ -17854,23 +17854,23 @@ module ChartJs =
             /// <summary>
             /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
             /// </summary>
-            abstract member style: RadialTickOptions.font.Partial.style option with get, set
+            abstract member style: RadialTickOptions.Font.Partial.Style option with get, set
             /// <summary>
             /// Default font weight (boldness). (see MDN).
             /// </summary>
-            abstract member weight: RadialTickOptions.font.Partial.weight option with get, set
+            abstract member weight: RadialTickOptions.Font.Partial.Weight option with get, set
             /// <summary>
             /// Height of an individual line of text (see MDN).
             /// </summary>
             abstract member lineHeight: U2<float, string> option with get, set
 
-        module font =
+        module Font =
 
             module Partial =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type style =
+                type Style =
                     | normal
                     | italic
                     | oblique
@@ -17879,7 +17879,7 @@ module ChartJs =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type weight =
+                type Weight =
                     | normal
                     | bold
                     | lighter
@@ -17887,10 +17887,10 @@ module ChartJs =
                     | Case1 of float
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: float) : weight = nativeOnly
+                    static member op_Implicit(value: float) : Weight = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: float) : weight = nativeOnly
+                    static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
@@ -17900,14 +17900,14 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type display =
+        type Display =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | auto
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type angleLines =
+        type AngleLines =
             /// <summary>
             /// if true, angle lines are shown.
             /// </summary>
@@ -17929,11 +17929,11 @@ module ChartJs =
             /// </summary>
             abstract member borderDashOffset: ChartJs.Scriptable<float, ChartJs.ScriptableScaleContext> with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (display: bool, color: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScaleContext>, lineWidth: ChartJs.Scriptable<float, ChartJs.ScriptableScaleContext>, borderDash: ChartJs.Scriptable<ResizeArray<float>, ChartJs.ScriptableScaleContext>, borderDashOffset: ChartJs.Scriptable<float, ChartJs.ScriptableScaleContext>) : angleLines = nativeOnly
+            static member Create (display: bool, color: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScaleContext>, lineWidth: ChartJs.Scriptable<float, ChartJs.ScriptableScaleContext>, borderDash: ChartJs.Scriptable<ResizeArray<float>, ChartJs.ScriptableScaleContext>, borderDashOffset: ChartJs.Scriptable<float, ChartJs.ScriptableScaleContext>) : AngleLines = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type grid =
+        type Grid =
             abstract member display: bool option with get, set
             abstract member circular: bool option with get, set
             abstract member color: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableScaleContext> option with get, set
@@ -17950,7 +17950,7 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type pointLabels =
+        type PointLabels =
             /// <summary>
             /// Background color of the point label.
             /// </summary>
@@ -17966,16 +17966,16 @@ module ChartJs =
             /// <summary>
             /// if true, point labels are shown. When <c>display: 'auto'</c>, the label is hidden if it overlaps with another label.
             /// </summary>
-            abstract member display: RadialLinearScaleOptions.pointLabels.display with get, set
+            abstract member display: RadialLinearScaleOptions.PointLabels.Display with get, set
             /// <summary>
             /// Color of label
             /// </summary>
             abstract member color: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScalePointLabelContext> with get, set
-            abstract member font: ChartJs.ScriptableAndScriptableOptions<RadialLinearScaleOptions.pointLabels.font, ChartJs.ScriptableScalePointLabelContext> with get, set
+            abstract member font: ChartJs.ScriptableAndScriptableOptions<RadialLinearScaleOptions.PointLabels.Font, ChartJs.ScriptableScalePointLabelContext> with get, set
             /// <summary>
             /// Callback function to transform data labels to point labels. The default implementation simply returns the current string.
             /// </summary>
-            abstract member callback: RadialLinearScaleOptions.pointLabels.callback with get, set
+            abstract member callback: RadialLinearScaleOptions.PointLabels.Callback with get, set
             /// <summary>
             /// Padding around the pointLabels
             /// </summary>
@@ -17985,20 +17985,20 @@ module ChartJs =
             /// </summary>
             abstract member centerPointLabels: bool with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (backdropColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScalePointLabelContext>, backdropPadding: ChartJs.Scriptable<U2<float, ChartJs.ChartArea>, ChartJs.ScriptableScalePointLabelContext>, borderRadius: ChartJs.Scriptable<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableScalePointLabelContext>, display: RadialLinearScaleOptions.pointLabels.display, color: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScalePointLabelContext>, font: ChartJs.ScriptableAndScriptableOptions<RadialLinearScaleOptions.pointLabels.font, ChartJs.ScriptableScalePointLabelContext>, callback: RadialLinearScaleOptions.pointLabels.callback, padding: ChartJs.Scriptable<float, ChartJs.ScriptableScalePointLabelContext>, centerPointLabels: bool) : pointLabels = nativeOnly
+            static member Create (backdropColor: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScalePointLabelContext>, backdropPadding: ChartJs.Scriptable<U2<float, ChartJs.ChartArea>, ChartJs.ScriptableScalePointLabelContext>, borderRadius: ChartJs.Scriptable<U2<float, ChartJs.BorderRadius>, ChartJs.ScriptableScalePointLabelContext>, display: RadialLinearScaleOptions.PointLabels.Display, color: ChartJs.Scriptable<ChartJs.Color, ChartJs.ScriptableScalePointLabelContext>, font: ChartJs.ScriptableAndScriptableOptions<RadialLinearScaleOptions.PointLabels.Font, ChartJs.ScriptableScalePointLabelContext>, callback: RadialLinearScaleOptions.PointLabels.Callback, padding: ChartJs.Scriptable<float, ChartJs.ScriptableScalePointLabelContext>, centerPointLabels: bool) : PointLabels = nativeOnly
 
-        module pointLabels =
+        module PointLabels =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type display =
+            type Display =
                 | [<CompiledValue(true)>] True
                 | [<CompiledValue(false)>] False
                 | auto
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type font =
+            type Font =
                 /// <summary>
                 /// Default font family for all text, follows CSS font-family options.
                 /// </summary>
@@ -18010,26 +18010,26 @@ module ChartJs =
                 /// <summary>
                 /// Default font style. Does not apply to tooltip title or footer. Does not apply to chart title. Follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit)
                 /// </summary>
-                abstract member style: RadialLinearScaleOptions.pointLabels.font.Partial.style option with get, set
+                abstract member style: RadialLinearScaleOptions.PointLabels.Font.Partial.Style option with get, set
                 /// <summary>
                 /// Default font weight (boldness). (see MDN).
                 /// </summary>
-                abstract member weight: RadialLinearScaleOptions.pointLabels.font.Partial.weight option with get, set
+                abstract member weight: RadialLinearScaleOptions.PointLabels.Font.Partial.Weight option with get, set
                 /// <summary>
                 /// Height of an individual line of text (see MDN).
                 /// </summary>
                 abstract member lineHeight: U2<float, string> option with get, set
 
-            type callback =
+            type Callback =
                 delegate of label: string * index: float -> U4<string, ResizeArray<string>, float, ResizeArray<float>>
 
-            module font =
+            module Font =
 
                 module Partial =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type style =
+                    type Style =
                         | normal
                         | italic
                         | oblique
@@ -18038,7 +18038,7 @@ module ChartJs =
 
                     [<RequireQualifiedAccess>]
                     [<Erase(CaseRules.None)>]
-                    type weight =
+                    type Weight =
                         | normal
                         | bold
                         | lighter
@@ -18046,10 +18046,10 @@ module ChartJs =
                         | Case1 of float
 
                         [<Emit("$0")>]
-                        static member op_Implicit(value: float) : weight = nativeOnly
+                        static member op_Implicit(value: float) : Weight = nativeOnly
 
                         [<Emit("$0")>]
-                        static member op_ErasedCast(value: float) : weight = nativeOnly
+                        static member op_ErasedCast(value: float) : Weight = nativeOnly
 
                         /// Unchecked, the value as <c>Case1</c> whatever case it holds
                         [<Emit("$0")>]
@@ -18059,76 +18059,76 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getPointPosition =
+        type GetPointPosition =
             abstract member x: float with get, set
             abstract member y: float with get, set
             abstract member angle: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (x: float, y: float, angle: float) : getPointPosition = nativeOnly
+            static member Create (x: float, y: float, angle: float) : GetPointPosition = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getPointPositionForValue =
+        type GetPointPositionForValue =
             abstract member x: float with get, set
             abstract member y: float with get, set
             abstract member angle: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (x: float, y: float, angle: float) : getPointPositionForValue = nativeOnly
+            static member Create (x: float, y: float, angle: float) : GetPointPositionForValue = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getBasePosition =
+        type GetBasePosition =
             abstract member x: float with get, set
             abstract member y: float with get, set
             abstract member angle: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (x: float, y: float, angle: float) : getBasePosition = nativeOnly
+            static member Create (x: float, y: float, angle: float) : GetBasePosition = nativeOnly
 
     module CartesianScaleTypeRegistry =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type linear =
+        type Linear =
             abstract member options: ChartJs.LinearScaleOptions with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (options: ChartJs.LinearScaleOptions) : linear = nativeOnly
+            static member Create (options: ChartJs.LinearScaleOptions) : Linear = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type logarithmic =
+        type Logarithmic =
             abstract member options: ChartJs.LogarithmicScaleOptions with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (options: ChartJs.LogarithmicScaleOptions) : logarithmic = nativeOnly
+            static member Create (options: ChartJs.LogarithmicScaleOptions) : Logarithmic = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type category =
+        type Category =
             abstract member options: ChartJs.CategoryScaleOptions with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (options: ChartJs.CategoryScaleOptions) : category = nativeOnly
+            static member Create (options: ChartJs.CategoryScaleOptions) : Category = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type time =
+        type Time =
             abstract member options: ChartJs.TimeScaleOptions with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (options: ChartJs.TimeScaleOptions) : time = nativeOnly
+            static member Create (options: ChartJs.TimeScaleOptions) : Time = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type timeseries =
+        type Timeseries =
             abstract member options: ChartJs.TimeScaleOptions with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (options: ChartJs.TimeScaleOptions) : timeseries = nativeOnly
+            static member Create (options: ChartJs.TimeScaleOptions) : Timeseries = nativeOnly
 
     module RadialScaleTypeRegistry =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type radialLinear =
+        type RadialLinear =
             abstract member options: ChartJs.RadialLinearScaleOptions with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (options: ChartJs.RadialLinearScaleOptions) : radialLinear = nativeOnly
+            static member Create (options: ChartJs.RadialLinearScaleOptions) : RadialLinear = nativeOnly
 
     module CartesianParsedData =
 
@@ -18166,128 +18166,128 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type bar =
+        type Bar =
             abstract member chartOptions: ChartJs.BarControllerChartOptions with get, set
             abstract member datasetOptions: ChartJs.BarControllerDatasetOptions with get, set
             abstract member defaultDataPoint: U2<float, float * float> option with get, set
             abstract member metaExtensions: obj with get, set
             abstract member parsedDataType: ChartJs.BarParsedData with get, set
-            abstract member scales: ChartTypeRegistry.bar.scales with get, set
+            abstract member scales: ChartTypeRegistry.Bar.Scales with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.BarControllerChartOptions, datasetOptions: ChartJs.BarControllerDatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.BarParsedData, scales: ChartTypeRegistry.bar.scales) : bar = nativeOnly
+            static member Create (chartOptions: ChartJs.BarControllerChartOptions, datasetOptions: ChartJs.BarControllerDatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.BarParsedData, scales: ChartTypeRegistry.Bar.Scales) : Bar = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.BarControllerChartOptions, datasetOptions: ChartJs.BarControllerDatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.BarParsedData, scales: ChartTypeRegistry.bar.scales, defaultDataPoint: float) : bar = nativeOnly
+            static member Create (chartOptions: ChartJs.BarControllerChartOptions, datasetOptions: ChartJs.BarControllerDatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.BarParsedData, scales: ChartTypeRegistry.Bar.Scales, defaultDataPoint: float) : Bar = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.BarControllerChartOptions, datasetOptions: ChartJs.BarControllerDatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.BarParsedData, scales: ChartTypeRegistry.bar.scales, defaultDataPoint: (float * float)) : bar = nativeOnly
+            static member Create (chartOptions: ChartJs.BarControllerChartOptions, datasetOptions: ChartJs.BarControllerDatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.BarParsedData, scales: ChartTypeRegistry.Bar.Scales, defaultDataPoint: (float * float)) : Bar = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type line =
+        type Line =
             abstract member chartOptions: ChartJs.LineControllerChartOptions with get, set
-            abstract member datasetOptions: ChartTypeRegistry.line.datasetOptions with get, set
+            abstract member datasetOptions: ChartTypeRegistry.Line.DatasetOptions with get, set
             abstract member defaultDataPoint: U2<ChartJs.ScatterDataPoint, float> option with get, set
             abstract member metaExtensions: obj with get, set
             abstract member parsedDataType: ChartJs.CartesianParsedData with get, set
-            abstract member scales: ChartTypeRegistry.line.scales with get, set
+            abstract member scales: ChartTypeRegistry.Line.Scales with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.LineControllerChartOptions, datasetOptions: ChartTypeRegistry.line.datasetOptions, metaExtensions: obj, parsedDataType: ChartJs.CartesianParsedData, scales: ChartTypeRegistry.line.scales) : line = nativeOnly
+            static member Create (chartOptions: ChartJs.LineControllerChartOptions, datasetOptions: ChartTypeRegistry.Line.DatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.CartesianParsedData, scales: ChartTypeRegistry.Line.Scales) : Line = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.LineControllerChartOptions, datasetOptions: ChartTypeRegistry.line.datasetOptions, metaExtensions: obj, parsedDataType: ChartJs.CartesianParsedData, scales: ChartTypeRegistry.line.scales, defaultDataPoint: ChartJs.ScatterDataPoint) : line = nativeOnly
+            static member Create (chartOptions: ChartJs.LineControllerChartOptions, datasetOptions: ChartTypeRegistry.Line.DatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.CartesianParsedData, scales: ChartTypeRegistry.Line.Scales, defaultDataPoint: ChartJs.ScatterDataPoint) : Line = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.LineControllerChartOptions, datasetOptions: ChartTypeRegistry.line.datasetOptions, metaExtensions: obj, parsedDataType: ChartJs.CartesianParsedData, scales: ChartTypeRegistry.line.scales, defaultDataPoint: float) : line = nativeOnly
+            static member Create (chartOptions: ChartJs.LineControllerChartOptions, datasetOptions: ChartTypeRegistry.Line.DatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.CartesianParsedData, scales: ChartTypeRegistry.Line.Scales, defaultDataPoint: float) : Line = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type scatter =
+        type Scatter =
             abstract member chartOptions: ChartJs.ScatterControllerChartOptions with get, set
             abstract member datasetOptions: ChartJs.ScatterControllerDatasetOptions with get, set
             abstract member defaultDataPoint: U2<ChartJs.ScatterDataPoint, float> option with get, set
             abstract member metaExtensions: obj with get, set
             abstract member parsedDataType: ChartJs.CartesianParsedData with get, set
-            abstract member scales: ChartTypeRegistry.scatter.scales with get, set
+            abstract member scales: ChartTypeRegistry.Scatter.Scales with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.ScatterControllerChartOptions, datasetOptions: ChartJs.ScatterControllerDatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.CartesianParsedData, scales: ChartTypeRegistry.scatter.scales) : scatter = nativeOnly
+            static member Create (chartOptions: ChartJs.ScatterControllerChartOptions, datasetOptions: ChartJs.ScatterControllerDatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.CartesianParsedData, scales: ChartTypeRegistry.Scatter.Scales) : Scatter = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.ScatterControllerChartOptions, datasetOptions: ChartJs.ScatterControllerDatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.CartesianParsedData, scales: ChartTypeRegistry.scatter.scales, defaultDataPoint: ChartJs.ScatterDataPoint) : scatter = nativeOnly
+            static member Create (chartOptions: ChartJs.ScatterControllerChartOptions, datasetOptions: ChartJs.ScatterControllerDatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.CartesianParsedData, scales: ChartTypeRegistry.Scatter.Scales, defaultDataPoint: ChartJs.ScatterDataPoint) : Scatter = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.ScatterControllerChartOptions, datasetOptions: ChartJs.ScatterControllerDatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.CartesianParsedData, scales: ChartTypeRegistry.scatter.scales, defaultDataPoint: float) : scatter = nativeOnly
+            static member Create (chartOptions: ChartJs.ScatterControllerChartOptions, datasetOptions: ChartJs.ScatterControllerDatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.CartesianParsedData, scales: ChartTypeRegistry.Scatter.Scales, defaultDataPoint: float) : Scatter = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type bubble =
+        type Bubble =
             abstract member chartOptions: obj with get, set
             abstract member datasetOptions: ChartJs.BubbleControllerDatasetOptions with get, set
             abstract member defaultDataPoint: ChartJs.BubbleDataPoint with get, set
             abstract member metaExtensions: obj with get, set
             abstract member parsedDataType: ChartJs.BubbleParsedData with get, set
-            abstract member scales: ChartTypeRegistry.bubble.scales with get, set
+            abstract member scales: ChartTypeRegistry.Bubble.Scales with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: obj, datasetOptions: ChartJs.BubbleControllerDatasetOptions, defaultDataPoint: ChartJs.BubbleDataPoint, metaExtensions: obj, parsedDataType: ChartJs.BubbleParsedData, scales: ChartTypeRegistry.bubble.scales) : bubble = nativeOnly
+            static member Create (chartOptions: obj, datasetOptions: ChartJs.BubbleControllerDatasetOptions, defaultDataPoint: ChartJs.BubbleDataPoint, metaExtensions: obj, parsedDataType: ChartJs.BubbleParsedData, scales: ChartTypeRegistry.Bubble.Scales) : Bubble = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type pie =
+        type Pie =
             abstract member chartOptions: ChartJs.PieControllerChartOptions with get, set
             abstract member datasetOptions: ChartJs.PieControllerDatasetOptions with get, set
             abstract member defaultDataPoint: ChartJs.PieDataPoint with get, set
             abstract member metaExtensions: ChartJs.PieMetaExtensions with get, set
             abstract member parsedDataType: float with get, set
-            abstract member scales: ChartTypeRegistry.pie.scales with get, set
+            abstract member scales: ChartTypeRegistry.Pie.Scales with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.PieControllerChartOptions, datasetOptions: ChartJs.PieControllerDatasetOptions, defaultDataPoint: ChartJs.PieDataPoint, metaExtensions: ChartJs.PieMetaExtensions, parsedDataType: float, scales: ChartTypeRegistry.pie.scales) : pie = nativeOnly
+            static member Create (chartOptions: ChartJs.PieControllerChartOptions, datasetOptions: ChartJs.PieControllerDatasetOptions, defaultDataPoint: ChartJs.PieDataPoint, metaExtensions: ChartJs.PieMetaExtensions, parsedDataType: float, scales: ChartTypeRegistry.Pie.Scales) : Pie = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type doughnut =
+        type Doughnut =
             abstract member chartOptions: ChartJs.DoughnutControllerChartOptions with get, set
             abstract member datasetOptions: ChartJs.DoughnutControllerDatasetOptions with get, set
             abstract member defaultDataPoint: ChartJs.DoughnutDataPoint with get, set
             abstract member metaExtensions: ChartJs.DoughnutMetaExtensions with get, set
             abstract member parsedDataType: float with get, set
-            abstract member scales: ChartTypeRegistry.doughnut.scales with get, set
+            abstract member scales: ChartTypeRegistry.Doughnut.Scales with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.DoughnutControllerChartOptions, datasetOptions: ChartJs.DoughnutControllerDatasetOptions, defaultDataPoint: ChartJs.DoughnutDataPoint, metaExtensions: ChartJs.DoughnutMetaExtensions, parsedDataType: float, scales: ChartTypeRegistry.doughnut.scales) : doughnut = nativeOnly
+            static member Create (chartOptions: ChartJs.DoughnutControllerChartOptions, datasetOptions: ChartJs.DoughnutControllerDatasetOptions, defaultDataPoint: ChartJs.DoughnutDataPoint, metaExtensions: ChartJs.DoughnutMetaExtensions, parsedDataType: float, scales: ChartTypeRegistry.Doughnut.Scales) : Doughnut = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type polarArea =
+        type PolarArea =
             abstract member chartOptions: ChartJs.PolarAreaControllerChartOptions with get, set
             abstract member datasetOptions: ChartJs.PolarAreaControllerDatasetOptions with get, set
             abstract member defaultDataPoint: float with get, set
             abstract member metaExtensions: obj with get, set
             abstract member parsedDataType: ChartJs.RadialParsedData with get, set
-            abstract member scales: ChartTypeRegistry.polarArea.scales with get, set
+            abstract member scales: ChartTypeRegistry.PolarArea.Scales with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.PolarAreaControllerChartOptions, datasetOptions: ChartJs.PolarAreaControllerDatasetOptions, defaultDataPoint: float, metaExtensions: obj, parsedDataType: ChartJs.RadialParsedData, scales: ChartTypeRegistry.polarArea.scales) : polarArea = nativeOnly
+            static member Create (chartOptions: ChartJs.PolarAreaControllerChartOptions, datasetOptions: ChartJs.PolarAreaControllerDatasetOptions, defaultDataPoint: float, metaExtensions: obj, parsedDataType: ChartJs.RadialParsedData, scales: ChartTypeRegistry.PolarArea.Scales) : PolarArea = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type radar =
+        type Radar =
             abstract member chartOptions: ChartJs.RadarControllerChartOptions with get, set
-            abstract member datasetOptions: ChartTypeRegistry.radar.datasetOptions with get, set
+            abstract member datasetOptions: ChartTypeRegistry.Radar.DatasetOptions with get, set
             abstract member defaultDataPoint: float option with get, set
             abstract member metaExtensions: obj with get, set
             abstract member parsedDataType: ChartJs.RadialParsedData with get, set
-            abstract member scales: ChartTypeRegistry.radar.scales with get, set
+            abstract member scales: ChartTypeRegistry.Radar.Scales with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (chartOptions: ChartJs.RadarControllerChartOptions, datasetOptions: ChartTypeRegistry.radar.datasetOptions, metaExtensions: obj, parsedDataType: ChartJs.RadialParsedData, scales: ChartTypeRegistry.radar.scales, ?defaultDataPoint: float) : radar = nativeOnly
+            static member Create (chartOptions: ChartJs.RadarControllerChartOptions, datasetOptions: ChartTypeRegistry.Radar.DatasetOptions, metaExtensions: obj, parsedDataType: ChartJs.RadialParsedData, scales: ChartTypeRegistry.Radar.Scales, ?defaultDataPoint: float) : Radar = nativeOnly
 
-        module bar =
+        module Bar =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type scales =
+            type Scales =
                 | linear
                 | logarithmic
                 | category
                 | time
                 | timeseries
 
-        module line =
+        module Line =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type datasetOptions =
+            type DatasetOptions =
                 /// <summary>
                 /// The ID of the x axis to plot this dataset on.
                 /// </summary>
@@ -18304,7 +18304,7 @@ module ChartJs =
                 /// <summary>
                 /// The base axis of the chart. 'x' for vertical charts and 'y' for horizontal charts.
                 /// </summary>
-                abstract member indexAxis: ChartTypeRegistry.line.datasetOptions.indexAxis with get, set
+                abstract member indexAxis: ChartTypeRegistry.Line.DatasetOptions.IndexAxis with get, set
                 /// <summary>
                 /// How to clip relative to chartArea. Positive value allows overflow, negative value clips that many pixels inside chartArea. 0 = clip at chartArea. Clipping can also be configured per side: <c>clip: {left: 5, top: false, right: -2, bottom: 0}</c>
                 /// </summary>
@@ -18328,7 +18328,7 @@ module ChartJs =
                 /// <summary>
                 /// How to parse the dataset. The parsing can be disabled by specifying parsing: false at chart options or dataset. If parsing is disabled, data must be sorted and in the formats the associated chart type and scales use internally.
                 /// </summary>
-                abstract member parsing: U2<ParsingOptions.parsing.U2.Case1, bool> with get, set
+                abstract member parsing: U2<ParsingOptions.Parsing.U2.Case1, bool> with get, set
                 /// <summary>
                 /// Chart.js is fastest if you provide data with indices that are unique, sorted, and consistent across datasets and provide the normalized: true option to let Chart.js know that you have done so.
                 /// </summary>
@@ -18400,7 +18400,7 @@ module ChartJs =
                 /// <summary>
                 /// Interpolation mode to apply.
                 /// </summary>
-                abstract member cubicInterpolationMode: ChartJs.Scriptable<ChartTypeRegistry.line.datasetOptions.cubicInterpolationMode, ChartJs.ScriptableContext<string>> with get, set
+                abstract member cubicInterpolationMode: ChartJs.Scriptable<ChartTypeRegistry.Line.DatasetOptions.CubicInterpolationMode, ChartJs.ScriptableContext<string>> with get, set
                 /// <summary>
                 /// Bézier curve tension (0 for no Bézier curves).
                 /// </summary>
@@ -18408,9 +18408,9 @@ module ChartJs =
                 /// <summary>
                 /// true to show the line as a stepped line (tension will be ignored).
                 /// </summary>
-                abstract member stepped: ChartJs.Scriptable<ChartTypeRegistry.line.datasetOptions.stepped, ChartJs.ScriptableContext<string>> with get, set
+                abstract member stepped: ChartJs.Scriptable<ChartTypeRegistry.Line.DatasetOptions.Stepped, ChartJs.ScriptableContext<string>> with get, set
                 abstract member fill: obj with get, set
-                abstract member segment: ChartJs.Scriptable<ChartTypeRegistry.line.datasetOptions.segment, ChartJs.ScriptableContext<string>> with get, set
+                abstract member segment: ChartJs.Scriptable<ChartTypeRegistry.Line.DatasetOptions.Segment, ChartJs.ScriptableContext<string>> with get, set
                 abstract member borderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>> with get, set
                 abstract member borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>> with get, set
                 abstract member backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>> with get, set
@@ -18425,34 +18425,34 @@ module ChartJs =
                 abstract member animations: ChartJs.AnimationsSpec<string> with get, set
                 abstract member transitions: ChartJs.TransitionsSpec<string> with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (xAxisID: string, yAxisID: string, spanGaps: U2<bool, float>, showLine: bool, indexAxis: ChartTypeRegistry.line.datasetOptions.indexAxis, clip: U3<float, ChartJs.ChartArea, bool>, label: string, order: float, stack: string, hidden: bool, parsing: U2<ParsingOptions.parsing.U2.Case1, bool>, normalized: bool, pointBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointHitRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointRotation: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointStyle: ChartJs.ScriptableAndArray<ChartJs.PointStyle, ChartJs.ScriptableContext<string>>, pointHoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointHoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointHoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointHoverRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, borderDash: ChartJs.Scriptable<ResizeArray<float>, ChartJs.ScriptableContext<string>>, borderDashOffset: ChartJs.Scriptable<float, ChartJs.ScriptableContext<string>>, borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<string>>, borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<string>>, capBezierPoints: ChartJs.Scriptable<bool, ChartJs.ScriptableContext<string>>, cubicInterpolationMode: ChartJs.Scriptable<ChartTypeRegistry.line.datasetOptions.cubicInterpolationMode, ChartJs.ScriptableContext<string>>, tension: ChartJs.Scriptable<float, ChartJs.ScriptableContext<string>>, stepped: ChartJs.Scriptable<ChartTypeRegistry.line.datasetOptions.stepped, ChartJs.ScriptableContext<string>>, fill: obj, segment: ChartJs.Scriptable<ChartTypeRegistry.line.datasetOptions.segment, ChartJs.ScriptableContext<string>>, borderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, hoverBorderDash: ChartJs.Scriptable<ResizeArray<float>, ChartJs.ScriptableContext<string>>, hoverBorderDashOffset: ChartJs.Scriptable<float, ChartJs.ScriptableContext<string>>, hoverBorderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<string>>, hoverBorderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<string>>, hoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, animation: U2<bool, obj>, animations: ChartJs.AnimationsSpec<string>, transitions: ChartJs.TransitionsSpec<string>) : datasetOptions = nativeOnly
+                static member Create (xAxisID: string, yAxisID: string, spanGaps: U2<bool, float>, showLine: bool, indexAxis: ChartTypeRegistry.Line.DatasetOptions.IndexAxis, clip: U3<float, ChartJs.ChartArea, bool>, label: string, order: float, stack: string, hidden: bool, parsing: U2<ParsingOptions.Parsing.U2.Case1, bool>, normalized: bool, pointBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointHitRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointRotation: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointStyle: ChartJs.ScriptableAndArray<ChartJs.PointStyle, ChartJs.ScriptableContext<string>>, pointHoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointHoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointHoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointHoverRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, borderDash: ChartJs.Scriptable<ResizeArray<float>, ChartJs.ScriptableContext<string>>, borderDashOffset: ChartJs.Scriptable<float, ChartJs.ScriptableContext<string>>, borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<string>>, borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<string>>, capBezierPoints: ChartJs.Scriptable<bool, ChartJs.ScriptableContext<string>>, cubicInterpolationMode: ChartJs.Scriptable<ChartTypeRegistry.Line.DatasetOptions.CubicInterpolationMode, ChartJs.ScriptableContext<string>>, tension: ChartJs.Scriptable<float, ChartJs.ScriptableContext<string>>, stepped: ChartJs.Scriptable<ChartTypeRegistry.Line.DatasetOptions.Stepped, ChartJs.ScriptableContext<string>>, fill: obj, segment: ChartJs.Scriptable<ChartTypeRegistry.Line.DatasetOptions.Segment, ChartJs.ScriptableContext<string>>, borderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, hoverBorderDash: ChartJs.Scriptable<ResizeArray<float>, ChartJs.ScriptableContext<string>>, hoverBorderDashOffset: ChartJs.Scriptable<float, ChartJs.ScriptableContext<string>>, hoverBorderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<string>>, hoverBorderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<string>>, hoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, animation: U2<bool, obj>, animations: ChartJs.AnimationsSpec<string>, transitions: ChartJs.TransitionsSpec<string>) : DatasetOptions = nativeOnly
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type scales =
+            type Scales =
                 | linear
                 | logarithmic
                 | category
                 | time
                 | timeseries
 
-            module datasetOptions =
+            module DatasetOptions =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type indexAxis =
+                type IndexAxis =
                     | x
                     | y
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type cubicInterpolationMode =
+                type CubicInterpolationMode =
                     | ``default``
                     | monotone
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type stepped =
+                type Stepped =
                     | [<CompiledValue(true)>] True
                     | [<CompiledValue(false)>] False
                     | middle
@@ -18461,7 +18461,7 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type segment =
+                type Segment =
                     abstract member backgroundColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext> with get, set
                     abstract member borderColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext> with get, set
                     abstract member borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap option, ChartJs.ScriptableLineSegmentContext> with get, set
@@ -18470,64 +18470,64 @@ module ChartJs =
                     abstract member borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin option, ChartJs.ScriptableLineSegmentContext> with get, set
                     abstract member borderWidth: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext> with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (backgroundColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap option, ChartJs.ScriptableLineSegmentContext>, borderDash: ChartJs.Scriptable<ResizeArray<float> option, ChartJs.ScriptableLineSegmentContext>, borderDashOffset: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>, borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin option, ChartJs.ScriptableLineSegmentContext>, borderWidth: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>) : segment = nativeOnly
+                    static member Create (backgroundColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap option, ChartJs.ScriptableLineSegmentContext>, borderDash: ChartJs.Scriptable<ResizeArray<float> option, ChartJs.ScriptableLineSegmentContext>, borderDashOffset: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>, borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin option, ChartJs.ScriptableLineSegmentContext>, borderWidth: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>) : Segment = nativeOnly
 
-        module scatter =
+        module Scatter =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type scales =
+            type Scales =
                 | linear
                 | logarithmic
                 | category
                 | time
                 | timeseries
 
-        module bubble =
+        module Bubble =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type scales =
+            type Scales =
                 | linear
                 | logarithmic
                 | category
                 | time
                 | timeseries
 
-        module pie =
+        module Pie =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type scales =
+            type Scales =
                 | linear
                 | logarithmic
                 | category
                 | time
                 | timeseries
 
-        module doughnut =
+        module Doughnut =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type scales =
+            type Scales =
                 | linear
                 | logarithmic
                 | category
                 | time
                 | timeseries
 
-        module polarArea =
+        module PolarArea =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type scales =
+            type Scales =
                 | radialLinear
 
-        module radar =
+        module Radar =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type datasetOptions =
+            type DatasetOptions =
                 /// <summary>
                 /// The ID of the x axis to plot this dataset on.
                 /// </summary>
@@ -18547,7 +18547,7 @@ module ChartJs =
                 /// <summary>
                 /// The base axis of the chart. 'x' for vertical charts and 'y' for horizontal charts.
                 /// </summary>
-                abstract member indexAxis: ChartTypeRegistry.radar.datasetOptions.indexAxis with get, set
+                abstract member indexAxis: ChartTypeRegistry.Radar.DatasetOptions.IndexAxis with get, set
                 /// <summary>
                 /// How to clip relative to chartArea. Positive value allows overflow, negative value clips that many pixels inside chartArea. 0 = clip at chartArea. Clipping can also be configured per side: <c>clip: {left: 5, top: false, right: -2, bottom: 0}</c>
                 /// </summary>
@@ -18571,7 +18571,7 @@ module ChartJs =
                 /// <summary>
                 /// How to parse the dataset. The parsing can be disabled by specifying parsing: false at chart options or dataset. If parsing is disabled, data must be sorted and in the formats the associated chart type and scales use internally.
                 /// </summary>
-                abstract member parsing: U2<ParsingOptions.parsing.U2.Case1, bool> with get, set
+                abstract member parsing: U2<ParsingOptions.Parsing.U2.Case1, bool> with get, set
                 /// <summary>
                 /// Chart.js is fastest if you provide data with indices that are unique, sorted, and consistent across datasets and provide the normalized: true option to let Chart.js know that you have done so.
                 /// </summary>
@@ -18666,7 +18666,7 @@ module ChartJs =
                 /// <summary>
                 /// Interpolation mode to apply.
                 /// </summary>
-                abstract member cubicInterpolationMode: ChartJs.ScriptableAndArray<ChartTypeRegistry.radar.datasetOptions.cubicInterpolationMode, ChartJs.ScriptableContext<string>> with get, set
+                abstract member cubicInterpolationMode: ChartJs.ScriptableAndArray<ChartTypeRegistry.Radar.DatasetOptions.CubicInterpolationMode, ChartJs.ScriptableContext<string>> with get, set
                 /// <summary>
                 /// Bézier curve tension (0 for no Bézier curves).
                 /// </summary>
@@ -18674,9 +18674,9 @@ module ChartJs =
                 /// <summary>
                 /// true to show the line as a stepped line (tension will be ignored).
                 /// </summary>
-                abstract member stepped: ChartJs.ScriptableAndArray<ChartTypeRegistry.radar.datasetOptions.stepped, ChartJs.ScriptableContext<string>> with get, set
+                abstract member stepped: ChartJs.ScriptableAndArray<ChartTypeRegistry.Radar.DatasetOptions.Stepped, ChartJs.ScriptableContext<string>> with get, set
                 abstract member fill: obj with get, set
-                abstract member segment: ChartJs.ScriptableAndArray<ChartTypeRegistry.radar.datasetOptions.segment, ChartJs.ScriptableContext<string>> with get, set
+                abstract member segment: ChartJs.ScriptableAndArray<ChartTypeRegistry.Radar.DatasetOptions.Segment, ChartJs.ScriptableContext<string>> with get, set
                 abstract member hoverBorderCapStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<string>> with get, set
                 abstract member hoverBorderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<string>> with get, set
                 abstract member hoverBorderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>> with get, set
@@ -18685,30 +18685,30 @@ module ChartJs =
                 abstract member animations: ChartJs.AnimationsSpec<string> with get, set
                 abstract member transitions: ChartJs.TransitionsSpec<string> with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (xAxisID: string, yAxisID: string, spanGaps: U2<bool, float>, showLine: bool, indexAxis: ChartTypeRegistry.radar.datasetOptions.indexAxis, clip: U3<float, ChartJs.ChartArea, bool>, label: string, order: float, stack: string, hidden: bool, parsing: U2<ParsingOptions.parsing.U2.Case1, bool>, normalized: bool, radius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, hitRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointStyle: ChartJs.ScriptableAndArray<ChartJs.PointStyle, ChartJs.ScriptableContext<string>>, rotation: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, drawActiveElementsOnTop: ChartJs.ScriptableAndArray<bool, ChartJs.ScriptableContext<string>>, borderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, hoverRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, hoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointHitRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointRotation: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointHoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointHoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointHoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointHoverRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, borderCapStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<string>>, borderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<string>>, borderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, borderJoinStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<string>>, capBezierPoints: ChartJs.ScriptableAndArray<bool, ChartJs.ScriptableContext<string>>, cubicInterpolationMode: ChartJs.ScriptableAndArray<ChartTypeRegistry.radar.datasetOptions.cubicInterpolationMode, ChartJs.ScriptableContext<string>>, tension: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, stepped: ChartJs.ScriptableAndArray<ChartTypeRegistry.radar.datasetOptions.stepped, ChartJs.ScriptableContext<string>>, fill: obj, segment: ChartJs.ScriptableAndArray<ChartTypeRegistry.radar.datasetOptions.segment, ChartJs.ScriptableContext<string>>, hoverBorderCapStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<string>>, hoverBorderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<string>>, hoverBorderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, hoverBorderJoinStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<string>>, animation: U2<bool, obj>, animations: ChartJs.AnimationsSpec<string>, transitions: ChartJs.TransitionsSpec<string>) : datasetOptions = nativeOnly
+                static member Create (xAxisID: string, yAxisID: string, spanGaps: U2<bool, float>, showLine: bool, indexAxis: ChartTypeRegistry.Radar.DatasetOptions.IndexAxis, clip: U3<float, ChartJs.ChartArea, bool>, label: string, order: float, stack: string, hidden: bool, parsing: U2<ParsingOptions.Parsing.U2.Case1, bool>, normalized: bool, radius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, hitRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointStyle: ChartJs.ScriptableAndArray<ChartJs.PointStyle, ChartJs.ScriptableContext<string>>, rotation: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, drawActiveElementsOnTop: ChartJs.ScriptableAndArray<bool, ChartJs.ScriptableContext<string>>, borderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, borderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, backgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, hoverRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, hoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, hoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, hoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointHitRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointRotation: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointHoverBackgroundColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointHoverBorderColor: ChartJs.ScriptableAndArray<ChartJs.Color, ChartJs.ScriptableContext<string>>, pointHoverBorderWidth: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, pointHoverRadius: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, borderCapStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<string>>, borderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<string>>, borderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, borderJoinStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<string>>, capBezierPoints: ChartJs.ScriptableAndArray<bool, ChartJs.ScriptableContext<string>>, cubicInterpolationMode: ChartJs.ScriptableAndArray<ChartTypeRegistry.Radar.DatasetOptions.CubicInterpolationMode, ChartJs.ScriptableContext<string>>, tension: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, stepped: ChartJs.ScriptableAndArray<ChartTypeRegistry.Radar.DatasetOptions.Stepped, ChartJs.ScriptableContext<string>>, fill: obj, segment: ChartJs.ScriptableAndArray<ChartTypeRegistry.Radar.DatasetOptions.Segment, ChartJs.ScriptableContext<string>>, hoverBorderCapStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineCap, ChartJs.ScriptableContext<string>>, hoverBorderDash: ChartJs.ScriptableAndArray<ResizeArray<float>, ChartJs.ScriptableContext<string>>, hoverBorderDashOffset: ChartJs.ScriptableAndArray<float, ChartJs.ScriptableContext<string>>, hoverBorderJoinStyle: ChartJs.ScriptableAndArray<Glutinum.Web.CanvasLineJoin, ChartJs.ScriptableContext<string>>, animation: U2<bool, obj>, animations: ChartJs.AnimationsSpec<string>, transitions: ChartJs.TransitionsSpec<string>) : DatasetOptions = nativeOnly
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type scales =
+            type Scales =
                 | radialLinear
 
-            module datasetOptions =
+            module DatasetOptions =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type indexAxis =
+                type IndexAxis =
                     | x
                     | y
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type cubicInterpolationMode =
+                type CubicInterpolationMode =
                     | ``default``
                     | monotone
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type stepped =
+                type Stepped =
                     | [<CompiledValue(true)>] True
                     | [<CompiledValue(false)>] False
                     | middle
@@ -18717,7 +18717,7 @@ module ChartJs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type segment =
+                type Segment =
                     abstract member backgroundColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext> with get, set
                     abstract member borderColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext> with get, set
                     abstract member borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap option, ChartJs.ScriptableLineSegmentContext> with get, set
@@ -18726,7 +18726,7 @@ module ChartJs =
                     abstract member borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin option, ChartJs.ScriptableLineSegmentContext> with get, set
                     abstract member borderWidth: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext> with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (backgroundColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap option, ChartJs.ScriptableLineSegmentContext>, borderDash: ChartJs.Scriptable<ResizeArray<float> option, ChartJs.ScriptableLineSegmentContext>, borderDashOffset: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>, borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin option, ChartJs.ScriptableLineSegmentContext>, borderWidth: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>) : segment = nativeOnly
+                    static member Create (backgroundColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderColor: ChartJs.Scriptable<ChartJs.Color option, ChartJs.ScriptableLineSegmentContext>, borderCapStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineCap option, ChartJs.ScriptableLineSegmentContext>, borderDash: ChartJs.Scriptable<ResizeArray<float> option, ChartJs.ScriptableLineSegmentContext>, borderDashOffset: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>, borderJoinStyle: ChartJs.Scriptable<Glutinum.Web.CanvasLineJoin option, ChartJs.ScriptableLineSegmentContext>, borderWidth: ChartJs.Scriptable<float option, ChartJs.ScriptableLineSegmentContext>) : Segment = nativeOnly
 
     module DatasetChartOptions =
 
@@ -18751,13 +18751,13 @@ module ChartJs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type scales =
+        type Scales =
             [<EmitIndexer>]
-            abstract member Item: key: string -> ChartJs.ScaleOptionsByType<ScaleChartOptions.scales.Item> with get, set
+            abstract member Item: key: string -> ChartJs.ScaleOptionsByType<ScaleChartOptions.Scales.Item> with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * ChartJs.ScaleOptionsByType<ScaleChartOptions.scales.Item>>) : scales = nativeOnly
+            static member Create (entries: seq<string * ChartJs.ScaleOptionsByType<ScaleChartOptions.Scales.Item>>) : Scales = nativeOnly
 
-        module scales =
+        module Scales =
 
             [<RequireQualifiedAccess>]
             [<Erase(CaseRules.None)>]
@@ -18779,11 +18779,11 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type indexAxis =
+        type IndexAxis =
             | x
             | y
 
-        module parsing =
+        module Parsing =
 
             module U2 =
 
@@ -18795,7 +18795,7 @@ module ChartJs =
                     [<Emit("Object.fromEntries($0)")>]
                     static member Create (entries: seq<string * string>) : Case2 = nativeOnly
 
-        module borderWidth =
+        module BorderWidth =
 
             module U9 =
 
@@ -18809,7 +18809,7 @@ module ChartJs =
                     delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> float option
 
                 type Case5 =
-                    delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> U2<float, ChartDataset.borderWidth.U9.Case5.ReturnType.U2.Case2> option
+                    delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> U2<float, ChartDataset.BorderWidth.U9.Case5.ReturnType.U2.Case2> option
 
                 type Case6 =
                     delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> float option
@@ -18856,7 +18856,7 @@ module ChartJs =
                                 [<ParamObject; Emit("$0")>]
                                 static member Create (?top: float, ?right: float, ?bottom: float, ?left: float) : Case2 = nativeOnly
 
-        module borderColor =
+        module BorderColor =
 
             module U9 =
 
@@ -18875,7 +18875,7 @@ module ChartJs =
                 type Case6 =
                     delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> ChartJs.Color option
 
-        module backgroundColor =
+        module BackgroundColor =
 
             module U9 =
 
@@ -18894,7 +18894,7 @@ module ChartJs =
                 type Case6 =
                     delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> ChartJs.Color option
 
-        module hoverBorderWidth =
+        module HoverBorderWidth =
 
             module U7 =
 
@@ -18913,7 +18913,7 @@ module ChartJs =
                 type Case6 =
                     delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> float option
 
-        module hoverBorderColor =
+        module HoverBorderColor =
 
             module U9 =
 
@@ -18932,7 +18932,7 @@ module ChartJs =
                 type Case6 =
                     delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> ChartJs.Color option
 
-        module hoverBackgroundColor =
+        module HoverBackgroundColor =
 
             module U9 =
 
@@ -18955,11 +18955,11 @@ module ChartJs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type indexAxis =
+        type IndexAxis =
             | x
             | y
 
-        module parsing =
+        module Parsing =
 
             module U2 =
 
@@ -18971,7 +18971,7 @@ module ChartJs =
                     [<Emit("Object.fromEntries($0)")>]
                     static member Create (entries: seq<string * string>) : Case2 = nativeOnly
 
-        module borderWidth =
+        module BorderWidth =
 
             module U9 =
 
@@ -18985,7 +18985,7 @@ module ChartJs =
                     delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> float option
 
                 type Case5 =
-                    delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> U2<float, ChartDatasetCustomTypesPerDataset.borderWidth.U9.Case5.ReturnType.U2.Case2> option
+                    delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> U2<float, ChartDatasetCustomTypesPerDataset.BorderWidth.U9.Case5.ReturnType.U2.Case2> option
 
                 type Case6 =
                     delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> float option
@@ -19032,7 +19032,7 @@ module ChartJs =
                                 [<ParamObject; Emit("$0")>]
                                 static member Create (?top: float, ?right: float, ?bottom: float, ?left: float) : Case2 = nativeOnly
 
-        module borderColor =
+        module BorderColor =
 
             module U9 =
 
@@ -19051,7 +19051,7 @@ module ChartJs =
                 type Case6 =
                     delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> ChartJs.Color option
 
-        module backgroundColor =
+        module BackgroundColor =
 
             module U9 =
 
@@ -19070,7 +19070,7 @@ module ChartJs =
                 type Case6 =
                     delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> ChartJs.Color option
 
-        module hoverBorderWidth =
+        module HoverBorderWidth =
 
             module U7 =
 
@@ -19089,7 +19089,7 @@ module ChartJs =
                 type Case6 =
                     delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> float option
 
-        module hoverBorderColor =
+        module HoverBorderColor =
 
             module U9 =
 
@@ -19108,7 +19108,7 @@ module ChartJs =
                 type Case6 =
                     delegate of ctx: ChartJs.ScriptableContext<string> * options: ChartJs.AnyObject -> ChartJs.Color option
 
-        module hoverBackgroundColor =
+        module HoverBackgroundColor =
 
             module U9 =
 
@@ -19157,15 +19157,15 @@ module ChartJs =
                 type _date =
                     [<EmitConstructor>]
                     abstract member Create: ?options: ChartJs.AnyObject -> ChartJs.DateAdapter
-                    abstract member ``override``: members: ChartJs.Exports._adapters__.Type._date.``override``.members -> unit
+                    abstract member ``override``: members: ChartJs.Exports._adapters__.Type._date.Override.Members -> unit
 
                 module _date =
 
-                    module ``override`` =
+                    module Override =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type members =
+                        type Members =
                             /// <summary>
                             /// Will called with chart options after adapter creation.
                             /// </summary>
@@ -19174,7 +19174,7 @@ module ChartJs =
                             /// Returns a map of time formats for the supported formatting units defined
                             /// in Unit as well as 'datetime' representing a detailed date/time string.
                             /// </summary>
-                            abstract member formats: unit -> ChartJs.Exports._adapters__.Type._date.``override``.members.Partial.formats
+                            abstract member formats: unit -> ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.Formats
                             /// <summary>
                             /// Parses the given <c>value</c> and return the associated timestamp.
                             /// </summary>
@@ -19234,7 +19234,7 @@ module ChartJs =
                             /// the ISO day of the week with 1 being Monday
                             /// and 7 being Sunday (only needed if param *unit* is <c>isoWeek</c>).
                             /// </param>
-                            abstract member startOf: timestamp: float * unit: ChartJs.Exports._adapters__.Type._date.``override``.members.Partial.startOf.unit -> float
+                            abstract member startOf: timestamp: float * unit: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.StartOf.Unit -> float
                             /// <summary>
                             /// Returns start of <c>unit</c> for the given <c>timestamp</c>.
                             /// </summary>
@@ -19248,7 +19248,7 @@ module ChartJs =
                             /// the ISO day of the week with 1 being Monday
                             /// and 7 being Sunday (only needed if param *unit* is <c>isoWeek</c>).
                             /// </param>
-                            abstract member startOf: timestamp: float * unit: ChartJs.Exports._adapters__.Type._date.``override``.members.Partial.startOf.unit * weekday: float -> float
+                            abstract member startOf: timestamp: float * unit: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.StartOf.Unit * weekday: float -> float
                             /// <summary>
                             /// Returns start of <c>unit</c> for the given <c>timestamp</c>.
                             /// </summary>
@@ -19262,7 +19262,7 @@ module ChartJs =
                             /// the ISO day of the week with 1 being Monday
                             /// and 7 being Sunday (only needed if param *unit* is <c>isoWeek</c>).
                             /// </param>
-                            abstract member startOf: timestamp: float * unit: ChartJs.Exports._adapters__.Type._date.``override``.members.Partial.startOf.unit * weekday: bool -> float
+                            abstract member startOf: timestamp: float * unit: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.StartOf.Unit * weekday: bool -> float
                             /// <summary>
                             /// Returns end of <c>unit</c> for the given <c>timestamp</c>.
                             /// </summary>
@@ -19274,23 +19274,23 @@ module ChartJs =
                             /// </param>
                             abstract member endOf: timestamp: float * unit: ChartJs.TimeUnit -> float
 
-                        module members =
+                        module Members =
 
                             module Partial =
 
                                 [<AllowNullLiteral>]
                                 [<Interface>]
-                                type formats =
+                                type Formats =
                                     [<EmitIndexer>]
-                                    abstract member Item: key: ChartJs.Exports._adapters__.Type._date.``override``.members.Partial.formats.formats.key -> string with get, set
+                                    abstract member Item: key: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.Formats.Formats.Key -> string with get, set
 
-                                module formats =
+                                module Formats =
 
-                                    module formats =
+                                    module Formats =
 
                                         [<RequireQualifiedAccess>]
                                         [<StringEnum(CaseRules.None)>]
-                                        type key =
+                                        type Key =
                                             | millisecond
                                             | second
                                             | minute
@@ -19302,11 +19302,11 @@ module ChartJs =
                                             | year
                                             | datetime
 
-                                module startOf =
+                                module StartOf =
 
                                     [<RequireQualifiedAccess>]
                                     [<StringEnum(CaseRules.None)>]
-                                    type unit =
+                                    type Unit =
                                         | millisecond
                                         | second
                                         | minute
@@ -19318,7 +19318,7 @@ module ChartJs =
                                         | year
                                         | isoWeek
 
-        module easingEffects__ =
+        module EasingEffects =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -19366,11 +19366,11 @@ module ChartJs =
                 abstract member defaults: ChartJs.ColorsPluginOptions with get, set
                 abstract member beforeLayout: chart: ChartJs.dist.types.Chart * _args: obj * options: ChartJs.ColorsPluginOptions -> unit
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, defaults: ChartJs.ColorsPluginOptions, beforeLayout: ChartJs.Exports.Colors__.Type.beforeLayout) : Type = nativeOnly
+                static member Create (id: string, defaults: ChartJs.ColorsPluginOptions, beforeLayout: ChartJs.Exports.Colors__.Type.BeforeLayout) : Type = nativeOnly
 
             module Type =
 
-                type beforeLayout =
+                type BeforeLayout =
                     delegate of chart: ChartJs.dist.types.Chart * _args: obj * options: ChartJs.ColorsPluginOptions -> unit
 
         module BarController__ =
@@ -19380,24 +19380,24 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.BarController with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.BarController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.BarController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
             module Type =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type defaultRoutes =
+                type DefaultRoutes =
                     [<EmitIndexer>]
                     abstract member Item: property: string -> string with get, set
                     [<Emit("Object.fromEntries($0)")>]
-                    static member Create (entries: seq<string * string>) : defaultRoutes = nativeOnly
+                    static member Create (entries: seq<string * string>) : DefaultRoutes = nativeOnly
 
         module BubbleController__ =
 
@@ -19406,14 +19406,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.BubbleController with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.BubbleController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.BubbleController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module LineController__ =
 
@@ -19422,14 +19422,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.LineController with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.LineController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.LineController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module ScatterController__ =
 
@@ -19438,14 +19438,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.ScatterController with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.ScatterController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.ScatterController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module DoughnutController__ =
 
@@ -19454,14 +19454,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.DoughnutController with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.DoughnutController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.DoughnutController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module PieController__ =
 
@@ -19470,14 +19470,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.PieController with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.PieController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.PieController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module PolarAreaController__ =
 
@@ -19486,14 +19486,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.PolarAreaController with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.PolarAreaController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.PolarAreaController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module RadarController__ =
 
@@ -19502,14 +19502,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.RadarController with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.RadarController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.RadarController, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module Interaction__ =
 
@@ -19520,28 +19520,28 @@ module ChartJs =
                 /// <summary>
                 /// Helper function to select candidate elements for interaction
                 /// </summary>
-                abstract member evaluateInteractionItems: chart: ChartJs.dist.types.Chart * axis: ChartJs.InteractionAxis * position: ChartJs.Point * handler: ChartJs.Exports.Interaction__.Type.evaluateInteractionItems.handler * ?intersect: bool -> ResizeArray<ChartJs.InteractionItem>
+                abstract member evaluateInteractionItems: chart: ChartJs.dist.types.Chart * axis: ChartJs.InteractionAxis * position: ChartJs.Point * handler: ChartJs.Exports.Interaction__.Type.EvaluateInteractionItems.Handler * ?intersect: bool -> ResizeArray<ChartJs.InteractionItem>
                 [<ParamObject; Emit("$0")>]
-                static member Create (modes: ChartJs.InteractionModeMap, evaluateInteractionItems: ChartJs.Exports.Interaction__.Type.evaluateInteractionItems) : Type = nativeOnly
+                static member Create (modes: ChartJs.InteractionModeMap, evaluateInteractionItems: ChartJs.Exports.Interaction__.Type.EvaluateInteractionItems) : Type = nativeOnly
 
             module Type =
 
-                type evaluateInteractionItems =
-                    delegate of chart: ChartJs.dist.types.Chart * axis: ChartJs.InteractionAxis * position: ChartJs.Point * handler: ChartJs.Exports.Interaction__.Type.evaluateInteractionItems.handler * ?intersect: bool -> ResizeArray<ChartJs.InteractionItem>
+                type EvaluateInteractionItems =
+                    delegate of chart: ChartJs.dist.types.Chart * axis: ChartJs.InteractionAxis * position: ChartJs.Point * handler: ChartJs.Exports.Interaction__.Type.EvaluateInteractionItems.Handler * ?intersect: bool -> ResizeArray<ChartJs.InteractionItem>
 
-                module evaluateInteractionItems =
+                module EvaluateInteractionItems =
 
-                    type handler =
-                        delegate of element: ChartJs.Exports.Interaction__.Type.evaluateInteractionItems.handler.element * datasetIndex: float * index: float -> unit
+                    type Handler =
+                        delegate of element: ChartJs.Exports.Interaction__.Type.EvaluateInteractionItems.Handler.Element * datasetIndex: float * index: float -> unit
 
-                    module handler =
+                    module Handler =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type element =
+                        type Element =
                             inherit ChartJs.VisualElement
 
-        module layouts__ =
+        module Layouts =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -19579,7 +19579,7 @@ module ChartJs =
                 /// <param name="options">
                 /// the new item options.
                 /// </param>
-                abstract member configure: chart: ChartJs.dist.types.Chart * item: ChartJs.LayoutItem * options: ChartJs.Exports.layouts__.Type.configure.options -> unit
+                abstract member configure: chart: ChartJs.dist.types.Chart * item: ChartJs.LayoutItem * options: ChartJs.Exports.Layouts.Type.Configure.Options -> unit
                 /// <summary>
                 /// Fits boxes of the given chart into the given size by having each box measure itself
                 /// then running a fitting algorithm
@@ -19595,47 +19595,47 @@ module ChartJs =
                 /// </param>
                 abstract member update: chart: ChartJs.dist.types.Chart * width: float * height: float -> unit
                 [<ParamObject; Emit("$0")>]
-                static member Create (addBox: ChartJs.Exports.layouts__.Type.addBox, removeBox: ChartJs.Exports.layouts__.Type.removeBox, configure: ChartJs.Exports.layouts__.Type.configure, update: ChartJs.Exports.layouts__.Type.update) : Type = nativeOnly
+                static member Create (addBox: ChartJs.Exports.Layouts.Type.AddBox, removeBox: ChartJs.Exports.Layouts.Type.RemoveBox, configure: ChartJs.Exports.Layouts.Type.Configure, update: ChartJs.Exports.Layouts.Type.Update) : Type = nativeOnly
 
             module Type =
 
-                type addBox =
+                type AddBox =
                     delegate of chart: ChartJs.dist.types.Chart * item: ChartJs.LayoutItem -> unit
 
-                type removeBox =
+                type RemoveBox =
                     delegate of chart: ChartJs.dist.types.Chart * layoutItem: ChartJs.LayoutItem -> unit
 
-                type configure =
-                    delegate of chart: ChartJs.dist.types.Chart * item: ChartJs.LayoutItem * options: ChartJs.Exports.layouts__.Type.configure.options -> unit
+                type Configure =
+                    delegate of chart: ChartJs.dist.types.Chart * item: ChartJs.LayoutItem * options: ChartJs.Exports.Layouts.Type.Configure.Options -> unit
 
-                type update =
+                type Update =
                     delegate of chart: ChartJs.dist.types.Chart * width: float * height: float -> unit
 
-                module configure =
+                module Configure =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type options =
+                    type Options =
                         abstract member fullSize: float option with get, set
                         abstract member position: ChartJs.LayoutPosition option with get, set
                         abstract member weight: float option with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (?fullSize: float, ?position: ChartJs.LayoutPosition, ?weight: float) : options = nativeOnly
+                        static member Create (?fullSize: float, ?position: ChartJs.LayoutPosition, ?weight: float) : Options = nativeOnly
 
         module Ticks__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member formatters: ChartJs.Exports.Ticks__.Type.formatters with get, set
+                abstract member formatters: ChartJs.Exports.Ticks__.Type.Formatters with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (formatters: ChartJs.Exports.Ticks__.Type.formatters) : Type = nativeOnly
+                static member Create (formatters: ChartJs.Exports.Ticks__.Type.Formatters) : Type = nativeOnly
 
             module Type =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type formatters =
+                type Formatters =
                     /// <summary>
                     /// Formatter for value labels
                     /// </summary>
@@ -19661,7 +19661,7 @@ module ChartJs =
                     /// <returns>
                     /// string representation of the tickValue parameter
                     /// </returns>
-                    abstract member numeric: tickValue: float * index: float * ticks: ResizeArray<ChartJs.Exports.Ticks__.Type.formatters.numeric.ticks.Item> -> string
+                    abstract member numeric: tickValue: float * index: float * ticks: ResizeArray<ChartJs.Exports.Ticks__.Type.Formatters.Numeric.Ticks.Item> -> string
                     /// <summary>
                     /// Formatter for logarithmic ticks
                     /// </summary>
@@ -19677,21 +19677,21 @@ module ChartJs =
                     /// <returns>
                     /// string representation of the tickValue parameter
                     /// </returns>
-                    abstract member logarithmic: tickValue: float * index: float * ticks: ResizeArray<ChartJs.Exports.Ticks__.Type.formatters.logarithmic.ticks.Item> -> string
+                    abstract member logarithmic: tickValue: float * index: float * ticks: ResizeArray<ChartJs.Exports.Ticks__.Type.Formatters.Logarithmic.Ticks.Item> -> string
                     [<ParamObject; Emit("$0")>]
-                    static member Create (values: (obj -> U2<string, ResizeArray<string>>), numeric: ChartJs.Exports.Ticks__.Type.formatters.numeric, logarithmic: ChartJs.Exports.Ticks__.Type.formatters.logarithmic) : formatters = nativeOnly
+                    static member Create (values: (obj -> U2<string, ResizeArray<string>>), numeric: ChartJs.Exports.Ticks__.Type.Formatters.Numeric, logarithmic: ChartJs.Exports.Ticks__.Type.Formatters.Logarithmic) : Formatters = nativeOnly
 
-                module formatters =
+                module Formatters =
 
-                    type numeric =
-                        delegate of tickValue: float * index: float * ticks: ResizeArray<ChartJs.Exports.Ticks__.Type.formatters.numeric.ticks.Item> -> string
+                    type Numeric =
+                        delegate of tickValue: float * index: float * ticks: ResizeArray<ChartJs.Exports.Ticks__.Type.Formatters.Numeric.Ticks.Item> -> string
 
-                    type logarithmic =
-                        delegate of tickValue: float * index: float * ticks: ResizeArray<ChartJs.Exports.Ticks__.Type.formatters.logarithmic.ticks.Item> -> string
+                    type Logarithmic =
+                        delegate of tickValue: float * index: float * ticks: ResizeArray<ChartJs.Exports.Ticks__.Type.Formatters.Logarithmic.Ticks.Item> -> string
 
-                    module numeric =
+                    module Numeric =
 
-                        module ticks =
+                        module Ticks =
 
                             [<AllowNullLiteral>]
                             [<Interface>]
@@ -19700,9 +19700,9 @@ module ChartJs =
                                 [<ParamObject; Emit("$0")>]
                                 static member Create (value: float) : Item = nativeOnly
 
-                    module logarithmic =
+                    module Logarithmic =
 
-                        module ticks =
+                        module Ticks =
 
                             [<AllowNullLiteral>]
                             [<Interface>]
@@ -19718,14 +19718,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.LineElement with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.LineElement, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.LineElement, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module BarElement__ =
 
@@ -19734,14 +19734,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.BarElement with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.BarElement, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.BarElement, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module CategoryScale__ =
 
@@ -19750,14 +19750,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.CategoryScale with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.CategoryScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.CategoryScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module LinearScale__ =
 
@@ -19766,14 +19766,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.LinearScale with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.LinearScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.LinearScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module LogarithmicScale__ =
 
@@ -19782,14 +19782,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.LogarithmicScale with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.LogarithmicScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.LogarithmicScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module TimeScale__ =
 
@@ -19798,14 +19798,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.TimeScale with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.TimeScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.TimeScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module TimeSeriesScale__ =
 
@@ -19814,14 +19814,14 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.TimeSeriesScale with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.TimeSeriesScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.TimeSeriesScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module RadialLinearScale__ =
 
@@ -19830,35 +19830,35 @@ module ChartJs =
             type Type =
                 abstract member id: string with get, set
                 abstract member defaults: ChartJs.AnyObject option with get, set
-                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes option with get, set
+                abstract member defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes option with get, set
                 abstract member beforeRegister: (unit -> unit) option with get, set
                 abstract member afterRegister: (unit -> unit) option with get, set
                 abstract member beforeUnregister: (unit -> unit) option with get, set
                 abstract member afterUnregister: (unit -> unit) option with get, set
                 abstract member prototype: ChartJs.RadialLinearScale with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, prototype: ChartJs.RadialLinearScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.defaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
+                static member Create (id: string, prototype: ChartJs.RadialLinearScale, ?defaults: ChartJs.AnyObject, ?defaultRoutes: ChartJs.Exports.BarController__.Type.DefaultRoutes, ?beforeRegister: (unit -> unit), ?afterRegister: (unit -> unit), ?beforeUnregister: (unit -> unit), ?afterUnregister: (unit -> unit)) : Type = nativeOnly
 
         module Scale =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type cfg =
+            type Cfg =
                 abstract member id: string with get, set
                 abstract member ``type``: string with get, set
                 abstract member ctx: Glutinum.Web.CanvasRenderingContext2D with get, set
                 abstract member chart: ChartJs.dist.types.Chart with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (id: string, ``type``: string, ctx: Glutinum.Web.CanvasRenderingContext2D, chart: ChartJs.dist.types.Chart) : cfg = nativeOnly
+                static member Create (id: string, ``type``: string, ctx: Glutinum.Web.CanvasRenderingContext2D, chart: ChartJs.dist.types.Chart) : Cfg = nativeOnly
 
         module Chart =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type item =
+            type Item =
                 abstract member canvas: Glutinum.Web.HTMLCanvasElement with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (canvas: Glutinum.Web.HTMLCanvasElement) : item = nativeOnly
+                static member Create (canvas: Glutinum.Web.HTMLCanvasElement) : Item = nativeOnly
 
 module KurkleColor =
 
@@ -19872,7 +19872,7 @@ module KurkleColor =
         /// the string
         /// </param>
         [<Import("hexParse", "@kurkle/color")>]
-        static member hexParse (str: string) : Exports.hexParse__ = nativeOnly
+        static member hexParse (str: string) : Exports.HexParse = nativeOnly
         /// <summary>
         /// Return HEX string from color
         /// </summary>
@@ -20313,10 +20313,10 @@ module KurkleColor =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type hexParse__ =
+        type HexParse =
             abstract member r: float with get, set
             abstract member g: float with get, set
             abstract member b: float with get, set
             abstract member a: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (r: float, g: float, b: float, a: float) : hexParse__ = nativeOnly
+            static member Create (r: float, g: float, b: float, a: float) : HexParse = nativeOnly

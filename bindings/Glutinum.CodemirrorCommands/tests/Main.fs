@@ -17,7 +17,7 @@ let private run (command: StateCommand) (state: EditorState) =
     let mutable next = state
 
     let handled =
-        command (StateCommand.target.Create(state, (fun transaction -> next <- transaction.state)))
+        command (StateCommand.Target.Create(state, (fun transaction -> next <- transaction.state)))
 
     handled, next
 

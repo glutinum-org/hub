@@ -339,7 +339,7 @@ module Yargs =
                 /// Optionally <c>.alias()</c> can take an object that maps keys to aliases.
                 /// Each key of this object should be the canonical version of the option, and each value should be a string or an array of strings.
                 /// </summary>
-                abstract member alias: aliases: Yargs.index.yargs_.Argv.alias.aliases -> Yargs.index.yargs_.Argv<'T>
+                abstract member alias: aliases: Yargs.index.yargs_.Argv.Alias.Aliases -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Get the arguments as a plain old object.
                 ///
@@ -394,7 +394,7 @@ module Yargs =
                 /// <param name="global">
                 /// Indicates whether <c>check()</c> should be enabled both at the top-level and for each sub-command.
                 /// </param>
-                abstract member check: func: Yargs.index.yargs_.Argv.check.func<'T> * ?``global``: bool -> Yargs.index.yargs_.Argv<'T>
+                abstract member check: func: Yargs.index.yargs_.Argv.Check.Func<'T> * ?``global``: bool -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Limit valid values for key to a predefined set of choices, given as an array or as an individual value.
                 /// If this method is called multiple times, all enumerated values will be merged together.
@@ -981,7 +981,7 @@ module Yargs =
                 ///
                 /// Optionally <c>.conflicts()</c> can accept an object specifying multiple conflicting keys.
                 /// </summary>
-                abstract member conflicts: conflicts: Yargs.index.yargs_.Argv.conflicts.conflicts -> Yargs.index.yargs_.Argv<'T>
+                abstract member conflicts: conflicts: Yargs.index.yargs_.Argv.Conflicts.Conflicts -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Interpret <c>key</c> as a boolean flag, but set its parsed value to the number of flag occurrences rather than <c>true</c> or <c>false</c>. Default value is thus <c>0</c>.
                 /// </summary>
@@ -1079,7 +1079,7 @@ module Yargs =
                 ///
                 /// Optionally <c>.describe()</c> can take an object that maps keys to descriptions.
                 /// </summary>
-                abstract member describe: descriptions: Yargs.index.yargs_.Argv.describe.descriptions -> Yargs.index.yargs_.Argv<'T>
+                abstract member describe: descriptions: Yargs.index.yargs_.Argv.Describe.Descriptions -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Should yargs attempt to detect the os' locale? Defaults to <c>true</c>.
                 /// </summary>
@@ -1167,7 +1167,7 @@ module Yargs =
                 /// <param name="func">
                 /// Is called with the failure message that would have been printed, the Error instance originally thrown and yargs state when the failure occurred.
                 /// </param>
-                abstract member fail: func: Yargs.index.yargs_.Argv.fail.func<'T> -> Yargs.index.yargs_.Argv<'T>
+                abstract member fail: func: Yargs.index.yargs_.Argv.Fail.Func<'T> -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Method to execute when a failure occurs, rather than printing the failure message.
                 /// </summary>
@@ -1184,7 +1184,7 @@ module Yargs =
                 /// <param name="done">
                 /// The callback to be called with the resulting completions.
                 /// </param>
-                abstract member getCompletion: args: ResizeArray<string> * ``done``: Yargs.index.yargs_.Argv.getCompletion.``done`` -> Yargs.index.yargs_.Argv<'T>
+                abstract member getCompletion: args: ResizeArray<string> * ``done``: Yargs.index.yargs_.Argv.GetCompletion.Done -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Allows to programmatically get completion choices for any line.
                 /// </summary>
@@ -1283,7 +1283,7 @@ module Yargs =
                 ///
                 /// Optionally </c>.implies()` can accept an object specifying multiple implications.
                 /// </summary>
-                abstract member implies: implies: Yargs.index.yargs_.Argv.implies.implies -> Yargs.index.yargs_.Argv<'T>
+                abstract member implies: implies: Yargs.index.yargs_.Argv.Implies.Implies -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Return the locale that yargs is currently using.
                 ///
@@ -1331,7 +1331,7 @@ module Yargs =
                 ///
                 /// Optionally <c>.nargs()</c> can take an object of <c>key</c>/<c>narg</c> pairs.
                 /// </summary>
-                abstract member nargs: nargs: Yargs.index.yargs_.Argv.nargs.nargs -> Yargs.index.yargs_.Argv<'T>
+                abstract member nargs: nargs: Yargs.index.yargs_.Argv.Nargs.Nargs -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// The key provided represents a path and should have <c>path.normalize()</c> applied.
                 /// </summary>
@@ -1427,7 +1427,7 @@ module Yargs =
                 /// <summary>
                 /// Allows to configure advanced yargs features.
                 /// </summary>
-                abstract member parserConfiguration: configuration: Yargs.index.yargs_.Argv.parserConfiguration.configuration -> Yargs.index.yargs_.Argv<'T>
+                abstract member parserConfiguration: configuration: Yargs.index.yargs_.Argv.ParserConfiguration.Configuration -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Similar to <c>config()</c>, indicates that yargs should interpret the object from the specified key in package.json as a configuration object.
                 /// </summary>
@@ -1541,7 +1541,7 @@ module Yargs =
                 /// <param name="level">
                 ///
                 /// </param>
-                abstract member showVersion: ?level: Yargs.index.yargs_.Argv.showVersion.level -> Yargs.index.yargs_.Argv<'T>
+                abstract member showVersion: ?level: Yargs.index.yargs_.Argv.ShowVersion.Level -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Specifies either a single option key (string), or an array of options. If any of the options is present, yargs validation is skipped.
                 /// </summary>
@@ -1603,13 +1603,13 @@ module Yargs =
                 /// </summary>
                 abstract member string<'K>: key: ResizeArray<'K> -> Yargs.index.yargs_.Argv<obj>
                 abstract member terminalWidth: unit -> float
-                abstract member updateLocale: obj: Yargs.index.yargs_.Argv.updateLocale.obj -> Yargs.index.yargs_.Argv<'T>
+                abstract member updateLocale: obj: Yargs.index.yargs_.Argv.UpdateLocale.Obj -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Override the default strings used by yargs with the key/value pairs provided in obj
                 ///
                 /// If you explicitly specify a locale(), you should do so before calling <c>updateStrings()</c>.
                 /// </summary>
-                abstract member updateStrings: obj: Yargs.index.yargs_.Argv.updateStrings.obj -> Yargs.index.yargs_.Argv<'T>
+                abstract member updateStrings: obj: Yargs.index.yargs_.Argv.UpdateStrings.Obj -> Yargs.index.yargs_.Argv<'T>
                 /// <summary>
                 /// Set a usage message to show which commands to use.
                 /// Inside <c>message</c>, the string <c>$0</c> will get interpolated to the current script name or node command for the present script similar to how <c>$0</c> works in bash or perl.
@@ -1791,7 +1791,7 @@ module Yargs =
                 /// Accepts <c>commandObject</c>, <c>pathToFile</c>, and <c>filename</c> as arguments.
                 /// Returns <c>commandObject</c> to include the command; any falsy value to exclude/skip it.
                 /// </summary>
-                abstract member visit: Yargs.index.yargs_.RequireDirectoryOptions.visit option with get, set
+                abstract member visit: Yargs.index.yargs_.RequireDirectoryOptions.Visit option with get, set
                 /// <summary>
                 /// Whitelist certain modules
                 /// </summary>
@@ -1801,7 +1801,7 @@ module Yargs =
                 /// </summary>
                 abstract member exclude: U2<RegExp, (string -> bool)> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?recurse: bool, ?extensions: ResizeArray<string>, ?visit: Yargs.index.yargs_.RequireDirectoryOptions.visit, ?``include``: U2<RegExp, (string -> bool)>, ?exclude: U2<RegExp, (string -> bool)>) : RequireDirectoryOptions = nativeOnly
+                static member Create (?recurse: bool, ?extensions: ResizeArray<string>, ?visit: Yargs.index.yargs_.RequireDirectoryOptions.Visit, ?``include``: U2<RegExp, (string -> bool)>, ?exclude: U2<RegExp, (string -> bool)>) : RequireDirectoryOptions = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -1837,7 +1837,7 @@ module Yargs =
                 /// <summary>
                 /// string or object, require certain keys not to be set, see <c>conflicts()</c>
                 /// </summary>
-                abstract member conflicts: U3<string, ResizeArray<string>, Yargs.index.yargs_.Options.conflicts.U3.Case3> option with get, set
+                abstract member conflicts: U3<string, ResizeArray<string>, Yargs.index.yargs_.Options.Conflicts.U3.Case3> option with get, set
                 /// <summary>
                 /// boolean, interpret option as a count of boolean flags, see <c>count()</c>
                 /// </summary>
@@ -1891,7 +1891,7 @@ module Yargs =
                 /// <summary>
                 /// string or object, require certain keys to be set, see <c>implies()</c>
                 /// </summary>
-                abstract member implies: U3<string, ResizeArray<string>, Yargs.index.yargs_.Options.implies.U3.Case3> option with get, set
+                abstract member implies: U3<string, ResizeArray<string>, Yargs.index.yargs_.Options.Implies.U3.Case3> option with get, set
                 /// <summary>
                 /// number, specify how many arguments should be consumed for the option, see <c>nargs()</c>
                 /// </summary>
@@ -1920,9 +1920,9 @@ module Yargs =
                 /// boolean, interpret option as a string, see <c>string()</c>
                 /// </summary>
                 abstract member string: bool option with get, set
-                abstract member ``type``: Yargs.index.yargs_.Options.``type`` option with get, set
+                abstract member ``type``: Yargs.index.yargs_.Options.Type option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?alias: U2<string, ResizeArray<string>>, ?array: bool, ?boolean: bool, ?choices: Yargs.index.yargs_.Choices, ?coerce: (obj -> unit), ?config: bool, ?configParser: (string -> obj), ?conflicts: U3<string, ResizeArray<string>, Yargs.index.yargs_.Options.conflicts.U3.Case3>, ?count: bool, ?``default``: obj, ?defaultDescription: string, ?demand: U2<bool, string>, ?deprecate: U2<bool, string>, ?deprecated: U2<bool, string>, ?demandOption: U2<bool, string>, ?desc: string, ?describe: string, ?description: string, ?``global``: bool, ?group: string, ?hidden: bool, ?implies: U3<string, ResizeArray<string>, Yargs.index.yargs_.Options.implies.U3.Case3>, ?nargs: float, ?normalize: bool, ?number: bool, ?require: U2<bool, string>, ?required: U2<bool, string>, ?requiresArg: bool, ?skipValidation: bool, ?string: bool, ?``type``: Yargs.index.yargs_.Options.``type``) : Options = nativeOnly
+                static member Create (?alias: U2<string, ResizeArray<string>>, ?array: bool, ?boolean: bool, ?choices: Yargs.index.yargs_.Choices, ?coerce: (obj -> unit), ?config: bool, ?configParser: (string -> obj), ?conflicts: U3<string, ResizeArray<string>, Yargs.index.yargs_.Options.Conflicts.U3.Case3>, ?count: bool, ?``default``: obj, ?defaultDescription: string, ?demand: U2<bool, string>, ?deprecate: U2<bool, string>, ?deprecated: U2<bool, string>, ?demandOption: U2<bool, string>, ?desc: string, ?describe: string, ?description: string, ?``global``: bool, ?group: string, ?hidden: bool, ?implies: U3<string, ResizeArray<string>, Yargs.index.yargs_.Options.Implies.U3.Case3>, ?nargs: float, ?normalize: bool, ?number: bool, ?require: U2<bool, string>, ?required: U2<bool, string>, ?requiresArg: bool, ?skipValidation: bool, ?string: bool, ?``type``: Yargs.index.yargs_.Options.Type) : Options = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -1946,7 +1946,7 @@ module Yargs =
                 /// <summary>
                 /// string or object, require certain keys not to be set, see <c>conflicts()</c>
                 /// </summary>
-                abstract member conflicts: U3<string, ResizeArray<string>, Yargs.index.yargs_.PositionalOptions.conflicts.U3.Case3> option with get, set
+                abstract member conflicts: U3<string, ResizeArray<string>, Yargs.index.yargs_.PositionalOptions.Conflicts.U3.Case3> option with get, set
                 /// <summary>
                 /// value, set a default value for the option, see <c>default()</c>
                 /// </summary>
@@ -1970,14 +1970,14 @@ module Yargs =
                 /// <summary>
                 /// string or object, require certain keys to be set, see <c>implies()</c>
                 /// </summary>
-                abstract member implies: U3<string, ResizeArray<string>, Yargs.index.yargs_.PositionalOptions.implies.U3.Case3> option with get, set
+                abstract member implies: U3<string, ResizeArray<string>, Yargs.index.yargs_.PositionalOptions.Implies.U3.Case3> option with get, set
                 /// <summary>
                 /// boolean, apply path.normalize() to the option, see normalize()
                 /// </summary>
                 abstract member normalize: bool option with get, set
                 abstract member ``type``: Yargs.index.yargs_.PositionalOptionsType option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?alias: U2<string, ResizeArray<string>>, ?array: bool, ?choices: Yargs.index.yargs_.Choices, ?coerce: (obj -> unit), ?conflicts: U3<string, ResizeArray<string>, Yargs.index.yargs_.PositionalOptions.conflicts.U3.Case3>, ?``default``: obj, ?demandOption: U2<bool, string>, ?desc: string, ?describe: string, ?description: string, ?implies: U3<string, ResizeArray<string>, Yargs.index.yargs_.PositionalOptions.implies.U3.Case3>, ?normalize: bool, ?``type``: Yargs.index.yargs_.PositionalOptionsType) : PositionalOptions = nativeOnly
+                static member Create (?alias: U2<string, ResizeArray<string>>, ?array: bool, ?choices: Yargs.index.yargs_.Choices, ?coerce: (obj -> unit), ?conflicts: U3<string, ResizeArray<string>, Yargs.index.yargs_.PositionalOptions.Conflicts.U3.Case3>, ?``default``: obj, ?demandOption: U2<bool, string>, ?desc: string, ?describe: string, ?description: string, ?implies: U3<string, ResizeArray<string>, Yargs.index.yargs_.PositionalOptions.Implies.U3.Case3>, ?normalize: bool, ?``type``: Yargs.index.yargs_.PositionalOptionsType) : PositionalOptions = nativeOnly
 
             /// <summary>
             /// Convert literal string types like 'foo-bar' to 'FooBar'
@@ -2283,86 +2283,86 @@ module Yargs =
 
             module Argv =
 
-                module alias =
+                module Alias =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type aliases =
+                    type Aliases =
                         [<EmitIndexer>]
                         abstract member Item: shortName: string -> U2<string, ResizeArray<string>> with get, set
                         [<Emit("Object.fromEntries($0)")>]
-                        static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : aliases = nativeOnly
+                        static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : Aliases = nativeOnly
 
-                module check =
+                module Check =
 
-                    type func<'T> =
-                        delegate of argv: Yargs.index.yargs_.Arguments<'T> * aliases: Yargs.index.yargs_.Argv.check.func.aliases -> unit
+                    type Func<'T> =
+                        delegate of argv: Yargs.index.yargs_.Arguments<'T> * aliases: Yargs.index.yargs_.Argv.Check.Func.Aliases -> unit
 
-                    module func =
+                    module Func =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type aliases =
+                        type Aliases =
                             [<EmitIndexer>]
                             abstract member Item: alias: string -> string with get, set
                             [<Emit("Object.fromEntries($0)")>]
-                            static member Create (entries: seq<string * string>) : aliases = nativeOnly
+                            static member Create (entries: seq<string * string>) : Aliases = nativeOnly
 
-                module conflicts =
+                module Conflicts =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type conflicts =
+                    type Conflicts =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
                         [<Emit("Object.fromEntries($0)")>]
-                        static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : conflicts = nativeOnly
+                        static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : Conflicts = nativeOnly
 
-                module describe =
+                module Describe =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type descriptions =
+                    type Descriptions =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> string with get, set
                         [<Emit("Object.fromEntries($0)")>]
-                        static member Create (entries: seq<string * string>) : descriptions = nativeOnly
+                        static member Create (entries: seq<string * string>) : Descriptions = nativeOnly
 
-                module fail =
+                module Fail =
 
-                    type func<'T> =
+                    type Func<'T> =
                         delegate of msg: string * err: Exception * yargs: Yargs.index.yargs_.Argv<'T> -> unit
 
-                module getCompletion =
+                module GetCompletion =
 
-                    type ``done`` =
+                    type Done =
                         delegate of err: Exception option * completions: ResizeArray<string> -> unit
 
-                module implies =
+                module Implies =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type implies =
+                    type Implies =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
                         [<Emit("Object.fromEntries($0)")>]
-                        static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : implies = nativeOnly
+                        static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : Implies = nativeOnly
 
-                module nargs =
+                module Nargs =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type nargs =
+                    type Nargs =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> float with get, set
                         [<Emit("Object.fromEntries($0)")>]
-                        static member Create (entries: seq<string * float>) : nargs = nativeOnly
+                        static member Create (entries: seq<string * float>) : Nargs = nativeOnly
 
-                module parserConfiguration =
+                module ParserConfiguration =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type configuration =
+                    type Configuration =
                         /// <summary>
                         /// Should variables prefixed with --no be treated as negations? Default is <c>true</c>
                         /// </summary>
@@ -2440,62 +2440,62 @@ module Yargs =
                         /// </summary>
                         abstract member ``sort-commands``: bool option with get, set
 
-                module showVersion =
+                module ShowVersion =
 
                     [<RequireQualifiedAccess>]
                     [<Erase(CaseRules.None)>]
-                    type level =
+                    type Level =
                         | error
                         | log
                         | Case1 of (string -> unit)
 
                         [<Emit("$0")>]
-                        static member op_Implicit(value: (string -> unit)) : level = nativeOnly
+                        static member op_Implicit(value: (string -> unit)) : Level = nativeOnly
 
                         [<Emit("$0")>]
-                        static member op_ErasedCast(value: (string -> unit)) : level = nativeOnly
+                        static member op_ErasedCast(value: (string -> unit)) : Level = nativeOnly
 
                         /// Unchecked, the value as <c>Case1</c> whatever case it holds
                         [<Emit("$0")>]
                         member _.AsCase1: (string -> unit) = nativeOnly
 
-                module updateLocale =
+                module UpdateLocale =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type obj =
+                    type Obj =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> string with get, set
                         [<Emit("Object.fromEntries($0)")>]
-                        static member Create (entries: seq<string * string>) : obj = nativeOnly
+                        static member Create (entries: seq<string * string>) : Obj = nativeOnly
 
-                module updateStrings =
+                module UpdateStrings =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type obj =
+                    type Obj =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> string with get, set
                         [<Emit("Object.fromEntries($0)")>]
-                        static member Create (entries: seq<string * string>) : obj = nativeOnly
+                        static member Create (entries: seq<string * string>) : Obj = nativeOnly
 
             module RequireDirectoryOptions =
 
-                type visit =
+                type Visit =
                     delegate of commandObject: obj * ?pathToFile: string * ?filename: string -> unit
 
             module Options =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type ``type`` =
+                type Type =
                     | array
                     | count
                     | boolean
                     | number
                     | string
 
-                module conflicts =
+                module Conflicts =
 
                     module U3 =
 
@@ -2507,7 +2507,7 @@ module Yargs =
                             [<Emit("Object.fromEntries($0)")>]
                             static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : Case3 = nativeOnly
 
-                module implies =
+                module Implies =
 
                     module U3 =
 
@@ -2521,7 +2521,7 @@ module Yargs =
 
             module PositionalOptions =
 
-                module conflicts =
+                module Conflicts =
 
                     module U3 =
 
@@ -2533,7 +2533,7 @@ module Yargs =
                             [<Emit("Object.fromEntries($0)")>]
                             static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : Case3 = nativeOnly
 
-                module implies =
+                module Implies =
 
                     module U3 =
 
@@ -2556,18 +2556,6 @@ module Yargs =
                         abstract member Item: key: string -> Yargs.index.yargs_.Options with get, set
                         [<Emit("Object.fromEntries($0)")>]
                         static member Create (entries: seq<string * Yargs.index.yargs_.Options>) : Case1 = nativeOnly
-
-    module yargs =
-
-        [<AbstractClass>]
-        [<Erase>]
-        type Exports =
-            [<ImportDefault("yargs/yargs")>]
-            static member Yargs () : Yargs.index.yargs_.Argv = nativeOnly
-            [<ImportDefault("yargs/yargs")>]
-            static member Yargs (processArgs: ResizeArray<string>, ?cwd: string, ?parentRequire: obj) : Yargs.index.yargs_.Argv = nativeOnly
-            [<ImportDefault("yargs/yargs")>]
-            static member Yargs (processArgs: string, ?cwd: string, ?parentRequire: obj) : Yargs.index.yargs_.Argv = nativeOnly
 
 module YargsParser =
 
@@ -2619,17 +2607,17 @@ module YargsParser =
             /// <summary>
             /// The inferred list of aliases built by combining lists in opts.alias.
             /// </summary>
-            abstract member aliases: YargsParser.yargsParser_.DetailedArguments.aliases with get, set
+            abstract member aliases: YargsParser.yargsParser_.DetailedArguments.Aliases with get, set
             /// <summary>
             /// Any new aliases added via camel-case expansion.
             /// </summary>
-            abstract member newAliases: YargsParser.yargsParser_.DetailedArguments.newAliases with get, set
+            abstract member newAliases: YargsParser.yargsParser_.DetailedArguments.NewAliases with get, set
             /// <summary>
             /// The configuration loaded from the yargs stanza in package.json.
             /// </summary>
             abstract member configuration: YargsParser.yargsParser_.Configuration with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (argv: YargsParser.yargsParser_.Arguments, aliases: YargsParser.yargsParser_.DetailedArguments.aliases, newAliases: YargsParser.yargsParser_.DetailedArguments.newAliases, configuration: YargsParser.yargsParser_.Configuration, ?error: Exception) : DetailedArguments = nativeOnly
+            static member Create (argv: YargsParser.yargsParser_.Arguments, aliases: YargsParser.yargsParser_.DetailedArguments.Aliases, newAliases: YargsParser.yargsParser_.DetailedArguments.NewAliases, configuration: YargsParser.yargsParser_.Configuration, ?error: Exception) : DetailedArguments = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -2715,13 +2703,13 @@ module YargsParser =
             /// <summary>
             /// An object representing the set of aliases for a key: <c>{ alias: { foo: ['f']} }</c>.
             /// </summary>
-            abstract member alias: YargsParser.yargsParser_.Options.alias option with get, set
+            abstract member alias: YargsParser.yargsParser_.Options.Alias option with get, set
             /// <summary>
             /// Indicate that keys should be parsed as an array: <c>{ array: ['foo', 'bar'] }</c>.
             /// Indicate that keys should be parsed as an array and coerced to booleans / numbers:
             /// { array: [ { key: 'foo', boolean: true }, {key: 'bar', number: true} ] }`.
             /// </summary>
-            abstract member array: U2<ResizeArray<string>, ResizeArray<YargsParser.yargsParser_.Options.array.U2.Case2>> option with get, set
+            abstract member array: U2<ResizeArray<string>, ResizeArray<YargsParser.yargsParser_.Options.Array.U2.Case2>> option with get, set
             /// <summary>
             /// Arguments should be parsed as booleans: <c>{ boolean: ['x', 'y'] }</c>.
             /// </summary>
@@ -2729,16 +2717,16 @@ module YargsParser =
             /// <summary>
             /// Indicate a key that represents a path to a configuration file (this file will be loaded and parsed).
             /// </summary>
-            abstract member config: U3<string, ResizeArray<string>, YargsParser.yargsParser_.Options.config.U3.Case3> option with get, set
+            abstract member config: U3<string, ResizeArray<string>, YargsParser.yargsParser_.Options.Config.U3.Case3> option with get, set
             /// <summary>
             /// Provide configuration options to the yargs-parser.
             /// </summary>
-            abstract member configuration: YargsParser.yargsParser_.Options.configuration option with get, set
+            abstract member configuration: YargsParser.yargsParser_.Options.Configuration option with get, set
             /// <summary>
             /// Provide a custom synchronous function that returns a coerced value from the argument provided (or throws an error), e.g.
             /// <c>{ coerce: { foo: function (arg) { return modifiedArg } } }</c>.
             /// </summary>
-            abstract member coerce: YargsParser.yargsParser_.Options.coerce option with get, set
+            abstract member coerce: YargsParser.yargsParser_.Options.Coerce option with get, set
             /// <summary>
             /// Indicate a key that should be used as a counter, e.g., <c>-vvv = {v: 3}</c>.
             /// </summary>
@@ -2746,7 +2734,7 @@ module YargsParser =
             /// <summary>
             /// Provide default values for keys: <c>{ default: { x: 33, y: 'hello world!' } }</c>.
             /// </summary>
-            abstract member ``default``: YargsParser.yargsParser_.Options.``default`` option with get, set
+            abstract member ``default``: YargsParser.yargsParser_.Options.Default option with get, set
             /// <summary>
             /// Environment variables (<c>process.env</c>) with the prefix provided should be parsed.
             /// </summary>
@@ -2754,7 +2742,7 @@ module YargsParser =
             /// <summary>
             /// Specify that a key requires n arguments: <c>{ narg: {x: 2} }</c>.
             /// </summary>
-            abstract member narg: YargsParser.yargsParser_.Options.narg option with get, set
+            abstract member narg: YargsParser.yargsParser_.Options.Narg option with get, set
             /// <summary>
             /// <c>path.normalize()</c> will be applied to values set to this key.
             /// </summary>
@@ -2768,7 +2756,7 @@ module YargsParser =
             /// </summary>
             abstract member number: ResizeArray<string> option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?alias: YargsParser.yargsParser_.Options.alias, ?array: U2<ResizeArray<string>, ResizeArray<YargsParser.yargsParser_.Options.array.U2.Case2>>, ?boolean: ResizeArray<string>, ?config: U3<string, ResizeArray<string>, YargsParser.yargsParser_.Options.config.U3.Case3>, ?configuration: YargsParser.yargsParser_.Options.configuration, ?coerce: YargsParser.yargsParser_.Options.coerce, ?count: ResizeArray<string>, ?``default``: YargsParser.yargsParser_.Options.``default``, ?envPrefix: string, ?narg: YargsParser.yargsParser_.Options.narg, ?normalize: ResizeArray<string>, ?string: ResizeArray<string>, ?number: ResizeArray<string>) : Options = nativeOnly
+            static member Create (?alias: YargsParser.yargsParser_.Options.Alias, ?array: U2<ResizeArray<string>, ResizeArray<YargsParser.yargsParser_.Options.Array.U2.Case2>>, ?boolean: ResizeArray<string>, ?config: U3<string, ResizeArray<string>, YargsParser.yargsParser_.Options.Config.U3.Case3>, ?configuration: YargsParser.yargsParser_.Options.Configuration, ?coerce: YargsParser.yargsParser_.Options.Coerce, ?count: ResizeArray<string>, ?``default``: YargsParser.yargsParser_.Options.Default, ?envPrefix: string, ?narg: YargsParser.yargsParser_.Options.Narg, ?normalize: ResizeArray<string>, ?string: ResizeArray<string>, ?number: ResizeArray<string>) : Options = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -2786,33 +2774,33 @@ module YargsParser =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type aliases =
+            type Aliases =
                 [<EmitIndexer>]
                 abstract member Item: alias: string -> ResizeArray<string> with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * ResizeArray<string>>) : aliases = nativeOnly
+                static member Create (entries: seq<string * ResizeArray<string>>) : Aliases = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type newAliases =
+            type NewAliases =
                 [<EmitIndexer>]
                 abstract member Item: alias: string -> bool with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * bool>) : newAliases = nativeOnly
+                static member Create (entries: seq<string * bool>) : NewAliases = nativeOnly
 
         module Options =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type alias =
+            type Alias =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : alias = nativeOnly
+                static member Create (entries: seq<string * U2<string, ResizeArray<string>>>) : Alias = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type configuration =
+            type Configuration =
                 /// <summary>
                 /// Should variables prefixed with --no be treated as negations? Default is <c>true</c>
                 /// </summary>
@@ -2888,29 +2876,29 @@ module YargsParser =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type coerce =
+            type Coerce =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> (obj -> unit) with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * (obj -> unit)>) : coerce = nativeOnly
+                static member Create (entries: seq<string * (obj -> unit)>) : Coerce = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type ``default`` =
+            type Default =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> obj with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * obj>) : ``default`` = nativeOnly
+                static member Create (entries: seq<string * obj>) : Default = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type narg =
+            type Narg =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> float with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * float>) : narg = nativeOnly
+                static member Create (entries: seq<string * float>) : Narg = nativeOnly
 
-            module array =
+            module Array =
 
                 module U2 =
 
@@ -2923,7 +2911,7 @@ module YargsParser =
                         [<ParamObject; Emit("$0")>]
                         static member Create (key: string, ?boolean: bool, ?number: bool) : Case2 = nativeOnly
 
-            module config =
+            module Config =
 
                 module U3 =
 

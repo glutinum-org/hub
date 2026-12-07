@@ -169,11 +169,11 @@ module DateFns =
         [<Import("formatDate", "date-fns")>]
         static member formatDate (date: string, formatStr: string, ?options: DateFns.FormatOptions) : string = nativeOnly
         [<Import("formatters", "date-fns")>]
-        static member inline formatters: DateFns.Exports.formatters__.Type = nativeOnly
+        static member inline formatters: DateFns.Exports.Formatters.Type = nativeOnly
         [<Import("lightFormatters", "date-fns")>]
-        static member inline lightFormatters: DateFns.Exports.lightFormatters__.Type = nativeOnly
+        static member inline lightFormatters: DateFns.Exports.LightFormatters.Type = nativeOnly
         [<Import("longFormatters", "date-fns")>]
-        static member inline longFormatters: DateFns.Exports.longFormatters__.Type = nativeOnly
+        static member inline longFormatters: DateFns.Exports.LongFormatters.Type = nativeOnly
         /// <example>
         /// // Add the following duration to 1 September 2014, 10:19:50
         /// const result = add(new Date(2014, 8, 1, 10, 19, 50), {
@@ -18172,7 +18172,7 @@ module DateFns =
         [<Import("parse", "date-fns")>]
         static member parse<'DateType, 'ResultDate> (dateStr: string, formatStr: string, referenceDate: string, ?options: DateFns.ParseOptions<'ResultDate>) : 'ResultDate = nativeOnly
         [<Import("parsers", "date-fns")>]
-        static member inline parsers: DateFns.Exports.parsers__.Type = nativeOnly
+        static member inline parsers: DateFns.Exports.Parsers.Type = nativeOnly
         /// <example>
         /// // Convert string '2014-02-11T11:30:30' to date:
         /// const result = parseISO('2014-02-11T11:30:30')
@@ -22544,7 +22544,7 @@ module DateFns =
         /// <summary>
         /// The locale to use in the function.
         /// </summary>
-        abstract member locale: DefaultOptions.locale option with get, set
+        abstract member locale: DefaultOptions.Locale option with get, set
         /// <summary>
         /// Which day the week starts on.
         /// </summary>
@@ -23370,9 +23370,9 @@ module DateFns =
         /// <summary>
         /// The number of digits after the decimal point after seconds, defaults to 0
         /// </summary>
-        abstract member fractionDigits: FormatRFC3339Options.fractionDigits option with get, set
+        abstract member fractionDigits: FormatRFC3339Options.FractionDigits option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?``in``: DateFns.ContextFn<Date>, ?fractionDigits: FormatRFC3339Options.fractionDigits) : FormatRFC3339Options = nativeOnly
+        static member Create (?``in``: DateFns.ContextFn<Date>, ?fractionDigits: FormatRFC3339Options.FractionDigits) : FormatRFC3339Options = nativeOnly
 
     /// <summary>
     /// The <see href="formatRelative">formatRelative</see> function options.
@@ -24218,9 +24218,9 @@ module DateFns =
         /// The distance vector. -1 represents past and 1 future. Tells which suffix
         /// to use.
         /// </summary>
-        abstract member comparison: FormatDistanceFnOptions.comparison option with get, set
+        abstract member comparison: FormatDistanceFnOptions.Comparison option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?addSuffix: bool, ?comparison: FormatDistanceFnOptions.comparison) : FormatDistanceFnOptions = nativeOnly
+        static member Create (?addSuffix: bool, ?comparison: FormatDistanceFnOptions.Comparison) : FormatDistanceFnOptions = nativeOnly
 
     /// <summary>
     /// The function used inside the <see href="FormatDistanceFn">FormatDistanceFn</see> function, implementing
@@ -24407,9 +24407,9 @@ module DateFns =
         /// <summary>
         /// The function that can preprocess parts/tokens *
         /// </summary>
-        abstract member preprocessor: Localize.preprocessor<obj> option with get, set
+        abstract member preprocessor: Localize.Preprocessor<obj> option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (ordinalNumber: DateFns.LocalizeFn<float>, era: DateFns.LocalizeFn<DateFns.Era>, quarter: DateFns.LocalizeFn<DateFns.Quarter>, month: DateFns.LocalizeFn<DateFns.Month>, day: DateFns.LocalizeFn<DateFns.Day>, dayPeriod: DateFns.LocalizeFn<DateFns.LocaleDayPeriod>, ?preprocessor: Localize.preprocessor<obj>) : Localize = nativeOnly
+        static member Create (ordinalNumber: DateFns.LocalizeFn<float>, era: DateFns.LocalizeFn<DateFns.Era>, quarter: DateFns.LocalizeFn<DateFns.Quarter>, month: DateFns.LocalizeFn<DateFns.Month>, day: DateFns.LocalizeFn<DateFns.Day>, dayPeriod: DateFns.LocalizeFn<DateFns.LocaleDayPeriod>, ?preprocessor: Localize.Preprocessor<obj>) : Localize = nativeOnly
 
     /// <summary>
     /// Individual localize function. Part of <see href="Localize">Localize</see>.
@@ -24445,13 +24445,13 @@ module DateFns =
         /// should make grammatical sense as is and formatting: the result is a part
         /// of the formatted string. See: https://date-fns.org/docs/I18n-Contribution-Guide
         /// </summary>
-        abstract member context: LocalizeFnOptions.context option with get, set
+        abstract member context: LocalizeFnOptions.Context option with get, set
         /// <summary>
         /// The unit to format
         /// </summary>
         abstract member unit: DateFns.LocaleUnit option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?width: DateFns.LocaleWidth, ?context: LocalizeFnOptions.context, ?unit: DateFns.LocaleUnit) : LocalizeFnOptions = nativeOnly
+        static member Create (?width: DateFns.LocaleWidth, ?context: LocalizeFnOptions.Context, ?unit: DateFns.LocaleUnit) : LocalizeFnOptions = nativeOnly
 
     /// <summary>
     /// The object with functions used to match and parse various localized values.
@@ -24462,29 +24462,29 @@ module DateFns =
         /// <summary>
         /// The function that parses a localized ordinal number.
         /// </summary>
-        abstract member ordinalNumber: str: string * ?options: Match.ordinalNumber.options -> DateFns.MatchFnResult<float> option
+        abstract member ordinalNumber: str: string * ?options: Match.OrdinalNumber.Options -> DateFns.MatchFnResult<float> option
         /// <summary>
         /// The function that parses a localized era.
         /// </summary>
-        abstract member era: str: string * ?options: Match.era.options -> DateFns.MatchFnResult<DateFns.Era> option
+        abstract member era: str: string * ?options: Match.Era.Options -> DateFns.MatchFnResult<DateFns.Era> option
         /// <summary>
         /// The function that parses a localized quarter.
         /// </summary>
-        abstract member quarter: str: string * ?options: Match.quarter.options -> DateFns.MatchFnResult<DateFns.Quarter> option
+        abstract member quarter: str: string * ?options: Match.Quarter.Options -> DateFns.MatchFnResult<DateFns.Quarter> option
         /// <summary>
         /// The function that parses a localized month.
         /// </summary>
-        abstract member month: str: string * ?options: Match.month.options -> DateFns.MatchFnResult<DateFns.Month> option
+        abstract member month: str: string * ?options: Match.Month.Options -> DateFns.MatchFnResult<DateFns.Month> option
         /// <summary>
         /// The function that parses a localized day of the week.
         /// </summary>
-        abstract member day: str: string * ?options: Match.day.options -> DateFns.MatchFnResult<DateFns.Day> option
+        abstract member day: str: string * ?options: Match.Day.Options -> DateFns.MatchFnResult<DateFns.Day> option
         /// <summary>
         /// The function that parses a localized time of the day.
         /// </summary>
-        abstract member dayPeriod: str: string * ?options: Match.dayPeriod.options -> DateFns.MatchFnResult<DateFns.LocaleDayPeriod> option
+        abstract member dayPeriod: str: string * ?options: Match.DayPeriod.Options -> DateFns.MatchFnResult<DateFns.LocaleDayPeriod> option
         [<ParamObject; Emit("$0")>]
-        static member Create (ordinalNumber: DateFns.MatchFn<float, Match.ordinalNumber>, era: DateFns.MatchFn<DateFns.Era>, quarter: DateFns.MatchFn<DateFns.Quarter>, month: DateFns.MatchFn<DateFns.Month>, day: DateFns.MatchFn<DateFns.Day>, dayPeriod: DateFns.MatchFn<DateFns.LocaleDayPeriod>) : Match = nativeOnly
+        static member Create (ordinalNumber: DateFns.MatchFn<float, Match.OrdinalNumber>, era: DateFns.MatchFn<DateFns.Era>, quarter: DateFns.MatchFn<DateFns.Quarter>, month: DateFns.MatchFn<DateFns.Month>, day: DateFns.MatchFn<DateFns.Day>, dayPeriod: DateFns.MatchFn<DateFns.LocaleDayPeriod>) : Match = nativeOnly
 
     /// <summary>
     /// The match function. Part of <see href="Match">Match</see>. Implements matcher for particular
@@ -24506,7 +24506,7 @@ module DateFns =
     /// The match result or null if match failed
     /// </returns>
     type MatchFn<'Result, 'ExtraOptions> =
-        delegate of str: string * ?options: MatchFn.options<'Result> -> DateFns.MatchFnResult<'Result> option
+        delegate of str: string * ?options: MatchFn.Options<'Result> -> DateFns.MatchFnResult<'Result> option
 
     /// <summary>
     /// The <see href="MatchFn">MatchFn</see> function options.
@@ -24804,10 +24804,10 @@ module DateFns =
     [<AllowNullLiteral>]
     [<Interface>]
     type Parser<'Value> =
-        abstract member incompatibleTokens: Parser.incompatibleTokens with get, set
+        abstract member incompatibleTokens: Parser.IncompatibleTokens with get, set
         abstract member priority: float with get, set
         abstract member subPriority: float option with get, set
-        abstract member run: dateString: string * token: string * ``match``: DateFns.Match * options: DateFns.ParserOptions -> Parser.run<'Value> option
+        abstract member run: dateString: string * token: string * ``match``: DateFns.Match * options: DateFns.ParserOptions -> Parser.Run<'Value> option
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -24847,7 +24847,7 @@ module DateFns =
         /// <summary>
         /// The locale to use in the function.
         /// </summary>
-        abstract member locale: ParserOptions.locale option with get, set
+        abstract member locale: ParserOptions.Locale option with get, set
         /// <summary>
         /// See <see href="FirstWeekContainsDate">FirstWeekContainsDate</see> for more details.
         /// </summary>
@@ -24857,7 +24857,7 @@ module DateFns =
         /// </summary>
         abstract member weekStartsOn: DateFns.Day option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?locale: ParserOptions.locale, ?firstWeekContainsDate: DateFns.FirstWeekContainsDate, ?weekStartsOn: DateFns.Day) : ParserOptions = nativeOnly
+        static member Create (?locale: ParserOptions.Locale, ?firstWeekContainsDate: DateFns.FirstWeekContainsDate, ?weekStartsOn: DateFns.Day) : ParserOptions = nativeOnly
 
     type ParseResult<'TValue> =
         ParseResult.Value<'TValue> option
@@ -24872,9 +24872,9 @@ module DateFns =
         /// <summary>
         /// The additional number of digits in the extended year format
         /// </summary>
-        abstract member additionalDigits: ParseISOOptions.additionalDigits option with get, set
+        abstract member additionalDigits: ParseISOOptions.AdditionalDigits option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?``in``: DateFns.ContextFn<'DateType>, ?additionalDigits: ParseISOOptions.additionalDigits) : ParseISOOptions<'DateType> = nativeOnly
+        static member Create (?``in``: DateFns.ContextFn<'DateType>, ?additionalDigits: ParseISOOptions.AdditionalDigits) : ParseISOOptions<'DateType> = nativeOnly
 
     /// <summary>
     /// The <see href="parseJSON">parseJSON</see> function options.
@@ -25917,17 +25917,17 @@ module DateFns =
             module formatters =
 
                 type Formatter =
-                    delegate of date: Date * token: string * localize: DateFns.Localize * options: DateFns._lib.format.formatters.Formatter.options -> string
+                    delegate of date: Date * token: string * localize: DateFns.Localize * options: DateFns._lib.format.formatters.Formatter.Options -> string
 
                 module Formatter =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type options =
+                    type Options =
                         /// <summary>
                         /// The locale to use in the function.
                         /// </summary>
-                        abstract member locale: DateFns._lib.format.formatters.Formatter.options.locale option with get, set
+                        abstract member locale: DateFns._lib.format.formatters.Formatter.Options.Locale option with get, set
                         /// <summary>
                         /// Which day the week starts on.
                         /// </summary>
@@ -25937,19 +25937,19 @@ module DateFns =
                         /// </summary>
                         abstract member firstWeekContainsDate: DateFns.FirstWeekContainsDate option with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (?locale: DateFns._lib.format.formatters.Formatter.options.locale, ?weekStartsOn: DateFns.Day, ?firstWeekContainsDate: DateFns.FirstWeekContainsDate) : options = nativeOnly
+                        static member Create (?locale: DateFns._lib.format.formatters.Formatter.Options.Locale, ?weekStartsOn: DateFns.Day, ?firstWeekContainsDate: DateFns.FirstWeekContainsDate) : Options = nativeOnly
 
-                    module options =
+                    module Options =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type locale =
+                        type Locale =
                             /// <summary>
                             /// An object with locale options
                             /// </summary>
                             abstract member options: DateFns.LocaleOptions option with get, set
                             [<ParamObject; Emit("$0")>]
-                            static member Create (?options: DateFns.LocaleOptions) : locale = nativeOnly
+                            static member Create (?options: DateFns.LocaleOptions) : Locale = nativeOnly
 
             module longFormatters =
 
@@ -34805,9 +34805,9 @@ module DateFns =
         [<Erase>]
         type Exports =
             [<Import("formatters", "date-fns/format")>]
-            static member inline formatters: DateFns.format.Exports.formatters__.Type = nativeOnly
+            static member inline formatters: DateFns.format.Exports.Formatters.Type = nativeOnly
             [<Import("longFormatters", "date-fns/format")>]
-            static member inline longFormatters: DateFns.format.Exports.longFormatters__.Type = nativeOnly
+            static member inline longFormatters: DateFns.format.Exports.LongFormatters.Type = nativeOnly
             /// <remarks>
             /// Throws:
             /// -------
@@ -34990,7 +34990,7 @@ module DateFns =
 
         module Exports =
 
-            module formatters__ =
+            module Formatters =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -35000,7 +35000,7 @@ module DateFns =
                     [<Emit("Object.fromEntries($0)")>]
                     static member Create (entries: seq<string * DateFns._lib.format.formatters.Formatter>) : Type = nativeOnly
 
-            module longFormatters__ =
+            module LongFormatters =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -37068,14 +37068,14 @@ module DateFns =
             /// <summary>
             /// The number of digits after the decimal point after seconds, defaults to 0
             /// </summary>
-            abstract member fractionDigits: DateFns.formatRFC3339.FormatRFC3339Options.fractionDigits option with get, set
+            abstract member fractionDigits: DateFns.formatRFC3339.FormatRFC3339Options.FractionDigits option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?``in``: DateFns.ContextFn<Date>, ?fractionDigits: DateFns.formatRFC3339.FormatRFC3339Options.fractionDigits) : FormatRFC3339Options = nativeOnly
+            static member Create (?``in``: DateFns.ContextFn<Date>, ?fractionDigits: DateFns.formatRFC3339.FormatRFC3339Options.FractionDigits) : FormatRFC3339Options = nativeOnly
 
         module FormatRFC3339Options =
 
             [<RequireQualifiedAccess>]
-            type fractionDigits =
+            type FractionDigits =
                 | ``0`` = 0
                 | ``1`` = 1
                 | ``2`` = 2
@@ -49854,7 +49854,7 @@ module DateFns =
         [<Erase>]
         type Exports =
             [<Import("lightFormatters", "date-fns/lightFormat")>]
-            static member inline lightFormatters: DateFns.lightFormat.Exports.lightFormatters__.Type = nativeOnly
+            static member inline lightFormatters: DateFns.lightFormat.Exports.LightFormatters.Type = nativeOnly
             /// <remarks>
             /// Throws:
             /// -------
@@ -49927,7 +49927,7 @@ module DateFns =
 
         module Exports =
 
-            module lightFormatters__ =
+            module LightFormatters =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -49942,32 +49942,23 @@ module DateFns =
                     abstract member s: date: Date * token: string -> string
                     abstract member S: date: Date * token: string -> string
                     [<ParamObject; Emit("$0")>]
-                    static member Create (y: DateFns.lightFormat.Exports.lightFormatters__.Type.y, M: DateFns.lightFormat.Exports.lightFormatters__.Type.M, d: DateFns.lightFormat.Exports.lightFormatters__.Type.d, a: DateFns.lightFormat.Exports.lightFormatters__.Type.a, h: DateFns.lightFormat.Exports.lightFormatters__.Type.h, H: DateFns.lightFormat.Exports.lightFormatters__.Type.H, m: DateFns.lightFormat.Exports.lightFormatters__.Type.m, s: DateFns.lightFormat.Exports.lightFormatters__.Type.s, S: DateFns.lightFormat.Exports.lightFormatters__.Type.S) : Type = nativeOnly
+                    static member Create (y: DateFns.lightFormat.Exports.LightFormatters.Type.Y, M: DateFns.lightFormat.Exports.LightFormatters.Type.M, d: DateFns.lightFormat.Exports.LightFormatters.Type.D, a: DateFns.lightFormat.Exports.LightFormatters.Type.A, h: DateFns.lightFormat.Exports.LightFormatters.Type.H, H: DateFns.lightFormat.Exports.LightFormatters.Type.H, m: DateFns.lightFormat.Exports.LightFormatters.Type.M, s: DateFns.lightFormat.Exports.LightFormatters.Type.S, S: DateFns.lightFormat.Exports.LightFormatters.Type.S) : Type = nativeOnly
 
                 module Type =
 
-                    type y =
+                    type Y =
                         delegate of date: Date * token: string -> string
 
                     type M =
                         delegate of date: Date * token: string -> string
 
-                    type d =
+                    type D =
                         delegate of date: Date * token: string -> string
 
-                    type a =
-                        delegate of date: Date * token: string -> string
-
-                    type h =
+                    type A =
                         delegate of date: Date * token: string -> string
 
                     type H =
-                        delegate of date: Date * token: string -> string
-
-                    type m =
-                        delegate of date: Date * token: string -> string
-
-                    type s =
                         delegate of date: Date * token: string -> string
 
                     type S =
@@ -52027,9 +52018,9 @@ module DateFns =
         [<Erase>]
         type Exports =
             [<Import("longFormatters", "date-fns/parse")>]
-            static member inline longFormatters: DateFns.parse.Exports.longFormatters__.Type = nativeOnly
+            static member inline longFormatters: DateFns.parse.Exports.LongFormatters.Type = nativeOnly
             [<Import("parsers", "date-fns/parse")>]
-            static member inline parsers: DateFns.parse.Exports.parsers__.Type = nativeOnly
+            static member inline parsers: DateFns.parse.Exports.Parsers.Type = nativeOnly
             /// <remarks>
             /// Throws:
             /// -------
@@ -52221,7 +52212,7 @@ module DateFns =
 
         module Exports =
 
-            module longFormatters__ =
+            module LongFormatters =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -52229,7 +52220,7 @@ module DateFns =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> DateFns._lib.format.longFormatters.LongFormatter with get, set
 
-            module parsers__ =
+            module Parsers =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -52281,9 +52272,9 @@ module DateFns =
             /// <summary>
             /// The additional number of digits in the extended year format
             /// </summary>
-            abstract member additionalDigits: DateFns.parseISO.ParseISOOptions.additionalDigits option with get, set
+            abstract member additionalDigits: DateFns.parseISO.ParseISOOptions.AdditionalDigits option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?``in``: DateFns.ContextFn<'DateType>, ?additionalDigits: DateFns.parseISO.ParseISOOptions.additionalDigits) : ParseISOOptions<'DateType> = nativeOnly
+            static member Create (?``in``: DateFns.ContextFn<'DateType>, ?additionalDigits: DateFns.parseISO.ParseISOOptions.AdditionalDigits) : ParseISOOptions<'DateType> = nativeOnly
 
         type ParseISOOptions =
             ParseISOOptions<Date>
@@ -52291,7 +52282,7 @@ module DateFns =
         module ParseISOOptions =
 
             [<RequireQualifiedAccess>]
-            type additionalDigits =
+            type AdditionalDigits =
                 | ``0`` = 0
                 | ``1`` = 1
                 | ``2`` = 2
@@ -58256,7 +58247,7 @@ module DateFns =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type locale =
+        type Locale =
             interface end
 
     module FormatOptions =
@@ -58271,7 +58262,7 @@ module DateFns =
     module FormatRFC3339Options =
 
         [<RequireQualifiedAccess>]
-        type fractionDigits =
+        type FractionDigits =
             | ``0`` = 0
             | ``1`` = 1
             | ``2`` = 2
@@ -58299,7 +58290,7 @@ module DateFns =
     module FormatDistanceFnOptions =
 
         [<RequireQualifiedAccess>]
-        type comparison =
+        type Comparison =
             | _MINUS_1 = -1
             | ``0`` = 0
             | ``1`` = 1
@@ -58314,24 +58305,24 @@ module DateFns =
 
     module Localize =
 
-        type preprocessor<'DateType> =
+        type Preprocessor<'DateType> =
             delegate of date: 'DateType * parts: ResizeArray<DateFns.FormatPart> -> ResizeArray<DateFns.FormatPart>
 
     module LocalizeFnOptions =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type context =
+        type Context =
             | formatting
             | standalone
 
     module Match =
 
-        module ordinalNumber =
+        module OrdinalNumber =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// The width to use matching the value, defines how short or long
                 /// the matched string might be.
@@ -58346,13 +58337,13 @@ module DateFns =
                 [<Obsolete("Map the value manually instead.")>]
                 abstract member valueCallback: DateFns.MatchValueCallback<string, float> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, float>) : options = nativeOnly
+                static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, float>) : Options = nativeOnly
 
-        module era =
+        module Era =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// The width to use matching the value, defines how short or long
                 /// the matched string might be.
@@ -58367,13 +58358,13 @@ module DateFns =
                 [<Obsolete("Map the value manually instead.")>]
                 abstract member valueCallback: DateFns.MatchValueCallback<string, DateFns.Era> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, DateFns.Era>) : options = nativeOnly
+                static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, DateFns.Era>) : Options = nativeOnly
 
-        module quarter =
+        module Quarter =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// The width to use matching the value, defines how short or long
                 /// the matched string might be.
@@ -58388,13 +58379,13 @@ module DateFns =
                 [<Obsolete("Map the value manually instead.")>]
                 abstract member valueCallback: DateFns.MatchValueCallback<string, DateFns.Quarter> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, DateFns.Quarter>) : options = nativeOnly
+                static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, DateFns.Quarter>) : Options = nativeOnly
 
-        module month =
+        module Month =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// The width to use matching the value, defines how short or long
                 /// the matched string might be.
@@ -58409,13 +58400,13 @@ module DateFns =
                 [<Obsolete("Map the value manually instead.")>]
                 abstract member valueCallback: DateFns.MatchValueCallback<string, DateFns.Month> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, DateFns.Month>) : options = nativeOnly
+                static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, DateFns.Month>) : Options = nativeOnly
 
-        module day =
+        module Day =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// The width to use matching the value, defines how short or long
                 /// the matched string might be.
@@ -58430,13 +58421,13 @@ module DateFns =
                 [<Obsolete("Map the value manually instead.")>]
                 abstract member valueCallback: DateFns.MatchValueCallback<string, DateFns.Day> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, DateFns.Day>) : options = nativeOnly
+                static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, DateFns.Day>) : Options = nativeOnly
 
-        module dayPeriod =
+        module DayPeriod =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// The width to use matching the value, defines how short or long
                 /// the matched string might be.
@@ -58451,14 +58442,14 @@ module DateFns =
                 [<Obsolete("Map the value manually instead.")>]
                 abstract member valueCallback: DateFns.MatchValueCallback<string, DateFns.LocaleDayPeriod> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, DateFns.LocaleDayPeriod>) : options = nativeOnly
+                static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, DateFns.LocaleDayPeriod>) : Options = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type ordinalNumber =
+        type OrdinalNumber =
             abstract member unit: DateFns.LocaleUnit with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (unit: DateFns.LocaleUnit) : ordinalNumber = nativeOnly
+            static member Create (unit: DateFns.LocaleUnit) : OrdinalNumber = nativeOnly
 
     module MatchFn =
 
@@ -58470,7 +58461,7 @@ module DateFns =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options<'Result> =
+        type Options<'Result> =
             /// <summary>
             /// The width to use matching the value, defines how short or long
             /// the matched string might be.
@@ -58485,7 +58476,7 @@ module DateFns =
             [<Obsolete("Map the value manually instead.")>]
             abstract member valueCallback: DateFns.MatchValueCallback<string, 'Result> option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, 'Result>) : options<'Result> = nativeOnly
+            static member Create (?width: DateFns.LocaleWidth, ?valueCallback: DateFns.MatchValueCallback<string, 'Result>) : Options<'Result> = nativeOnly
 
     module ParseOptions =
 
@@ -58500,15 +58491,15 @@ module DateFns =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type incompatibleTokens =
+        type IncompatibleTokens =
             | [<CompiledName("*")>] _STAR_
             | Case1 of ResizeArray<string>
 
             [<Emit("$0")>]
-            static member op_Implicit(value: ResizeArray<string>) : incompatibleTokens = nativeOnly
+            static member op_Implicit(value: ResizeArray<string>) : IncompatibleTokens = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: ResizeArray<string>) : incompatibleTokens = nativeOnly
+            static member op_ErasedCast(value: ResizeArray<string>) : IncompatibleTokens = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
@@ -58516,23 +58507,23 @@ module DateFns =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type run<'Value> =
+        type Run<'Value> =
             abstract member setter: DateFns.ValueSetter<'Value> with get, set
             abstract member rest: string with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (setter: DateFns.ValueSetter<'Value>, rest: string) : run<'Value> = nativeOnly
+            static member Create (setter: DateFns.ValueSetter<'Value>, rest: string) : Run<'Value> = nativeOnly
 
     module ParserOptions =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type locale =
+        type Locale =
             /// <summary>
             /// An object with locale options
             /// </summary>
             abstract member options: DateFns.LocaleOptions option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?options: DateFns.LocaleOptions) : locale = nativeOnly
+            static member Create (?options: DateFns.LocaleOptions) : Locale = nativeOnly
 
     module ParseResult =
 
@@ -58547,14 +58538,14 @@ module DateFns =
     module ParseISOOptions =
 
         [<RequireQualifiedAccess>]
-        type additionalDigits =
+        type AdditionalDigits =
             | ``0`` = 0
             | ``1`` = 1
             | ``2`` = 2
 
     module Exports =
 
-        module formatters__ =
+        module Formatters =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -58564,7 +58555,7 @@ module DateFns =
                 [<Emit("Object.fromEntries($0)")>]
                 static member Create (entries: seq<string * DateFns._lib.format.formatters.Formatter>) : Type = nativeOnly
 
-        module lightFormatters__ =
+        module LightFormatters =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -58579,38 +58570,29 @@ module DateFns =
                 abstract member s: date: Date * token: string -> string
                 abstract member S: date: Date * token: string -> string
                 [<ParamObject; Emit("$0")>]
-                static member Create (y: DateFns.Exports.lightFormatters__.Type.y, M: DateFns.Exports.lightFormatters__.Type.M, d: DateFns.Exports.lightFormatters__.Type.d, a: DateFns.Exports.lightFormatters__.Type.a, h: DateFns.Exports.lightFormatters__.Type.h, H: DateFns.Exports.lightFormatters__.Type.H, m: DateFns.Exports.lightFormatters__.Type.m, s: DateFns.Exports.lightFormatters__.Type.s, S: DateFns.Exports.lightFormatters__.Type.S) : Type = nativeOnly
+                static member Create (y: DateFns.Exports.LightFormatters.Type.Y, M: DateFns.Exports.LightFormatters.Type.M, d: DateFns.Exports.LightFormatters.Type.D, a: DateFns.Exports.LightFormatters.Type.A, h: DateFns.Exports.LightFormatters.Type.H, H: DateFns.Exports.LightFormatters.Type.H, m: DateFns.Exports.LightFormatters.Type.M, s: DateFns.Exports.LightFormatters.Type.S, S: DateFns.Exports.LightFormatters.Type.S) : Type = nativeOnly
 
             module Type =
 
-                type y =
+                type Y =
                     delegate of date: Date * token: string -> string
 
                 type M =
                     delegate of date: Date * token: string -> string
 
-                type d =
+                type D =
                     delegate of date: Date * token: string -> string
 
-                type a =
-                    delegate of date: Date * token: string -> string
-
-                type h =
+                type A =
                     delegate of date: Date * token: string -> string
 
                 type H =
                     delegate of date: Date * token: string -> string
 
-                type m =
-                    delegate of date: Date * token: string -> string
-
-                type s =
-                    delegate of date: Date * token: string -> string
-
                 type S =
                     delegate of date: Date * token: string -> string
 
-        module longFormatters__ =
+        module LongFormatters =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -58618,7 +58600,7 @@ module DateFns =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> DateFns._lib.format.longFormatters.LongFormatter with get, set
 
-        module parsers__ =
+        module Parsers =
 
             [<AllowNullLiteral>]
             [<Interface>]

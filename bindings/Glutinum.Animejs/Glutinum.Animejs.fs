@@ -33,23 +33,43 @@ module Animejs =
         /// <param name="targets">
         ///
         /// </param>
-        [<Import("$", "animejs")>]
+        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
         static member ``$`` (targets: Glutinum.Web.HTMLElement) : Animejs.DOMTargetsArray = nativeOnly
         /// <param name="targets">
         ///
         /// </param>
-        [<Import("$", "animejs")>]
+        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
+        static member ``$``<'Overload> (targets: Glutinum.Web.HTMLElement) : Animejs.TargetsArray = nativeOnly
+        /// <param name="targets">
+        ///
+        /// </param>
+        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
         static member ``$`` (targets: Glutinum.Web.SVGElement) : Animejs.DOMTargetsArray = nativeOnly
         /// <param name="targets">
         ///
         /// </param>
-        [<Import("$", "animejs")>]
+        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
+        static member ``$``<'Overload> (targets: Glutinum.Web.SVGElement) : Animejs.TargetsArray = nativeOnly
+        /// <param name="targets">
+        ///
+        /// </param>
+        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
         static member ``$`` (targets: Glutinum.Web.NodeList) : Animejs.DOMTargetsArray = nativeOnly
         /// <param name="targets">
         ///
         /// </param>
-        [<Import("$", "animejs")>]
+        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
+        static member ``$``<'Overload> (targets: Glutinum.Web.NodeList) : Animejs.TargetsArray = nativeOnly
+        /// <param name="targets">
+        ///
+        /// </param>
+        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
         static member ``$`` (targets: string) : Animejs.DOMTargetsArray = nativeOnly
+        /// <param name="targets">
+        ///
+        /// </param>
+        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
+        static member ``$``<'Overload> (targets: string) : Animejs.TargetsArray = nativeOnly
         /// <param name="targets">
         ///
         /// </param>
@@ -58,8 +78,13 @@ module Animejs =
         /// <param name="targets">
         ///
         /// </param>
-        [<Import("$", "animejs")>]
+        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
         static member ``$`` (targets: Animejs.JSTarget) : Animejs.JSTargetsArray = nativeOnly
+        /// <param name="targets">
+        ///
+        /// </param>
+        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
+        static member ``$``<'Overload> (targets: Animejs.JSTarget) : Animejs.TargetsArray = nativeOnly
         /// <param name="targets">
         ///
         /// </param>
@@ -160,17 +185,17 @@ module Animejs =
         [<Import("morphTo", "animejs")>]
         static member morphTo (path2: string, ?precision: float) : Animejs.FunctionValue = nativeOnly
         [<Import("createMotionPath", "animejs")>]
-        static member createMotionPath (path: ResizeArray<Animejs.TargetSelector>, ?offset: float) : Animejs.Exports.createMotionPath__ = nativeOnly
+        static member createMotionPath (path: ResizeArray<Animejs.TargetSelector>, ?offset: float) : Animejs.Exports.CreateMotionPath = nativeOnly
         [<Import("createMotionPath", "animejs")>]
-        static member createMotionPath (path: Glutinum.Web.HTMLElement, ?offset: float) : Animejs.Exports.createMotionPath__ = nativeOnly
+        static member createMotionPath (path: Glutinum.Web.HTMLElement, ?offset: float) : Animejs.Exports.CreateMotionPath = nativeOnly
         [<Import("createMotionPath", "animejs")>]
-        static member createMotionPath (path: Glutinum.Web.SVGElement, ?offset: float) : Animejs.Exports.createMotionPath__ = nativeOnly
+        static member createMotionPath (path: Glutinum.Web.SVGElement, ?offset: float) : Animejs.Exports.CreateMotionPath = nativeOnly
         [<Import("createMotionPath", "animejs")>]
-        static member createMotionPath (path: Animejs.JSTarget, ?offset: float) : Animejs.Exports.createMotionPath__ = nativeOnly
+        static member createMotionPath (path: Animejs.JSTarget, ?offset: float) : Animejs.Exports.CreateMotionPath = nativeOnly
         [<Import("createMotionPath", "animejs")>]
-        static member createMotionPath (path: Glutinum.Web.NodeList, ?offset: float) : Animejs.Exports.createMotionPath__ = nativeOnly
+        static member createMotionPath (path: Glutinum.Web.NodeList, ?offset: float) : Animejs.Exports.CreateMotionPath = nativeOnly
         [<Import("createMotionPath", "animejs")>]
-        static member createMotionPath (path: string, ?offset: float) : Animejs.Exports.createMotionPath__ = nativeOnly
+        static member createMotionPath (path: string, ?offset: float) : Animejs.Exports.CreateMotionPath = nativeOnly
         [<Import("scrambleText", "animejs")>]
         static member scrambleText (?``params``: Animejs.ScrambleTextParams) : Animejs.FunctionValue<Animejs.ScrambleTextTween> = nativeOnly
         [<Import("splitText", "animejs")>]
@@ -823,7 +848,7 @@ module Animejs =
     [<Import("Animatable", "animejs")>]
     type Animatable =
         abstract member targets: ResizeArray<U3<Glutinum.Web.HTMLElement, Glutinum.Web.SVGElement, Animejs.JSTarget>> with get, set
-        abstract member animations: Animatable.animations with get, set
+        abstract member animations: Animatable.Animations with get, set
         abstract member callbacks: Animejs.JSAnimation option with get, set
         abstract member revert: unit -> Animatable
 
@@ -945,7 +970,7 @@ module Animejs =
         abstract member destY: float with get, set
         abstract member deltaX: float with get, set
         abstract member deltaY: float with get, set
-        abstract member scroll: Draggable.scroll with get, set
+        abstract member scroll: Draggable.Scroll with get, set
         abstract member coords: float * float * float * float with get, set
         abstract member snapped: float * float with get, set
         abstract member pointer: float * float * float * float * float * float * float * float with get, set
@@ -966,7 +991,7 @@ module Animejs =
         abstract member targetStyles: Animejs.JSAnimation with get, set
         abstract member touchActionStyles: Animejs.JSAnimation with get, set
         abstract member transforms: Animejs.dist.modules.draggable.draggable.Transforms with get, set
-        abstract member overshootCoords: Draggable.overshootCoords with get, set
+        abstract member overshootCoords: Draggable.OvershootCoords with get, set
         abstract member overshootTicker: Animejs.Timer with get, set
         abstract member updated: bool with get, set
         abstract member manual: bool with get, set
@@ -1453,9 +1478,9 @@ module Animejs =
         abstract member revertiblesOnce: ResizeArray<Animejs.Revertible> with get, set
         abstract member once: bool with get, set
         abstract member onceIndex: float with get, set
-        abstract member methods: Scope.methods with get, set
-        abstract member matches: Scope.matches with get, set
-        abstract member mediaQueryLists: Scope.mediaQueryLists with get, set
+        abstract member methods: Scope.Methods with get, set
+        abstract member matches: Scope.Matches with get, set
+        abstract member mediaQueryLists: Scope.MediaQueryLists with get, set
         abstract member data: obj with get, set
         /// <param name="revertible">
         ///
@@ -1573,7 +1598,7 @@ module Animejs =
     [<Import("Timeline", "animejs")>]
     type Timeline =
         inherit Animejs.Timer
-        abstract member labels: Timeline.labels with get, set
+        abstract member labels: Timeline.Labels with get, set
         abstract member defaults: Animejs.DefaultsParams with get, set
         abstract member composition: bool with get, set
         abstract member onRender: self: Animejs.Callback<Timeline> -> obj
@@ -2008,7 +2033,7 @@ module Animejs =
         abstract member delay: U2<float, Animejs.FunctionValue> option with get, set
         abstract member loopDelay: float option with get, set
         abstract member ease: U2<Animejs.EasingParam, Animejs.FunctionValue> option with get, set
-        abstract member composition: DefaultsParams.composition option with get, set
+        abstract member composition: DefaultsParams.Composition option with get, set
         abstract member modifier: (obj -> unit) option with get, set
         abstract member onBegin: Animejs.Callback<Animejs.Tickable> option with get, set
         abstract member onBeforeUpdate: Animejs.Callback<Animejs.Tickable> option with get, set
@@ -2018,7 +2043,7 @@ module Animejs =
         abstract member onComplete: Animejs.Callback<Animejs.Tickable> option with get, set
         abstract member onRender: Animejs.Callback<Animejs.Renderable> option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?id: U2<float, string>, ?keyframes: U2<Animejs.PercentageKeyframes, Animejs.DurationKeyframes>, ?playbackEase: Animejs.EasingParam, ?playbackRate: float, ?frameRate: float, ?loop: U2<float, bool>, ?reversed: bool, ?alternate: bool, ?persist: bool, ?autoplay: U2<bool, Animejs.ScrollObserver>, ?duration: U2<float, Animejs.FunctionValue>, ?delay: U2<float, Animejs.FunctionValue>, ?loopDelay: float, ?ease: U2<Animejs.EasingParam, Animejs.FunctionValue>, ?composition: DefaultsParams.composition, ?modifier: (obj -> unit), ?onBegin: Animejs.Callback<Animejs.Tickable>, ?onBeforeUpdate: Animejs.Callback<Animejs.Tickable>, ?onUpdate: Animejs.Callback<Animejs.Tickable>, ?onLoop: Animejs.Callback<Animejs.Tickable>, ?onPause: Animejs.Callback<Animejs.Tickable>, ?onComplete: Animejs.Callback<Animejs.Tickable>, ?onRender: Animejs.Callback<Animejs.Renderable>) : DefaultsParams = nativeOnly
+        static member Create (?id: U2<float, string>, ?keyframes: U2<Animejs.PercentageKeyframes, Animejs.DurationKeyframes>, ?playbackEase: Animejs.EasingParam, ?playbackRate: float, ?frameRate: float, ?loop: U2<float, bool>, ?reversed: bool, ?alternate: bool, ?persist: bool, ?autoplay: U2<bool, Animejs.ScrollObserver>, ?duration: U2<float, Animejs.FunctionValue>, ?delay: U2<float, Animejs.FunctionValue>, ?loopDelay: float, ?ease: U2<Animejs.EasingParam, Animejs.FunctionValue>, ?composition: DefaultsParams.Composition, ?modifier: (obj -> unit), ?onBegin: Animejs.Callback<Animejs.Tickable>, ?onBeforeUpdate: Animejs.Callback<Animejs.Tickable>, ?onUpdate: Animejs.Callback<Animejs.Tickable>, ?onLoop: Animejs.Callback<Animejs.Tickable>, ?onPause: Animejs.Callback<Animejs.Tickable>, ?onComplete: Animejs.Callback<Animejs.Tickable>, ?onRender: Animejs.Callback<Animejs.Renderable>) : DefaultsParams = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -2186,11 +2211,11 @@ module Animejs =
     [<Interface>]
     type StaggerParams =
         abstract member start: U2<float, string> option with get, set
-        abstract member from: StaggerParams.from option with get, set
+        abstract member from: StaggerParams.From option with get, set
         abstract member reversed: bool option with get, set
         abstract member grid: U2<ResizeArray<float>, bool> option with get, set
-        abstract member axis: StaggerParams.axis option with get, set
-        abstract member ``use``: U2<string, StaggerParams.``use``.U2.Case2> option with get, set
+        abstract member axis: StaggerParams.Axis option with get, set
+        abstract member ``use``: U2<string, StaggerParams.Use.U2.Case2> option with get, set
         abstract member total: float option with get, set
         abstract member ease: Animejs.EasingParam option with get, set
         abstract member modifier: Animejs.TweenModifier option with get, set
@@ -2208,7 +2233,7 @@ module Animejs =
         /// </summary>
         abstract member seed: U2<bool, float> option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?start: U2<float, string>, ?from: StaggerParams.from, ?reversed: bool, ?grid: U2<ResizeArray<float>, bool>, ?axis: StaggerParams.axis, ?``use``: U2<string, StaggerParams.``use``.U2.Case2>, ?total: float, ?ease: Animejs.EasingParam, ?modifier: Animejs.TweenModifier, ?jitter: U2<float, float * float>, ?seed: U2<bool, float>) : StaggerParams = nativeOnly
+        static member Create (?start: U2<float, string>, ?from: StaggerParams.From, ?reversed: bool, ?grid: U2<ResizeArray<float>, bool>, ?axis: StaggerParams.Axis, ?``use``: U2<string, StaggerParams.Use.U2.Case2>, ?total: float, ?ease: Animejs.EasingParam, ?modifier: Animejs.TweenModifier, ?jitter: U2<float, float * float>, ?seed: U2<bool, float>) : StaggerParams = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -2536,11 +2561,11 @@ module Animejs =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type EasingParam =
-        | String of string
-        | EaseStringParamNames of Animejs.EaseStringParamNames
-        | EasingFunction of Animejs.EasingFunction
-        | Spring of Animejs.easings.spring.Spring
-        | TweakRegister of Animejs.TweakRegister
+        | Case1 of string
+        | Case2 of Animejs.EaseStringParamNames
+        | Case3 of Animejs.EasingFunction
+        | Case4 of Animejs.easings.spring.Spring
+        | Case5 of Animejs.TweakRegister
 
         [<Emit("$0")>]
         static member op_Implicit(value: string) : EasingParam = nativeOnly
@@ -2572,35 +2597,35 @@ module Animejs =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Animejs.TweakRegister) : EasingParam = nativeOnly
 
-        /// Unchecked, the value as <c>String</c> whatever case it holds
+        /// Unchecked, the value as <c>Case1</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsString: string = nativeOnly
+        member _.AsCase1: string = nativeOnly
 
-        /// Unchecked, the value as <c>EaseStringParamNames</c> whatever case it holds
+        /// Unchecked, the value as <c>Case2</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsEaseStringParamNames: Animejs.EaseStringParamNames = nativeOnly
+        member _.AsCase2: Animejs.EaseStringParamNames = nativeOnly
 
-        /// Unchecked, the value as <c>EasingFunction</c> whatever case it holds
+        /// Unchecked, the value as <c>Case3</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsEasingFunction: Animejs.EasingFunction = nativeOnly
+        member _.AsCase3: Animejs.EasingFunction = nativeOnly
 
-        /// Unchecked, the value as <c>Spring</c> whatever case it holds
+        /// Unchecked, the value as <c>Case4</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsSpring: Animejs.easings.spring.Spring = nativeOnly
+        member _.AsCase4: Animejs.easings.spring.Spring = nativeOnly
 
-        /// Unchecked, the value as <c>TweakRegister</c> whatever case it holds
+        /// Unchecked, the value as <c>Case5</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsTweakRegister: Animejs.TweakRegister = nativeOnly
+        member _.AsCase5: Animejs.TweakRegister = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type WAAPIEasingParam =
-        | String of string
-        | EaseStringParamNames of Animejs.EaseStringParamNames
-        | WAAPIEaseStringParamNames of Animejs.WAAPIEaseStringParamNames
-        | EasingFunction of Animejs.EasingFunction
-        | Spring of Animejs.easings.spring.Spring
-        | TweakRegister of Animejs.TweakRegister
+        | Case1 of string
+        | Case2 of Animejs.EaseStringParamNames
+        | Case3 of Animejs.WAAPIEaseStringParamNames
+        | Case4 of Animejs.EasingFunction
+        | Case5 of Animejs.easings.spring.Spring
+        | Case6 of Animejs.TweakRegister
 
         [<Emit("$0")>]
         static member op_Implicit(value: string) : WAAPIEasingParam = nativeOnly
@@ -2638,29 +2663,29 @@ module Animejs =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Animejs.TweakRegister) : WAAPIEasingParam = nativeOnly
 
-        /// Unchecked, the value as <c>String</c> whatever case it holds
+        /// Unchecked, the value as <c>Case1</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsString: string = nativeOnly
+        member _.AsCase1: string = nativeOnly
 
-        /// Unchecked, the value as <c>EaseStringParamNames</c> whatever case it holds
+        /// Unchecked, the value as <c>Case2</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsEaseStringParamNames: Animejs.EaseStringParamNames = nativeOnly
+        member _.AsCase2: Animejs.EaseStringParamNames = nativeOnly
 
-        /// Unchecked, the value as <c>WAAPIEaseStringParamNames</c> whatever case it holds
+        /// Unchecked, the value as <c>Case3</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsWAAPIEaseStringParamNames: Animejs.WAAPIEaseStringParamNames = nativeOnly
+        member _.AsCase3: Animejs.WAAPIEaseStringParamNames = nativeOnly
 
-        /// Unchecked, the value as <c>EasingFunction</c> whatever case it holds
+        /// Unchecked, the value as <c>Case4</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsEasingFunction: Animejs.EasingFunction = nativeOnly
+        member _.AsCase4: Animejs.EasingFunction = nativeOnly
 
-        /// Unchecked, the value as <c>Spring</c> whatever case it holds
+        /// Unchecked, the value as <c>Case5</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsSpring: Animejs.easings.spring.Spring = nativeOnly
+        member _.AsCase5: Animejs.easings.spring.Spring = nativeOnly
 
-        /// Unchecked, the value as <c>TweakRegister</c> whatever case it holds
+        /// Unchecked, the value as <c>Case6</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsTweakRegister: Animejs.TweakRegister = nativeOnly
+        member _.AsCase6: Animejs.TweakRegister = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3497,15 +3522,15 @@ module Animejs =
     type ScopeParams =
         abstract member root: U3<Animejs.DOMTargetSelector, Animejs.ReactRef, Animejs.AngularRef> option with get, set
         abstract member defaults: Animejs.DefaultsParams option with get, set
-        abstract member mediaQueries: ScopeParams.mediaQueries option with get, set
+        abstract member mediaQueries: ScopeParams.MediaQueries option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?defaults: Animejs.DefaultsParams, ?mediaQueries: ScopeParams.mediaQueries) : ScopeParams = nativeOnly
+        static member Create (?defaults: Animejs.DefaultsParams, ?mediaQueries: ScopeParams.MediaQueries) : ScopeParams = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (root: Animejs.DOMTargetSelector, ?defaults: Animejs.DefaultsParams, ?mediaQueries: ScopeParams.mediaQueries) : ScopeParams = nativeOnly
+        static member Create (root: Animejs.DOMTargetSelector, ?defaults: Animejs.DefaultsParams, ?mediaQueries: ScopeParams.MediaQueries) : ScopeParams = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (root: Animejs.ReactRef, ?defaults: Animejs.DefaultsParams, ?mediaQueries: ScopeParams.mediaQueries) : ScopeParams = nativeOnly
+        static member Create (root: Animejs.ReactRef, ?defaults: Animejs.DefaultsParams, ?mediaQueries: ScopeParams.MediaQueries) : ScopeParams = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (root: Animejs.AngularRef, ?defaults: Animejs.DefaultsParams, ?mediaQueries: ScopeParams.mediaQueries) : ScopeParams = nativeOnly
+        static member Create (root: Animejs.AngularRef, ?defaults: Animejs.DefaultsParams, ?mediaQueries: ScopeParams.MediaQueries) : ScopeParams = nativeOnly
 
     type ScopedCallback<'T> =
         Animejs.Scope -> 'T
@@ -3566,7 +3591,7 @@ module Animejs =
         abstract member sync: U4<bool, float, string, Animejs.EasingParam> option with get, set
         abstract member container: Animejs.TargetsParam option with get, set
         abstract member target: Animejs.TargetsParam option with get, set
-        abstract member axis: ScrollObserverParams.axis option with get, set
+        abstract member axis: ScrollObserverParams.Axis option with get, set
         abstract member enter: U4<Animejs.ScrollThresholdValue, Animejs.ScrollThresholdParam, Animejs.ScrollThresholdCallback, (Animejs.ScrollObserver -> U3<Animejs.ScrollThresholdValue, Animejs.ScrollThresholdParam, Animejs.ScrollThresholdCallback>)> option with get, set
         abstract member leave: U4<Animejs.ScrollThresholdValue, Animejs.ScrollThresholdParam, Animejs.ScrollThresholdCallback, (Animejs.ScrollObserver -> U3<Animejs.ScrollThresholdValue, Animejs.ScrollThresholdParam, Animejs.ScrollThresholdCallback>)> option with get, set
         abstract member repeat: U2<bool, (Animejs.ScrollObserver -> bool)> option with get, set
@@ -3581,7 +3606,7 @@ module Animejs =
         abstract member onResize: Animejs.Callback<Animejs.ScrollObserver> option with get, set
         abstract member onSyncComplete: Animejs.Callback<Animejs.ScrollObserver> option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?id: U2<float, string>, ?sync: U4<bool, float, string, Animejs.EasingParam>, ?container: Animejs.TargetsParam, ?target: Animejs.TargetsParam, ?axis: ScrollObserverParams.axis, ?enter: U4<Animejs.ScrollThresholdValue, Animejs.ScrollThresholdParam, Animejs.ScrollThresholdCallback, (Animejs.ScrollObserver -> U3<Animejs.ScrollThresholdValue, Animejs.ScrollThresholdParam, Animejs.ScrollThresholdCallback>)>, ?leave: U4<Animejs.ScrollThresholdValue, Animejs.ScrollThresholdParam, Animejs.ScrollThresholdCallback, (Animejs.ScrollObserver -> U3<Animejs.ScrollThresholdValue, Animejs.ScrollThresholdParam, Animejs.ScrollThresholdCallback>)>, ?repeat: U2<bool, (Animejs.ScrollObserver -> bool)>, ?debug: bool, ?onEnter: Animejs.Callback<Animejs.ScrollObserver>, ?onLeave: Animejs.Callback<Animejs.ScrollObserver>, ?onEnterForward: Animejs.Callback<Animejs.ScrollObserver>, ?onLeaveForward: Animejs.Callback<Animejs.ScrollObserver>, ?onEnterBackward: Animejs.Callback<Animejs.ScrollObserver>, ?onLeaveBackward: Animejs.Callback<Animejs.ScrollObserver>, ?onUpdate: Animejs.Callback<Animejs.ScrollObserver>, ?onResize: Animejs.Callback<Animejs.ScrollObserver>, ?onSyncComplete: Animejs.Callback<Animejs.ScrollObserver>) : ScrollObserverParams = nativeOnly
+        static member Create (?id: U2<float, string>, ?sync: U4<bool, float, string, Animejs.EasingParam>, ?container: Animejs.TargetsParam, ?target: Animejs.TargetsParam, ?axis: ScrollObserverParams.Axis, ?enter: U4<Animejs.ScrollThresholdValue, Animejs.ScrollThresholdParam, Animejs.ScrollThresholdCallback, (Animejs.ScrollObserver -> U3<Animejs.ScrollThresholdValue, Animejs.ScrollThresholdParam, Animejs.ScrollThresholdCallback>)>, ?leave: U4<Animejs.ScrollThresholdValue, Animejs.ScrollThresholdParam, Animejs.ScrollThresholdCallback, (Animejs.ScrollObserver -> U3<Animejs.ScrollThresholdValue, Animejs.ScrollThresholdParam, Animejs.ScrollThresholdCallback>)>, ?repeat: U2<bool, (Animejs.ScrollObserver -> bool)>, ?debug: bool, ?onEnter: Animejs.Callback<Animejs.ScrollObserver>, ?onLeave: Animejs.Callback<Animejs.ScrollObserver>, ?onEnterForward: Animejs.Callback<Animejs.ScrollObserver>, ?onLeaveForward: Animejs.Callback<Animejs.ScrollObserver>, ?onEnterBackward: Animejs.Callback<Animejs.ScrollObserver>, ?onLeaveBackward: Animejs.Callback<Animejs.ScrollObserver>, ?onUpdate: Animejs.Callback<Animejs.ScrollObserver>, ?onResize: Animejs.Callback<Animejs.ScrollObserver>, ?onSyncComplete: Animejs.Callback<Animejs.ScrollObserver>) : ScrollObserverParams = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3654,14 +3679,14 @@ module Animejs =
     [<Interface>]
     type SplitTemplateParams =
         abstract member ``class``: U2<bool, string> option with get, set
-        abstract member wrap: SplitTemplateParams.wrap option with get, set
-        abstract member clone: SplitTemplateParams.clone option with get, set
+        abstract member wrap: SplitTemplateParams.Wrap option with get, set
+        abstract member clone: SplitTemplateParams.Clone option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?wrap: SplitTemplateParams.wrap, ?clone: SplitTemplateParams.clone) : SplitTemplateParams = nativeOnly
+        static member Create (?wrap: SplitTemplateParams.Wrap, ?clone: SplitTemplateParams.Clone) : SplitTemplateParams = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (``class``: bool, ?wrap: SplitTemplateParams.wrap, ?clone: SplitTemplateParams.clone) : SplitTemplateParams = nativeOnly
+        static member Create (``class``: bool, ?wrap: SplitTemplateParams.Wrap, ?clone: SplitTemplateParams.Clone) : SplitTemplateParams = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (``class``: string, ?wrap: SplitTemplateParams.wrap, ?clone: SplitTemplateParams.clone) : SplitTemplateParams = nativeOnly
+        static member Create (``class``: string, ?wrap: SplitTemplateParams.Wrap, ?clone: SplitTemplateParams.Clone) : SplitTemplateParams = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -3710,11 +3735,11 @@ module Animejs =
         /// <summary>
         /// - the text to transition to, otherwise uses the original text
         /// </summary>
-        abstract member text: U2<string, ScrambleTextParams.text.U2.Case2> option with get, set
+        abstract member text: U2<string, ScrambleTextParams.Text.U2.Case2> option with get, set
         /// <summary>
         /// - the characters used for scramble; named sets: 'lowercase', 'uppercase', 'numbers', 'symbols', 'braille', 'blocks', 'shades'; range syntax: 'A-Z', 'a-z0-9'; defaults to 'a-zA-Z0-9!%#_'
         /// </summary>
-        abstract member chars: U2<string, ScrambleTextParams.chars.U2.Case2> option with get, set
+        abstract member chars: U2<string, ScrambleTextParams.Chars.U2.Case2> option with get, set
         /// <summary>
         /// - the easing applied to the scramble animation
         /// </summary>
@@ -3722,7 +3747,7 @@ module Animejs =
         /// <summary>
         /// - where the reveal wave starts from, 'auto' (default) uses 'left' when text grows and 'right' when it shrinks
         /// </summary>
-        abstract member from: ScrambleTextParams.from option with get, set
+        abstract member from: ScrambleTextParams.From option with get, set
         /// <summary>
         /// - reverses the reveal order, so 'center' reveals from edges inward instead of center outward
         /// </summary>
@@ -3758,21 +3783,21 @@ module Animejs =
         /// <summary>
         /// - if set to a value greater than 0, overrides the computed duration from interval and settle; if unset or 0, duration is calculated automatically from text length and timing parameters
         /// </summary>
-        abstract member duration: U2<float, ScrambleTextParams.duration.U2.Case2> option with get, set
+        abstract member duration: U2<float, ScrambleTextParams.Duration.U2.Case2> option with get, set
         /// <summary>
         /// - delay in ms before the reveal wave starts within the scramble animation
         /// </summary>
-        abstract member revealDelay: U2<float, ScrambleTextParams.revealDelay.U2.Case2> option with get, set
+        abstract member revealDelay: U2<float, ScrambleTextParams.RevealDelay.U2.Case2> option with get, set
         /// <summary>
         /// - delay in ms before the entire scramble animation starts
         /// </summary>
-        abstract member delay: U2<float, ScrambleTextParams.delay.U2.Case2> option with get, set
+        abstract member delay: U2<float, ScrambleTextParams.Delay.U2.Case2> option with get, set
         /// <summary>
         /// - callback fired each time a character changes during scramble; receives the current scrambled text and the eased progress (0-1)
         /// </summary>
-        abstract member onChange: ScrambleTextParams.onChange option with get, set
+        abstract member onChange: ScrambleTextParams.OnChange option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?text: U2<string, ScrambleTextParams.text.U2.Case2>, ?chars: U2<string, ScrambleTextParams.chars.U2.Case2>, ?ease: Animejs.EasingParam, ?from: ScrambleTextParams.from, ?reversed: bool, ?cursor: U3<bool, float, string>, ?perturbation: float, ?seed: float, ?``override``: U2<bool, string>, ?revealRate: float, ?settleDuration: float, ?settleRate: float, ?duration: U2<float, ScrambleTextParams.duration.U2.Case2>, ?revealDelay: U2<float, ScrambleTextParams.revealDelay.U2.Case2>, ?delay: U2<float, ScrambleTextParams.delay.U2.Case2>, ?onChange: ScrambleTextParams.onChange) : ScrambleTextParams = nativeOnly
+        static member Create (?text: U2<string, ScrambleTextParams.Text.U2.Case2>, ?chars: U2<string, ScrambleTextParams.Chars.U2.Case2>, ?ease: Animejs.EasingParam, ?from: ScrambleTextParams.From, ?reversed: bool, ?cursor: U3<bool, float, string>, ?perturbation: float, ?seed: float, ?``override``: U2<bool, string>, ?revealRate: float, ?settleDuration: float, ?settleRate: float, ?duration: U2<float, ScrambleTextParams.Duration.U2.Case2>, ?revealDelay: U2<float, ScrambleTextParams.RevealDelay.U2.Case2>, ?delay: U2<float, ScrambleTextParams.Delay.U2.Case2>, ?onChange: ScrambleTextParams.OnChange) : ScrambleTextParams = nativeOnly
 
     type DrawableSVGGeometry =
         obj
@@ -3972,10 +3997,10 @@ module Animejs =
         [<Interface>]
         type TargetAdapterEntry =
             abstract member get: (obj -> unit) with get, set
-            abstract member set: Animejs.adapters.TargetAdapterEntry.set with get, set
+            abstract member set: Animejs.adapters.TargetAdapterEntry.Set with get, set
             abstract member gate: (obj -> bool) option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (get: (obj -> unit), set: Animejs.adapters.TargetAdapterEntry.set, ?gate: (obj -> bool)) : TargetAdapterEntry = nativeOnly
+            static member Create (get: (obj -> unit), set: Animejs.adapters.TargetAdapterEntry.Set, ?gate: (obj -> bool)) : TargetAdapterEntry = nativeOnly
 
         [<AutoOpen>]
         module TargetAdapterEntryExtensions =
@@ -3989,7 +4014,7 @@ module Animejs =
         type Adapter =
             abstract member detect: (obj -> bool) option with get, set
             abstract member targetAdapters: ResizeArray<Animejs.adapters.TargetAdapter> with get, set
-            abstract member propertyResolvers: ResizeArray<Animejs.adapters.Adapter.propertyResolvers.Item> with get, set
+            abstract member propertyResolvers: ResizeArray<Animejs.adapters.Adapter.PropertyResolvers.Item> with get, set
             /// <summary>
             /// Creates and registers a <c>TargetAdapter</c> scoped to this Adapter.
             /// </summary>
@@ -4003,13 +4028,13 @@ module Animejs =
             /// <param name="resolver">
             ///
             /// </param>
-            abstract member registerPropertyResolver: resolver: Animejs.adapters.Adapter.registerPropertyResolver.resolver -> unit
+            abstract member registerPropertyResolver: resolver: Animejs.adapters.Adapter.RegisterPropertyResolver.Resolver -> unit
 
         [<AllowNullLiteral>]
         [<Interface>]
         type TargetAdapter =
             abstract member detect: (obj -> bool) with get, set
-            abstract member props: Animejs.adapters.TargetAdapter.props with get, set
+            abstract member props: Animejs.adapters.TargetAdapter.Props with get, set
             /// <summary>
             /// Registers a property the adapter handles. <c>setter</c> receives <c>(target, value, tween)</c>. For color and complex tweens <c>value</c> is <c>undefined</c>, read <c>tween._numbers</c> instead. <c>gate(target)</c> scopes the prop to a subset of matching targets.
             /// </summary>
@@ -4025,7 +4050,7 @@ module Animejs =
             /// <param name="gate">
             ///
             /// </param>
-            abstract member registerProperty: name: string * getter: (obj -> unit) * setter: Animejs.adapters.TargetAdapter.registerProperty.setter * ?gate: (obj -> bool) -> unit
+            abstract member registerProperty: name: string * getter: (obj -> unit) * setter: Animejs.adapters.TargetAdapter.RegisterProperty.Setter * ?gate: (obj -> bool) -> unit
 
         module three =
 
@@ -4033,7 +4058,7 @@ module Animejs =
             [<Erase>]
             type Exports =
                 [<Import("threeAdapter", "animejs/adapters/three")>]
-                static member inline threeAdapter: Animejs.adapters.three.Exports.threeAdapter__.Type = nativeOnly
+                static member inline threeAdapter: Animejs.adapters.three.Exports.ThreeAdapter.Type = nativeOnly
                 /// <summary>
                 /// Flushes pending matrix writes for every dirty instance of <c>mesh</c>.
                 /// Called automatically before each render. Call it yourself if you read
@@ -4146,7 +4171,7 @@ module Animejs =
                 abstract member instances: ResizeArray<Animejs.adapters.three.Instance option> with get, set
                 abstract member dirtyList: ResizeArray<Animejs.adapters.three.Instance> with get, set
                 abstract member userOnBeforeRender: obj option with get, set
-                abstract member chainedHandler: Animejs.adapters.three.InstanceBinding.chainedHandler with get, set
+                abstract member chainedHandler: Animejs.adapters.three.InstanceBinding.ChainedHandler with get, set
                 abstract member flush: unit -> unit
 
             [<AutoOpen>]
@@ -4158,116 +4183,116 @@ module Animejs =
 
             module InstanceBinding =
 
-                type chainedHandler =
+                type ChainedHandler =
                     delegate of renderer: obj * scene: obj * camera: obj * geometry: obj * material: obj * group: obj -> unit
 
             module Exports =
 
-                module threeAdapter__ =
+                module ThreeAdapter =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
                     type Type =
                         abstract member detect: (obj -> bool) with get, set
-                        abstract member targetAdapters: ResizeArray<Animejs.adapters.three.Exports.threeAdapter__.Type.targetAdapters.Item> with get, set
-                        abstract member propertyResolvers: ResizeArray<Animejs.adapters.three.Exports.threeAdapter__.Type.propertyResolvers.Item> with get, set
-                        abstract member registerTargetAdapter: detect: (obj -> bool) -> Animejs.adapters.three.Exports.threeAdapter__.Type.registerTargetAdapter
-                        abstract member registerPropertyResolver: resolver: Animejs.adapters.three.Exports.threeAdapter__.Type.registerPropertyResolver.resolver -> unit
+                        abstract member targetAdapters: ResizeArray<Animejs.adapters.three.Exports.ThreeAdapter.Type.TargetAdapters.Item> with get, set
+                        abstract member propertyResolvers: ResizeArray<Animejs.adapters.three.Exports.ThreeAdapter.Type.PropertyResolvers.Item> with get, set
+                        abstract member registerTargetAdapter: detect: (obj -> bool) -> Animejs.adapters.three.Exports.ThreeAdapter.Type.RegisterTargetAdapter
+                        abstract member registerPropertyResolver: resolver: Animejs.adapters.three.Exports.ThreeAdapter.Type.RegisterPropertyResolver.Resolver -> unit
                         [<ParamObject; Emit("$0")>]
-                        static member Create (detect: (obj -> bool), targetAdapters: ResizeArray<Animejs.adapters.three.Exports.threeAdapter__.Type.targetAdapters.Item>, propertyResolvers: ResizeArray<Animejs.adapters.three.Exports.threeAdapter__.Type.propertyResolvers.Item>, registerTargetAdapter: ((obj -> bool) -> Animejs.adapters.three.Exports.threeAdapter__.Type.registerTargetAdapter), registerPropertyResolver: (Animejs.adapters.three.Exports.threeAdapter__.Type.registerPropertyResolver.resolver -> unit)) : Type = nativeOnly
+                        static member Create (detect: (obj -> bool), targetAdapters: ResizeArray<Animejs.adapters.three.Exports.ThreeAdapter.Type.TargetAdapters.Item>, propertyResolvers: ResizeArray<Animejs.adapters.three.Exports.ThreeAdapter.Type.PropertyResolvers.Item>, registerTargetAdapter: ((obj -> bool) -> Animejs.adapters.three.Exports.ThreeAdapter.Type.RegisterTargetAdapter), registerPropertyResolver: (Animejs.adapters.three.Exports.ThreeAdapter.Type.RegisterPropertyResolver.Resolver -> unit)) : Type = nativeOnly
 
                     module Type =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type registerTargetAdapter =
+                        type RegisterTargetAdapter =
                             abstract member detect: (obj -> bool) with get, set
-                            abstract member props: Animejs.adapters.three.Exports.threeAdapter__.Type.registerTargetAdapter.props with get, set
-                            abstract member registerProperty: name: string * getter: (obj -> unit) * setter: Animejs.adapters.three.Exports.threeAdapter__.Type.registerTargetAdapter.registerProperty.setter * ?gate: (obj -> bool) -> unit
+                            abstract member props: Animejs.adapters.three.Exports.ThreeAdapter.Type.RegisterTargetAdapter.Props with get, set
+                            abstract member registerProperty: name: string * getter: (obj -> unit) * setter: Animejs.adapters.three.Exports.ThreeAdapter.Type.RegisterTargetAdapter.RegisterProperty.Setter * ?gate: (obj -> bool) -> unit
                             [<ParamObject; Emit("$0")>]
-                            static member Create (detect: (obj -> bool), props: Animejs.adapters.three.Exports.threeAdapter__.Type.registerTargetAdapter.props, registerProperty: Animejs.adapters.three.Exports.threeAdapter__.Type.registerTargetAdapter.registerProperty) : registerTargetAdapter = nativeOnly
+                            static member Create (detect: (obj -> bool), props: Animejs.adapters.three.Exports.ThreeAdapter.Type.RegisterTargetAdapter.Props, registerProperty: Animejs.adapters.three.Exports.ThreeAdapter.Type.RegisterTargetAdapter.RegisterProperty) : RegisterTargetAdapter = nativeOnly
 
-                        module targetAdapters =
+                        module TargetAdapters =
 
                             [<AllowNullLiteral>]
                             [<Interface>]
                             type Item =
                                 abstract member detect: (obj -> bool) with get, set
-                                abstract member props: Animejs.adapters.three.Exports.threeAdapter__.Type.targetAdapters.Item.props with get, set
-                                abstract member registerProperty: name: string * getter: (obj -> unit) * setter: Animejs.adapters.three.Exports.threeAdapter__.Type.targetAdapters.Item.registerProperty.setter * ?gate: (obj -> bool) -> unit
+                                abstract member props: Animejs.adapters.three.Exports.ThreeAdapter.Type.TargetAdapters.Item.Props with get, set
+                                abstract member registerProperty: name: string * getter: (obj -> unit) * setter: Animejs.adapters.three.Exports.ThreeAdapter.Type.TargetAdapters.Item.RegisterProperty.Setter * ?gate: (obj -> bool) -> unit
                                 [<ParamObject; Emit("$0")>]
-                                static member Create (detect: (obj -> bool), props: Animejs.adapters.three.Exports.threeAdapter__.Type.targetAdapters.Item.props, registerProperty: Animejs.adapters.three.Exports.threeAdapter__.Type.targetAdapters.Item.registerProperty) : Item = nativeOnly
+                                static member Create (detect: (obj -> bool), props: Animejs.adapters.three.Exports.ThreeAdapter.Type.TargetAdapters.Item.Props, registerProperty: Animejs.adapters.three.Exports.ThreeAdapter.Type.TargetAdapters.Item.RegisterProperty) : Item = nativeOnly
 
                             module Item =
 
                                 [<AllowNullLiteral>]
                                 [<Interface>]
-                                type props =
+                                type Props =
                                     [<EmitIndexer>]
                                     abstract member Item: key: string -> Animejs.adapters.TargetAdapterEntry with get, set
 
-                                type registerProperty =
-                                    delegate of name: string * getter: (obj -> unit) * setter: Animejs.adapters.three.Exports.threeAdapter__.Type.targetAdapters.Item.registerProperty.setter * ?gate: (obj -> bool) -> unit
+                                type RegisterProperty =
+                                    delegate of name: string * getter: (obj -> unit) * setter: Animejs.adapters.three.Exports.ThreeAdapter.Type.TargetAdapters.Item.RegisterProperty.Setter * ?gate: (obj -> bool) -> unit
 
-                                module registerProperty =
+                                module RegisterProperty =
 
-                                    type setter =
+                                    type Setter =
                                         delegate of target: obj * value: float * tween: obj -> unit
 
-                        module propertyResolvers =
+                        module PropertyResolvers =
 
                             type Item =
                                 delegate of target: obj * name: string -> Animejs.adapters.TargetAdapterEntry option
 
-                        module registerTargetAdapter =
+                        module RegisterTargetAdapter =
 
                             [<AllowNullLiteral>]
                             [<Interface>]
-                            type props =
+                            type Props =
                                 [<EmitIndexer>]
                                 abstract member Item: key: string -> Animejs.adapters.TargetAdapterEntry with get, set
 
-                            type registerProperty =
-                                delegate of name: string * getter: (obj -> unit) * setter: Animejs.adapters.three.Exports.threeAdapter__.Type.registerTargetAdapter.registerProperty.setter * ?gate: (obj -> bool) -> unit
+                            type RegisterProperty =
+                                delegate of name: string * getter: (obj -> unit) * setter: Animejs.adapters.three.Exports.ThreeAdapter.Type.RegisterTargetAdapter.RegisterProperty.Setter * ?gate: (obj -> bool) -> unit
 
-                            module registerProperty =
+                            module RegisterProperty =
 
-                                type setter =
+                                type Setter =
                                     delegate of target: obj * value: float * tween: obj -> unit
 
-                        module registerPropertyResolver =
+                        module RegisterPropertyResolver =
 
-                            type resolver =
+                            type Resolver =
                                 delegate of target: obj * name: string -> obj option
 
         module TargetAdapterEntry =
 
-            type set =
+            type Set =
                 delegate of target: obj * value: float * tween: obj -> unit
 
         module Adapter =
 
-            module propertyResolvers =
+            module PropertyResolvers =
 
                 type Item =
                     delegate of target: obj * name: string -> Animejs.adapters.TargetAdapterEntry option
 
-            module registerPropertyResolver =
+            module RegisterPropertyResolver =
 
-                type resolver =
+                type Resolver =
                     delegate of target: obj * name: string -> Animejs.adapters.TargetAdapterEntry option
 
         module TargetAdapter =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type props =
+            type Props =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> Animejs.adapters.TargetAdapterEntry with get, set
 
-            module registerProperty =
+            module RegisterProperty =
 
-                type setter =
+                type Setter =
                     delegate of target: obj * value: float * tween: obj -> unit
 
     module dist =
@@ -4350,7 +4375,7 @@ module Animejs =
                         /// <param name="cb">
                         ///
                         /// </param>
-                        abstract member traverseUp: cb: Animejs.dist.modules.draggable.draggable.Transforms.traverseUp.cb -> unit
+                        abstract member traverseUp: cb: Animejs.dist.modules.draggable.draggable.Transforms.TraverseUp.Cb -> unit
                         abstract member getMatrix: unit -> Glutinum.Web.DOMMatrix
                         abstract member remove: unit -> unit
                         abstract member revert: unit -> unit
@@ -4361,39 +4386,39 @@ module Animejs =
                         abstract member el: obj with get, set
                         abstract member zIndex: float with get, set
                         abstract member parentElement: obj with get, set
-                        abstract member classList: Animejs.dist.modules.draggable.draggable.DOMProxy.classList with get, set
+                        abstract member classList: Animejs.dist.modules.draggable.draggable.DOMProxy.ClassList with get, set
                         abstract member x: obj with get, set
                         abstract member y: obj with get, set
                         abstract member width: obj with get, set
                         abstract member height: obj with get, set
-                        abstract member getBoundingClientRect: unit -> Animejs.dist.modules.draggable.draggable.DOMProxy.getBoundingClientRect
+                        abstract member getBoundingClientRect: unit -> Animejs.dist.modules.draggable.draggable.DOMProxy.GetBoundingClientRect
 
                     module Transforms =
 
-                        module traverseUp =
+                        module TraverseUp =
 
-                            type cb =
+                            type Cb =
                                 delegate of ``$el``: Animejs.DOMTarget * i: float -> unit
 
                     module DOMProxy =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type classList =
+                        type ClassList =
                             abstract member add: (unit -> unit) with get, set
                             abstract member remove: (unit -> unit) with get, set
                             [<ParamObject; Emit("$0")>]
-                            static member Create (add: (unit -> unit), remove: (unit -> unit)) : classList = nativeOnly
+                            static member Create (add: (unit -> unit), remove: (unit -> unit)) : ClassList = nativeOnly
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type getBoundingClientRect =
+                        type GetBoundingClientRect =
                             abstract member top: obj with get, set
                             abstract member right: obj with get, set
                             abstract member bottom: obj with get, set
                             abstract member left: obj with get, set
                             [<ParamObject; Emit("$0")>]
-                            static member Create (top: obj, right: obj, bottom: obj, left: obj) : getBoundingClientRect = nativeOnly
+                            static member Create (top: obj, right: obj, bottom: obj, left: obj) : GetBoundingClientRect = nativeOnly
 
             module easings =
 
@@ -4538,14 +4563,14 @@ module Animejs =
                         abstract member wake: unit -> Engine
                         abstract member pause: unit -> Animejs.dist.modules.engine.engine.Engine
                         abstract member resume: unit -> Engine
-                        abstract member timeUnit: Animejs.dist.modules.engine.engine.Engine.timeUnit with get, set
+                        abstract member timeUnit: Animejs.dist.modules.engine.engine.Engine.TimeUnit with get, set
                         abstract member precision: float with get, set
 
                     module Engine =
 
                         [<RequireQualifiedAccess>]
                         [<StringEnum(CaseRules.None)>]
-                        type timeUnit =
+                        type TimeUnit =
                             | ms
                             | s
 
@@ -4738,23 +4763,43 @@ module Animejs =
                         /// <param name="targets">
                         ///
                         /// </param>
-                        [<Import("$", "animejs")>]
+                        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
                         static member ``$`` (targets: Glutinum.Web.HTMLElement) : Animejs.DOMTargetsArray = nativeOnly
                         /// <param name="targets">
                         ///
                         /// </param>
-                        [<Import("$", "animejs")>]
+                        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
+                        static member ``$``<'Overload> (targets: Glutinum.Web.HTMLElement) : Animejs.TargetsArray = nativeOnly
+                        /// <param name="targets">
+                        ///
+                        /// </param>
+                        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
                         static member ``$`` (targets: Glutinum.Web.SVGElement) : Animejs.DOMTargetsArray = nativeOnly
                         /// <param name="targets">
                         ///
                         /// </param>
-                        [<Import("$", "animejs")>]
+                        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
+                        static member ``$``<'Overload> (targets: Glutinum.Web.SVGElement) : Animejs.TargetsArray = nativeOnly
+                        /// <param name="targets">
+                        ///
+                        /// </param>
+                        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
                         static member ``$`` (targets: Glutinum.Web.NodeList) : Animejs.DOMTargetsArray = nativeOnly
                         /// <param name="targets">
                         ///
                         /// </param>
-                        [<Import("$", "animejs")>]
+                        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
+                        static member ``$``<'Overload> (targets: Glutinum.Web.NodeList) : Animejs.TargetsArray = nativeOnly
+                        /// <param name="targets">
+                        ///
+                        /// </param>
+                        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
                         static member ``$`` (targets: string) : Animejs.DOMTargetsArray = nativeOnly
+                        /// <param name="targets">
+                        ///
+                        /// </param>
+                        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
+                        static member ``$``<'Overload> (targets: string) : Animejs.TargetsArray = nativeOnly
                         /// <param name="targets">
                         ///
                         /// </param>
@@ -4763,8 +4808,13 @@ module Animejs =
                         /// <param name="targets">
                         ///
                         /// </param>
-                        [<Import("$", "animejs")>]
+                        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
                         static member ``$`` (targets: Animejs.JSTarget) : Animejs.JSTargetsArray = nativeOnly
+                        /// <param name="targets">
+                        ///
+                        /// </param>
+                        [<Import("$", "animejs"); AllowOverloadOnReturnType>]
+                        static member ``$``<'Overload> (targets: Animejs.JSTarget) : Animejs.TargetsArray = nativeOnly
                         /// <param name="targets">
                         ///
                         /// </param>
@@ -5430,17 +5480,17 @@ module Animejs =
         [<Erase>]
         type Exports =
             [<Import("createMotionPath", "animejs/svg")>]
-            static member createMotionPath (path: ResizeArray<Animejs.TargetSelector>, ?offset: float) : Animejs.svg.Exports.createMotionPath__ = nativeOnly
+            static member createMotionPath (path: ResizeArray<Animejs.TargetSelector>, ?offset: float) : Animejs.svg.Exports.CreateMotionPath = nativeOnly
             [<Import("createMotionPath", "animejs/svg")>]
-            static member createMotionPath (path: Glutinum.Web.HTMLElement, ?offset: float) : Animejs.svg.Exports.createMotionPath__ = nativeOnly
+            static member createMotionPath (path: Glutinum.Web.HTMLElement, ?offset: float) : Animejs.svg.Exports.CreateMotionPath = nativeOnly
             [<Import("createMotionPath", "animejs/svg")>]
-            static member createMotionPath (path: Glutinum.Web.SVGElement, ?offset: float) : Animejs.svg.Exports.createMotionPath__ = nativeOnly
+            static member createMotionPath (path: Glutinum.Web.SVGElement, ?offset: float) : Animejs.svg.Exports.CreateMotionPath = nativeOnly
             [<Import("createMotionPath", "animejs/svg")>]
-            static member createMotionPath (path: Animejs.JSTarget, ?offset: float) : Animejs.svg.Exports.createMotionPath__ = nativeOnly
+            static member createMotionPath (path: Animejs.JSTarget, ?offset: float) : Animejs.svg.Exports.CreateMotionPath = nativeOnly
             [<Import("createMotionPath", "animejs/svg")>]
-            static member createMotionPath (path: Glutinum.Web.NodeList, ?offset: float) : Animejs.svg.Exports.createMotionPath__ = nativeOnly
+            static member createMotionPath (path: Glutinum.Web.NodeList, ?offset: float) : Animejs.svg.Exports.CreateMotionPath = nativeOnly
             [<Import("createMotionPath", "animejs/svg")>]
-            static member createMotionPath (path: string, ?offset: float) : Animejs.svg.Exports.createMotionPath__ = nativeOnly
+            static member createMotionPath (path: string, ?offset: float) : Animejs.svg.Exports.CreateMotionPath = nativeOnly
             [<Import("createDrawable", "animejs/svg")>]
             static member createDrawable (selector: ResizeArray<Animejs.TargetSelector>, ?start: float, ?``end``: float) : ResizeArray<Animejs.DrawableSVGGeometry> = nativeOnly
             [<Import("createDrawable", "animejs/svg")>]
@@ -5470,12 +5520,12 @@ module Animejs =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type createMotionPath__ =
+            type CreateMotionPath =
                 abstract member translateX: Animejs.FunctionValue with get, set
                 abstract member translateY: Animejs.FunctionValue with get, set
                 abstract member rotate: Animejs.FunctionValue with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (translateX: Animejs.FunctionValue, translateY: Animejs.FunctionValue, rotate: Animejs.FunctionValue) : createMotionPath__ = nativeOnly
+                static member Create (translateX: Animejs.FunctionValue, translateY: Animejs.FunctionValue, rotate: Animejs.FunctionValue) : CreateMotionPath = nativeOnly
 
     module text =
 
@@ -5848,23 +5898,43 @@ module Animejs =
             /// <param name="targets">
             ///
             /// </param>
-            [<Import("$", "animejs/utils")>]
+            [<Import("$", "animejs/utils"); AllowOverloadOnReturnType>]
             static member ``$`` (targets: Glutinum.Web.HTMLElement) : Animejs.DOMTargetsArray = nativeOnly
             /// <param name="targets">
             ///
             /// </param>
-            [<Import("$", "animejs/utils")>]
+            [<Import("$", "animejs/utils"); AllowOverloadOnReturnType>]
+            static member ``$``<'Overload> (targets: Glutinum.Web.HTMLElement) : Animejs.TargetsArray = nativeOnly
+            /// <param name="targets">
+            ///
+            /// </param>
+            [<Import("$", "animejs/utils"); AllowOverloadOnReturnType>]
             static member ``$`` (targets: Glutinum.Web.SVGElement) : Animejs.DOMTargetsArray = nativeOnly
             /// <param name="targets">
             ///
             /// </param>
-            [<Import("$", "animejs/utils")>]
+            [<Import("$", "animejs/utils"); AllowOverloadOnReturnType>]
+            static member ``$``<'Overload> (targets: Glutinum.Web.SVGElement) : Animejs.TargetsArray = nativeOnly
+            /// <param name="targets">
+            ///
+            /// </param>
+            [<Import("$", "animejs/utils"); AllowOverloadOnReturnType>]
             static member ``$`` (targets: Glutinum.Web.NodeList) : Animejs.DOMTargetsArray = nativeOnly
             /// <param name="targets">
             ///
             /// </param>
-            [<Import("$", "animejs/utils")>]
+            [<Import("$", "animejs/utils"); AllowOverloadOnReturnType>]
+            static member ``$``<'Overload> (targets: Glutinum.Web.NodeList) : Animejs.TargetsArray = nativeOnly
+            /// <param name="targets">
+            ///
+            /// </param>
+            [<Import("$", "animejs/utils"); AllowOverloadOnReturnType>]
             static member ``$`` (targets: string) : Animejs.DOMTargetsArray = nativeOnly
+            /// <param name="targets">
+            ///
+            /// </param>
+            [<Import("$", "animejs/utils"); AllowOverloadOnReturnType>]
+            static member ``$``<'Overload> (targets: string) : Animejs.TargetsArray = nativeOnly
             /// <param name="targets">
             ///
             /// </param>
@@ -5873,8 +5943,13 @@ module Animejs =
             /// <param name="targets">
             ///
             /// </param>
-            [<Import("$", "animejs/utils")>]
+            [<Import("$", "animejs/utils"); AllowOverloadOnReturnType>]
             static member ``$`` (targets: Animejs.JSTarget) : Animejs.JSTargetsArray = nativeOnly
+            /// <param name="targets">
+            ///
+            /// </param>
+            [<Import("$", "animejs/utils"); AllowOverloadOnReturnType>]
+            static member ``$``<'Overload> (targets: Animejs.JSTarget) : Animejs.TargetsArray = nativeOnly
             /// <param name="targets">
             ///
             /// </param>
@@ -6004,7 +6079,7 @@ module Animejs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type animations =
+        type Animations =
             [<EmitIndexer>]
             abstract member Item: key: string -> Animejs.JSAnimation with get, set
 
@@ -6012,37 +6087,37 @@ module Animejs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type scroll =
+        type Scroll =
             abstract member x: float with get, set
             abstract member y: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (x: float, y: float) : scroll = nativeOnly
+            static member Create (x: float, y: float) : Scroll = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type overshootCoords =
+        type OvershootCoords =
             abstract member x: float with get, set
             abstract member y: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (x: float, y: float) : overshootCoords = nativeOnly
+            static member Create (x: float, y: float) : OvershootCoords = nativeOnly
 
     module Scope =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type methods =
+        type Methods =
             [<EmitIndexer>]
             abstract member Item: key: string -> Animejs.ScopeMethod with get, set
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type matches =
+        type Matches =
             [<EmitIndexer>]
             abstract member Item: key: string -> bool with get, set
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type mediaQueryLists =
+        type MediaQueryLists =
             [<EmitIndexer>]
             abstract member Item: key: string -> Glutinum.Web.MediaQueryList with get, set
 
@@ -6050,7 +6125,7 @@ module Animejs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type labels =
+        type Labels =
             [<EmitIndexer>]
             abstract member Item: key: string -> float with get, set
 
@@ -6058,17 +6133,17 @@ module Animejs =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type composition =
+        type Composition =
             | none
             | replace
             | blend
             | Case1 of Animejs.dist.modules.core.consts.compositionTypes
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Animejs.dist.modules.core.consts.compositionTypes) : composition = nativeOnly
+            static member op_Implicit(value: Animejs.dist.modules.core.consts.compositionTypes) : Composition = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Animejs.dist.modules.core.consts.compositionTypes) : composition = nativeOnly
+            static member op_ErasedCast(value: Animejs.dist.modules.core.consts.compositionTypes) : Composition = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
@@ -6078,7 +6153,7 @@ module Animejs =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type from =
+        type From =
             | first
             | center
             | last
@@ -6087,16 +6162,16 @@ module Animejs =
             | Case2 of ResizeArray<float>
 
             [<Emit("$0")>]
-            static member op_Implicit(value: float) : from = nativeOnly
+            static member op_Implicit(value: float) : From = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: float) : from = nativeOnly
+            static member op_ErasedCast(value: float) : From = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: ResizeArray<float>) : from = nativeOnly
+            static member op_Implicit(value: ResizeArray<float>) : From = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: ResizeArray<float>) : from = nativeOnly
+            static member op_ErasedCast(value: ResizeArray<float>) : From = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
@@ -6108,12 +6183,12 @@ module Animejs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type axis =
+        type Axis =
             | x
             | y
             | z
 
-        module ``use`` =
+        module Use =
 
             module U2 =
 
@@ -6161,7 +6236,7 @@ module Animejs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type mediaQueries =
+        type MediaQueries =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
 
@@ -6177,23 +6252,23 @@ module Animejs =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type axis =
+        type Axis =
             | x
             | y
             | Case1 of Animejs.ScrollObserverAxisCallback
-            | Case2 of (Animejs.ScrollObserver -> ScrollObserverParams.axis.Cases.Case2)
+            | Case2 of (Animejs.ScrollObserver -> ScrollObserverParams.Axis.Cases.Case2)
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Animejs.ScrollObserverAxisCallback) : axis = nativeOnly
+            static member op_Implicit(value: Animejs.ScrollObserverAxisCallback) : Axis = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Animejs.ScrollObserverAxisCallback) : axis = nativeOnly
+            static member op_ErasedCast(value: Animejs.ScrollObserverAxisCallback) : Axis = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: (Animejs.ScrollObserver -> ScrollObserverParams.axis.Cases.Case2)) : axis = nativeOnly
+            static member op_Implicit(value: (Animejs.ScrollObserver -> ScrollObserverParams.Axis.Cases.Case2)) : Axis = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: (Animejs.ScrollObserver -> ScrollObserverParams.axis.Cases.Case2)) : axis = nativeOnly
+            static member op_ErasedCast(value: (Animejs.ScrollObserver -> ScrollObserverParams.Axis.Cases.Case2)) : Axis = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
@@ -6201,9 +6276,9 @@ module Animejs =
 
             /// Unchecked, the value as <c>Case2</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase2: (Animejs.ScrollObserver -> ScrollObserverParams.axis.Cases.Case2) = nativeOnly
+            member _.AsCase2: (Animejs.ScrollObserver -> ScrollObserverParams.Axis.Cases.Case2) = nativeOnly
 
-        module axis =
+        module Axis =
 
             module Cases =
 
@@ -6228,7 +6303,7 @@ module Animejs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type wrap =
+        type Wrap =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | hidden
@@ -6239,7 +6314,7 @@ module Animejs =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type clone =
+        type Clone =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | top
@@ -6252,7 +6327,7 @@ module Animejs =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type from =
+        type From =
             | left
             | center
             | right
@@ -6261,47 +6336,47 @@ module Animejs =
             | Case1 of float
 
             [<Emit("$0")>]
-            static member op_Implicit(value: float) : from = nativeOnly
+            static member op_Implicit(value: float) : From = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: float) : from = nativeOnly
+            static member op_ErasedCast(value: float) : From = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
             member _.AsCase1: float = nativeOnly
 
-        type onChange =
+        type OnChange =
             delegate of arg0: string * arg1: float -> unit
 
-        module text =
+        module Text =
 
             module U2 =
 
                 type Case2 =
                     delegate of arg0: Animejs.Target * arg1: float * arg2: Animejs.TargetsArray -> string
 
-        module chars =
+        module Chars =
 
             module U2 =
 
                 type Case2 =
                     delegate of arg0: Animejs.Target * arg1: float * arg2: Animejs.TargetsArray -> string
 
-        module duration =
+        module Duration =
 
             module U2 =
 
                 type Case2 =
                     delegate of arg0: Animejs.Target * arg1: float * arg2: Animejs.TargetsArray -> float
 
-        module revealDelay =
+        module RevealDelay =
 
             module U2 =
 
                 type Case2 =
                     delegate of arg0: Animejs.Target * arg1: float * arg2: Animejs.TargetsArray -> float
 
-        module delay =
+        module Delay =
 
             module U2 =
 
@@ -6312,9 +6387,9 @@ module Animejs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type createMotionPath__ =
+        type CreateMotionPath =
             abstract member translateX: Animejs.FunctionValue with get, set
             abstract member translateY: Animejs.FunctionValue with get, set
             abstract member rotate: Animejs.FunctionValue with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (translateX: Animejs.FunctionValue, translateY: Animejs.FunctionValue, rotate: Animejs.FunctionValue) : createMotionPath__ = nativeOnly
+            static member Create (translateX: Animejs.FunctionValue, translateY: Animejs.FunctionValue, rotate: Animejs.FunctionValue) : CreateMotionPath = nativeOnly

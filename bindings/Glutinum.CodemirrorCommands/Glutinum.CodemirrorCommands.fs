@@ -72,7 +72,7 @@ module CodemirrorCommands =
         /// one. With <c>"full"</c>, the transaction is isolated on both sides.
         /// </summary>
         [<Import("isolateHistory", "@codemirror/commands")>]
-        static member inline isolateHistory: Glutinum.CodemirrorState.AnnotationType<Exports.isolateHistory__.Type> = nativeOnly
+        static member inline isolateHistory: Glutinum.CodemirrorState.AnnotationType<Exports.IsolateHistory.Type> = nativeOnly
         /// <summary>
         /// This facet provides a way to register functions that, given a
         /// transaction, provide a set of effects that the history should
@@ -757,13 +757,13 @@ module CodemirrorCommands =
         /// The block comment syntax, if any. For example, for HTML
         /// you'd provide <c>{open: "<!--", close: "-->"}</c>.
         /// </summary>
-        abstract member block: CommentTokens.block option with get, set
+        abstract member block: CommentTokens.Block option with get, set
         /// <summary>
         /// The line comment syntax. For example <c>"//"</c>.
         /// </summary>
         abstract member line: string option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?block: CommentTokens.block, ?line: string) : CommentTokens = nativeOnly
+        static member Create (?block: CommentTokens.Block, ?line: string) : CommentTokens = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -783,28 +783,28 @@ module CodemirrorCommands =
         /// changed ranges from that event. You can pass a custom predicate
         /// here to influence that logic.
         /// </summary>
-        abstract member joinToEvent: HistoryConfig.joinToEvent option with get, set
+        abstract member joinToEvent: HistoryConfig.JoinToEvent option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?minDepth: float, ?newGroupDelay: float, ?joinToEvent: HistoryConfig.joinToEvent) : HistoryConfig = nativeOnly
+        static member Create (?minDepth: float, ?newGroupDelay: float, ?joinToEvent: HistoryConfig.JoinToEvent) : HistoryConfig = nativeOnly
 
     module CommentTokens =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type block =
+        type Block =
             abstract member ``open``: string with get, set
             abstract member close: string with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (``open``: string, close: string) : block = nativeOnly
+            static member Create (``open``: string, close: string) : Block = nativeOnly
 
     module HistoryConfig =
 
-        type joinToEvent =
+        type JoinToEvent =
             delegate of tr: Glutinum.CodemirrorState.Transaction * isAdjacent: bool -> bool
 
     module Exports =
 
-        module isolateHistory__ =
+        module IsolateHistory =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]

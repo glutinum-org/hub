@@ -145,7 +145,7 @@ module Express =
         type CookieOptions =
             inherit ExpressServeStaticCore.CookieOptions
             [<ParamObject; Emit("$0")>]
-            static member Create (?maxAge: float, ?signed: bool, ?expires: Date, ?httpOnly: bool, ?path: string, ?domain: string, ?secure: bool, ?encode: (string -> string), ?sameSite: Express.e_.CookieOptions.sameSite, ?priority: Express.e_.CookieOptions.priority, ?partitioned: bool) : CookieOptions = nativeOnly
+            static member Create (?maxAge: float, ?signed: bool, ?expires: Date, ?httpOnly: bool, ?path: string, ?domain: string, ?secure: bool, ?encode: (string -> string), ?sameSite: Express.e_.CookieOptions.SameSite, ?priority: Express.e_.CookieOptions.Priority, ?partitioned: bool) : CookieOptions = nativeOnly
 
         type Errback =
             ExpressServeStaticCore.Errback
@@ -279,7 +279,7 @@ module Express =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type sameSite =
+            type SameSite =
                 | [<CompiledValue(true)>] True
                 | [<CompiledValue(false)>] False
                 | lax
@@ -288,7 +288,7 @@ module Express =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type priority =
+            type Priority =
                 | low
                 | medium
                 | high
@@ -410,7 +410,7 @@ module BodyParser =
     [<Erase>]
     type Exports =
         [<ImportDefault("body-parser"); Emit("$0($1...)")>]
-        static member bodyParser (?options: Exports.bodyParser__.options) : Connect.createServer_.NextHandleFunction = nativeOnly
+        static member bodyParser (?options: Exports.BodyParser_.Options) : Connect.createServer_.NextHandleFunction = nativeOnly
         /// <summary>
         /// Returns middleware that only parses json and only looks at requests
         /// where the Content-Type header matches the type option.
@@ -442,7 +442,7 @@ module BodyParser =
         [<Interface>]
         type BodyParser =
             [<Emit("$0($1...)")>]
-            abstract member Invoke: ?options: BodyParser.bodyParser_.BodyParser_.Invoke.options -> Connect.createServer_.NextHandleFunction
+            abstract member Invoke: ?options: BodyParser.bodyParser_.BodyParser_.Invoke.Options -> Connect.createServer_.NextHandleFunction
             /// <summary>
             /// Returns middleware that only parses json and only looks at requests
             /// where the Content-Type header matches the type option.
@@ -485,7 +485,7 @@ module BodyParser =
             /// The verify option, if supplied, is called as verify(req, res, buf, encoding),
             /// where buf is a Buffer of the raw request body and encoding is the encoding of the request.
             /// </summary>
-            abstract member verify: BodyParser.bodyParser_.Options.verify option with get, set
+            abstract member verify: BodyParser.bodyParser_.Options.Verify option with get, set
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -494,7 +494,7 @@ module BodyParser =
             /// <summary>
             /// The reviver option is passed directly to JSON.parse as the second argument.
             /// </summary>
-            abstract member reviver: BodyParser.bodyParser_.OptionsJson.reviver option with get, set
+            abstract member reviver: BodyParser.bodyParser_.OptionsJson.Reviver option with get, set
             /// <summary>
             /// When set to <c>true</c>, will only accept arrays and objects;
             /// when <c>false</c> will accept anything JSON.parse accepts. Defaults to <c>true</c>.
@@ -534,11 +534,11 @@ module BodyParser =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type options =
+                type Options =
                     /// <summary>
                     /// The reviver option is passed directly to JSON.parse as the second argument.
                     /// </summary>
-                    abstract member reviver: BodyParser.bodyParser_.BodyParser_.Invoke.options.reviver option with get, set
+                    abstract member reviver: BodyParser.bodyParser_.BodyParser_.Invoke.Options.Reviver option with get, set
                     /// <summary>
                     /// When set to <c>true</c>, will only accept arrays and objects;
                     /// when <c>false</c> will accept anything JSON.parse accepts. Defaults to <c>true</c>.
@@ -562,7 +562,7 @@ module BodyParser =
                     /// The verify option, if supplied, is called as verify(req, res, buf, encoding),
                     /// where buf is a Buffer of the raw request body and encoding is the encoding of the request.
                     /// </summary>
-                    abstract member verify: BodyParser.bodyParser_.BodyParser_.Invoke.options.verify option with get, set
+                    abstract member verify: BodyParser.bodyParser_.BodyParser_.Invoke.Options.Verify option with get, set
                     /// <summary>
                     /// Specify the default character set for the text content if the charset
                     /// is not specified in the Content-Type header of the request.
@@ -581,24 +581,24 @@ module BodyParser =
                     /// </summary>
                     abstract member parameterLimit: float option with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (?reviver: BodyParser.bodyParser_.BodyParser_.Invoke.options.reviver, ?strict: bool, ?inflate: bool, ?limit: U2<float, string>, ?``type``: U3<string, ResizeArray<string>, (Glutinum.Node.http.IncomingMessage -> unit)>, ?verify: BodyParser.bodyParser_.BodyParser_.Invoke.options.verify, ?defaultCharset: string, ?extended: bool, ?parameterLimit: float) : options = nativeOnly
+                    static member Create (?reviver: BodyParser.bodyParser_.BodyParser_.Invoke.Options.Reviver, ?strict: bool, ?inflate: bool, ?limit: U2<float, string>, ?``type``: U3<string, ResizeArray<string>, (Glutinum.Node.http.IncomingMessage -> unit)>, ?verify: BodyParser.bodyParser_.BodyParser_.Invoke.Options.Verify, ?defaultCharset: string, ?extended: bool, ?parameterLimit: float) : Options = nativeOnly
 
-                module options =
+                module Options =
 
-                    type reviver =
+                    type Reviver =
                         delegate of key: string * value: obj -> unit
 
-                    type verify =
+                    type Verify =
                         delegate of req: Glutinum.Node.http.IncomingMessage * res: Glutinum.Node.http.ServerResponse * buf: Glutinum.Node.Buffer * encoding: string -> unit
 
         module Options =
 
-            type verify =
+            type Verify =
                 delegate of req: Glutinum.Node.http.IncomingMessage * res: Glutinum.Node.http.ServerResponse * buf: Glutinum.Node.Buffer * encoding: string -> unit
 
         module OptionsJson =
 
-            type reviver =
+            type Reviver =
                 delegate of key: string * value: obj -> unit
 
     type BodyParser =
@@ -618,15 +618,15 @@ module BodyParser =
 
     module Exports =
 
-        module bodyParser__ =
+        module BodyParser_ =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// The reviver option is passed directly to JSON.parse as the second argument.
                 /// </summary>
-                abstract member reviver: Exports.bodyParser__.options.reviver option with get, set
+                abstract member reviver: Exports.BodyParser_.Options.Reviver option with get, set
                 /// <summary>
                 /// When set to <c>true</c>, will only accept arrays and objects;
                 /// when <c>false</c> will accept anything JSON.parse accepts. Defaults to <c>true</c>.
@@ -650,7 +650,7 @@ module BodyParser =
                 /// The verify option, if supplied, is called as verify(req, res, buf, encoding),
                 /// where buf is a Buffer of the raw request body and encoding is the encoding of the request.
                 /// </summary>
-                abstract member verify: Exports.bodyParser__.options.verify option with get, set
+                abstract member verify: Exports.BodyParser_.Options.Verify option with get, set
                 /// <summary>
                 /// Specify the default character set for the text content if the charset
                 /// is not specified in the Content-Type header of the request.
@@ -669,14 +669,14 @@ module BodyParser =
                 /// </summary>
                 abstract member parameterLimit: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?reviver: Exports.bodyParser__.options.reviver, ?strict: bool, ?inflate: bool, ?limit: U2<float, string>, ?``type``: U3<string, ResizeArray<string>, (Glutinum.Node.http.IncomingMessage -> unit)>, ?verify: Exports.bodyParser__.options.verify, ?defaultCharset: string, ?extended: bool, ?parameterLimit: float) : options = nativeOnly
+                static member Create (?reviver: Exports.BodyParser_.Options.Reviver, ?strict: bool, ?inflate: bool, ?limit: U2<float, string>, ?``type``: U3<string, ResizeArray<string>, (Glutinum.Node.http.IncomingMessage -> unit)>, ?verify: Exports.BodyParser_.Options.Verify, ?defaultCharset: string, ?extended: bool, ?parameterLimit: float) : Options = nativeOnly
 
-            module options =
+            module Options =
 
-                type reviver =
+                type Reviver =
                     delegate of key: string * value: obj -> unit
 
-                type verify =
+                type Verify =
                     delegate of req: Glutinum.Node.http.IncomingMessage * res: Glutinum.Node.http.ServerResponse * buf: Glutinum.Node.Buffer * encoding: string -> unit
 
 module Connect =
@@ -1829,15 +1829,15 @@ module ExpressServeStaticCore =
     [<Interface>]
     type ILayer =
         abstract member route: ExpressServeStaticCore.IRoute option with get, set
-        abstract member name: ILayer.name with get, set
+        abstract member name: ILayer.Name with get, set
         abstract member ``params``: obj option with get, set
         abstract member keys: ResizeArray<string> with get, set
         abstract member path: string option with get, set
         abstract member ``method``: string with get, set
         abstract member regexp: RegExp with get, set
-        abstract member handle: ILayer.handle with get, set
+        abstract member handle: ILayer.Handle with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (name: ILayer.name, keys: ResizeArray<string>, ``method``: string, regexp: RegExp, handle: ILayer.handle, ?route: ExpressServeStaticCore.IRoute, ?``params``: obj, ?path: string) : ILayer = nativeOnly
+        static member Create (name: ILayer.Name, keys: ResizeArray<string>, ``method``: string, regexp: RegExp, handle: ILayer.Handle, ?route: ExpressServeStaticCore.IRoute, ?``params``: obj, ?path: string) : ILayer = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -1991,18 +1991,18 @@ module ExpressServeStaticCore =
         /// Value of the “SameSite” Set-Cookie attribute.
         /// <see href="https://tools.ietf.org/html/draft-ietf-httpbis-cookie-same-site-00#section-4.1.1.">https://tools.ietf.org/html/draft-ietf-httpbis-cookie-same-site-00#section-4.1.1.</see>
         /// </summary>
-        abstract member sameSite: CookieOptions.sameSite option with get, set
+        abstract member sameSite: CookieOptions.SameSite option with get, set
         /// <summary>
         /// Value of the “Priority” Set-Cookie attribute.
         /// <see href="https://datatracker.ietf.org/doc/html/draft-west-cookie-priority-00#section-4.3">https://datatracker.ietf.org/doc/html/draft-west-cookie-priority-00#section-4.3</see>
         /// </summary>
-        abstract member priority: CookieOptions.priority option with get, set
+        abstract member priority: CookieOptions.Priority option with get, set
         /// <summary>
         /// Marks the cookie to use partioned storage.
         /// </summary>
         abstract member partitioned: bool option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?maxAge: float, ?signed: bool, ?expires: Date, ?httpOnly: bool, ?path: string, ?domain: string, ?secure: bool, ?encode: (string -> string), ?sameSite: CookieOptions.sameSite, ?priority: CookieOptions.priority, ?partitioned: bool) : CookieOptions = nativeOnly
+        static member Create (?maxAge: float, ?signed: bool, ?expires: Date, ?httpOnly: bool, ?path: string, ?domain: string, ?secure: bool, ?encode: (string -> string), ?sameSite: CookieOptions.SameSite, ?priority: CookieOptions.Priority, ?partitioned: bool) : CookieOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2485,9 +2485,9 @@ module ExpressServeStaticCore =
         /// <summary>
         /// Object containing HTTP headers to serve with the file.
         /// </summary>
-        abstract member headers: SendFileOptions.headers option with get, set
+        abstract member headers: SendFileOptions.Headers option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?acceptRanges: bool, ?cacheControl: bool, ?dotfiles: SendFileOptions.dotfiles, ?``end``: float, ?etag: bool, ?extensions: U3<ResizeArray<string>, string, bool>, ?immutable: bool, ?index: U3<ResizeArray<string>, string, bool>, ?lastModified: bool, ?maxAge: U2<string, float>, ?root: string, ?start: float, ?headers: SendFileOptions.headers) : SendFileOptions = nativeOnly
+        static member Create (?acceptRanges: bool, ?cacheControl: bool, ?dotfiles: SendFileOptions.Dotfiles, ?``end``: float, ?etag: bool, ?extensions: U3<ResizeArray<string>, string, bool>, ?immutable: bool, ?index: U3<ResizeArray<string>, string, bool>, ?lastModified: bool, ?maxAge: U2<string, float>, ?root: string, ?start: float, ?headers: SendFileOptions.Headers) : SendFileOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2496,9 +2496,9 @@ module ExpressServeStaticCore =
         /// <summary>
         /// Object containing HTTP headers to serve with the file. The header <c>Content-Disposition</c> will be overridden by the filename argument.
         /// </summary>
-        abstract member headers: DownloadOptions.headers option with get, set
+        abstract member headers: DownloadOptions.Headers option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?acceptRanges: bool, ?cacheControl: bool, ?dotfiles: DownloadOptions.dotfiles, ?``end``: float, ?etag: bool, ?extensions: U3<ResizeArray<string>, string, bool>, ?immutable: bool, ?index: U3<ResizeArray<string>, string, bool>, ?lastModified: bool, ?maxAge: U2<string, float>, ?root: string, ?start: float, ?headers: DownloadOptions.headers) : DownloadOptions = nativeOnly
+        static member Create (?acceptRanges: bool, ?cacheControl: bool, ?dotfiles: DownloadOptions.Dotfiles, ?``end``: float, ?etag: bool, ?extensions: U3<ResizeArray<string>, string, bool>, ?immutable: bool, ?index: U3<ResizeArray<string>, string, bool>, ?lastModified: bool, ?maxAge: U2<string, float>, ?root: string, ?start: float, ?headers: DownloadOptions.Headers) : DownloadOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2951,7 +2951,7 @@ module ExpressServeStaticCore =
         ///  - <c>cache</c>     boolean hinting to the engine it should cache
         ///  - <c>filename</c>  filename of the view being rendered
         /// </summary>
-        abstract member render: view: string * ?options: obj * ?callback: Response.render.callback -> unit
+        abstract member render: view: string * ?options: obj * ?callback: Response.Render.Callback -> unit
         /// <summary>
         /// Render <c>view</c> with the given <c>options</c> and optional callback <c>fn</c>.
         /// When a callback function is given a response will _not_ be made
@@ -2962,7 +2962,7 @@ module ExpressServeStaticCore =
         ///  - <c>cache</c>     boolean hinting to the engine it should cache
         ///  - <c>filename</c>  filename of the view being rendered
         /// </summary>
-        abstract member render: view: string * callback: Response.render.callback -> unit
+        abstract member render: view: string * callback: Response.Render.Callback -> unit
         abstract member locals: obj with get, set
         abstract member charset: string with get, set
         /// <summary>
@@ -3079,7 +3079,7 @@ module ExpressServeStaticCore =
         /// engines to follow this convention, thus allowing them to
         /// work seamlessly within Express.
         /// </summary>
-        abstract member engine: ext: string * fn: Application.engine.fn -> Application<'LocalsObj>
+        abstract member engine: ext: string * fn: Application.Engine.Fn -> Application<'LocalsObj>
         /// <summary>
         /// Assign <c>setting</c> to <c>val</c>, or return <c>setting</c>'s value.
         ///
@@ -3217,7 +3217,7 @@ module ExpressServeStaticCore =
         ///      // ...
         ///    })
         /// </summary>
-        abstract member render: name: string * ?options: obj * ?callback: Application.render.callback -> unit
+        abstract member render: name: string * ?options: obj * ?callback: Application.Render.Callback -> unit
         /// <summary>
         /// Render the given view <c>name</c> name with <c>options</c>
         /// and a callback accepting an error and the
@@ -3229,7 +3229,7 @@ module ExpressServeStaticCore =
         ///      // ...
         ///    })
         /// </summary>
-        abstract member render: name: string * callback: Application.render.callback -> unit
+        abstract member render: name: string * callback: Application.Render.Callback -> unit
         /// <summary>
         /// Listen for connections.
         ///
@@ -3386,7 +3386,7 @@ module ExpressServeStaticCore =
         ///  - Not inherit the value of settings that have a default value. You must set the value in the sub-app.
         ///  - Inherit the value of settings with no default value.
         /// </summary>
-        abstract member on: Application.on<'LocalsObj> with get, set
+        abstract member on: Application.On<'LocalsObj> with get, set
         /// <summary>
         /// The app.mountpath property contains one or more path patterns on which a sub-app was mounted.
         /// </summary>
@@ -3539,28 +3539,28 @@ module ExpressServeStaticCore =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type name =
+        type Name =
             | ``<anonymous>``
             | Case1 of string
 
             [<Emit("$0")>]
-            static member op_Implicit(value: string) : name = nativeOnly
+            static member op_Implicit(value: string) : Name = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: string) : name = nativeOnly
+            static member op_ErasedCast(value: string) : Name = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
             member _.AsCase1: string = nativeOnly
 
-        type handle =
+        type Handle =
             delegate of req: ExpressServeStaticCore.Request * res: ExpressServeStaticCore.Response * next: ExpressServeStaticCore.NextFunction -> unit
 
     module CookieOptions =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type sameSite =
+        type SameSite =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | lax
@@ -3569,7 +3569,7 @@ module ExpressServeStaticCore =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type priority =
+        type Priority =
             | low
             | medium
             | high
@@ -3578,13 +3578,13 @@ module ExpressServeStaticCore =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type headers =
+        type Headers =
             [<EmitIndexer>]
             abstract member Item: key: string -> obj with get, set
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type dotfiles =
+        type Dotfiles =
             | allow
             | deny
             | ignore
@@ -3593,42 +3593,42 @@ module ExpressServeStaticCore =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type headers =
+        type Headers =
             [<EmitIndexer>]
             abstract member Item: key: string -> obj with get, set
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type dotfiles =
+        type Dotfiles =
             | allow
             | deny
             | ignore
 
     module Response =
 
-        module render =
+        module Render =
 
-            type callback =
+            type Callback =
                 delegate of err: Exception * html: string -> unit
 
     module Application =
 
-        type on<'LocalsObj> =
+        type On<'LocalsObj> =
             delegate of event: string * callback: (ExpressServeStaticCore.Application -> unit) -> Application<'LocalsObj>
 
-        module engine =
+        module Engine =
 
-            type fn =
-                delegate of path: string * options: obj * callback: Application.engine.fn.callback -> unit
+            type Fn =
+                delegate of path: string * options: obj * callback: Application.Engine.Fn.Callback -> unit
 
-            module fn =
+            module Fn =
 
-                type callback =
+                type Callback =
                     delegate of e: obj * ?rendered: string -> unit
 
-        module render =
+        module Render =
 
-            type callback =
+            type Callback =
                 delegate of err: Exception * html: string -> unit
 
 module HttpErrors =
@@ -3637,7 +3637,7 @@ module HttpErrors =
     [<Erase>]
     type Exports =
         [<ImportDefault("http-errors")>]
-        static member inline createHttpError: Exports.createHttpError__ = nativeOnly
+        static member inline createHttpError: Exports.CreateHttpError = nativeOnly
 
     module createHttpError_ =
 
@@ -3647,7 +3647,7 @@ module HttpErrors =
             abstract member status: 'N with get, set
             abstract member statusCode: 'N with get, set
             abstract member expose: bool with get, set
-            abstract member headers: HttpErrors.createHttpError_.HttpError.headers option with get, set
+            abstract member headers: HttpErrors.createHttpError_.HttpError.Headers option with get, set
             [<EmitIndexer>]
             abstract member Item: key: string -> obj with get, set
 
@@ -3804,11 +3804,11 @@ module HttpErrors =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type headers =
+            type Headers =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> string with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * string>) : headers = nativeOnly
+                static member Create (entries: seq<string * string>) : Headers = nativeOnly
 
         module UnknownError =
 
@@ -3850,7 +3850,7 @@ module HttpErrors =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type createHttpError__ =
+        type CreateHttpError =
             abstract member HttpError: HttpErrors.createHttpError_.HttpErrorConstructor with get, set
             abstract member BadRequest: HttpErrors.createHttpError_.HttpErrorConstructor<int> with get, set
             abstract member ``400``: HttpErrors.createHttpError_.HttpErrorConstructor<int> with get, set
@@ -3958,11 +3958,11 @@ module Qs =
             [<Emit("$0.stringify($1...)")>]
             abstract member stringify: obj: obj * ?options: Qs.QueryString_.IStringifyOptions<Qs.QueryString_.BooleanOptional> -> string
             [<Emit("$0.parse($1...)")>]
-            abstract member parse: str: string * ?options: Qs.QueryString_.Exports.parse.options -> Qs.QueryString_.ParsedQs
+            abstract member parse: str: string * ?options: Qs.QueryString_.Exports.Parse.Options -> Qs.QueryString_.ParsedQs
             [<Emit("$0.parse($1...)")>]
-            abstract member parse: str: string * options: Qs.QueryString_.IParseOptions<Qs.QueryString_.BooleanOptional> -> Qs.QueryString_.Exports.parse
+            abstract member parse: str: string * options: Qs.QueryString_.IParseOptions<Qs.QueryString_.BooleanOptional> -> Qs.QueryString_.Exports.Parse
             [<Emit("$0.parse($1...)")>]
-            abstract member parse: str: Qs.QueryString_.Exports.parse.str * ?options: Qs.QueryString_.IParseOptions<Qs.QueryString_.BooleanOptional> -> Qs.QueryString_.Exports.parse
+            abstract member parse: str: Qs.QueryString_.Exports.Parse.Str * ?options: Qs.QueryString_.IParseOptions<Qs.QueryString_.BooleanOptional> -> Qs.QueryString_.Exports.Parse
 
         type defaultEncoder =
             delegate of str: obj * ?defaultEncoder: obj * ?charset: string -> string
@@ -3980,25 +3980,25 @@ module Qs =
             abstract member strictNullHandling: bool option with get, set
             abstract member skipNulls: bool option with get, set
             abstract member encode: bool option with get, set
-            abstract member encoder: Qs.QueryString_.IStringifyBaseOptions.encoder option with get, set
-            abstract member filter: U2<ResizeArray<U2<string, float>>, Qs.QueryString_.IStringifyBaseOptions.filter.U2.Case2> option with get, set
-            abstract member arrayFormat: Qs.QueryString_.IStringifyBaseOptions.arrayFormat option with get, set
+            abstract member encoder: Qs.QueryString_.IStringifyBaseOptions.Encoder option with get, set
+            abstract member filter: U2<ResizeArray<U2<string, float>>, Qs.QueryString_.IStringifyBaseOptions.Filter.U2.Case2> option with get, set
+            abstract member arrayFormat: Qs.QueryString_.IStringifyBaseOptions.ArrayFormat option with get, set
             abstract member indices: bool option with get, set
-            abstract member sort: Qs.QueryString_.IStringifyBaseOptions.sort option with get, set
+            abstract member sort: Qs.QueryString_.IStringifyBaseOptions.Sort option with get, set
             abstract member serializeDate: (Date -> string) option with get, set
-            abstract member format: Qs.QueryString_.IStringifyBaseOptions.format option with get, set
+            abstract member format: Qs.QueryString_.IStringifyBaseOptions.Format option with get, set
             abstract member encodeValuesOnly: bool option with get, set
             abstract member addQueryPrefix: bool option with get, set
-            abstract member charset: Qs.QueryString_.IStringifyBaseOptions.charset option with get, set
+            abstract member charset: Qs.QueryString_.IStringifyBaseOptions.Charset option with get, set
             abstract member charsetSentinel: bool option with get, set
             abstract member allowEmptyArrays: bool option with get, set
             abstract member commaRoundTrip: bool option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?delimiter: string, ?strictNullHandling: bool, ?skipNulls: bool, ?encode: bool, ?encoder: Qs.QueryString_.IStringifyBaseOptions.encoder, ?arrayFormat: Qs.QueryString_.IStringifyBaseOptions.arrayFormat, ?indices: bool, ?sort: Qs.QueryString_.IStringifyBaseOptions.sort, ?serializeDate: (Date -> string), ?format: Qs.QueryString_.IStringifyBaseOptions.format, ?encodeValuesOnly: bool, ?addQueryPrefix: bool, ?charset: Qs.QueryString_.IStringifyBaseOptions.charset, ?charsetSentinel: bool, ?allowEmptyArrays: bool, ?commaRoundTrip: bool) : IStringifyBaseOptions = nativeOnly
+            static member Create (?delimiter: string, ?strictNullHandling: bool, ?skipNulls: bool, ?encode: bool, ?encoder: Qs.QueryString_.IStringifyBaseOptions.Encoder, ?arrayFormat: Qs.QueryString_.IStringifyBaseOptions.ArrayFormat, ?indices: bool, ?sort: Qs.QueryString_.IStringifyBaseOptions.Sort, ?serializeDate: (Date -> string), ?format: Qs.QueryString_.IStringifyBaseOptions.Format, ?encodeValuesOnly: bool, ?addQueryPrefix: bool, ?charset: Qs.QueryString_.IStringifyBaseOptions.Charset, ?charsetSentinel: bool, ?allowEmptyArrays: bool, ?commaRoundTrip: bool) : IStringifyBaseOptions = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (filter: ResizeArray<U2<string, float>>, ?delimiter: string, ?strictNullHandling: bool, ?skipNulls: bool, ?encode: bool, ?encoder: Qs.QueryString_.IStringifyBaseOptions.encoder, ?arrayFormat: Qs.QueryString_.IStringifyBaseOptions.arrayFormat, ?indices: bool, ?sort: Qs.QueryString_.IStringifyBaseOptions.sort, ?serializeDate: (Date -> string), ?format: Qs.QueryString_.IStringifyBaseOptions.format, ?encodeValuesOnly: bool, ?addQueryPrefix: bool, ?charset: Qs.QueryString_.IStringifyBaseOptions.charset, ?charsetSentinel: bool, ?allowEmptyArrays: bool, ?commaRoundTrip: bool) : IStringifyBaseOptions = nativeOnly
+            static member Create (filter: ResizeArray<U2<string, float>>, ?delimiter: string, ?strictNullHandling: bool, ?skipNulls: bool, ?encode: bool, ?encoder: Qs.QueryString_.IStringifyBaseOptions.Encoder, ?arrayFormat: Qs.QueryString_.IStringifyBaseOptions.ArrayFormat, ?indices: bool, ?sort: Qs.QueryString_.IStringifyBaseOptions.Sort, ?serializeDate: (Date -> string), ?format: Qs.QueryString_.IStringifyBaseOptions.Format, ?encodeValuesOnly: bool, ?addQueryPrefix: bool, ?charset: Qs.QueryString_.IStringifyBaseOptions.Charset, ?charsetSentinel: bool, ?allowEmptyArrays: bool, ?commaRoundTrip: bool) : IStringifyBaseOptions = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (filter: Qs.QueryString_.IStringifyBaseOptions.filter.U2.Case2, ?delimiter: string, ?strictNullHandling: bool, ?skipNulls: bool, ?encode: bool, ?encoder: Qs.QueryString_.IStringifyBaseOptions.encoder, ?arrayFormat: Qs.QueryString_.IStringifyBaseOptions.arrayFormat, ?indices: bool, ?sort: Qs.QueryString_.IStringifyBaseOptions.sort, ?serializeDate: (Date -> string), ?format: Qs.QueryString_.IStringifyBaseOptions.format, ?encodeValuesOnly: bool, ?addQueryPrefix: bool, ?charset: Qs.QueryString_.IStringifyBaseOptions.charset, ?charsetSentinel: bool, ?allowEmptyArrays: bool, ?commaRoundTrip: bool) : IStringifyBaseOptions = nativeOnly
+            static member Create (filter: Qs.QueryString_.IStringifyBaseOptions.Filter.U2.Case2, ?delimiter: string, ?strictNullHandling: bool, ?skipNulls: bool, ?encode: bool, ?encoder: Qs.QueryString_.IStringifyBaseOptions.Encoder, ?arrayFormat: Qs.QueryString_.IStringifyBaseOptions.ArrayFormat, ?indices: bool, ?sort: Qs.QueryString_.IStringifyBaseOptions.Sort, ?serializeDate: (Date -> string), ?format: Qs.QueryString_.IStringifyBaseOptions.Format, ?encodeValuesOnly: bool, ?addQueryPrefix: bool, ?charset: Qs.QueryString_.IStringifyBaseOptions.Charset, ?charsetSentinel: bool, ?allowEmptyArrays: bool, ?commaRoundTrip: bool) : IStringifyBaseOptions = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -4012,16 +4012,16 @@ module Qs =
             abstract member strictNullHandling: bool option with get, set
             abstract member skipNulls: bool option with get, set
             abstract member encode: bool option with get, set
-            abstract member encoder: Qs.QueryString_.IStringifyOptions.encoder option with get, set
-            abstract member filter: U2<ResizeArray<U2<string, float>>, Qs.QueryString_.IStringifyOptions.filter.U2.Case2> option with get, set
-            abstract member arrayFormat: Qs.QueryString_.IStringifyOptions.arrayFormat option with get, set
+            abstract member encoder: Qs.QueryString_.IStringifyOptions.Encoder option with get, set
+            abstract member filter: U2<ResizeArray<U2<string, float>>, Qs.QueryString_.IStringifyOptions.Filter.U2.Case2> option with get, set
+            abstract member arrayFormat: Qs.QueryString_.IStringifyOptions.ArrayFormat option with get, set
             abstract member indices: bool option with get, set
-            abstract member sort: Qs.QueryString_.IStringifyOptions.sort option with get, set
+            abstract member sort: Qs.QueryString_.IStringifyOptions.Sort option with get, set
             abstract member serializeDate: (Date -> string) option with get, set
-            abstract member format: Qs.QueryString_.IStringifyOptions.format option with get, set
+            abstract member format: Qs.QueryString_.IStringifyOptions.Format option with get, set
             abstract member encodeValuesOnly: bool option with get, set
             abstract member addQueryPrefix: bool option with get, set
-            abstract member charset: Qs.QueryString_.IStringifyOptions.charset option with get, set
+            abstract member charset: Qs.QueryString_.IStringifyOptions.Charset option with get, set
             abstract member charsetSentinel: bool option with get, set
             abstract member allowEmptyArrays: bool option with get, set
             abstract member commaRoundTrip: bool option with get, set
@@ -4034,7 +4034,7 @@ module Qs =
             abstract member comma: bool option with get, set
             abstract member delimiter: U2<string, RegExp> option with get, set
             abstract member depth: U2<float, bool> option with get, set
-            abstract member decoder: Qs.QueryString_.IParseBaseOptions.decoder option with get, set
+            abstract member decoder: Qs.QueryString_.IParseBaseOptions.Decoder option with get, set
             abstract member arrayLimit: float option with get, set
             abstract member parseArrays: bool option with get, set
             abstract member plainObjects: bool option with get, set
@@ -4043,32 +4043,32 @@ module Qs =
             abstract member parameterLimit: float option with get, set
             abstract member strictNullHandling: bool option with get, set
             abstract member ignoreQueryPrefix: bool option with get, set
-            abstract member charset: Qs.QueryString_.IParseBaseOptions.charset option with get, set
+            abstract member charset: Qs.QueryString_.IParseBaseOptions.Charset option with get, set
             abstract member charsetSentinel: bool option with get, set
             abstract member interpretNumericEntities: bool option with get, set
             abstract member allowEmptyArrays: bool option with get, set
-            abstract member duplicates: Qs.QueryString_.IParseBaseOptions.duplicates option with get, set
+            abstract member duplicates: Qs.QueryString_.IParseBaseOptions.Duplicates option with get, set
             abstract member strictDepth: bool option with get, set
             abstract member strictMerge: bool option with get, set
             abstract member throwOnLimitExceeded: bool option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
+            static member Create (?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.Decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (depth: float, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
+            static member Create (depth: float, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.Decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (depth: bool, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
+            static member Create (depth: bool, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.Decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (delimiter: string, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
+            static member Create (delimiter: string, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.Decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (delimiter: string, depth: float, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
+            static member Create (delimiter: string, depth: float, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.Decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (delimiter: string, depth: bool, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
+            static member Create (delimiter: string, depth: bool, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.Decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (delimiter: RegExp, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
+            static member Create (delimiter: RegExp, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.Decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (delimiter: RegExp, depth: float, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
+            static member Create (delimiter: RegExp, depth: float, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.Decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (delimiter: RegExp, depth: bool, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
+            static member Create (delimiter: RegExp, depth: bool, ?comma: bool, ?decoder: Qs.QueryString_.IParseBaseOptions.Decoder, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.IParseBaseOptions.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.IParseBaseOptions.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool) : IParseBaseOptions = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -4081,7 +4081,7 @@ module Qs =
             abstract member comma: bool option with get, set
             abstract member delimiter: U2<string, RegExp> option with get, set
             abstract member depth: U2<float, bool> option with get, set
-            abstract member decoder: Qs.QueryString_.IParseOptions.decoder option with get, set
+            abstract member decoder: Qs.QueryString_.IParseOptions.Decoder option with get, set
             abstract member arrayLimit: float option with get, set
             abstract member parseArrays: bool option with get, set
             abstract member plainObjects: bool option with get, set
@@ -4090,11 +4090,11 @@ module Qs =
             abstract member parameterLimit: float option with get, set
             abstract member strictNullHandling: bool option with get, set
             abstract member ignoreQueryPrefix: bool option with get, set
-            abstract member charset: Qs.QueryString_.IParseOptions.charset option with get, set
+            abstract member charset: Qs.QueryString_.IParseOptions.Charset option with get, set
             abstract member charsetSentinel: bool option with get, set
             abstract member interpretNumericEntities: bool option with get, set
             abstract member allowEmptyArrays: bool option with get, set
-            abstract member duplicates: Qs.QueryString_.IParseOptions.duplicates option with get, set
+            abstract member duplicates: Qs.QueryString_.IParseOptions.Duplicates option with get, set
             abstract member strictDepth: bool option with get, set
             abstract member strictMerge: bool option with get, set
             abstract member throwOnLimitExceeded: bool option with get, set
@@ -4117,41 +4117,41 @@ module Qs =
 
         module IStringifyBaseOptions =
 
-            type encoder =
-                delegate of str: obj * defaultEncoder: Qs.QueryString_.defaultEncoder * charset: string * ``type``: Qs.QueryString_.IStringifyBaseOptions.encoder.``type`` -> string
+            type Encoder =
+                delegate of str: obj * defaultEncoder: Qs.QueryString_.defaultEncoder * charset: string * ``type``: Qs.QueryString_.IStringifyBaseOptions.Encoder.Type -> string
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type arrayFormat =
+            type ArrayFormat =
                 | indices
                 | brackets
                 | repeat
                 | comma
 
-            type sort =
+            type Sort =
                 delegate of a: string * b: string -> float
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type format =
+            type Format =
                 | RFC1738
                 | RFC3986
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type charset =
+            type Charset =
                 | ``utf-8``
                 | ``iso-8859-1``
 
-            module encoder =
+            module Encoder =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type ``type`` =
+                type Type =
                     | key
                     | value
 
-            module filter =
+            module Filter =
 
                 module U2 =
 
@@ -4160,41 +4160,41 @@ module Qs =
 
         module IStringifyOptions =
 
-            type encoder =
-                delegate of str: obj * defaultEncoder: Qs.QueryString_.defaultEncoder * charset: string * ``type``: Qs.QueryString_.IStringifyOptions.encoder.``type`` -> string
+            type Encoder =
+                delegate of str: obj * defaultEncoder: Qs.QueryString_.defaultEncoder * charset: string * ``type``: Qs.QueryString_.IStringifyOptions.Encoder.Type -> string
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type arrayFormat =
+            type ArrayFormat =
                 | indices
                 | brackets
                 | repeat
                 | comma
 
-            type sort =
+            type Sort =
                 delegate of a: string * b: string -> float
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type format =
+            type Format =
                 | RFC1738
                 | RFC3986
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type charset =
+            type Charset =
                 | ``utf-8``
                 | ``iso-8859-1``
 
-            module encoder =
+            module Encoder =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type ``type`` =
+                type Type =
                     | key
                     | value
 
-            module filter =
+            module Filter =
 
                 module U2 =
 
@@ -4203,53 +4203,53 @@ module Qs =
 
         module IParseBaseOptions =
 
-            type decoder =
-                delegate of str: string * defaultDecoder: Qs.QueryString_.defaultDecoder * charset: string * ``type``: Qs.QueryString_.IParseBaseOptions.decoder.``type`` -> unit
+            type Decoder =
+                delegate of str: string * defaultDecoder: Qs.QueryString_.defaultDecoder * charset: string * ``type``: Qs.QueryString_.IParseBaseOptions.Decoder.Type -> unit
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type charset =
+            type Charset =
                 | ``utf-8``
                 | ``iso-8859-1``
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type duplicates =
+            type Duplicates =
                 | combine
                 | first
                 | last
 
-            module decoder =
+            module Decoder =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type ``type`` =
+                type Type =
                     | key
                     | value
 
         module IParseOptions =
 
-            type decoder =
-                delegate of str: string * defaultDecoder: Qs.QueryString_.defaultDecoder * charset: string * ``type``: Qs.QueryString_.IParseOptions.decoder.``type`` -> unit
+            type Decoder =
+                delegate of str: string * defaultDecoder: Qs.QueryString_.defaultDecoder * charset: string * ``type``: Qs.QueryString_.IParseOptions.Decoder.Type -> unit
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type charset =
+            type Charset =
                 | ``utf-8``
                 | ``iso-8859-1``
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type duplicates =
+            type Duplicates =
                 | combine
                 | first
                 | last
 
-            module decoder =
+            module Decoder =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type ``type`` =
+                type Type =
                     | key
                     | value
 
@@ -4257,17 +4257,17 @@ module Qs =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type parse =
+            type Parse =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> obj with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * obj>) : parse = nativeOnly
+                static member Create (entries: seq<string * obj>) : Parse = nativeOnly
 
-            module parse =
+            module Parse =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type options =
+                type Options =
                     abstract member comma: bool option with get, set
                     abstract member delimiter: U2<string, RegExp> option with get, set
                     abstract member depth: U2<float, bool> option with get, set
@@ -4280,53 +4280,53 @@ module Qs =
                     abstract member parameterLimit: float option with get, set
                     abstract member strictNullHandling: bool option with get, set
                     abstract member ignoreQueryPrefix: bool option with get, set
-                    abstract member charset: Qs.QueryString_.Exports.parse.options.charset option with get, set
+                    abstract member charset: Qs.QueryString_.Exports.Parse.Options.Charset option with get, set
                     abstract member charsetSentinel: bool option with get, set
                     abstract member interpretNumericEntities: bool option with get, set
                     abstract member allowEmptyArrays: bool option with get, set
-                    abstract member duplicates: Qs.QueryString_.Exports.parse.options.duplicates option with get, set
+                    abstract member duplicates: Qs.QueryString_.Exports.Parse.Options.Duplicates option with get, set
                     abstract member strictDepth: bool option with get, set
                     abstract member strictMerge: bool option with get, set
                     abstract member throwOnLimitExceeded: bool option with get, set
                     abstract member allowDots: bool option with get, set
                     abstract member decodeDotInKeys: bool option with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.parse.options.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.parse.options.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : options = nativeOnly
+                    static member Create (?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.Parse.Options.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.Parse.Options.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : Options = nativeOnly
                     [<ParamObject; Emit("$0")>]
-                    static member Create (depth: float, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.parse.options.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.parse.options.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : options = nativeOnly
+                    static member Create (depth: float, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.Parse.Options.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.Parse.Options.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : Options = nativeOnly
                     [<ParamObject; Emit("$0")>]
-                    static member Create (depth: bool, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.parse.options.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.parse.options.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : options = nativeOnly
+                    static member Create (depth: bool, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.Parse.Options.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.Parse.Options.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : Options = nativeOnly
                     [<ParamObject; Emit("$0")>]
-                    static member Create (delimiter: string, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.parse.options.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.parse.options.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : options = nativeOnly
+                    static member Create (delimiter: string, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.Parse.Options.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.Parse.Options.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : Options = nativeOnly
                     [<ParamObject; Emit("$0")>]
-                    static member Create (delimiter: string, depth: float, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.parse.options.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.parse.options.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : options = nativeOnly
+                    static member Create (delimiter: string, depth: float, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.Parse.Options.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.Parse.Options.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : Options = nativeOnly
                     [<ParamObject; Emit("$0")>]
-                    static member Create (delimiter: string, depth: bool, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.parse.options.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.parse.options.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : options = nativeOnly
+                    static member Create (delimiter: string, depth: bool, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.Parse.Options.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.Parse.Options.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : Options = nativeOnly
                     [<ParamObject; Emit("$0")>]
-                    static member Create (delimiter: RegExp, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.parse.options.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.parse.options.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : options = nativeOnly
+                    static member Create (delimiter: RegExp, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.Parse.Options.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.Parse.Options.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : Options = nativeOnly
                     [<ParamObject; Emit("$0")>]
-                    static member Create (delimiter: RegExp, depth: float, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.parse.options.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.parse.options.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : options = nativeOnly
+                    static member Create (delimiter: RegExp, depth: float, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.Parse.Options.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.Parse.Options.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : Options = nativeOnly
                     [<ParamObject; Emit("$0")>]
-                    static member Create (delimiter: RegExp, depth: bool, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.parse.options.charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.parse.options.duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : options = nativeOnly
+                    static member Create (delimiter: RegExp, depth: bool, ?comma: bool, ?decoder: obj, ?arrayLimit: float, ?parseArrays: bool, ?plainObjects: bool, ?allowPrototypes: bool, ?allowSparse: bool, ?parameterLimit: float, ?strictNullHandling: bool, ?ignoreQueryPrefix: bool, ?charset: Qs.QueryString_.Exports.Parse.Options.Charset, ?charsetSentinel: bool, ?interpretNumericEntities: bool, ?allowEmptyArrays: bool, ?duplicates: Qs.QueryString_.Exports.Parse.Options.Duplicates, ?strictDepth: bool, ?strictMerge: bool, ?throwOnLimitExceeded: bool, ?allowDots: bool, ?decodeDotInKeys: bool) : Options = nativeOnly
 
-                module options =
+                module Options =
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type charset =
+                    type Charset =
                         | ``utf-8``
                         | ``iso-8859-1``
 
                     [<RequireQualifiedAccess>]
                     [<StringEnum(CaseRules.None)>]
-                    type duplicates =
+                    type Duplicates =
                         | combine
                         | first
                         | last
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type str =
+                type Str =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> string with get, set
 
@@ -4453,7 +4453,7 @@ module Send =
             /// 'ignore' Pretend like the dotfile does not exist and 404.
             /// The default value is similar to 'ignore', with the exception that this default will not ignore the files within a directory that begins with a dot, for backward-compatibility.
             /// </summary>
-            abstract member dotfiles: Send.send_.SendOptions.dotfiles option with get, set
+            abstract member dotfiles: Send.send_.SendOptions.Dotfiles option with get, set
             /// <summary>
             /// Byte offset at which the stream ends, defaults to the length of the file minus 1.
             /// The end is inclusive in the stream, meaning end: 3 will include the 4th byte in the stream.
@@ -4500,7 +4500,7 @@ module Send =
             /// </summary>
             abstract member start: float option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?acceptRanges: bool, ?cacheControl: bool, ?dotfiles: Send.send_.SendOptions.dotfiles, ?``end``: float, ?etag: bool, ?extensions: U3<ResizeArray<string>, string, bool>, ?immutable: bool, ?index: U3<ResizeArray<string>, string, bool>, ?lastModified: bool, ?maxAge: U2<string, float>, ?root: string, ?start: float) : SendOptions = nativeOnly
+            static member Create (?acceptRanges: bool, ?cacheControl: bool, ?dotfiles: Send.send_.SendOptions.Dotfiles, ?``end``: float, ?etag: bool, ?extensions: U3<ResizeArray<string>, string, bool>, ?immutable: bool, ?index: U3<ResizeArray<string>, string, bool>, ?lastModified: bool, ?maxAge: U2<string, float>, ?root: string, ?start: float) : SendOptions = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -4583,7 +4583,7 @@ module Send =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type dotfiles =
+            type Dotfiles =
                 | allow
                 | deny
                 | ignore
@@ -4688,9 +4688,9 @@ module ServeStatic =
             /// path the file path that is being sent
             /// stat the stat object of the file that is being sent
             /// </summary>
-            abstract member setHeaders: ServeStatic.serveStatic_.ServeStaticOptions.setHeaders<'R> option with get, set
+            abstract member setHeaders: ServeStatic.serveStatic_.ServeStaticOptions.SetHeaders<'R> option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?acceptRanges: bool, ?cacheControl: bool, ?dotfiles: string, ?etag: bool, ?extensions: U2<ResizeArray<string>, bool>, ?fallthrough: bool, ?immutable: bool, ?index: U3<bool, string, ResizeArray<string>>, ?lastModified: bool, ?maxAge: U2<float, string>, ?redirect: bool, ?setHeaders: ServeStatic.serveStatic_.ServeStaticOptions.setHeaders<'R>) : ServeStaticOptions<'R> = nativeOnly
+            static member Create (?acceptRanges: bool, ?cacheControl: bool, ?dotfiles: string, ?etag: bool, ?extensions: U2<ResizeArray<string>, bool>, ?fallthrough: bool, ?immutable: bool, ?index: U3<bool, string, ResizeArray<string>>, ?lastModified: bool, ?maxAge: U2<float, string>, ?redirect: bool, ?setHeaders: ServeStatic.serveStatic_.ServeStaticOptions.SetHeaders<'R>) : ServeStaticOptions<'R> = nativeOnly
 
         type RequestHandler<'R> =
             delegate of request: Glutinum.Node.http.IncomingMessage * response: 'R * next: (HttpErrors.createHttpError_.HttpError option -> unit) -> unit
@@ -4703,7 +4703,7 @@ module ServeStatic =
 
         module ServeStaticOptions =
 
-            type setHeaders<'R> =
+            type SetHeaders<'R> =
                 delegate of res: 'R * path: string * stat: obj -> unit
 
     type ServeStaticOptions<'R> =

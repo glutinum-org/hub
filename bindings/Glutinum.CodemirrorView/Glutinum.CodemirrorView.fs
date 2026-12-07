@@ -138,7 +138,7 @@ module CodemirrorView =
         /// [range](https://codemirror.net/6/docs/ref/#state.SelectionRange) per line.
         /// </summary>
         [<Import("rectangularSelection", "@codemirror/view")>]
-        static member rectangularSelection (?options: Exports.rectangularSelection__.options) : Glutinum.CodemirrorState.Extension = nativeOnly
+        static member rectangularSelection (?options: Exports.RectangularSelection.Options) : Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// Returns an extension that turns the pointer cursor into a
         /// crosshair when a given modifier key, defaulting to Alt, is held
@@ -147,12 +147,12 @@ module CodemirrorView =
         /// [<c>rectangularSelection</c>](https://codemirror.net/6/docs/ref/#view.rectangularSelection).
         /// </summary>
         [<Import("crosshairCursor", "@codemirror/view")>]
-        static member crosshairCursor (?options: Exports.crosshairCursor__.options) : Glutinum.CodemirrorState.Extension = nativeOnly
+        static member crosshairCursor (?options: Exports.CrosshairCursor.Options) : Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// Creates an extension that configures tooltip behavior.
         /// </summary>
         [<Import("tooltips", "@codemirror/view")>]
-        static member tooltips (?config: Exports.tooltips__.config) : Glutinum.CodemirrorState.Extension = nativeOnly
+        static member tooltips (?config: Exports.Tooltips.Config) : Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// Facet to which an extension can add a value to show a tooltip.
         /// </summary>
@@ -177,7 +177,7 @@ module CodemirrorView =
         /// extension.
         /// </summary>
         [<Import("hoverTooltip", "@codemirror/view")>]
-        static member hoverTooltip (source: CodemirrorView.HoverTooltipSource, ?options: Exports.hoverTooltip__.options) : Glutinum.CodemirrorState.Extension = nativeOnly
+        static member hoverTooltip (source: CodemirrorView.HoverTooltipSource, ?options: Exports.HoverTooltip.Options) : Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// Activate hover tooltips for the given position and side. If you
         /// provide a specific hover tooltip (the value returned from
@@ -191,7 +191,7 @@ module CodemirrorView =
         /// to deactivate them.
         /// </summary>
         [<Import("activateHover", "@codemirror/view")>]
-        static member activateHover (view: CodemirrorView.EditorView, pos: float, side: Exports.activateHover__.side, ?options: Exports.activateHover__.options) : unit = nativeOnly
+        static member activateHover (view: CodemirrorView.EditorView, pos: float, side: Exports.ActivateHover.Side, ?options: Exports.ActivateHover.Options) : unit = nativeOnly
         /// <summary>
         /// Get the active tooltip view for a given tooltip, if available.
         /// </summary>
@@ -251,7 +251,7 @@ module CodemirrorView =
         /// transaction right after.
         /// </summary>
         [<Import("showDialog", "@codemirror/view")>]
-        static member showDialog (view: CodemirrorView.EditorView, config: CodemirrorView.DialogConfig) : Exports.showDialog__ = nativeOnly
+        static member showDialog (view: CodemirrorView.EditorView, config: CodemirrorView.DialogConfig) : Exports.ShowDialog = nativeOnly
         /// <summary>
         /// Find the [<c>Panel</c>](https://codemirror.net/6/docs/ref/#view.Panel) for an open dialog, using a class
         /// name as identifier.
@@ -272,7 +272,7 @@ module CodemirrorView =
         /// Should not provide widgets with a <c>toDOM</c> method.
         /// </summary>
         [<Import("gutterWidgetClass", "@codemirror/view")>]
-        static member inline gutterWidgetClass: Glutinum.CodemirrorState.Facet<Exports.gutterWidgetClass__.Type, ReadonlyArray<Exports.gutterWidgetClass__.Type.Item>> = nativeOnly
+        static member inline gutterWidgetClass: Glutinum.CodemirrorState.Facet<Exports.GutterWidgetClass.Type, ReadonlyArray<Exports.GutterWidgetClass.Type.Item>> = nativeOnly
         /// <summary>
         /// Define an editor gutter. The order in which the gutters appear is
         /// determined by their extension priority.
@@ -290,7 +290,7 @@ module CodemirrorView =
         /// sticky</c>](https://developer.mozilla.org/en-US/docs/Web/CSS/position#sticky)).
         /// </summary>
         [<Import("gutters", "@codemirror/view")>]
-        static member gutters (?config: Exports.gutters__.config) : Glutinum.CodemirrorState.Extension = nativeOnly
+        static member gutters (?config: Exports.Gutters.Config) : Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// Facet used to provide markers to the line number gutter.
         /// </summary>
@@ -300,7 +300,7 @@ module CodemirrorView =
         /// Facet used to create markers in the line number gutter next to widgets.
         /// </summary>
         [<Import("lineNumberWidgetMarker", "@codemirror/view")>]
-        static member inline lineNumberWidgetMarker: Glutinum.CodemirrorState.Facet<Exports.lineNumberWidgetMarker__.Type, ReadonlyArray<Exports.lineNumberWidgetMarker__.Type.Item>> = nativeOnly
+        static member inline lineNumberWidgetMarker: Glutinum.CodemirrorState.Facet<Exports.LineNumberWidgetMarker.Type, ReadonlyArray<Exports.LineNumberWidgetMarker.Type.Item>> = nativeOnly
         /// <summary>
         /// Create a line number gutter extension.
         /// </summary>
@@ -358,7 +358,7 @@ module CodemirrorView =
         /// Create a decorator.
         /// </summary>
         [<Import("MatchDecorator", "@codemirror/view"); EmitConstructor>]
-        static member MatchDecorator (config: Exports.MatchDecorator.config) : MatchDecorator = nativeOnly
+        static member MatchDecorator (config: Exports.MatchDecorator.Config) : MatchDecorator = nativeOnly
         [<Import("GutterMarker", "@codemirror/view"); EmitConstructor>]
         static member GutterMarker () : GutterMarker = nativeOnly
 
@@ -447,7 +447,7 @@ module CodemirrorView =
         /// Add attributes to the DOM elements that hold the text in the
         /// marked range.
         /// </summary>
-        abstract member attributes: MarkDecorationSpec.attributes option with get, set
+        abstract member attributes: MarkDecorationSpec.Attributes option with get, set
         /// <summary>
         /// Shorthand for <c>{attributes: {class: value}}</c>.
         /// </summary>
@@ -472,7 +472,7 @@ module CodemirrorView =
         [<EmitIndexer>]
         abstract member Item: other: string -> obj with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?inclusive: bool, ?inclusiveStart: bool, ?inclusiveEnd: bool, ?attributes: MarkDecorationSpec.attributes, ?``class``: string, ?tagName: string, ?bidiIsolate: CodemirrorView.Direction) : MarkDecorationSpec = nativeOnly
+        static member Create (?inclusive: bool, ?inclusiveStart: bool, ?inclusiveEnd: bool, ?attributes: MarkDecorationSpec.Attributes, ?``class``: string, ?tagName: string, ?bidiIsolate: CodemirrorView.Direction) : MarkDecorationSpec = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -555,7 +555,7 @@ module CodemirrorView =
         /// <summary>
         /// DOM attributes to add to the element wrapping the line.
         /// </summary>
-        abstract member attributes: LineDecorationSpec.attributes option with get, set
+        abstract member attributes: LineDecorationSpec.Attributes option with get, set
         /// <summary>
         /// Shorthand for <c>{attributes: {class: value}}</c>.
         /// </summary>
@@ -563,7 +563,7 @@ module CodemirrorView =
         [<EmitIndexer>]
         abstract member Item: other: string -> obj with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?attributes: LineDecorationSpec.attributes, ?``class``: string) : LineDecorationSpec = nativeOnly
+        static member Create (?attributes: LineDecorationSpec.Attributes, ?``class``: string) : LineDecorationSpec = nativeOnly
 
     /// <summary>
     /// Widgets added to the content are described by subclasses of this
@@ -738,7 +738,7 @@ module CodemirrorView =
         /// <summary>
         /// DOM attributes to add to the wrapping element.
         /// </summary>
-        abstract member attributes: BlockWrapperSpec.attributes option with get, set
+        abstract member attributes: BlockWrapperSpec.Attributes option with get, set
         /// <summary>
         /// When multiple overlapping block wrappers are produced by the
         /// same source, this determines their relative precedence. Lower
@@ -747,7 +747,7 @@ module CodemirrorView =
         /// </summary>
         abstract member rank: float option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (tagName: string, ?attributes: BlockWrapperSpec.attributes, ?rank: float) : BlockWrapperSpec = nativeOnly
+        static member Create (tagName: string, ?attributes: BlockWrapperSpec.Attributes, ?rank: float) : BlockWrapperSpec = nativeOnly
 
     /// <summary>
     /// A block wrapper defines a DOM node that wraps lines or other block
@@ -904,13 +904,13 @@ module CodemirrorView =
         /// plugin's value, given an editor view.
         /// </summary>
         [<Emit("import { ViewPlugin } from \"@codemirror/view\";\nViewPlugin.define($0, $1)")>]
-        static member inline define (create: ViewPlugin.define__.create<'V, 'Arg>, ?spec: CodemirrorView.PluginSpec<'V>): CodemirrorView.ViewPlugin<'V, 'Arg> = nativeOnly
+        static member inline define (create: ViewPlugin.Define.Create<'V, 'Arg>, ?spec: CodemirrorView.PluginSpec<'V>): CodemirrorView.ViewPlugin<'V, 'Arg> = nativeOnly
         /// <summary>
         /// Create a plugin for a class whose constructor takes a single
         /// editor view as argument.
         /// </summary>
         [<Emit("import { ViewPlugin } from \"@codemirror/view\";\nViewPlugin.fromClass($0, $1)")>]
-        static member inline fromClass (cls: ViewPlugin.fromClass__.cls<'V, 'Arg>, ?spec: CodemirrorView.PluginSpec<'V>): CodemirrorView.ViewPlugin<'V, 'Arg> = nativeOnly
+        static member inline fromClass (cls: ViewPlugin.FromClass.Cls<'V, 'Arg>, ?spec: CodemirrorView.PluginSpec<'V>): CodemirrorView.ViewPlugin<'V, 'Arg> = nativeOnly
 
     type ViewPlugin<'V> =
         ViewPlugin<'V, obj>
@@ -927,14 +927,14 @@ module CodemirrorView =
         /// Called in a DOM write phase to update the document. Should _not_
         /// do anything that triggers DOM layout.
         /// </summary>
-        abstract member write: MeasureRequest.write option with get, set
+        abstract member write: MeasureRequest.Write option with get, set
         /// <summary>
         /// When multiple requests with the same key are scheduled, only the
         /// last one will actually be run.
         /// </summary>
         abstract member key: obj option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (read: (CodemirrorView.EditorView -> 'T), ?write: MeasureRequest.write_1<'T>, ?key: obj) : MeasureRequest<'T> = nativeOnly
+        static member Create (read: (CodemirrorView.EditorView -> 'T), ?write: MeasureRequest.Write_1<'T>, ?key: obj) : MeasureRequest<'T> = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -1045,7 +1045,7 @@ module CodemirrorView =
         /// possible, extend the start selection. If <c>multiple</c> is true, the
         /// new selection should be added to the original selection.
         /// </summary>
-        abstract member get: MouseSelectionStyle.get with get, set
+        abstract member get: MouseSelectionStyle.Get with get, set
         /// <summary>
         /// Called when the view is updated while the gesture is in
         /// progress. When the document changes, it may be necessary to map
@@ -1060,7 +1060,7 @@ module CodemirrorView =
         /// </summary>
         abstract member update: (CodemirrorView.ViewUpdate -> U2<bool, unit>) with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (get: MouseSelectionStyle.get, update: (CodemirrorView.ViewUpdate -> U2<bool, unit>)) : MouseSelectionStyle = nativeOnly
+        static member Create (get: MouseSelectionStyle.Get, update: (CodemirrorView.ViewUpdate -> U2<bool, unit>)) : MouseSelectionStyle = nativeOnly
 
     type MakeSelectionStyle =
         delegate of view: CodemirrorView.EditorView * event: Glutinum.Web.MouseEvent -> CodemirrorView.MouseSelectionStyle option
@@ -1156,15 +1156,15 @@ module CodemirrorView =
         /// Your implementation, if provided, should probably call the
         /// view's [<c>update</c> method](https://codemirror.net/6/docs/ref/#view.EditorView.update).
         /// </summary>
-        abstract member dispatchTransactions: EditorViewConfig.dispatchTransactions option with get, set
+        abstract member dispatchTransactions: EditorViewConfig.DispatchTransactions option with get, set
         /// <summary>
         /// *Deprecated** single-transaction version of
         /// <c>dispatchTransactions</c>. Will force transactions to be dispatched
         /// one at a time when used.
         /// </summary>
-        abstract member dispatch: EditorViewConfig.dispatch option with get, set
+        abstract member dispatch: EditorViewConfig.Dispatch option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?doc: U2<string, Glutinum.CodemirrorState.Text>, ?selection: U2<Glutinum.CodemirrorState.EditorSelection, EditorViewConfig.selection.U2.Case2>, ?extensions: Glutinum.CodemirrorState.Extension, ?state: Glutinum.CodemirrorState.EditorState, ?parent: U2<Glutinum.Web.Element, Glutinum.Web.DocumentFragment>, ?root: U2<Glutinum.Web.Document, Glutinum.Web.ShadowRoot>, ?scrollTo: Glutinum.CodemirrorState.StateEffect<obj>, ?dispatchTransactions: EditorViewConfig.dispatchTransactions, ?dispatch: EditorViewConfig.dispatch) : EditorViewConfig = nativeOnly
+        static member Create (?doc: U2<string, Glutinum.CodemirrorState.Text>, ?selection: U2<Glutinum.CodemirrorState.EditorSelection, EditorViewConfig.Selection.U2.Case2>, ?extensions: Glutinum.CodemirrorState.Extension, ?state: Glutinum.CodemirrorState.EditorState, ?parent: U2<Glutinum.Web.Element, Glutinum.Web.DocumentFragment>, ?root: U2<Glutinum.Web.Document, Glutinum.Web.ShadowRoot>, ?scrollTo: Glutinum.CodemirrorState.StateEffect<obj>, ?dispatchTransactions: EditorViewConfig.DispatchTransactions, ?dispatch: EditorViewConfig.Dispatch) : EditorViewConfig = nativeOnly
 
     /// <summary>
     /// An editor view represents the editor's user interface. It holds
@@ -1187,7 +1187,7 @@ module CodemirrorView =
         /// property tells you the extent of the current drawn viewport, in
         /// document positions.
         /// </summary>
-        abstract member viewport: EditorView.viewport with get
+        abstract member viewport: EditorView.Viewport with get
         /// <summary>
         /// When there are, for example, large collapsed ranges in the
         /// viewport, its size can be a lot bigger than the actual visible
@@ -1196,7 +1196,7 @@ module CodemirrorView =
         /// these ranges, which are the subset of the viewport that is
         /// actually drawn.
         /// </summary>
-        abstract member visibleRanges: ReadonlyArray<EditorView.visibleRanges.Item> with get
+        abstract member visibleRanges: ReadonlyArray<EditorView.VisibleRanges.Item> with get
         /// <summary>
         /// Returns false when the editor is entirely scrolled out of view
         /// or otherwise hidden.
@@ -1325,7 +1325,7 @@ module CodemirrorView =
         /// <summary>
         /// Reports the padding above and below the document.
         /// </summary>
-        abstract member documentPadding: EditorView.documentPadding with get
+        abstract member documentPadding: EditorView.DocumentPadding with get
         /// <summary>
         /// If the editor is transformed with CSS, this provides the scale
         /// along the X axis. Otherwise, it will just be 1. Note that
@@ -1429,7 +1429,7 @@ module CodemirrorView =
         /// meaningful (it may just point before or after a placeholder
         /// element).
         /// </summary>
-        abstract member domAtPos: pos: float * ?side: EditorView.domAtPos.side -> EditorView.domAtPos
+        abstract member domAtPos: pos: float * ?side: EditorView.DomAtPos.Side -> EditorView.DomAtPos
         /// <summary>
         /// Find the document position at the given DOM node. Can be useful
         /// for associating positions with DOM events. Will raise an error
@@ -1443,7 +1443,7 @@ module CodemirrorView =
         /// argument, in which case it'll return an estimated position that
         /// would be near the coordinates if it were rendered.
         /// </summary>
-        abstract member posAtCoords: coords: EditorView.posAtCoords.coords * precise: bool -> float
+        abstract member posAtCoords: coords: EditorView.PosAtCoords.Coords * precise: bool -> float
         /// <summary>
         /// Get the document position at the given screen coordinates. For
         /// positions not covered by the visible viewport's DOM structure,
@@ -1451,7 +1451,7 @@ module CodemirrorView =
         /// argument, in which case it'll return an estimated position that
         /// would be near the coordinates if it were rendered.
         /// </summary>
-        abstract member posAtCoords: coords: EditorView.posAtCoords.coords -> float option
+        abstract member posAtCoords: coords: EditorView.PosAtCoords.Coords -> float option
         /// <summary>
         /// Like [<c>posAtCoords</c>](https://codemirror.net/6/docs/ref/#view.EditorView.posAtCoords), but also
         /// returns which side of the position the coordinates are closest
@@ -1460,7 +1460,7 @@ module CodemirrorView =
         /// returned, with <c>assoc</c> 1, whereas on the right side, you'd get
         /// the position after the character, with <c>assoc</c> -1.
         /// </summary>
-        abstract member posAndSideAtCoords: coords: EditorView.posAndSideAtCoords.coords * precise: bool -> EditorView.posAndSideAtCoords
+        abstract member posAndSideAtCoords: coords: EditorView.PosAndSideAtCoords.Coords * precise: bool -> EditorView.PosAndSideAtCoords
         /// <summary>
         /// Like [<c>posAtCoords</c>](https://codemirror.net/6/docs/ref/#view.EditorView.posAtCoords), but also
         /// returns which side of the position the coordinates are closest
@@ -1469,7 +1469,7 @@ module CodemirrorView =
         /// returned, with <c>assoc</c> 1, whereas on the right side, you'd get
         /// the position after the character, with <c>assoc</c> -1.
         /// </summary>
-        abstract member posAndSideAtCoords: coords: EditorView.posAndSideAtCoords.coords -> EditorView.posAndSideAtCoords option
+        abstract member posAndSideAtCoords: coords: EditorView.PosAndSideAtCoords.Coords -> EditorView.PosAndSideAtCoords option
         /// <summary>
         /// Get the screen coordinates at the given document position.
         /// <c>side</c> determines whether the coordinates are based on the
@@ -1477,7 +1477,7 @@ module CodemirrorView =
         /// available on the given side, the method will transparently use
         /// another strategy to get reasonable coordinates).
         /// </summary>
-        abstract member coordsAtPos: pos: float * ?side: EditorView.coordsAtPos.side -> CodemirrorView.Rect option
+        abstract member coordsAtPos: pos: float * ?side: EditorView.CoordsAtPos.Side -> CodemirrorView.Rect option
         /// <summary>
         /// Return the rectangle around a given character. If <c>pos</c> does not
         /// point in front of a character that is in the viewport and
@@ -1560,14 +1560,14 @@ module CodemirrorView =
         /// cause it to scroll the given position or range into view.
         /// </summary>
         [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.scrollIntoView($0, $1)")>]
-        static member inline scrollIntoView (pos: float, ?options: EditorView.scrollIntoView__.options): Glutinum.CodemirrorState.StateEffect<obj> = nativeOnly
+        static member inline scrollIntoView (pos: float, ?options: EditorView.ScrollIntoView.Options): Glutinum.CodemirrorState.StateEffect<obj> = nativeOnly
         /// <summary>
         /// Returns an effect that can be
         /// [added](https://codemirror.net/6/docs/ref/#state.TransactionSpec.effects) to a transaction to
         /// cause it to scroll the given position or range into view.
         /// </summary>
         [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.scrollIntoView($0, $1)")>]
-        static member inline scrollIntoView (pos: Glutinum.CodemirrorState.SelectionRange, ?options: EditorView.scrollIntoView__.options): Glutinum.CodemirrorState.StateEffect<obj> = nativeOnly
+        static member inline scrollIntoView (pos: Glutinum.CodemirrorState.SelectionRange, ?options: EditorView.ScrollIntoView.Options): Glutinum.CodemirrorState.StateEffect<obj> = nativeOnly
         /// <summary>
         /// Return an effect that resets the editor to its current (at the
         /// time this method was called) scroll position. Note that this
@@ -1667,9 +1667,9 @@ module CodemirrorView =
         /// </summary>
         [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.inputHandler{{=$0}}")>]
         static member inline inputHandler
-            with get () : Glutinum.CodemirrorState.Facet<EditorView.inputHandler__, ReadonlyArray<EditorView.inputHandler__.Item>> =
+            with get () : Glutinum.CodemirrorState.Facet<EditorView.InputHandler, ReadonlyArray<EditorView.InputHandler.Item>> =
                 nativeOnly
-            and set (value: Glutinum.CodemirrorState.Facet<EditorView.inputHandler__, ReadonlyArray<EditorView.inputHandler__.Item>>) =
+            and set (value: Glutinum.CodemirrorState.Facet<EditorView.InputHandler, ReadonlyArray<EditorView.InputHandler.Item>>) =
                 nativeOnly
         /// <summary>
         /// Functions provided in this facet will be used to transform text
@@ -1677,18 +1677,18 @@ module CodemirrorView =
         /// </summary>
         [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.clipboardInputFilter{{=$0}}")>]
         static member inline clipboardInputFilter
-            with get () : Glutinum.CodemirrorState.Facet<EditorView.clipboardInputFilter__, ReadonlyArray<EditorView.clipboardInputFilter__.Item>> =
+            with get () : Glutinum.CodemirrorState.Facet<EditorView.ClipboardInputFilter, ReadonlyArray<EditorView.ClipboardInputFilter.Item>> =
                 nativeOnly
-            and set (value: Glutinum.CodemirrorState.Facet<EditorView.clipboardInputFilter__, ReadonlyArray<EditorView.clipboardInputFilter__.Item>>) =
+            and set (value: Glutinum.CodemirrorState.Facet<EditorView.ClipboardInputFilter, ReadonlyArray<EditorView.ClipboardInputFilter.Item>>) =
                 nativeOnly
         /// <summary>
         /// Transform text copied or dragged from the editor.
         /// </summary>
         [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.clipboardOutputFilter{{=$0}}")>]
         static member inline clipboardOutputFilter
-            with get () : Glutinum.CodemirrorState.Facet<EditorView.clipboardOutputFilter__, ReadonlyArray<EditorView.clipboardOutputFilter__.Item>> =
+            with get () : Glutinum.CodemirrorState.Facet<EditorView.ClipboardOutputFilter, ReadonlyArray<EditorView.ClipboardOutputFilter.Item>> =
                 nativeOnly
-            and set (value: Glutinum.CodemirrorState.Facet<EditorView.clipboardOutputFilter__, ReadonlyArray<EditorView.clipboardOutputFilter__.Item>>) =
+            and set (value: Glutinum.CodemirrorState.Facet<EditorView.ClipboardOutputFilter, ReadonlyArray<EditorView.ClipboardOutputFilter.Item>>) =
                 nativeOnly
         /// <summary>
         /// Scroll handlers can override how things are scrolled into view.
@@ -1698,9 +1698,9 @@ module CodemirrorView =
         /// </summary>
         [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.scrollHandler{{=$0}}")>]
         static member inline scrollHandler
-            with get () : Glutinum.CodemirrorState.Facet<EditorView.scrollHandler__, ReadonlyArray<EditorView.scrollHandler__.Item>> =
+            with get () : Glutinum.CodemirrorState.Facet<EditorView.ScrollHandler, ReadonlyArray<EditorView.ScrollHandler.Item>> =
                 nativeOnly
-            and set (value: Glutinum.CodemirrorState.Facet<EditorView.scrollHandler__, ReadonlyArray<EditorView.scrollHandler__.Item>>) =
+            and set (value: Glutinum.CodemirrorState.Facet<EditorView.ScrollHandler, ReadonlyArray<EditorView.ScrollHandler.Item>>) =
                 nativeOnly
         /// <summary>
         /// This facet can be used to provide functions that create effects
@@ -1708,9 +1708,9 @@ module CodemirrorView =
         /// </summary>
         [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.focusChangeEffect{{=$0}}")>]
         static member inline focusChangeEffect
-            with get () : Glutinum.CodemirrorState.Facet<EditorView.focusChangeEffect__, ReadonlyArray<EditorView.focusChangeEffect__.Item>> =
+            with get () : Glutinum.CodemirrorState.Facet<EditorView.FocusChangeEffect, ReadonlyArray<EditorView.FocusChangeEffect.Item>> =
                 nativeOnly
-            and set (value: Glutinum.CodemirrorState.Facet<EditorView.focusChangeEffect__, ReadonlyArray<EditorView.focusChangeEffect__.Item>>) =
+            and set (value: Glutinum.CodemirrorState.Facet<EditorView.FocusChangeEffect, ReadonlyArray<EditorView.FocusChangeEffect.Item>>) =
                 nativeOnly
         /// <summary>
         /// By default, the editor assumes all its content has the same
@@ -1887,9 +1887,9 @@ module CodemirrorView =
         /// </summary>
         [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.cursorScrollMargin{{=$0}}")>]
         static member inline cursorScrollMargin
-            with get () : Glutinum.CodemirrorState.Facet<U2<float, EditorView.cursorScrollMargin__.U2.Case2>, EditorView.cursorScrollMargin__> =
+            with get () : Glutinum.CodemirrorState.Facet<U2<float, EditorView.CursorScrollMargin.U2.Case2>, EditorView.CursorScrollMargin> =
                 nativeOnly
-            and set (value: Glutinum.CodemirrorState.Facet<U2<float, EditorView.cursorScrollMargin__.U2.Case2>, EditorView.cursorScrollMargin__>) =
+            and set (value: Glutinum.CodemirrorState.Facet<U2<float, EditorView.CursorScrollMargin.U2.Case2>, EditorView.CursorScrollMargin>) =
                 nativeOnly
         /// <summary>
         /// Facet that allows extensions to provide additional scroll
@@ -1901,9 +1901,9 @@ module CodemirrorView =
         /// </summary>
         [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.scrollMargins{{=$0}}")>]
         static member inline scrollMargins
-            with get () : Glutinum.CodemirrorState.Facet<(CodemirrorView.EditorView -> EditorView.scrollMargins__ option), ReadonlyArray<(CodemirrorView.EditorView -> EditorView.scrollMargins__.Item option)>> =
+            with get () : Glutinum.CodemirrorState.Facet<(CodemirrorView.EditorView -> EditorView.ScrollMargins option), ReadonlyArray<(CodemirrorView.EditorView -> EditorView.ScrollMargins.Item option)>> =
                 nativeOnly
-            and set (value: Glutinum.CodemirrorState.Facet<(CodemirrorView.EditorView -> EditorView.scrollMargins__ option), ReadonlyArray<(CodemirrorView.EditorView -> EditorView.scrollMargins__.Item option)>>) =
+            and set (value: Glutinum.CodemirrorState.Facet<(CodemirrorView.EditorView -> EditorView.ScrollMargins option), ReadonlyArray<(CodemirrorView.EditorView -> EditorView.ScrollMargins.Item option)>>) =
                 nativeOnly
         /// <summary>
         /// Create a theme extension. The first argument can be a
@@ -1924,7 +1924,7 @@ module CodemirrorView =
         /// <c>&light</c> when a light theme is active).
         /// </summary>
         [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.theme($0, $1)")>]
-        static member inline theme (spec: EditorView.theme__.spec, ?options: EditorView.theme__.options): Glutinum.CodemirrorState.Extension = nativeOnly
+        static member inline theme (spec: EditorView.Theme.Spec, ?options: EditorView.Theme.Options): Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// This facet records whether a dark theme is active. The extension
         /// returned by [<c>theme</c>](https://codemirror.net/6/docs/ref/#view.EditorView^theme) automatically
@@ -1945,7 +1945,7 @@ module CodemirrorView =
         /// target editors with a dark or light theme.
         /// </summary>
         [<Emit("import { EditorView } from \"@codemirror/view\";\nEditorView.baseTheme($0)")>]
-        static member inline baseTheme (spec: EditorView.baseTheme__.spec): Glutinum.CodemirrorState.Extension = nativeOnly
+        static member inline baseTheme (spec: EditorView.BaseTheme.Spec): Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// Provides a Content Security Policy nonce to use when creating
         /// the style sheets for the editor. Holds the empty string when no
@@ -2029,116 +2029,116 @@ module CodemirrorView =
     [<AllowNullLiteral>]
     [<Interface>]
     type DOMEventHandlers<'This> =
-        abstract member fullscreenchange: DOMEventHandlers.fullscreenchange option with get, set
-        abstract member fullscreenerror: DOMEventHandlers.fullscreenerror option with get, set
-        abstract member abort: DOMEventHandlers.abort option with get, set
-        abstract member animationcancel: DOMEventHandlers.animationcancel option with get, set
-        abstract member animationend: DOMEventHandlers.animationend option with get, set
-        abstract member animationiteration: DOMEventHandlers.animationiteration option with get, set
-        abstract member animationstart: DOMEventHandlers.animationstart option with get, set
-        abstract member auxclick: DOMEventHandlers.auxclick option with get, set
-        abstract member beforeinput: DOMEventHandlers.beforeinput option with get, set
-        abstract member beforematch: DOMEventHandlers.beforematch option with get, set
-        abstract member beforetoggle: DOMEventHandlers.beforetoggle option with get, set
-        abstract member blur: DOMEventHandlers.blur option with get, set
-        abstract member cancel: DOMEventHandlers.cancel option with get, set
-        abstract member canplay: DOMEventHandlers.canplay option with get, set
-        abstract member canplaythrough: DOMEventHandlers.canplaythrough option with get, set
-        abstract member change: DOMEventHandlers.change option with get, set
-        abstract member click: DOMEventHandlers.click option with get, set
-        abstract member close: DOMEventHandlers.close option with get, set
-        abstract member command: DOMEventHandlers.command option with get, set
-        abstract member compositionend: DOMEventHandlers.compositionend option with get, set
-        abstract member compositionstart: DOMEventHandlers.compositionstart option with get, set
-        abstract member compositionupdate: DOMEventHandlers.compositionupdate option with get, set
-        abstract member contextlost: DOMEventHandlers.contextlost option with get, set
-        abstract member contextmenu: DOMEventHandlers.contextmenu option with get, set
-        abstract member contextrestored: DOMEventHandlers.contextrestored option with get, set
-        abstract member copy: DOMEventHandlers.copy option with get, set
-        abstract member cuechange: DOMEventHandlers.cuechange option with get, set
-        abstract member cut: DOMEventHandlers.cut option with get, set
-        abstract member dblclick: DOMEventHandlers.dblclick option with get, set
-        abstract member drag: DOMEventHandlers.drag option with get, set
-        abstract member dragend: DOMEventHandlers.dragend option with get, set
-        abstract member dragenter: DOMEventHandlers.dragenter option with get, set
-        abstract member dragleave: DOMEventHandlers.dragleave option with get, set
-        abstract member dragover: DOMEventHandlers.dragover option with get, set
-        abstract member dragstart: DOMEventHandlers.dragstart option with get, set
-        abstract member drop: DOMEventHandlers.drop option with get, set
-        abstract member durationchange: DOMEventHandlers.durationchange option with get, set
-        abstract member emptied: DOMEventHandlers.emptied option with get, set
-        abstract member ended: DOMEventHandlers.ended option with get, set
-        abstract member error: DOMEventHandlers.error option with get, set
-        abstract member focus: DOMEventHandlers.focus option with get, set
-        abstract member focusin: DOMEventHandlers.focusin option with get, set
-        abstract member focusout: DOMEventHandlers.focusout option with get, set
-        abstract member formdata: DOMEventHandlers.formdata option with get, set
-        abstract member gotpointercapture: DOMEventHandlers.gotpointercapture option with get, set
-        abstract member input: DOMEventHandlers.input option with get, set
-        abstract member invalid: DOMEventHandlers.invalid option with get, set
-        abstract member keydown: DOMEventHandlers.keydown option with get, set
-        abstract member keypress: DOMEventHandlers.keypress option with get, set
-        abstract member keyup: DOMEventHandlers.keyup option with get, set
-        abstract member load: DOMEventHandlers.load option with get, set
-        abstract member loadeddata: DOMEventHandlers.loadeddata option with get, set
-        abstract member loadedmetadata: DOMEventHandlers.loadedmetadata option with get, set
-        abstract member loadstart: DOMEventHandlers.loadstart option with get, set
-        abstract member lostpointercapture: DOMEventHandlers.lostpointercapture option with get, set
-        abstract member mousedown: DOMEventHandlers.mousedown option with get, set
-        abstract member mouseenter: DOMEventHandlers.mouseenter option with get, set
-        abstract member mouseleave: DOMEventHandlers.mouseleave option with get, set
-        abstract member mousemove: DOMEventHandlers.mousemove option with get, set
-        abstract member mouseout: DOMEventHandlers.mouseout option with get, set
-        abstract member mouseover: DOMEventHandlers.mouseover option with get, set
-        abstract member mouseup: DOMEventHandlers.mouseup option with get, set
-        abstract member paste: DOMEventHandlers.paste option with get, set
-        abstract member pause: DOMEventHandlers.pause option with get, set
-        abstract member play: DOMEventHandlers.play option with get, set
-        abstract member playing: DOMEventHandlers.playing option with get, set
-        abstract member pointercancel: DOMEventHandlers.pointercancel option with get, set
-        abstract member pointerdown: DOMEventHandlers.pointerdown option with get, set
-        abstract member pointerenter: DOMEventHandlers.pointerenter option with get, set
-        abstract member pointerleave: DOMEventHandlers.pointerleave option with get, set
-        abstract member pointermove: DOMEventHandlers.pointermove option with get, set
-        abstract member pointerout: DOMEventHandlers.pointerout option with get, set
-        abstract member pointerover: DOMEventHandlers.pointerover option with get, set
-        abstract member pointerrawupdate: DOMEventHandlers.pointerrawupdate option with get, set
-        abstract member pointerup: DOMEventHandlers.pointerup option with get, set
-        abstract member progress: DOMEventHandlers.progress option with get, set
-        abstract member ratechange: DOMEventHandlers.ratechange option with get, set
-        abstract member reset: DOMEventHandlers.reset option with get, set
-        abstract member resize: DOMEventHandlers.resize option with get, set
-        abstract member scroll: DOMEventHandlers.scroll option with get, set
-        abstract member scrollend: DOMEventHandlers.scrollend option with get, set
-        abstract member securitypolicyviolation: DOMEventHandlers.securitypolicyviolation option with get, set
-        abstract member seeked: DOMEventHandlers.seeked option with get, set
-        abstract member seeking: DOMEventHandlers.seeking option with get, set
-        abstract member select: DOMEventHandlers.select option with get, set
-        abstract member selectionchange: DOMEventHandlers.selectionchange option with get, set
-        abstract member selectstart: DOMEventHandlers.selectstart option with get, set
-        abstract member slotchange: DOMEventHandlers.slotchange option with get, set
-        abstract member stalled: DOMEventHandlers.stalled option with get, set
-        abstract member submit: DOMEventHandlers.submit option with get, set
-        abstract member suspend: DOMEventHandlers.suspend option with get, set
-        abstract member timeupdate: DOMEventHandlers.timeupdate option with get, set
-        abstract member toggle: DOMEventHandlers.toggle option with get, set
-        abstract member touchcancel: DOMEventHandlers.touchcancel option with get, set
-        abstract member touchend: DOMEventHandlers.touchend option with get, set
-        abstract member touchmove: DOMEventHandlers.touchmove option with get, set
-        abstract member touchstart: DOMEventHandlers.touchstart option with get, set
-        abstract member transitioncancel: DOMEventHandlers.transitioncancel option with get, set
-        abstract member transitionend: DOMEventHandlers.transitionend option with get, set
-        abstract member transitionrun: DOMEventHandlers.transitionrun option with get, set
-        abstract member transitionstart: DOMEventHandlers.transitionstart option with get, set
-        abstract member volumechange: DOMEventHandlers.volumechange option with get, set
-        abstract member waiting: DOMEventHandlers.waiting option with get, set
-        abstract member webkitanimationend: DOMEventHandlers.webkitanimationend option with get, set
-        abstract member webkitanimationiteration: DOMEventHandlers.webkitanimationiteration option with get, set
-        abstract member webkitanimationstart: DOMEventHandlers.webkitanimationstart option with get, set
-        abstract member webkittransitionend: DOMEventHandlers.webkittransitionend option with get, set
-        abstract member wheel: DOMEventHandlers.wheel option with get, set
+        abstract member fullscreenchange: DOMEventHandlers.Fullscreenchange option with get, set
+        abstract member fullscreenerror: DOMEventHandlers.Fullscreenerror option with get, set
+        abstract member abort: DOMEventHandlers.Abort option with get, set
+        abstract member animationcancel: DOMEventHandlers.Animationcancel option with get, set
+        abstract member animationend: DOMEventHandlers.Animationend option with get, set
+        abstract member animationiteration: DOMEventHandlers.Animationiteration option with get, set
+        abstract member animationstart: DOMEventHandlers.Animationstart option with get, set
+        abstract member auxclick: DOMEventHandlers.Auxclick option with get, set
+        abstract member beforeinput: DOMEventHandlers.Beforeinput option with get, set
+        abstract member beforematch: DOMEventHandlers.Beforematch option with get, set
+        abstract member beforetoggle: DOMEventHandlers.Beforetoggle option with get, set
+        abstract member blur: DOMEventHandlers.Blur option with get, set
+        abstract member cancel: DOMEventHandlers.Cancel option with get, set
+        abstract member canplay: DOMEventHandlers.Canplay option with get, set
+        abstract member canplaythrough: DOMEventHandlers.Canplaythrough option with get, set
+        abstract member change: DOMEventHandlers.Change option with get, set
+        abstract member click: DOMEventHandlers.Click option with get, set
+        abstract member close: DOMEventHandlers.Close option with get, set
+        abstract member command: DOMEventHandlers.Command option with get, set
+        abstract member compositionend: DOMEventHandlers.Compositionend option with get, set
+        abstract member compositionstart: DOMEventHandlers.Compositionstart option with get, set
+        abstract member compositionupdate: DOMEventHandlers.Compositionupdate option with get, set
+        abstract member contextlost: DOMEventHandlers.Contextlost option with get, set
+        abstract member contextmenu: DOMEventHandlers.Contextmenu option with get, set
+        abstract member contextrestored: DOMEventHandlers.Contextrestored option with get, set
+        abstract member copy: DOMEventHandlers.Copy option with get, set
+        abstract member cuechange: DOMEventHandlers.Cuechange option with get, set
+        abstract member cut: DOMEventHandlers.Cut option with get, set
+        abstract member dblclick: DOMEventHandlers.Dblclick option with get, set
+        abstract member drag: DOMEventHandlers.Drag option with get, set
+        abstract member dragend: DOMEventHandlers.Dragend option with get, set
+        abstract member dragenter: DOMEventHandlers.Dragenter option with get, set
+        abstract member dragleave: DOMEventHandlers.Dragleave option with get, set
+        abstract member dragover: DOMEventHandlers.Dragover option with get, set
+        abstract member dragstart: DOMEventHandlers.Dragstart option with get, set
+        abstract member drop: DOMEventHandlers.Drop option with get, set
+        abstract member durationchange: DOMEventHandlers.Durationchange option with get, set
+        abstract member emptied: DOMEventHandlers.Emptied option with get, set
+        abstract member ended: DOMEventHandlers.Ended option with get, set
+        abstract member error: DOMEventHandlers.Error option with get, set
+        abstract member focus: DOMEventHandlers.Focus option with get, set
+        abstract member focusin: DOMEventHandlers.Focusin option with get, set
+        abstract member focusout: DOMEventHandlers.Focusout option with get, set
+        abstract member formdata: DOMEventHandlers.Formdata option with get, set
+        abstract member gotpointercapture: DOMEventHandlers.Gotpointercapture option with get, set
+        abstract member input: DOMEventHandlers.Input option with get, set
+        abstract member invalid: DOMEventHandlers.Invalid option with get, set
+        abstract member keydown: DOMEventHandlers.Keydown option with get, set
+        abstract member keypress: DOMEventHandlers.Keypress option with get, set
+        abstract member keyup: DOMEventHandlers.Keyup option with get, set
+        abstract member load: DOMEventHandlers.Load option with get, set
+        abstract member loadeddata: DOMEventHandlers.Loadeddata option with get, set
+        abstract member loadedmetadata: DOMEventHandlers.Loadedmetadata option with get, set
+        abstract member loadstart: DOMEventHandlers.Loadstart option with get, set
+        abstract member lostpointercapture: DOMEventHandlers.Lostpointercapture option with get, set
+        abstract member mousedown: DOMEventHandlers.Mousedown option with get, set
+        abstract member mouseenter: DOMEventHandlers.Mouseenter option with get, set
+        abstract member mouseleave: DOMEventHandlers.Mouseleave option with get, set
+        abstract member mousemove: DOMEventHandlers.Mousemove option with get, set
+        abstract member mouseout: DOMEventHandlers.Mouseout option with get, set
+        abstract member mouseover: DOMEventHandlers.Mouseover option with get, set
+        abstract member mouseup: DOMEventHandlers.Mouseup option with get, set
+        abstract member paste: DOMEventHandlers.Paste option with get, set
+        abstract member pause: DOMEventHandlers.Pause option with get, set
+        abstract member play: DOMEventHandlers.Play option with get, set
+        abstract member playing: DOMEventHandlers.Playing option with get, set
+        abstract member pointercancel: DOMEventHandlers.Pointercancel option with get, set
+        abstract member pointerdown: DOMEventHandlers.Pointerdown option with get, set
+        abstract member pointerenter: DOMEventHandlers.Pointerenter option with get, set
+        abstract member pointerleave: DOMEventHandlers.Pointerleave option with get, set
+        abstract member pointermove: DOMEventHandlers.Pointermove option with get, set
+        abstract member pointerout: DOMEventHandlers.Pointerout option with get, set
+        abstract member pointerover: DOMEventHandlers.Pointerover option with get, set
+        abstract member pointerrawupdate: DOMEventHandlers.Pointerrawupdate option with get, set
+        abstract member pointerup: DOMEventHandlers.Pointerup option with get, set
+        abstract member progress: DOMEventHandlers.Progress option with get, set
+        abstract member ratechange: DOMEventHandlers.Ratechange option with get, set
+        abstract member reset: DOMEventHandlers.Reset option with get, set
+        abstract member resize: DOMEventHandlers.Resize option with get, set
+        abstract member scroll: DOMEventHandlers.Scroll option with get, set
+        abstract member scrollend: DOMEventHandlers.Scrollend option with get, set
+        abstract member securitypolicyviolation: DOMEventHandlers.Securitypolicyviolation option with get, set
+        abstract member seeked: DOMEventHandlers.Seeked option with get, set
+        abstract member seeking: DOMEventHandlers.Seeking option with get, set
+        abstract member select: DOMEventHandlers.Select option with get, set
+        abstract member selectionchange: DOMEventHandlers.Selectionchange option with get, set
+        abstract member selectstart: DOMEventHandlers.Selectstart option with get, set
+        abstract member slotchange: DOMEventHandlers.Slotchange option with get, set
+        abstract member stalled: DOMEventHandlers.Stalled option with get, set
+        abstract member submit: DOMEventHandlers.Submit option with get, set
+        abstract member suspend: DOMEventHandlers.Suspend option with get, set
+        abstract member timeupdate: DOMEventHandlers.Timeupdate option with get, set
+        abstract member toggle: DOMEventHandlers.Toggle option with get, set
+        abstract member touchcancel: DOMEventHandlers.Touchcancel option with get, set
+        abstract member touchend: DOMEventHandlers.Touchend option with get, set
+        abstract member touchmove: DOMEventHandlers.Touchmove option with get, set
+        abstract member touchstart: DOMEventHandlers.Touchstart option with get, set
+        abstract member transitioncancel: DOMEventHandlers.Transitioncancel option with get, set
+        abstract member transitionend: DOMEventHandlers.Transitionend option with get, set
+        abstract member transitionrun: DOMEventHandlers.Transitionrun option with get, set
+        abstract member transitionstart: DOMEventHandlers.Transitionstart option with get, set
+        abstract member volumechange: DOMEventHandlers.Volumechange option with get, set
+        abstract member waiting: DOMEventHandlers.Waiting option with get, set
+        abstract member webkitanimationend: DOMEventHandlers.Webkitanimationend option with get, set
+        abstract member webkitanimationiteration: DOMEventHandlers.Webkitanimationiteration option with get, set
+        abstract member webkitanimationstart: DOMEventHandlers.Webkitanimationstart option with get, set
+        abstract member webkittransitionend: DOMEventHandlers.Webkittransitionend option with get, set
+        abstract member wheel: DOMEventHandlers.Wheel option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?fullscreenchange: DOMEventHandlers.fullscreenchange, ?fullscreenerror: DOMEventHandlers.fullscreenerror, ?abort: DOMEventHandlers.abort, ?animationcancel: DOMEventHandlers.animationcancel, ?animationend: DOMEventHandlers.animationend, ?animationiteration: DOMEventHandlers.animationiteration, ?animationstart: DOMEventHandlers.animationstart, ?auxclick: DOMEventHandlers.auxclick, ?beforeinput: DOMEventHandlers.beforeinput, ?beforematch: DOMEventHandlers.beforematch, ?beforetoggle: DOMEventHandlers.beforetoggle, ?blur: DOMEventHandlers.blur, ?cancel: DOMEventHandlers.cancel, ?canplay: DOMEventHandlers.canplay, ?canplaythrough: DOMEventHandlers.canplaythrough, ?change: DOMEventHandlers.change, ?click: DOMEventHandlers.click, ?close: DOMEventHandlers.close, ?command: DOMEventHandlers.command, ?compositionend: DOMEventHandlers.compositionend, ?compositionstart: DOMEventHandlers.compositionstart, ?compositionupdate: DOMEventHandlers.compositionupdate, ?contextlost: DOMEventHandlers.contextlost, ?contextmenu: DOMEventHandlers.contextmenu, ?contextrestored: DOMEventHandlers.contextrestored, ?copy: DOMEventHandlers.copy, ?cuechange: DOMEventHandlers.cuechange, ?cut: DOMEventHandlers.cut, ?dblclick: DOMEventHandlers.dblclick, ?drag: DOMEventHandlers.drag, ?dragend: DOMEventHandlers.dragend, ?dragenter: DOMEventHandlers.dragenter, ?dragleave: DOMEventHandlers.dragleave, ?dragover: DOMEventHandlers.dragover, ?dragstart: DOMEventHandlers.dragstart, ?drop: DOMEventHandlers.drop, ?durationchange: DOMEventHandlers.durationchange, ?emptied: DOMEventHandlers.emptied, ?ended: DOMEventHandlers.ended, ?error: DOMEventHandlers.error, ?focus: DOMEventHandlers.focus, ?focusin: DOMEventHandlers.focusin, ?focusout: DOMEventHandlers.focusout, ?formdata: DOMEventHandlers.formdata, ?gotpointercapture: DOMEventHandlers.gotpointercapture, ?input: DOMEventHandlers.input, ?invalid: DOMEventHandlers.invalid, ?keydown: DOMEventHandlers.keydown, ?keypress: DOMEventHandlers.keypress, ?keyup: DOMEventHandlers.keyup, ?load: DOMEventHandlers.load, ?loadeddata: DOMEventHandlers.loadeddata, ?loadedmetadata: DOMEventHandlers.loadedmetadata, ?loadstart: DOMEventHandlers.loadstart, ?lostpointercapture: DOMEventHandlers.lostpointercapture, ?mousedown: DOMEventHandlers.mousedown, ?mouseenter: DOMEventHandlers.mouseenter, ?mouseleave: DOMEventHandlers.mouseleave, ?mousemove: DOMEventHandlers.mousemove, ?mouseout: DOMEventHandlers.mouseout, ?mouseover: DOMEventHandlers.mouseover, ?mouseup: DOMEventHandlers.mouseup, ?paste: DOMEventHandlers.paste, ?pause: DOMEventHandlers.pause, ?play: DOMEventHandlers.play, ?playing: DOMEventHandlers.playing, ?pointercancel: DOMEventHandlers.pointercancel, ?pointerdown: DOMEventHandlers.pointerdown, ?pointerenter: DOMEventHandlers.pointerenter, ?pointerleave: DOMEventHandlers.pointerleave, ?pointermove: DOMEventHandlers.pointermove, ?pointerout: DOMEventHandlers.pointerout, ?pointerover: DOMEventHandlers.pointerover, ?pointerrawupdate: DOMEventHandlers.pointerrawupdate, ?pointerup: DOMEventHandlers.pointerup, ?progress: DOMEventHandlers.progress, ?ratechange: DOMEventHandlers.ratechange, ?reset: DOMEventHandlers.reset, ?resize: DOMEventHandlers.resize, ?scroll: DOMEventHandlers.scroll, ?scrollend: DOMEventHandlers.scrollend, ?securitypolicyviolation: DOMEventHandlers.securitypolicyviolation, ?seeked: DOMEventHandlers.seeked, ?seeking: DOMEventHandlers.seeking, ?select: DOMEventHandlers.select, ?selectionchange: DOMEventHandlers.selectionchange, ?selectstart: DOMEventHandlers.selectstart, ?slotchange: DOMEventHandlers.slotchange, ?stalled: DOMEventHandlers.stalled, ?submit: DOMEventHandlers.submit, ?suspend: DOMEventHandlers.suspend, ?timeupdate: DOMEventHandlers.timeupdate, ?toggle: DOMEventHandlers.toggle, ?touchcancel: DOMEventHandlers.touchcancel, ?touchend: DOMEventHandlers.touchend, ?touchmove: DOMEventHandlers.touchmove, ?touchstart: DOMEventHandlers.touchstart, ?transitioncancel: DOMEventHandlers.transitioncancel, ?transitionend: DOMEventHandlers.transitionend, ?transitionrun: DOMEventHandlers.transitionrun, ?transitionstart: DOMEventHandlers.transitionstart, ?volumechange: DOMEventHandlers.volumechange, ?waiting: DOMEventHandlers.waiting, ?webkitanimationend: DOMEventHandlers.webkitanimationend, ?webkitanimationiteration: DOMEventHandlers.webkitanimationiteration, ?webkitanimationstart: DOMEventHandlers.webkitanimationstart, ?webkittransitionend: DOMEventHandlers.webkittransitionend, ?wheel: DOMEventHandlers.wheel) : DOMEventHandlers<'This> = nativeOnly
+        static member Create (?fullscreenchange: DOMEventHandlers.Fullscreenchange, ?fullscreenerror: DOMEventHandlers.Fullscreenerror, ?abort: DOMEventHandlers.Abort, ?animationcancel: DOMEventHandlers.Animationcancel, ?animationend: DOMEventHandlers.Animationend, ?animationiteration: DOMEventHandlers.Animationiteration, ?animationstart: DOMEventHandlers.Animationstart, ?auxclick: DOMEventHandlers.Auxclick, ?beforeinput: DOMEventHandlers.Beforeinput, ?beforematch: DOMEventHandlers.Beforematch, ?beforetoggle: DOMEventHandlers.Beforetoggle, ?blur: DOMEventHandlers.Blur, ?cancel: DOMEventHandlers.Cancel, ?canplay: DOMEventHandlers.Canplay, ?canplaythrough: DOMEventHandlers.Canplaythrough, ?change: DOMEventHandlers.Change, ?click: DOMEventHandlers.Click, ?close: DOMEventHandlers.Close, ?command: DOMEventHandlers.Command, ?compositionend: DOMEventHandlers.Compositionend, ?compositionstart: DOMEventHandlers.Compositionstart, ?compositionupdate: DOMEventHandlers.Compositionupdate, ?contextlost: DOMEventHandlers.Contextlost, ?contextmenu: DOMEventHandlers.Contextmenu, ?contextrestored: DOMEventHandlers.Contextrestored, ?copy: DOMEventHandlers.Copy, ?cuechange: DOMEventHandlers.Cuechange, ?cut: DOMEventHandlers.Cut, ?dblclick: DOMEventHandlers.Dblclick, ?drag: DOMEventHandlers.Drag, ?dragend: DOMEventHandlers.Dragend, ?dragenter: DOMEventHandlers.Dragenter, ?dragleave: DOMEventHandlers.Dragleave, ?dragover: DOMEventHandlers.Dragover, ?dragstart: DOMEventHandlers.Dragstart, ?drop: DOMEventHandlers.Drop, ?durationchange: DOMEventHandlers.Durationchange, ?emptied: DOMEventHandlers.Emptied, ?ended: DOMEventHandlers.Ended, ?error: DOMEventHandlers.Error, ?focus: DOMEventHandlers.Focus, ?focusin: DOMEventHandlers.Focusin, ?focusout: DOMEventHandlers.Focusout, ?formdata: DOMEventHandlers.Formdata, ?gotpointercapture: DOMEventHandlers.Gotpointercapture, ?input: DOMEventHandlers.Input, ?invalid: DOMEventHandlers.Invalid, ?keydown: DOMEventHandlers.Keydown, ?keypress: DOMEventHandlers.Keypress, ?keyup: DOMEventHandlers.Keyup, ?load: DOMEventHandlers.Load, ?loadeddata: DOMEventHandlers.Loadeddata, ?loadedmetadata: DOMEventHandlers.Loadedmetadata, ?loadstart: DOMEventHandlers.Loadstart, ?lostpointercapture: DOMEventHandlers.Lostpointercapture, ?mousedown: DOMEventHandlers.Mousedown, ?mouseenter: DOMEventHandlers.Mouseenter, ?mouseleave: DOMEventHandlers.Mouseleave, ?mousemove: DOMEventHandlers.Mousemove, ?mouseout: DOMEventHandlers.Mouseout, ?mouseover: DOMEventHandlers.Mouseover, ?mouseup: DOMEventHandlers.Mouseup, ?paste: DOMEventHandlers.Paste, ?pause: DOMEventHandlers.Pause, ?play: DOMEventHandlers.Play, ?playing: DOMEventHandlers.Playing, ?pointercancel: DOMEventHandlers.Pointercancel, ?pointerdown: DOMEventHandlers.Pointerdown, ?pointerenter: DOMEventHandlers.Pointerenter, ?pointerleave: DOMEventHandlers.Pointerleave, ?pointermove: DOMEventHandlers.Pointermove, ?pointerout: DOMEventHandlers.Pointerout, ?pointerover: DOMEventHandlers.Pointerover, ?pointerrawupdate: DOMEventHandlers.Pointerrawupdate, ?pointerup: DOMEventHandlers.Pointerup, ?progress: DOMEventHandlers.Progress, ?ratechange: DOMEventHandlers.Ratechange, ?reset: DOMEventHandlers.Reset, ?resize: DOMEventHandlers.Resize, ?scroll: DOMEventHandlers.Scroll, ?scrollend: DOMEventHandlers.Scrollend, ?securitypolicyviolation: DOMEventHandlers.Securitypolicyviolation, ?seeked: DOMEventHandlers.Seeked, ?seeking: DOMEventHandlers.Seeking, ?select: DOMEventHandlers.Select, ?selectionchange: DOMEventHandlers.Selectionchange, ?selectstart: DOMEventHandlers.Selectstart, ?slotchange: DOMEventHandlers.Slotchange, ?stalled: DOMEventHandlers.Stalled, ?submit: DOMEventHandlers.Submit, ?suspend: DOMEventHandlers.Suspend, ?timeupdate: DOMEventHandlers.Timeupdate, ?toggle: DOMEventHandlers.Toggle, ?touchcancel: DOMEventHandlers.Touchcancel, ?touchend: DOMEventHandlers.Touchend, ?touchmove: DOMEventHandlers.Touchmove, ?touchstart: DOMEventHandlers.Touchstart, ?transitioncancel: DOMEventHandlers.Transitioncancel, ?transitionend: DOMEventHandlers.Transitionend, ?transitionrun: DOMEventHandlers.Transitionrun, ?transitionstart: DOMEventHandlers.Transitionstart, ?volumechange: DOMEventHandlers.Volumechange, ?waiting: DOMEventHandlers.Waiting, ?webkitanimationend: DOMEventHandlers.Webkitanimationend, ?webkitanimationiteration: DOMEventHandlers.Webkitanimationiteration, ?webkitanimationstart: DOMEventHandlers.Webkitanimationstart, ?webkittransitionend: DOMEventHandlers.Webkittransitionend, ?wheel: DOMEventHandlers.Wheel) : DOMEventHandlers<'This> = nativeOnly
 
     /// <summary>
     /// Key bindings associate key names with
@@ -2203,7 +2203,7 @@ module CodemirrorView =
         /// When this property is present, the function is called for every
         /// key that is not a multi-stroke prefix.
         /// </summary>
-        abstract member any: KeyBinding.any option with get, set
+        abstract member any: KeyBinding.Any option with get, set
         /// <summary>
         /// By default, key bindings apply when focus is on the editor
         /// content (the <c>"editor"</c> scope). Some extensions, mostly those
@@ -2231,7 +2231,7 @@ module CodemirrorView =
         /// </summary>
         abstract member stopPropagation: bool option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?key: string, ?mac: string, ?win: string, ?linux: string, ?run: CodemirrorView.Command, ?shift: CodemirrorView.Command, ?any: KeyBinding.any, ?scope: string, ?preventDefault: bool, ?stopPropagation: bool) : KeyBinding = nativeOnly
+        static member Create (?key: string, ?mac: string, ?win: string, ?linux: string, ?run: CodemirrorView.Command, ?shift: CodemirrorView.Command, ?any: KeyBinding.Any, ?scope: string, ?preventDefault: bool, ?stopPropagation: bool) : KeyBinding = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2273,7 +2273,7 @@ module CodemirrorView =
         /// The given placeholder string is a suggestion for how to display
         /// the character visually.
         /// </summary>
-        abstract member render: SpecialCharConfig.render option with get, set
+        abstract member render: SpecialCharConfig.Render option with get, set
         /// <summary>
         /// Regular expression that matches the special characters to
         /// highlight. Must have its 'g'/global flag set.
@@ -2285,7 +2285,7 @@ module CodemirrorView =
         /// </summary>
         abstract member addSpecialChars: RegExp option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?render: SpecialCharConfig.render, ?specialChars: RegExp, ?addSpecialChars: RegExp) : SpecialCharConfig = nativeOnly
+        static member Create (?render: SpecialCharConfig.Render, ?specialChars: RegExp, ?addSpecialChars: RegExp) : SpecialCharConfig = nativeOnly
 
     /// <summary>
     /// Markers shown in a [layer](https://codemirror.net/6/docs/ref/#view.layer) must conform to this
@@ -2312,7 +2312,7 @@ module CodemirrorView =
         /// <summary>
         /// Update an existing marker of this type to this marker.
         /// </summary>
-        abstract member update: LayerMarker.update option with get, set
+        abstract member update: LayerMarker.Update option with get, set
 
     /// <summary>
     /// Implementation of [<c>LayerMarker</c>](https://codemirror.net/6/docs/ref/#view.LayerMarker) that creates
@@ -2392,14 +2392,14 @@ module CodemirrorView =
         /// <summary>
         /// If given, this is called when the layer is created.
         /// </summary>
-        abstract member mount: LayerConfig.mount option with get, set
+        abstract member mount: LayerConfig.Mount option with get, set
         /// <summary>
         /// If given, called when the layer is removed from the editor or
         /// the entire editor is destroyed.
         /// </summary>
-        abstract member destroy: LayerConfig.destroy option with get, set
+        abstract member destroy: LayerConfig.Destroy option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (above: bool, update: LayerConfig.update, markers: (CodemirrorView.EditorView -> ResizeArray<CodemirrorView.LayerMarker>), ?``class``: string, ?updateOnDocViewUpdate: bool, ?mount: LayerConfig.mount, ?destroy: LayerConfig.destroy) : LayerConfig = nativeOnly
+        static member Create (above: bool, update: LayerConfig.Update, markers: (CodemirrorView.EditorView -> ResizeArray<CodemirrorView.LayerMarker>), ?``class``: string, ?updateOnDocViewUpdate: bool, ?mount: LayerConfig.Mount, ?destroy: LayerConfig.Destroy) : LayerConfig = nativeOnly
 
     /// <summary>
     /// Helper class used to make it easier to maintain decorations on
@@ -2491,7 +2491,7 @@ module CodemirrorView =
         /// will move the tooltip up when it is above its anchor, and down
         /// otherwise.
         /// </summary>
-        abstract member offset: TooltipView.offset option with get, set
+        abstract member offset: TooltipView.Offset option with get, set
         /// <summary>
         /// By default, a tooltip's screen position will be based on the
         /// text position of its <c>pos</c> property. This method can be provided
@@ -2531,14 +2531,14 @@ module CodemirrorView =
         /// </summary>
         abstract member resize: bool option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (dom: Glutinum.Web.HTMLElement, ?offset: TooltipView.offset, ?getCoords: (float -> CodemirrorView.Rect), ?overlap: bool, ?mount: (CodemirrorView.EditorView -> unit), ?update: (CodemirrorView.ViewUpdate -> unit), ?destroy: (unit -> unit), ?positioned: (CodemirrorView.Rect -> unit), ?resize: bool) : TooltipView = nativeOnly
+        static member Create (dom: Glutinum.Web.HTMLElement, ?offset: TooltipView.Offset, ?getCoords: (float -> CodemirrorView.Rect), ?overlap: bool, ?mount: (CodemirrorView.EditorView -> unit), ?update: (CodemirrorView.ViewUpdate -> unit), ?destroy: (unit -> unit), ?positioned: (CodemirrorView.Rect -> unit), ?resize: bool) : TooltipView = nativeOnly
 
     /// <summary>
     /// The type of function that can be used as a [hover tooltip
     /// source](https://codemirror.net/6/docs/ref/#view.hoverTooltip^source).
     /// </summary>
     type HoverTooltipSource =
-        delegate of view: CodemirrorView.EditorView * pos: float * side: HoverTooltipSource.side -> U3<CodemirrorView.Tooltip, ResizeArray<CodemirrorView.Tooltip>, JS.Promise<U2<CodemirrorView.Tooltip, ResizeArray<CodemirrorView.Tooltip>> option>> option
+        delegate of view: CodemirrorView.EditorView * pos: float * side: HoverTooltipSource.Side -> U3<CodemirrorView.Tooltip, ResizeArray<CodemirrorView.Tooltip>, JS.Promise<U2<CodemirrorView.Tooltip, ResizeArray<CodemirrorView.Tooltip>> option>> option
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2606,7 +2606,7 @@ module CodemirrorView =
         /// If this is not given, the <c>label</c>, <c>input</c>, and <c>submitLabel</c>
         /// fields will be used to create a simple form for you.
         /// </summary>
-        abstract member content: DialogConfig.content option with get, set
+        abstract member content: DialogConfig.Content option with get, set
         /// <summary>
         /// When <c>content</c> isn't given, this provides the text shown in the
         /// dialog.
@@ -2616,7 +2616,7 @@ module CodemirrorView =
         /// The attributes for an input element shown next to the label. If
         /// not given, no input element is added.
         /// </summary>
-        abstract member input: DialogConfig.input option with get, set
+        abstract member input: DialogConfig.Input option with get, set
         /// <summary>
         /// The label for the button that submits the form. Defaults to
         /// <c>"OK"</c>.
@@ -2638,11 +2638,11 @@ module CodemirrorView =
         /// </summary>
         abstract member top: bool option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?content: DialogConfig.content, ?label: string, ?input: DialogConfig.input, ?submitLabel: string, ?``class``: string, ?top: bool) : DialogConfig = nativeOnly
+        static member Create (?content: DialogConfig.Content, ?label: string, ?input: DialogConfig.Input, ?submitLabel: string, ?``class``: string, ?top: bool) : DialogConfig = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (focus: string, ?content: DialogConfig.content, ?label: string, ?input: DialogConfig.input, ?submitLabel: string, ?``class``: string, ?top: bool) : DialogConfig = nativeOnly
+        static member Create (focus: string, ?content: DialogConfig.Content, ?label: string, ?input: DialogConfig.Input, ?submitLabel: string, ?``class``: string, ?top: bool) : DialogConfig = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (focus: bool, ?content: DialogConfig.content, ?label: string, ?input: DialogConfig.input, ?submitLabel: string, ?``class``: string, ?top: bool) : DialogConfig = nativeOnly
+        static member Create (focus: bool, ?content: DialogConfig.Content, ?label: string, ?input: DialogConfig.Input, ?submitLabel: string, ?``class``: string, ?top: bool) : DialogConfig = nativeOnly
 
     /// <summary>
     /// A gutter marker represents a bit of information attached to a line
@@ -2705,11 +2705,11 @@ module CodemirrorView =
         /// <summary>
         /// Can be used to optionally add a single marker to every line.
         /// </summary>
-        abstract member lineMarker: GutterConfig.lineMarker option with get, set
+        abstract member lineMarker: GutterConfig.LineMarker option with get, set
         /// <summary>
         /// Associate markers with block widgets in the document.
         /// </summary>
-        abstract member widgetMarker: GutterConfig.widgetMarker option with get, set
+        abstract member widgetMarker: GutterConfig.WidgetMarker option with get, set
         /// <summary>
         /// If line or widget markers depend on additional state, and should
         /// be updated when that changes, pass a predicate here that checks
@@ -2724,7 +2724,7 @@ module CodemirrorView =
         /// <summary>
         /// Update the spacer element when the view is updated.
         /// </summary>
-        abstract member updateSpacer: GutterConfig.updateSpacer option with get, set
+        abstract member updateSpacer: GutterConfig.UpdateSpacer option with get, set
         /// <summary>
         /// Supply event handlers for DOM events on this gutter.
         /// </summary>
@@ -2734,9 +2734,9 @@ module CodemirrorView =
         /// content (to the left in a left-to-right layout). Set this to
         /// <c>"after"</c> to show a gutter on the other side of the content.
         /// </summary>
-        abstract member side: GutterConfig.side option with get, set
+        abstract member side: GutterConfig.Side option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?``class``: string, ?renderEmptyElements: bool, ?markers: (CodemirrorView.EditorView -> U2<Glutinum.CodemirrorState.RangeSet<CodemirrorView.GutterMarker>, ResizeArray<Glutinum.CodemirrorState.RangeSet<CodemirrorView.GutterMarker>>>), ?lineMarker: GutterConfig.lineMarker, ?widgetMarker: GutterConfig.widgetMarker, ?lineMarkerChange: (CodemirrorView.ViewUpdate -> bool), ?initialSpacer: (CodemirrorView.EditorView -> CodemirrorView.GutterMarker), ?updateSpacer: GutterConfig.updateSpacer, ?domEventHandlers: CodemirrorView.Handlers, ?side: GutterConfig.side) : GutterConfig = nativeOnly
+        static member Create (?``class``: string, ?renderEmptyElements: bool, ?markers: (CodemirrorView.EditorView -> U2<Glutinum.CodemirrorState.RangeSet<CodemirrorView.GutterMarker>, ResizeArray<Glutinum.CodemirrorState.RangeSet<CodemirrorView.GutterMarker>>>), ?lineMarker: GutterConfig.LineMarker, ?widgetMarker: GutterConfig.WidgetMarker, ?lineMarkerChange: (CodemirrorView.ViewUpdate -> bool), ?initialSpacer: (CodemirrorView.EditorView -> CodemirrorView.GutterMarker), ?updateSpacer: GutterConfig.UpdateSpacer, ?domEventHandlers: CodemirrorView.Handlers, ?side: GutterConfig.Side) : GutterConfig = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -2745,81 +2745,81 @@ module CodemirrorView =
         /// How to display line numbers. Defaults to simply converting them
         /// to string.
         /// </summary>
-        abstract member formatNumber: LineNumberConfig.formatNumber option with get, set
+        abstract member formatNumber: LineNumberConfig.FormatNumber option with get, set
         /// <summary>
         /// Supply event handlers for DOM events on this gutter.
         /// </summary>
         abstract member domEventHandlers: CodemirrorView.Handlers option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?formatNumber: LineNumberConfig.formatNumber, ?domEventHandlers: CodemirrorView.Handlers) : LineNumberConfig = nativeOnly
+        static member Create (?formatNumber: LineNumberConfig.FormatNumber, ?domEventHandlers: CodemirrorView.Handlers) : LineNumberConfig = nativeOnly
 
     module MarkDecorationSpec =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type attributes =
+        type Attributes =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * string>) : attributes = nativeOnly
+            static member Create (entries: seq<string * string>) : Attributes = nativeOnly
 
     module LineDecorationSpec =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type attributes =
+        type Attributes =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * string>) : attributes = nativeOnly
+            static member Create (entries: seq<string * string>) : Attributes = nativeOnly
 
     module BlockWrapperSpec =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type attributes =
+        type Attributes =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * string>) : attributes = nativeOnly
+            static member Create (entries: seq<string * string>) : Attributes = nativeOnly
 
     module ViewPlugin =
 
-        module define__ =
+        module Define =
 
-            type create<'V, 'Arg> =
+            type Create<'V, 'Arg> =
                 delegate of view: CodemirrorView.EditorView * arg: 'Arg -> 'V
 
-        module fromClass__ =
+        module FromClass =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type cls<'V, 'Arg> =
+            type Cls<'V, 'Arg> =
                 [<EmitConstructor>]
                 abstract member Create: view: CodemirrorView.EditorView * arg: 'Arg -> 'V
 
     module MeasureRequest =
 
-        type write =
+        type Write =
             delegate of ``measure``: obj * view: CodemirrorView.EditorView -> unit
 
-        type write_1<'T> =
+        type Write_1<'T> =
             delegate of ``measure``: 'T * view: CodemirrorView.EditorView -> unit
 
     module MouseSelectionStyle =
 
-        type get =
+        type Get =
             delegate of curEvent: Glutinum.Web.MouseEvent * extend: bool * multiple: bool -> Glutinum.CodemirrorState.EditorSelection
 
     module EditorViewConfig =
 
-        type dispatchTransactions =
+        type DispatchTransactions =
             delegate of trs: ResizeArray<Glutinum.CodemirrorState.Transaction> * view: CodemirrorView.EditorView -> unit
 
-        type dispatch =
+        type Dispatch =
             delegate of tr: Glutinum.CodemirrorState.Transaction * view: CodemirrorView.EditorView -> unit
 
-        module selection =
+        module Selection =
 
             module U2 =
 
@@ -2835,68 +2835,68 @@ module CodemirrorView =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type viewport =
+        type Viewport =
             abstract member from: float with get, set
             abstract member ``to``: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (from: float, ``to``: float) : viewport = nativeOnly
+            static member Create (from: float, ``to``: float) : Viewport = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type documentPadding =
+        type DocumentPadding =
             abstract member top: float with get, set
             abstract member bottom: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (top: float, bottom: float) : documentPadding = nativeOnly
+            static member Create (top: float, bottom: float) : DocumentPadding = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type domAtPos =
+        type DomAtPos =
             abstract member node: Glutinum.Web.Node with get, set
             abstract member offset: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (node: Glutinum.Web.Node, offset: float) : domAtPos = nativeOnly
+            static member Create (node: Glutinum.Web.Node, offset: float) : DomAtPos = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type posAndSideAtCoords =
+        type PosAndSideAtCoords =
             abstract member pos: float with get, set
-            abstract member assoc: EditorView.posAndSideAtCoords.assoc with get, set
+            abstract member assoc: EditorView.PosAndSideAtCoords.Assoc with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (pos: float, assoc: EditorView.posAndSideAtCoords.assoc) : posAndSideAtCoords = nativeOnly
+            static member Create (pos: float, assoc: EditorView.PosAndSideAtCoords.Assoc) : PosAndSideAtCoords = nativeOnly
 
-        type inputHandler__ =
+        type InputHandler =
             delegate of view: CodemirrorView.EditorView * from: float * ``to``: float * text: string * insert: (unit -> Glutinum.CodemirrorState.Transaction) -> bool
 
-        type clipboardInputFilter__ =
+        type ClipboardInputFilter =
             delegate of text: string * state: Glutinum.CodemirrorState.EditorState -> string
 
-        type clipboardOutputFilter__ =
+        type ClipboardOutputFilter =
             delegate of text: string * state: Glutinum.CodemirrorState.EditorState -> string
 
-        type scrollHandler__ =
-            delegate of view: CodemirrorView.EditorView * range: Glutinum.CodemirrorState.SelectionRange * options: EditorView.scrollHandler__.options -> bool
+        type ScrollHandler =
+            delegate of view: CodemirrorView.EditorView * range: Glutinum.CodemirrorState.SelectionRange * options: EditorView.ScrollHandler.Options -> bool
 
-        type focusChangeEffect__ =
+        type FocusChangeEffect =
             delegate of state: Glutinum.CodemirrorState.EditorState * focusing: bool -> Glutinum.CodemirrorState.StateEffect<obj> option
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type cursorScrollMargin__ =
+        type CursorScrollMargin =
             abstract member x: float with get, set
             abstract member y: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (x: float, y: float) : cursorScrollMargin__ = nativeOnly
+            static member Create (x: float, y: float) : CursorScrollMargin = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type scrollMargins__ =
+        type ScrollMargins =
             abstract member left: float option with get
             abstract member right: float option with get
             abstract member top: float option with get
             abstract member bottom: float option with get
 
-        module visibleRanges =
+        module VisibleRanges =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -2906,50 +2906,50 @@ module CodemirrorView =
                 [<ParamObject; Emit("$0")>]
                 static member Create (from: float, ``to``: float) : Item = nativeOnly
 
-        module domAtPos =
+        module DomAtPos =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``1`` = 1
 
-        module posAtCoords =
+        module PosAtCoords =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type coords =
+            type Coords =
                 abstract member x: float with get, set
                 abstract member y: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (x: float, y: float) : coords = nativeOnly
+                static member Create (x: float, y: float) : Coords = nativeOnly
 
-        module posAndSideAtCoords =
+        module PosAndSideAtCoords =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type coords =
+            type Coords =
                 abstract member x: float with get, set
                 abstract member y: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (x: float, y: float) : coords = nativeOnly
+                static member Create (x: float, y: float) : Coords = nativeOnly
 
             [<RequireQualifiedAccess>]
-            type assoc =
+            type Assoc =
                 | _MINUS_1 = -1
                 | ``1`` = 1
 
-        module coordsAtPos =
+        module CoordsAtPos =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``1`` = 1
 
-        module scrollIntoView__ =
+        module ScrollIntoView =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// By default (<c>"nearest"</c>) the position will be vertically
                 /// scrolled only the minimal amount required to move the given
@@ -2977,56 +2977,56 @@ module CodemirrorView =
                 /// </summary>
                 abstract member xMargin: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?y: CodemirrorView.ScrollStrategy, ?x: CodemirrorView.ScrollStrategy, ?yMargin: float, ?xMargin: float) : options = nativeOnly
+                static member Create (?y: CodemirrorView.ScrollStrategy, ?x: CodemirrorView.ScrollStrategy, ?yMargin: float, ?xMargin: float) : Options = nativeOnly
 
-        module inputHandler__ =
+        module InputHandler =
 
             type Item =
                 delegate of view: CodemirrorView.EditorView * from: float * ``to``: float * text: string * insert: (unit -> Glutinum.CodemirrorState.Transaction) -> bool
 
-        module clipboardInputFilter__ =
+        module ClipboardInputFilter =
 
             type Item =
                 delegate of text: string * state: Glutinum.CodemirrorState.EditorState -> string
 
-        module clipboardOutputFilter__ =
+        module ClipboardOutputFilter =
 
             type Item =
                 delegate of text: string * state: Glutinum.CodemirrorState.EditorState -> string
 
-        module scrollHandler__ =
+        module ScrollHandler =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member x: CodemirrorView.ScrollStrategy with get, set
                 abstract member y: CodemirrorView.ScrollStrategy with get, set
                 abstract member xMargin: float with get, set
                 abstract member yMargin: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (x: CodemirrorView.ScrollStrategy, y: CodemirrorView.ScrollStrategy, xMargin: float, yMargin: float) : options = nativeOnly
+                static member Create (x: CodemirrorView.ScrollStrategy, y: CodemirrorView.ScrollStrategy, xMargin: float, yMargin: float) : Options = nativeOnly
 
             type Item =
-                delegate of view: CodemirrorView.EditorView * range: Glutinum.CodemirrorState.SelectionRange * options: EditorView.scrollHandler__.Item.options -> bool
+                delegate of view: CodemirrorView.EditorView * range: Glutinum.CodemirrorState.SelectionRange * options: EditorView.ScrollHandler.Item.Options -> bool
 
             module Item =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type options =
+                type Options =
                     abstract member x: CodemirrorView.ScrollStrategy with get, set
                     abstract member y: CodemirrorView.ScrollStrategy with get, set
                     abstract member xMargin: float with get, set
                     abstract member yMargin: float with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (x: CodemirrorView.ScrollStrategy, y: CodemirrorView.ScrollStrategy, xMargin: float, yMargin: float) : options = nativeOnly
+                    static member Create (x: CodemirrorView.ScrollStrategy, y: CodemirrorView.ScrollStrategy, xMargin: float, yMargin: float) : Options = nativeOnly
 
-        module focusChangeEffect__ =
+        module FocusChangeEffect =
 
             type Item =
                 delegate of state: Glutinum.CodemirrorState.EditorState * focusing: bool -> Glutinum.CodemirrorState.StateEffect<obj> option
 
-        module cursorScrollMargin__ =
+        module CursorScrollMargin =
 
             module U2 =
 
@@ -3038,7 +3038,7 @@ module CodemirrorView =
                     [<ParamObject; Emit("$0")>]
                     static member Create (x: float, y: float) : Case2 = nativeOnly
 
-        module scrollMargins__ =
+        module ScrollMargins =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -3048,414 +3048,414 @@ module CodemirrorView =
                 abstract member top: float option with get
                 abstract member bottom: float option with get
 
-        module theme__ =
+        module Theme =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type spec =
+            type Spec =
                 [<EmitIndexer>]
                 abstract member Item: selector: string -> Glutinum.StyleMod.StyleSpec with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * Glutinum.StyleMod.StyleSpec>) : spec = nativeOnly
+                static member Create (entries: seq<string * Glutinum.StyleMod.StyleSpec>) : Spec = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member dark: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?dark: bool) : options = nativeOnly
+                static member Create (?dark: bool) : Options = nativeOnly
 
-        module baseTheme__ =
+        module BaseTheme =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type spec =
+            type Spec =
                 [<EmitIndexer>]
                 abstract member Item: selector: string -> Glutinum.StyleMod.StyleSpec with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * Glutinum.StyleMod.StyleSpec>) : spec = nativeOnly
+                static member Create (entries: seq<string * Glutinum.StyleMod.StyleSpec>) : Spec = nativeOnly
 
     module DOMEventHandlers =
 
-        type fullscreenchange =
+        type Fullscreenchange =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type fullscreenerror =
+        type Fullscreenerror =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type abort =
+        type Abort =
             delegate of event: Glutinum.Web.UIEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type animationcancel =
+        type Animationcancel =
             delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type animationend =
+        type Animationend =
             delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type animationiteration =
+        type Animationiteration =
             delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type animationstart =
+        type Animationstart =
             delegate of event: Glutinum.Web.AnimationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type auxclick =
+        type Auxclick =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type beforeinput =
+        type Beforeinput =
             delegate of event: Glutinum.Web.InputEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type beforematch =
+        type Beforematch =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type beforetoggle =
+        type Beforetoggle =
             delegate of event: Glutinum.Web.ToggleEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type blur =
+        type Blur =
             delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type cancel =
+        type Cancel =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type canplay =
+        type Canplay =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type canplaythrough =
+        type Canplaythrough =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type change =
+        type Change =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type click =
+        type Click =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type close =
+        type Close =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type command =
+        type Command =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type compositionend =
+        type Compositionend =
             delegate of event: Glutinum.Web.CompositionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type compositionstart =
+        type Compositionstart =
             delegate of event: Glutinum.Web.CompositionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type compositionupdate =
+        type Compositionupdate =
             delegate of event: Glutinum.Web.CompositionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type contextlost =
+        type Contextlost =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type contextmenu =
+        type Contextmenu =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type contextrestored =
+        type Contextrestored =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type copy =
+        type Copy =
             delegate of event: Glutinum.Web.ClipboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type cuechange =
+        type Cuechange =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type cut =
+        type Cut =
             delegate of event: Glutinum.Web.ClipboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type dblclick =
+        type Dblclick =
             delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type drag =
+        type Drag =
             delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type dragend =
+        type Dragend =
             delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type dragenter =
+        type Dragenter =
             delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type dragleave =
+        type Dragleave =
             delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type dragover =
+        type Dragover =
             delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type dragstart =
+        type Dragstart =
             delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type drop =
+        type Drop =
             delegate of event: Glutinum.Web.DragEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type durationchange =
+        type Durationchange =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type emptied =
+        type Emptied =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type ended =
+        type Ended =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type error =
+        type Error =
             delegate of event: Glutinum.Web.ErrorEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type focus =
+        type Focus =
             delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type focusin =
+        type Focusin =
             delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type focusout =
+        type Focusout =
             delegate of event: Glutinum.Web.FocusEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type formdata =
+        type Formdata =
             delegate of event: Glutinum.Web.FormDataEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type gotpointercapture =
+        type Gotpointercapture =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type input =
+        type Input =
             delegate of event: Glutinum.Web.InputEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type invalid =
+        type Invalid =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type keydown =
+        type Keydown =
             delegate of event: Glutinum.Web.KeyboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type keypress =
+        type Keypress =
             delegate of event: Glutinum.Web.KeyboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type keyup =
+        type Keyup =
             delegate of event: Glutinum.Web.KeyboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type load =
+        type Load =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type loadeddata =
+        type Loadeddata =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type loadedmetadata =
+        type Loadedmetadata =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type loadstart =
+        type Loadstart =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type lostpointercapture =
+        type Lostpointercapture =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type mousedown =
+        type Mousedown =
             delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type mouseenter =
+        type Mouseenter =
             delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type mouseleave =
+        type Mouseleave =
             delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type mousemove =
+        type Mousemove =
             delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type mouseout =
+        type Mouseout =
             delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type mouseover =
+        type Mouseover =
             delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type mouseup =
+        type Mouseup =
             delegate of event: Glutinum.Web.MouseEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type paste =
+        type Paste =
             delegate of event: Glutinum.Web.ClipboardEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type pause =
+        type Pause =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type play =
+        type Play =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type playing =
+        type Playing =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type pointercancel =
+        type Pointercancel =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type pointerdown =
+        type Pointerdown =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type pointerenter =
+        type Pointerenter =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type pointerleave =
+        type Pointerleave =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type pointermove =
+        type Pointermove =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type pointerout =
+        type Pointerout =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type pointerover =
+        type Pointerover =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type pointerrawupdate =
+        type Pointerrawupdate =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type pointerup =
+        type Pointerup =
             delegate of event: Glutinum.Web.PointerEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type progress =
+        type Progress =
             delegate of event: Glutinum.Web.ProgressEvent<Glutinum.Web.EventTarget> * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type ratechange =
+        type Ratechange =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type reset =
+        type Reset =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type resize =
+        type Resize =
             delegate of event: Glutinum.Web.UIEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type scroll =
+        type Scroll =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type scrollend =
+        type Scrollend =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type securitypolicyviolation =
+        type Securitypolicyviolation =
             delegate of event: Glutinum.Web.SecurityPolicyViolationEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type seeked =
+        type Seeked =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type seeking =
+        type Seeking =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type select =
+        type Select =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type selectionchange =
+        type Selectionchange =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type selectstart =
+        type Selectstart =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type slotchange =
+        type Slotchange =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type stalled =
+        type Stalled =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type submit =
+        type Submit =
             delegate of event: Glutinum.Web.SubmitEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type suspend =
+        type Suspend =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type timeupdate =
+        type Timeupdate =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type toggle =
+        type Toggle =
             delegate of event: Glutinum.Web.ToggleEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type touchcancel =
+        type Touchcancel =
             delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type touchend =
+        type Touchend =
             delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type touchmove =
+        type Touchmove =
             delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type touchstart =
+        type Touchstart =
             delegate of event: Glutinum.Web.TouchEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type transitioncancel =
+        type Transitioncancel =
             delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type transitionend =
+        type Transitionend =
             delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type transitionrun =
+        type Transitionrun =
             delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type transitionstart =
+        type Transitionstart =
             delegate of event: Glutinum.Web.TransitionEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type volumechange =
+        type Volumechange =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type waiting =
+        type Waiting =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type webkitanimationend =
+        type Webkitanimationend =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type webkitanimationiteration =
+        type Webkitanimationiteration =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type webkitanimationstart =
+        type Webkitanimationstart =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type webkittransitionend =
+        type Webkittransitionend =
             delegate of event: Glutinum.Web.Event * view: CodemirrorView.EditorView -> U2<bool, unit>
 
-        type wheel =
+        type Wheel =
             delegate of event: Glutinum.Web.WheelEvent * view: CodemirrorView.EditorView -> U2<bool, unit>
 
     module KeyBinding =
 
-        type any =
+        type Any =
             delegate of view: CodemirrorView.EditorView * event: Glutinum.Web.KeyboardEvent -> bool
 
     module SpecialCharConfig =
 
-        type render =
+        type Render =
             delegate of code: float * description: string option * placeholder: string -> Glutinum.Web.HTMLElement
 
     module LayerMarker =
 
-        type update =
+        type Update =
             delegate of dom: Glutinum.Web.HTMLElement * oldMarker: CodemirrorView.LayerMarker -> bool
 
     module LayerConfig =
 
-        type mount =
+        type Mount =
             delegate of layer: Glutinum.Web.HTMLElement * view: CodemirrorView.EditorView -> unit
 
-        type destroy =
+        type Destroy =
             delegate of layer: Glutinum.Web.HTMLElement * view: CodemirrorView.EditorView -> unit
 
-        type update =
+        type Update =
             delegate of update: CodemirrorView.ViewUpdate * layer: Glutinum.Web.HTMLElement -> bool
 
     module TooltipView =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type offset =
+        type Offset =
             abstract member x: float with get, set
             abstract member y: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (x: float, y: float) : offset = nativeOnly
+            static member Create (x: float, y: float) : Offset = nativeOnly
 
     module HoverTooltipSource =
 
         [<RequireQualifiedAccess>]
-        type side =
+        type Side =
             | _MINUS_1 = -1
             | ``1`` = 1
 
     module DialogConfig =
 
-        type content =
+        type Content =
             delegate of view: CodemirrorView.EditorView * close: (unit -> unit) -> Glutinum.Web.HTMLElement
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type input =
+        type Input =
             [<EmitIndexer>]
             abstract member Item: attr: string -> string with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * string>) : input = nativeOnly
+            static member Create (entries: seq<string * string>) : Input = nativeOnly
 
     module Handlers =
 
@@ -3464,73 +3464,73 @@ module CodemirrorView =
 
     module GutterConfig =
 
-        type lineMarker =
+        type LineMarker =
             delegate of view: CodemirrorView.EditorView * line: CodemirrorView.BlockInfo * otherMarkers: ResizeArray<CodemirrorView.GutterMarker> -> CodemirrorView.GutterMarker option
 
-        type widgetMarker =
+        type WidgetMarker =
             delegate of view: CodemirrorView.EditorView * widget: CodemirrorView.WidgetType * block: CodemirrorView.BlockInfo -> CodemirrorView.GutterMarker option
 
-        type updateSpacer =
+        type UpdateSpacer =
             delegate of spacer: CodemirrorView.GutterMarker * update: CodemirrorView.ViewUpdate -> CodemirrorView.GutterMarker
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type side =
+        type Side =
             | before
             | after
 
     module LineNumberConfig =
 
-        type formatNumber =
+        type FormatNumber =
             delegate of lineNo: float * state: Glutinum.CodemirrorState.EditorState -> string
 
     module Exports =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type showDialog__ =
+        type ShowDialog =
             abstract member close: Glutinum.CodemirrorState.StateEffect<obj> with get, set
             abstract member result: JS.Promise<Glutinum.Web.HTMLFormElement option> with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (close: Glutinum.CodemirrorState.StateEffect<obj>, result: JS.Promise<Glutinum.Web.HTMLFormElement option>) : showDialog__ = nativeOnly
+            static member Create (close: Glutinum.CodemirrorState.StateEffect<obj>, result: JS.Promise<Glutinum.Web.HTMLFormElement option>) : ShowDialog = nativeOnly
 
-        module rectangularSelection__ =
+        module RectangularSelection =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// A custom predicate function, which takes a <c>mousedown</c> event and
                 /// returns true if it should be used for rectangular selection.
                 /// </summary>
                 abstract member eventFilter: (Glutinum.Web.MouseEvent -> bool) option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?eventFilter: (Glutinum.Web.MouseEvent -> bool)) : options = nativeOnly
+                static member Create (?eventFilter: (Glutinum.Web.MouseEvent -> bool)) : Options = nativeOnly
 
-        module crosshairCursor__ =
+        module CrosshairCursor =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
-                abstract member key: Exports.crosshairCursor__.options.key option with get, set
+            type Options =
+                abstract member key: Exports.CrosshairCursor.Options.Key option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?key: Exports.crosshairCursor__.options.key) : options = nativeOnly
+                static member Create (?key: Exports.CrosshairCursor.Options.Key) : Options = nativeOnly
 
-            module options =
+            module Options =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type key =
+                type Key =
                     | Alt
                     | Control
                     | Shift
                     | Meta
 
-        module tooltips__ =
+        module Tooltips =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type config =
+            type Config =
                 /// <summary>
                 /// By default, tooltips use <c>"fixed"</c>
                 /// [positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/position),
@@ -3546,7 +3546,7 @@ module CodemirrorView =
                 /// If the tooltip parent element sits in a transformed element, the
                 /// library also falls back to absolute positioning.
                 /// </summary>
-                abstract member position: Exports.tooltips__.config.position option with get, set
+                abstract member position: Exports.Tooltips.Config.Position option with get, set
                 /// <summary>
                 /// The element to put the tooltips into. By default, they are put
                 /// in the editor (<c>cm-editor</c>) element, and that is usually what
@@ -3564,67 +3564,67 @@ module CodemirrorView =
                 /// </summary>
                 abstract member tooltipSpace: (CodemirrorView.EditorView -> CodemirrorView.Rect) option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?position: Exports.tooltips__.config.position, ?parent: Glutinum.Web.HTMLElement, ?tooltipSpace: (CodemirrorView.EditorView -> CodemirrorView.Rect)) : config = nativeOnly
+                static member Create (?position: Exports.Tooltips.Config.Position, ?parent: Glutinum.Web.HTMLElement, ?tooltipSpace: (CodemirrorView.EditorView -> CodemirrorView.Rect)) : Config = nativeOnly
 
-            module config =
+            module Config =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type position =
+                type Position =
                     | ``fixed``
                     | absolute
 
-        module hoverTooltip__ =
+        module HoverTooltip =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// Controls whether a transaction hides the tooltip. The default
                 /// is to not hide.
                 /// </summary>
-                abstract member hideOn: Exports.hoverTooltip__.options.hideOn option with get, set
+                abstract member hideOn: Exports.HoverTooltip.Options.HideOn option with get, set
                 /// <summary>
                 /// When enabled (this defaults to false), close the tooltip
                 /// whenever the document changes or the selection is set.
                 /// </summary>
-                abstract member hideOnChange: Exports.hoverTooltip__.options.hideOnChange option with get, set
+                abstract member hideOnChange: Exports.HoverTooltip.Options.HideOnChange option with get, set
                 /// <summary>
                 /// Hover time after which the tooltip should appear, in
                 /// milliseconds. Defaults to 300ms.
                 /// </summary>
                 abstract member hoverTime: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?hideOn: Exports.hoverTooltip__.options.hideOn, ?hideOnChange: Exports.hoverTooltip__.options.hideOnChange, ?hoverTime: float) : options = nativeOnly
+                static member Create (?hideOn: Exports.HoverTooltip.Options.HideOn, ?hideOnChange: Exports.HoverTooltip.Options.HideOnChange, ?hoverTime: float) : Options = nativeOnly
 
-            module options =
+            module Options =
 
-                type hideOn =
+                type HideOn =
                     delegate of tr: Glutinum.CodemirrorState.Transaction * tooltip: CodemirrorView.Tooltip -> bool
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type hideOnChange =
+                type HideOnChange =
                     | [<CompiledValue(true)>] True
                     | [<CompiledValue(false)>] False
                     | touch
 
-        module activateHover__ =
+        module ActivateHover =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``1`` = 1
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member tooltip: Glutinum.CodemirrorState.Extension option with get, set
                 abstract member until: (Glutinum.CodemirrorState.Transaction -> bool) option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?tooltip: Glutinum.CodemirrorState.Extension, ?until: (Glutinum.CodemirrorState.Transaction -> bool)) : options = nativeOnly
+                static member Create (?tooltip: Glutinum.CodemirrorState.Extension, ?until: (Glutinum.CodemirrorState.Transaction -> bool)) : Options = nativeOnly
 
-        module gutterWidgetClass__ =
+        module GutterWidgetClass =
 
             type Type =
                 delegate of view: CodemirrorView.EditorView * widget: CodemirrorView.WidgetType * block: CodemirrorView.BlockInfo -> CodemirrorView.GutterMarker option
@@ -3634,16 +3634,16 @@ module CodemirrorView =
                 type Item =
                     delegate of view: CodemirrorView.EditorView * widget: CodemirrorView.WidgetType * block: CodemirrorView.BlockInfo -> CodemirrorView.GutterMarker option
 
-        module gutters__ =
+        module Gutters =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type config =
+            type Config =
                 abstract member ``fixed``: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?``fixed``: bool) : config = nativeOnly
+                static member Create (?``fixed``: bool) : Config = nativeOnly
 
-        module lineNumberWidgetMarker__ =
+        module LineNumberWidgetMarker =
 
             type Type =
                 delegate of view: CodemirrorView.EditorView * widget: CodemirrorView.WidgetType * block: CodemirrorView.BlockInfo -> CodemirrorView.GutterMarker option
@@ -3657,7 +3657,7 @@ module CodemirrorView =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type config =
+            type Config =
                 /// <summary>
                 /// The regular expression to match against the content. Will only
                 /// be matched inside lines (not across them). Should have its 'g'
@@ -3668,7 +3668,7 @@ module CodemirrorView =
                 /// The decoration to apply to matches, either directly or as a
                 /// function of the match.
                 /// </summary>
-                abstract member decoration: U2<CodemirrorView.Decoration, Exports.MatchDecorator.config.decoration.U2.Case2> option with get, set
+                abstract member decoration: U2<CodemirrorView.Decoration, Exports.MatchDecorator.Config.Decoration.U2.Case2> option with get, set
                 /// <summary>
                 /// Customize the way decorations are added for matches. This
                 /// function, when given, will be called for matches and should
@@ -3679,7 +3679,7 @@ module CodemirrorView =
                 /// The <c>decoration</c> option is ignored when <c>decorate</c> is
                 /// provided.
                 /// </summary>
-                abstract member decorate: Exports.MatchDecorator.config.decorate option with get, set
+                abstract member decorate: Exports.MatchDecorator.Config.Decorate option with get, set
                 /// <summary>
                 /// By default, changed lines are re-matched entirely. You can
                 /// provide a boundary expression, which should match single
@@ -3696,25 +3696,25 @@ module CodemirrorView =
                 /// </summary>
                 abstract member maxLength: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (regexp: RegExp, ?decorate: Exports.MatchDecorator.config.decorate, ?boundary: RegExp, ?maxLength: float) : config = nativeOnly
+                static member Create (regexp: RegExp, ?decorate: Exports.MatchDecorator.Config.Decorate, ?boundary: RegExp, ?maxLength: float) : Config = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (regexp: RegExp, decoration: CodemirrorView.Decoration, ?decorate: Exports.MatchDecorator.config.decorate, ?boundary: RegExp, ?maxLength: float) : config = nativeOnly
+                static member Create (regexp: RegExp, decoration: CodemirrorView.Decoration, ?decorate: Exports.MatchDecorator.Config.Decorate, ?boundary: RegExp, ?maxLength: float) : Config = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (regexp: RegExp, decoration: Exports.MatchDecorator.config.decoration.U2.Case2, ?decorate: Exports.MatchDecorator.config.decorate, ?boundary: RegExp, ?maxLength: float) : config = nativeOnly
+                static member Create (regexp: RegExp, decoration: Exports.MatchDecorator.Config.Decoration.U2.Case2, ?decorate: Exports.MatchDecorator.Config.Decorate, ?boundary: RegExp, ?maxLength: float) : Config = nativeOnly
 
-            module config =
+            module Config =
 
-                type decorate =
-                    delegate of add: Exports.MatchDecorator.config.decorate.add * from: float * ``to``: float * ``match``: obj * view: CodemirrorView.EditorView -> unit
+                type Decorate =
+                    delegate of add: Exports.MatchDecorator.Config.Decorate.Add * from: float * ``to``: float * ``match``: obj * view: CodemirrorView.EditorView -> unit
 
-                module decoration =
+                module Decoration =
 
                     module U2 =
 
                         type Case2 =
                             delegate of ``match``: obj * view: CodemirrorView.EditorView * pos: float -> CodemirrorView.Decoration option
 
-                module decorate =
+                module Decorate =
 
-                    type add =
+                    type Add =
                         delegate of from: float * ``to``: float * decoration: CodemirrorView.Decoration -> unit

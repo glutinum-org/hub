@@ -50,7 +50,7 @@ module Webmidi =
         ///
         /// </param>
         [<Import("Listener", "webmidi"); EmitConstructor>]
-        static member Listener (event: string, target: Webmidi.EventEmitter, callback: Webmidi.EventEmitterCallback, options: Exports.Listener.options, [<ParamArray>] args: obj []) : Listener = nativeOnly
+        static member Listener (event: string, target: Webmidi.EventEmitter, callback: Webmidi.EventEmitterCallback, options: Exports.Listener.Options, [<ParamArray>] args: obj []) : Listener = nativeOnly
         /// <summary>
         /// Creates a new <c>Listener</c> object
         /// </summary>
@@ -79,7 +79,7 @@ module Webmidi =
         ///
         /// </param>
         [<Import("Listener", "webmidi"); EmitConstructor>]
-        static member Listener (event: obj, target: Webmidi.EventEmitter, callback: Webmidi.EventEmitterCallback, options: Exports.Listener.options, [<ParamArray>] args: obj []) : Listener = nativeOnly
+        static member Listener (event: obj, target: Webmidi.EventEmitter, callback: Webmidi.EventEmitterCallback, options: Exports.Listener.Options, [<ParamArray>] args: obj []) : Listener = nativeOnly
         [<Import("Enumerations", "webmidi"); EmitConstructor>]
         static member Enumerations () : Enumerations = nativeOnly
         /// <summary>
@@ -105,7 +105,7 @@ module Webmidi =
         ///
         /// </param>
         [<Import("Forwarder", "webmidi"); EmitConstructor>]
-        static member Forwarder (destinations: Webmidi.Output, ?options: Exports.Forwarder.options) : Forwarder = nativeOnly
+        static member Forwarder (destinations: Webmidi.Output, ?options: Exports.Forwarder.Options) : Forwarder = nativeOnly
         /// <summary>
         /// Creates a <c>Forwarder</c> object.
         /// </summary>
@@ -117,7 +117,7 @@ module Webmidi =
         ///
         /// </param>
         [<Import("Forwarder", "webmidi"); EmitConstructor>]
-        static member Forwarder (destinations: ResizeArray<Webmidi.Output>, ?options: Exports.Forwarder.options) : Forwarder = nativeOnly
+        static member Forwarder (destinations: ResizeArray<Webmidi.Output>, ?options: Exports.Forwarder.Options) : Forwarder = nativeOnly
         /// <summary>
         /// Creates an <c>Input</c> object.
         /// </summary>
@@ -179,7 +179,7 @@ module Webmidi =
         ///
         /// </param>
         [<Import("Note", "webmidi"); EmitConstructor>]
-        static member Note (value: string, ?options: Exports.Note.options) : Note = nativeOnly
+        static member Note (value: string, ?options: Exports.Note.Options) : Note = nativeOnly
         /// <summary>
         /// Creates a <c>Note</c> object.
         /// </summary>
@@ -211,7 +211,7 @@ module Webmidi =
         ///
         /// </param>
         [<Import("Note", "webmidi"); EmitConstructor>]
-        static member Note (value: float, ?options: Exports.Note.options) : Note = nativeOnly
+        static member Note (value: float, ?options: Exports.Note.Options) : Note = nativeOnly
         /// <summary>
         /// Creates an <c>Output</c> object.
         /// </summary>
@@ -689,7 +689,7 @@ module Webmidi =
         /// The newly created [<c>Listener</c>]<see href="Listener">Listener</see> object (typical) or an array
         /// of [<c>Listener</c>]<see href="Listener">Listener</see> objects.
         /// </returns>
-        abstract member addListener: event: string * callback: Webmidi.EventEmitterCallback * ?options: EventEmitter.addListener.options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
+        abstract member addListener: event: string * callback: Webmidi.EventEmitterCallback * ?options: EventEmitter.AddListener.Options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
         /// <summary>
         /// Adds a listener for the specified event. It returns the [<c>Listener</c>]<see href="Listener">Listener</see> object
         /// that was created and attached to the event.
@@ -720,7 +720,7 @@ module Webmidi =
         /// The newly created [<c>Listener</c>]<see href="Listener">Listener</see> object (typical) or an array
         /// of [<c>Listener</c>]<see href="Listener">Listener</see> objects.
         /// </returns>
-        abstract member addListener: event: obj * callback: Webmidi.EventEmitterCallback * ?options: EventEmitter.addListener.options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
+        abstract member addListener: event: obj * callback: Webmidi.EventEmitterCallback * ?options: EventEmitter.AddListener.Options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
         /// <summary>
         /// Adds a one-time listener for the specified event. The listener will be executed once and then
         /// destroyed. It returns the [<c>Listener</c>]<see href="Listener">Listener</see> object that was created and attached
@@ -752,7 +752,7 @@ module Webmidi =
         /// The newly created [<c>Listener</c>]<see href="Listener">Listener</see> object (typical) or an array
         /// of [<c>Listener</c>]<see href="Listener">Listener</see> objects.
         /// </returns>
-        abstract member addOneTimeListener: event: string * callback: Webmidi.EventEmitterCallback * ?options: EventEmitter.addOneTimeListener.options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
+        abstract member addOneTimeListener: event: string * callback: Webmidi.EventEmitterCallback * ?options: EventEmitter.AddOneTimeListener.Options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
         /// <summary>
         /// Adds a one-time listener for the specified event. The listener will be executed once and then
         /// destroyed. It returns the [<c>Listener</c>]<see href="Listener">Listener</see> object that was created and attached
@@ -784,7 +784,7 @@ module Webmidi =
         /// The newly created [<c>Listener</c>]<see href="Listener">Listener</see> object (typical) or an array
         /// of [<c>Listener</c>]<see href="Listener">Listener</see> objects.
         /// </returns>
-        abstract member addOneTimeListener: event: obj * callback: Webmidi.EventEmitterCallback * ?options: EventEmitter.addOneTimeListener.options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
+        abstract member addOneTimeListener: event: obj * callback: Webmidi.EventEmitterCallback * ?options: EventEmitter.AddOneTimeListener.Options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
         /// <summary>
         /// Returns <c>true</c> if the specified event has at least one registered listener. If no event is
         /// specified, the method returns <c>true</c> if any event has at least one listener registered (this
@@ -1123,7 +1123,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member removeListener: event: string * ?callback: Webmidi.EventEmitterCallback * ?options: EventEmitter.removeListener.options -> unit
+        abstract member removeListener: event: string * ?callback: Webmidi.EventEmitterCallback * ?options: EventEmitter.RemoveListener.Options -> unit
         /// <summary>
         /// Removes all the listeners that match the specified criterias. If no parameters are passed, all
         /// listeners will be removed. If only the <c>event</c> parameter is passed, all listeners for that
@@ -1143,7 +1143,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member removeListener: event: obj * ?callback: Webmidi.EventEmitterCallback * ?options: EventEmitter.removeListener.options -> unit
+        abstract member removeListener: event: obj * ?callback: Webmidi.EventEmitterCallback * ?options: EventEmitter.RemoveListener.Options -> unit
         /// <summary>
         /// The <c>waitFor()</c> method is an async function which returns a promise. The promise is fulfilled
         /// when the specified event occurs. The event can be a regular event or
@@ -1161,7 +1161,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member waitFor: event: string * ?options: EventEmitter.waitFor.options -> JS.Promise<obj>
+        abstract member waitFor: event: string * ?options: EventEmitter.WaitFor.Options -> JS.Promise<obj>
         /// <summary>
         /// The <c>waitFor()</c> method is an async function which returns a promise. The promise is fulfilled
         /// when the specified event occurs. The event can be a regular event or
@@ -1179,7 +1179,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member waitFor: event: obj * ?options: EventEmitter.waitFor.options -> JS.Promise<obj>
+        abstract member waitFor: event: obj * ?options: EventEmitter.WaitFor.Options -> JS.Promise<obj>
         /// <summary>
         /// The number of unique events that have registered listeners.
         ///
@@ -1597,7 +1597,7 @@ module Webmidi =
         /// The [<c>Forwarder</c>](Forwarder) object created to handle the forwarding. This
         /// is useful if you wish to manipulate or remove the [<c>Forwarder</c>](Forwarder) later on.
         /// </returns>
-        abstract member addForwarder: output: Webmidi.Output * ?options: Input.addForwarder.options -> Webmidi.Forwarder
+        abstract member addForwarder: output: Webmidi.Output * ?options: Input.AddForwarder.Options -> Webmidi.Forwarder
         /// <summary>
         /// Adds a forwarder that will forward all incoming MIDI messages matching the criteria to the
         /// specified [<c>Output</c>](Output) destination(s). This is akin to the hardware MIDI THRU port, with
@@ -1614,7 +1614,7 @@ module Webmidi =
         /// The [<c>Forwarder</c>](Forwarder) object created to handle the forwarding. This
         /// is useful if you wish to manipulate or remove the [<c>Forwarder</c>](Forwarder) later on.
         /// </returns>
-        abstract member addForwarder: output: ResizeArray<Webmidi.Output> * ?options: Input.addForwarder.options -> Webmidi.Forwarder
+        abstract member addForwarder: output: ResizeArray<Webmidi.Output> * ?options: Input.AddForwarder.Options -> Webmidi.Forwarder
         /// <summary>
         /// Adds a forwarder that will forward all incoming MIDI messages matching the criteria to the
         /// specified [<c>Output</c>](Output) destination(s). This is akin to the hardware MIDI THRU port, with
@@ -1631,7 +1631,7 @@ module Webmidi =
         /// The [<c>Forwarder</c>](Forwarder) object created to handle the forwarding. This
         /// is useful if you wish to manipulate or remove the [<c>Forwarder</c>](Forwarder) later on.
         /// </returns>
-        abstract member addForwarder: output: Webmidi.Forwarder * ?options: Input.addForwarder.options -> Webmidi.Forwarder
+        abstract member addForwarder: output: Webmidi.Forwarder * ?options: Input.AddForwarder.Options -> Webmidi.Forwarder
         /// <summary>
         /// Adds an event listener that will trigger a function callback when the specified event is
         /// dispatched. The event usually is **input-wide** but can also be **channel-specific**.
@@ -1766,7 +1766,7 @@ module Webmidi =
         /// object is returned. If the event is channel-specific, an array of all the
         /// [<c>Listener</c>](Listener) objects is returned (one for each channel).
         /// </returns>
-        abstract member addListener<'T>: e: obj * listener: 'T * ?options: Input.addListener.options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
+        abstract member addListener<'T>: e: obj * listener: 'T * ?options: Input.AddListener.Options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
         /// <summary>
         /// Adds an event listener that will trigger a function callback when the specified event is
         /// dispatched. The event usually is **input-wide** but can also be **channel-specific**.
@@ -1901,7 +1901,7 @@ module Webmidi =
         /// object is returned. If the event is channel-specific, an array of all the
         /// [<c>Listener</c>](Listener) objects is returned (one for each channel).
         /// </returns>
-        abstract member addListener<'T>: e: Webmidi.InputEventMap.Key<'T> * listener: 'T * ?options: Input.addListener.options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
+        abstract member addListener<'T>: e: Webmidi.InputEventMap.Key<'T> * listener: 'T * ?options: Input.AddListener.Options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
         /// <summary>
         /// Adds a one-time event listener that will trigger a function callback when the specified event
         /// happens. The event can be **channel-bound** or **input-wide**. Channel-bound events are
@@ -2027,7 +2027,7 @@ module Webmidi =
         /// An array of all [<c>Listener</c>](Listener) objects that were
         /// created.
         /// </returns>
-        abstract member addOneTimeListener<'T>: e: obj * listener: 'T * ?options: Input.addOneTimeListener.options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
+        abstract member addOneTimeListener<'T>: e: obj * listener: 'T * ?options: Input.AddOneTimeListener.Options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
         /// <summary>
         /// Adds a one-time event listener that will trigger a function callback when the specified event
         /// happens. The event can be **channel-bound** or **input-wide**. Channel-bound events are
@@ -2153,7 +2153,7 @@ module Webmidi =
         /// An array of all [<c>Listener</c>](Listener) objects that were
         /// created.
         /// </returns>
-        abstract member addOneTimeListener<'T>: e: Webmidi.InputEventMap.Key<'T> * listener: 'T * ?options: Input.addOneTimeListener.options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
+        abstract member addOneTimeListener<'T>: e: Webmidi.InputEventMap.Key<'T> * listener: 'T * ?options: Input.AddOneTimeListener.Options -> U2<Webmidi.Listener, ResizeArray<Webmidi.Listener>>
         /// <summary>
         /// Closes the input. When an input is closed, it cannot be used to listen to MIDI messages until
         /// the input is opened again by calling [<c>Input.open()</c>](Input#open).
@@ -2197,7 +2197,7 @@ module Webmidi =
         /// Boolean value indicating whether or not the <c>Input</c> or <c>InputChannel</c>
         /// already has this listener defined.
         /// </returns>
-        abstract member hasListener<'T>: e: obj * listener: 'T * ?options: Input.hasListener.options -> bool
+        abstract member hasListener<'T>: e: obj * listener: 'T * ?options: Input.HasListener.Options -> bool
         /// <summary>
         /// Checks if the specified event type is already defined to trigger the specified callback
         /// function. For channel-specific events, the function will return <c>true</c> only if all channels
@@ -2216,7 +2216,7 @@ module Webmidi =
         /// Boolean value indicating whether or not the <c>Input</c> or <c>InputChannel</c>
         /// already has this listener defined.
         /// </returns>
-        abstract member hasListener<'T>: e: Webmidi.InputEventMap.Key<'T> * listener: 'T * ?options: Input.hasListener.options -> bool
+        abstract member hasListener<'T>: e: Webmidi.InputEventMap.Key<'T> * listener: 'T * ?options: Input.HasListener.Options -> bool
         /// <summary>
         /// Opens the input for usage. This is usually unnecessary as the port is opened automatically when
         /// WebMidi is enabled.
@@ -2270,7 +2270,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member removeListener<'T>: ``type``: obj * ?listener: 'T * ?options: Input.removeListener.options -> unit
+        abstract member removeListener<'T>: ``type``: obj * ?listener: 'T * ?options: Input.RemoveListener.Options -> unit
         /// <summary>
         /// Removes the specified listener for the specified event. If no listener is specified, all
         /// listeners for the specified event will be removed. If no event is specified, all listeners for
@@ -2289,7 +2289,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member removeListener<'T>: ``type``: Webmidi.InputEventMap.Key<'T> * ?listener: 'T * ?options: Input.removeListener.options -> unit
+        abstract member removeListener<'T>: ``type``: Webmidi.InputEventMap.Key<'T> * ?listener: 'T * ?options: Input.RemoveListener.Options -> unit
         /// <summary>
         /// Input port's connection state: <c>pending</c>, <c>open</c> or <c>closed</c>.
         /// </summary>
@@ -2534,7 +2534,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member waitFor: event: string * ?options: EventEmitter.waitFor.options -> JS.Promise<obj>
+        abstract member waitFor: event: string * ?options: EventEmitter.WaitFor.Options -> JS.Promise<obj>
         /// <summary>
         /// The <c>waitFor()</c> method is an async function which returns a promise. The promise is fulfilled
         /// when the specified event occurs. The event can be a regular event or
@@ -2552,7 +2552,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member waitFor: event: obj * ?options: EventEmitter.waitFor.options -> JS.Promise<obj>
+        abstract member waitFor: event: obj * ?options: EventEmitter.WaitFor.Options -> JS.Promise<obj>
         /// <summary>
         /// The number of unique events that have registered listeners.
         ///
@@ -2654,7 +2654,7 @@ module Webmidi =
         /// <returns>
         /// The listener object that was created
         /// </returns>
-        abstract member addListener<'T>: e: obj * listener: 'T * ?options: InputChannel.addListener.options -> Webmidi.Listener
+        abstract member addListener<'T>: e: obj * listener: 'T * ?options: InputChannel.AddListener.Options -> Webmidi.Listener
         /// <summary>
         /// Adds an event listener that will trigger a function callback when the specified event is
         /// dispatched.
@@ -2719,7 +2719,7 @@ module Webmidi =
         /// <returns>
         /// The listener object that was created
         /// </returns>
-        abstract member addListener<'T>: e: Webmidi.InputChannelEventMap.Key<'T> * listener: 'T * ?options: InputChannel.addListener.options -> Webmidi.Listener
+        abstract member addListener<'T>: e: Webmidi.InputChannelEventMap.Key<'T> * listener: 'T * ?options: InputChannel.AddListener.Options -> Webmidi.Listener
         /// <summary>
         /// Adds a one-time event listener that will trigger a function callback when the specified event
         /// is dispatched.
@@ -2784,7 +2784,7 @@ module Webmidi =
         /// <returns>
         /// The listener object that was created
         /// </returns>
-        abstract member addOneTimeListener<'T>: e: obj * listener: 'T * ?options: InputChannel.addOneTimeListener.options -> Webmidi.Listener
+        abstract member addOneTimeListener<'T>: e: obj * listener: 'T * ?options: InputChannel.AddOneTimeListener.Options -> Webmidi.Listener
         /// <summary>
         /// Adds a one-time event listener that will trigger a function callback when the specified event
         /// is dispatched.
@@ -2849,7 +2849,7 @@ module Webmidi =
         /// <returns>
         /// The listener object that was created
         /// </returns>
-        abstract member addOneTimeListener<'T>: e: Webmidi.InputChannelEventMap.Key<'T> * listener: 'T * ?options: InputChannel.addOneTimeListener.options -> Webmidi.Listener
+        abstract member addOneTimeListener<'T>: e: Webmidi.InputChannelEventMap.Key<'T> * listener: 'T * ?options: InputChannel.AddOneTimeListener.Options -> Webmidi.Listener
         /// <summary>
         /// Destroys the <c>InputChannel</c> by removing all listeners and severing the link with the MIDI
         /// subsystem's input.
@@ -2959,7 +2959,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member removeListener<'T>: ``type``: obj * ?listener: 'T * ?options: InputChannel.removeListener.options -> unit
+        abstract member removeListener<'T>: ``type``: obj * ?listener: 'T * ?options: InputChannel.RemoveListener.Options -> unit
         /// <summary>
         /// Removes the specified listener for the specified event. If no listener is specified, all
         /// listeners for the specified event will be removed. If no event is specified, all listeners
@@ -2974,7 +2974,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member removeListener<'T>: ``type``: Webmidi.InputChannelEventMap.Key<'T> * ?listener: 'T * ?options: InputChannel.removeListener.options -> unit
+        abstract member removeListener<'T>: ``type``: Webmidi.InputChannelEventMap.Key<'T> * ?listener: 'T * ?options: InputChannel.RemoveListener.Options -> unit
         /// <summary>
         /// The [<c>Input</c>](Input) this channel belongs to.
         /// </summary>
@@ -3203,7 +3203,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member waitFor: event: string * ?options: EventEmitter.waitFor.options -> JS.Promise<obj>
+        abstract member waitFor: event: string * ?options: EventEmitter.WaitFor.Options -> JS.Promise<obj>
         /// <summary>
         /// The <c>waitFor()</c> method is an async function which returns a promise. The promise is fulfilled
         /// when the specified event occurs. The event can be a regular event or
@@ -3221,7 +3221,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member waitFor: event: obj * ?options: EventEmitter.waitFor.options -> JS.Promise<obj>
+        abstract member waitFor: event: obj * ?options: EventEmitter.WaitFor.Options -> JS.Promise<obj>
         /// <summary>
         /// The number of unique events that have registered listeners.
         ///
@@ -3428,7 +3428,7 @@ module Webmidi =
         /// <returns>
         /// The listener object that was created
         /// </returns>
-        abstract member addListener<'T>: e: obj * listener: 'T * ?options: Output.addListener.options -> Webmidi.Listener
+        abstract member addListener<'T>: e: obj * listener: 'T * ?options: Output.AddListener.Options -> Webmidi.Listener
         /// <summary>
         /// Adds an event listener that will trigger a function callback when the specified event is
         /// dispatched.
@@ -3449,7 +3449,7 @@ module Webmidi =
         /// <returns>
         /// The listener object that was created
         /// </returns>
-        abstract member addListener<'T>: e: Webmidi.PortEventMap.Key<'T> * listener: 'T * ?options: Output.addListener.options -> Webmidi.Listener
+        abstract member addListener<'T>: e: Webmidi.PortEventMap.Key<'T> * listener: 'T * ?options: Output.AddListener.Options -> Webmidi.Listener
         /// <summary>
         /// Adds a one-time event listener that will trigger a function callback when the specified event
         /// is dispatched.
@@ -3470,7 +3470,7 @@ module Webmidi =
         /// <returns>
         /// The listener object that was created
         /// </returns>
-        abstract member addOneTimeListener<'T>: e: obj * listener: 'T * ?options: Output.addOneTimeListener.options -> Webmidi.Listener
+        abstract member addOneTimeListener<'T>: e: obj * listener: 'T * ?options: Output.AddOneTimeListener.Options -> Webmidi.Listener
         /// <summary>
         /// Adds a one-time event listener that will trigger a function callback when the specified event
         /// is dispatched.
@@ -3491,7 +3491,7 @@ module Webmidi =
         /// <returns>
         /// The listener object that was created
         /// </returns>
-        abstract member addOneTimeListener<'T>: e: Webmidi.PortEventMap.Key<'T> * listener: 'T * ?options: Output.addOneTimeListener.options -> Webmidi.Listener
+        abstract member addOneTimeListener<'T>: e: Webmidi.PortEventMap.Key<'T> * listener: 'T * ?options: Output.AddOneTimeListener.Options -> Webmidi.Listener
         /// <summary>
         /// Clears all messages that have been queued but not yet delivered.
         ///
@@ -3602,7 +3602,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member playNote: note: float * ?options: Output.playNote.options -> Webmidi.Output
+        abstract member playNote: note: float * ?options: Output.PlayNote.Options -> Webmidi.Output
         /// <summary>
         /// Plays a note or an array of notes on one or more channels of this output. If you intend to play
         /// notes on a single channel, you should probably use
@@ -3645,7 +3645,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member playNote: note: string * ?options: Output.playNote.options -> Webmidi.Output
+        abstract member playNote: note: string * ?options: Output.PlayNote.Options -> Webmidi.Output
         /// <summary>
         /// Plays a note or an array of notes on one or more channels of this output. If you intend to play
         /// notes on a single channel, you should probably use
@@ -3688,7 +3688,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member playNote: note: Webmidi.Note * ?options: Output.playNote.options -> Webmidi.Output
+        abstract member playNote: note: Webmidi.Note * ?options: Output.PlayNote.Options -> Webmidi.Output
         /// <summary>
         /// Plays a note or an array of notes on one or more channels of this output. If you intend to play
         /// notes on a single channel, you should probably use
@@ -3731,7 +3731,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member playNote: note: ResizeArray<float> * ?options: Output.playNote.options -> Webmidi.Output
+        abstract member playNote: note: ResizeArray<float> * ?options: Output.PlayNote.Options -> Webmidi.Output
         /// <summary>
         /// Plays a note or an array of notes on one or more channels of this output. If you intend to play
         /// notes on a single channel, you should probably use
@@ -3774,7 +3774,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member playNote: note: ResizeArray<string> * ?options: Output.playNote.options -> Webmidi.Output
+        abstract member playNote: note: ResizeArray<string> * ?options: Output.PlayNote.Options -> Webmidi.Output
         /// <summary>
         /// Plays a note or an array of notes on one or more channels of this output. If you intend to play
         /// notes on a single channel, you should probably use
@@ -3817,7 +3817,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member playNote: note: ResizeArray<Webmidi.Note> * ?options: Output.playNote.options -> Webmidi.Output
+        abstract member playNote: note: ResizeArray<Webmidi.Note> * ?options: Output.PlayNote.Options -> Webmidi.Output
         /// <summary>
         /// Removes the specified listener for the specified event. If no listener is specified, all
         /// listeners for the specified event will be removed.
@@ -3845,7 +3845,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member removeListener<'T>: ``type``: obj * ?listener: 'T * ?options: Output.removeListener.options -> unit
+        abstract member removeListener<'T>: ``type``: obj * ?listener: 'T * ?options: Output.RemoveListener.Options -> unit
         /// <summary>
         /// Removes the specified listener for the specified event. If no listener is specified, all
         /// listeners for the specified event will be removed.
@@ -3859,7 +3859,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member removeListener<'T>: ``type``: Webmidi.PortEventMap.Key<'T> * ?listener: 'T * ?options: Output.removeListener.options -> unit
+        abstract member removeListener<'T>: ``type``: Webmidi.PortEventMap.Key<'T> * ?listener: 'T * ?options: Output.RemoveListener.Options -> unit
         /// <summary>
         /// Sends a MIDI message on the MIDI output port. If no time is specified, the message will be
         /// sent immediately. The message should be an array of 8 bit unsigned integers (0-225), a
@@ -3890,7 +3890,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member send: message: ResizeArray<float> * ?options: Output.send.options * ?legacy: float -> Webmidi.Output
+        abstract member send: message: ResizeArray<float> * ?options: Output.Send.Options * ?legacy: float -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI message on the MIDI output port. If no time is specified, the message will be
         /// sent immediately. The message should be an array of 8 bit unsigned integers (0-225), a
@@ -3921,7 +3921,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member send: message: JS.Uint8Array * ?options: Output.send.options * ?legacy: float -> Webmidi.Output
+        abstract member send: message: JS.Uint8Array * ?options: Output.Send.Options * ?legacy: float -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI message on the MIDI output port. If no time is specified, the message will be
         /// sent immediately. The message should be an array of 8 bit unsigned integers (0-225), a
@@ -3952,7 +3952,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member send: message: Webmidi.Message * ?options: Output.send.options * ?legacy: float -> Webmidi.Output
+        abstract member send: message: Webmidi.Message * ?options: Output.Send.Options * ?legacy: float -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI [**system exclusive**]<see href="*">https://www.midi.org/specifications-old/item/table-4-universal-system-exclusive-messages</see>
         /// (*sysex*) message. There are two categories of system exclusive messages: manufacturer-specific
@@ -4166,7 +4166,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendSysex: identification: float * data: ResizeArray<float> * ?options: Output.sendSysex.options -> Webmidi.Output
+        abstract member sendSysex: identification: float * data: ResizeArray<float> * ?options: Output.SendSysex.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI [**system exclusive**]<see href="*">https://www.midi.org/specifications-old/item/table-4-universal-system-exclusive-messages</see>
         /// (*sysex*) message. There are two categories of system exclusive messages: manufacturer-specific
@@ -4273,7 +4273,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendSysex: identification: float * data: JS.Uint8Array * ?options: Output.sendSysex.options -> Webmidi.Output
+        abstract member sendSysex: identification: float * data: JS.Uint8Array * ?options: Output.SendSysex.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI [**system exclusive**]<see href="*">https://www.midi.org/specifications-old/item/table-4-universal-system-exclusive-messages</see>
         /// (*sysex*) message. There are two categories of system exclusive messages: manufacturer-specific
@@ -4487,7 +4487,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendSysex: identification: ResizeArray<float> * data: ResizeArray<float> * ?options: Output.sendSysex.options -> Webmidi.Output
+        abstract member sendSysex: identification: ResizeArray<float> * data: ResizeArray<float> * ?options: Output.SendSysex.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI [**system exclusive**]<see href="*">https://www.midi.org/specifications-old/item/table-4-universal-system-exclusive-messages</see>
         /// (*sysex*) message. There are two categories of system exclusive messages: manufacturer-specific
@@ -4594,7 +4594,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendSysex: identification: ResizeArray<float> * data: JS.Uint8Array * ?options: Output.sendSysex.options -> Webmidi.Output
+        abstract member sendSysex: identification: ResizeArray<float> * data: JS.Uint8Array * ?options: Output.SendSysex.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **timecode quarter frame** message. Please note that no processing is being done
         /// on the data. It is up to the developer to format the data according to the
@@ -4609,7 +4609,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendTimecodeQuarterFrame: value: float * ?options: Output.sendTimecodeQuarterFrame.options -> Webmidi.Output
+        abstract member sendTimecodeQuarterFrame: value: float * ?options: Output.SendTimecodeQuarterFrame.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **song position** MIDI message. The value is expressed in MIDI beats (between <c>0</c> and
         /// <c>16383</c>) which are 16th note. Position <c>0</c> is always the start of the song.
@@ -4623,7 +4623,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendSongPosition: ?value: float * ?options: Output.sendSongPosition.options -> Webmidi.Output
+        abstract member sendSongPosition: ?value: float * ?options: Output.SendSongPosition.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **song select** MIDI message.
         /// </summary>
@@ -4642,7 +4642,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendSongSelect: ?value: float * ?options: Output.sendSongSelect.options -> Webmidi.Output
+        abstract member sendSongSelect: ?value: float * ?options: Output.SendSongSelect.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **tune request** real-time message.
         /// </summary>
@@ -4652,7 +4652,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendTuneRequest: ?options: Output.sendTuneRequest.options -> Webmidi.Output
+        abstract member sendTuneRequest: ?options: Output.SendTuneRequest.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **clock** real-time message. According to the standard, there are 24 MIDI clocks
         /// for every quarter note.
@@ -4663,7 +4663,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendClock: ?options: Output.sendClock.options -> Webmidi.Output
+        abstract member sendClock: ?options: Output.SendClock.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **start** real-time message. A MIDI Start message starts the playback of the current
         /// song at beat 0. To start playback elsewhere in the song, use the
@@ -4675,7 +4675,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendStart: ?options: Output.sendStart.options -> Webmidi.Output
+        abstract member sendStart: ?options: Output.SendStart.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **continue** real-time message. This resumes song playback where it was previously
         /// stopped or where it was last cued with a song position message. To start playback from the
@@ -4687,7 +4687,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendContinue: ?options: Output.sendContinue.options -> Webmidi.Output
+        abstract member sendContinue: ?options: Output.SendContinue.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **stop** real-time message. This tells the device connected to this output to stop
         /// playback immediately (or at the scheduled time, if specified).
@@ -4698,7 +4698,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendStop: ?options: Output.sendStop.options -> Webmidi.Output
+        abstract member sendStop: ?options: Output.SendStop.Options -> Webmidi.Output
         /// <summary>
         /// Sends an **active sensing** real-time message. This tells the device connected to this port
         /// that the connection is still good. Active sensing messages are often sent every 300 ms if there
@@ -4710,7 +4710,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendActiveSensing: ?options: Output.sendActiveSensing.options -> Webmidi.Output
+        abstract member sendActiveSensing: ?options: Output.SendActiveSensing.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **reset** real-time message. This tells the device connected to this output that it
         /// should reset itself to a default state.
@@ -4721,7 +4721,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendReset: ?options: Output.sendReset.options -> Webmidi.Output
+        abstract member sendReset: ?options: Output.SendReset.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **key aftertouch** message to the specified channel(s) at the scheduled time. This
         /// is a key-specific aftertouch. For a channel-wide aftertouch message, use
@@ -4746,7 +4746,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendKeyAftertouch: note: float * ?pressure: float * ?options: Output.sendKeyAftertouch.options -> Webmidi.Output
+        abstract member sendKeyAftertouch: note: float * ?pressure: float * ?options: Output.SendKeyAftertouch.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **key aftertouch** message to the specified channel(s) at the scheduled time. This
         /// is a key-specific aftertouch. For a channel-wide aftertouch message, use
@@ -4771,7 +4771,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendKeyAftertouch: note: Webmidi.Note * ?pressure: float * ?options: Output.sendKeyAftertouch.options -> Webmidi.Output
+        abstract member sendKeyAftertouch: note: Webmidi.Note * ?pressure: float * ?options: Output.SendKeyAftertouch.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **key aftertouch** message to the specified channel(s) at the scheduled time. This
         /// is a key-specific aftertouch. For a channel-wide aftertouch message, use
@@ -4796,7 +4796,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendKeyAftertouch: note: string * ?pressure: float * ?options: Output.sendKeyAftertouch.options -> Webmidi.Output
+        abstract member sendKeyAftertouch: note: string * ?pressure: float * ?options: Output.SendKeyAftertouch.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **key aftertouch** message to the specified channel(s) at the scheduled time. This
         /// is a key-specific aftertouch. For a channel-wide aftertouch message, use
@@ -4821,7 +4821,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendKeyAftertouch: note: ResizeArray<float> * ?pressure: float * ?options: Output.sendKeyAftertouch.options -> Webmidi.Output
+        abstract member sendKeyAftertouch: note: ResizeArray<float> * ?pressure: float * ?options: Output.SendKeyAftertouch.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **key aftertouch** message to the specified channel(s) at the scheduled time. This
         /// is a key-specific aftertouch. For a channel-wide aftertouch message, use
@@ -4846,7 +4846,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendKeyAftertouch: note: ResizeArray<Webmidi.Note> * ?pressure: float * ?options: Output.sendKeyAftertouch.options -> Webmidi.Output
+        abstract member sendKeyAftertouch: note: ResizeArray<Webmidi.Note> * ?pressure: float * ?options: Output.SendKeyAftertouch.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **key aftertouch** message to the specified channel(s) at the scheduled time. This
         /// is a key-specific aftertouch. For a channel-wide aftertouch message, use
@@ -4871,7 +4871,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendKeyAftertouch: note: ResizeArray<string> * ?pressure: float * ?options: Output.sendKeyAftertouch.options -> Webmidi.Output
+        abstract member sendKeyAftertouch: note: ResizeArray<string> * ?pressure: float * ?options: Output.SendKeyAftertouch.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **control change** message to the specified channel(s) at the scheduled time. The
         /// control change message to send can be specified numerically (0-127) or by using one of the
@@ -4975,7 +4975,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendControlChange: controller: float * ?value: float * ?options: Output.sendControlChange.options -> Webmidi.Output
+        abstract member sendControlChange: controller: float * ?value: float * ?options: Output.SendControlChange.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **control change** message to the specified channel(s) at the scheduled time. The
         /// control change message to send can be specified numerically (0-127) or by using one of the
@@ -5079,7 +5079,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendControlChange: controller: string * ?value: float * ?options: Output.sendControlChange.options -> Webmidi.Output
+        abstract member sendControlChange: controller: string * ?value: float * ?options: Output.SendControlChange.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **pitch bend range** message to the specified channel(s) at the scheduled time so that
         /// they adjust the range used by their pitch bend lever. The range is specified by using the
@@ -5109,7 +5109,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendPitchBendRange: ?semitones: float * ?cents: float * ?options: Output.sendPitchBendRange.options -> Webmidi.Output
+        abstract member sendPitchBendRange: ?semitones: float * ?cents: float * ?options: Output.SendPitchBendRange.Options -> Webmidi.Output
         /// <summary>
         /// Sets the specified MIDI registered parameter to the desired value. The value is defined with
         /// up to two bytes of data (msb, lsb) that each can go from <c>0</c> to <c>127</c>.
@@ -5201,7 +5201,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnValue: parameter: string * data: float * ?options: Output.sendRpnValue.options -> Webmidi.Output
+        abstract member sendRpnValue: parameter: string * data: float * ?options: Output.SendRpnValue.Options -> Webmidi.Output
         /// <summary>
         /// Sets the specified MIDI registered parameter to the desired value. The value is defined with
         /// up to two bytes of data (msb, lsb) that each can go from <c>0</c> to <c>127</c>.
@@ -5247,7 +5247,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnValue: parameter: string * data: ResizeArray<float> * ?options: Output.sendRpnValue.options -> Webmidi.Output
+        abstract member sendRpnValue: parameter: string * data: ResizeArray<float> * ?options: Output.SendRpnValue.Options -> Webmidi.Output
         /// <summary>
         /// Sets the specified MIDI registered parameter to the desired value. The value is defined with
         /// up to two bytes of data (msb, lsb) that each can go from <c>0</c> to <c>127</c>.
@@ -5339,7 +5339,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnValue: parameter: ResizeArray<float> * data: float * ?options: Output.sendRpnValue.options -> Webmidi.Output
+        abstract member sendRpnValue: parameter: ResizeArray<float> * data: float * ?options: Output.SendRpnValue.Options -> Webmidi.Output
         /// <summary>
         /// Sets the specified MIDI registered parameter to the desired value. The value is defined with
         /// up to two bytes of data (msb, lsb) that each can go from <c>0</c> to <c>127</c>.
@@ -5385,7 +5385,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnValue: parameter: ResizeArray<float> * data: ResizeArray<float> * ?options: Output.sendRpnValue.options -> Webmidi.Output
+        abstract member sendRpnValue: parameter: ResizeArray<float> * data: ResizeArray<float> * ?options: Output.SendRpnValue.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **channel aftertouch** message to the specified channel(s). For key-specific
         /// aftertouch, you should instead use [<c>setKeyAftertouch()</c>]<see href="#setKeyAftertouch">#setKeyAftertouch</see>.
@@ -5401,7 +5401,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendChannelAftertouch: ?pressure: float * ?options: Output.sendChannelAftertouch.options -> Webmidi.Output
+        abstract member sendChannelAftertouch: ?pressure: float * ?options: Output.SendChannelAftertouch.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **pitch bend** message to the specified channel(s) at the scheduled time.
         ///
@@ -5426,7 +5426,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendPitchBend: value: float * ?options: Output.sendPitchBend.options -> Webmidi.Output
+        abstract member sendPitchBend: value: float * ?options: Output.SendPitchBend.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **pitch bend** message to the specified channel(s) at the scheduled time.
         ///
@@ -5451,7 +5451,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendPitchBend: value: ResizeArray<float> * ?options: Output.sendPitchBend.options -> Webmidi.Output
+        abstract member sendPitchBend: value: ResizeArray<float> * ?options: Output.SendPitchBend.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **program change** message to the specified channel(s) at the scheduled time.
         /// </summary>
@@ -5471,7 +5471,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendProgramChange: ?program: float * ?options: Output.sendProgramChange.options -> Webmidi.Output
+        abstract member sendProgramChange: ?program: float * ?options: Output.SendProgramChange.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **modulation depth range** message to the specified channel(s) so that they adjust the
         /// depth of their modulation wheel's range. The range can be specified with the <c>semitones</c>
@@ -5498,7 +5498,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendModulationRange: ?semitones: float * ?cents: float * ?options: Output.sendModulationRange.options -> Webmidi.Output
+        abstract member sendModulationRange: ?semitones: float * ?cents: float * ?options: Output.SendModulationRange.Options -> Webmidi.Output
         /// <summary>
         /// Sends a master tuning message to the specified channel(s). The value is decimal and must be
         /// larger than <c>-65</c> semitones and smaller than <c>64</c> semitones.
@@ -5524,7 +5524,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendMasterTuning: ?value: float * ?options: Output.sendMasterTuning.options -> Webmidi.Output
+        abstract member sendMasterTuning: ?value: float * ?options: Output.SendMasterTuning.Options -> Webmidi.Output
         /// <summary>
         /// Sets the MIDI tuning program to use. Note that the **Tuning Program** parameter is part of the
         /// *MIDI Tuning Standard*, which is not widely implemented.
@@ -5544,7 +5544,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendTuningProgram: value: float * ?options: Output.sendTuningProgram.options -> Webmidi.Output
+        abstract member sendTuningProgram: value: float * ?options: Output.SendTuningProgram.Options -> Webmidi.Output
         /// <summary>
         /// Sets the MIDI tuning bank to use. Note that the **Tuning Bank** parameter is part of the
         /// *MIDI Tuning Standard*, which is not widely implemented.
@@ -5564,7 +5564,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendTuningBank: ?value: float * ?options: Output.sendTuningBank.options -> Webmidi.Output
+        abstract member sendTuningBank: ?value: float * ?options: Output.SendTuningBank.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **channel mode** message to the specified channel(s). The channel mode message to
         /// send can be specified numerically or by using one of the following common names:
@@ -5610,7 +5610,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendChannelMode: command: float * ?value: float * ?options: Output.sendChannelMode.options -> Webmidi.Output
+        abstract member sendChannelMode: command: float * ?value: float * ?options: Output.SendChannelMode.Options -> Webmidi.Output
         /// <summary>
         /// Sends a MIDI **channel mode** message to the specified channel(s). The channel mode message to
         /// send can be specified numerically or by using one of the following common names:
@@ -5656,7 +5656,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendChannelMode: command: string * ?value: float * ?options: Output.sendChannelMode.options -> Webmidi.Output
+        abstract member sendChannelMode: command: string * ?value: float * ?options: Output.SendChannelMode.Options -> Webmidi.Output
         /// <summary>
         /// Sends an **all sound off** channel mode message. This will silence all sounds playing on that
         /// channel but will not prevent new sounds from being triggered.
@@ -5664,7 +5664,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member sendAllSoundOff: ?options: Output.sendAllSoundOff.options -> Webmidi.Output
+        abstract member sendAllSoundOff: ?options: Output.SendAllSoundOff.Options -> Webmidi.Output
         /// <summary>
         /// Sends an **all notes off** channel mode message. This will make all currently playing notes
         /// fade out just as if their key had been released. This is different from the
@@ -5673,7 +5673,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member sendAllNotesOff: ?options: Output.sendAllNotesOff.options -> Webmidi.Output
+        abstract member sendAllNotesOff: ?options: Output.SendAllNotesOff.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **reset all controllers** channel mode message. This resets all controllers, such as
         /// the pitch bend, to their default value.
@@ -5681,7 +5681,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member sendResetAllControllers: ?options: Output.sendResetAllControllers.options -> Webmidi.Output
+        abstract member sendResetAllControllers: ?options: Output.SendResetAllControllers.Options -> Webmidi.Output
         /// <summary>
         /// Sets the polyphonic mode. In <c>poly</c> mode (usually the default), multiple notes can be played
         /// and heard at the same time. In <c>mono</c> mode, only one note will be heard at once even if
@@ -5696,7 +5696,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendPolyphonicMode: mode: string * ?options: Output.sendPolyphonicMode.options -> Webmidi.Output
+        abstract member sendPolyphonicMode: mode: string * ?options: Output.SendPolyphonicMode.Options -> Webmidi.Output
         /// <summary>
         /// Turns local control on or off. Local control is usually enabled by default. If you disable it,
         /// the instrument will no longer trigger its own sounds. It will only send the MIDI messages to
@@ -5712,7 +5712,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendLocalControl: ?state: bool * ?options: Output.sendLocalControl.options -> Webmidi.Output
+        abstract member sendLocalControl: ?state: bool * ?options: Output.SendLocalControl.Options -> Webmidi.Output
         /// <summary>
         /// Sets OMNI mode to **on** or **off** for the specified channel(s). MIDI's OMNI mode causes the
         /// instrument to respond to messages from all channels.
@@ -5738,7 +5738,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendOmniMode: ?state: bool * ?options: Output.sendOmniMode.options -> Webmidi.Output
+        abstract member sendOmniMode: ?state: bool * ?options: Output.SendOmniMode.Options -> Webmidi.Output
         /// <summary>
         /// Sets a non-registered parameter to the specified value. The NRPN is selected by passing a
         /// two-position array specifying the values of the two control bytes. The value is specified by
@@ -5848,7 +5848,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNrpnValue: parameter: ResizeArray<float> * data: float * ?options: Output.sendNrpnValue.options -> Webmidi.Output
+        abstract member sendNrpnValue: parameter: ResizeArray<float> * data: float * ?options: Output.SendNrpnValue.Options -> Webmidi.Output
         /// <summary>
         /// Sets a non-registered parameter to the specified value. The NRPN is selected by passing a
         /// two-position array specifying the values of the two control bytes. The value is specified by
@@ -5903,7 +5903,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNrpnValue: parameter: ResizeArray<float> * data: ResizeArray<float> * ?options: Output.sendNrpnValue.options -> Webmidi.Output
+        abstract member sendNrpnValue: parameter: ResizeArray<float> * data: ResizeArray<float> * ?options: Output.SendNrpnValue.Options -> Webmidi.Output
         /// <summary>
         /// Increments the specified MIDI registered parameter by 1. Here is the full list of parameter
         /// names that can be used with this method:
@@ -5935,7 +5935,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnIncrement: parameter: string * ?options: Output.sendRpnIncrement.options -> Webmidi.Output
+        abstract member sendRpnIncrement: parameter: string * ?options: Output.SendRpnIncrement.Options -> Webmidi.Output
         /// <summary>
         /// Increments the specified MIDI registered parameter by 1. Here is the full list of parameter
         /// names that can be used with this method:
@@ -5967,7 +5967,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnIncrement: parameter: ResizeArray<float> * ?options: Output.sendRpnIncrement.options -> Webmidi.Output
+        abstract member sendRpnIncrement: parameter: ResizeArray<float> * ?options: Output.SendRpnIncrement.Options -> Webmidi.Output
         /// <summary>
         /// Decrements the specified MIDI registered parameter by 1. Here is the full list of parameter
         /// names that can be used with this method:
@@ -6005,7 +6005,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnDecrement: parameter: string * ?options: Output.sendRpnDecrement.options -> Webmidi.Output
+        abstract member sendRpnDecrement: parameter: string * ?options: Output.SendRpnDecrement.Options -> Webmidi.Output
         /// <summary>
         /// Decrements the specified MIDI registered parameter by 1. Here is the full list of parameter
         /// names that can be used with this method:
@@ -6043,7 +6043,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnDecrement: parameter: ResizeArray<float> * ?options: Output.sendRpnDecrement.options -> Webmidi.Output
+        abstract member sendRpnDecrement: parameter: ResizeArray<float> * ?options: Output.SendRpnDecrement.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number on the specified channel(s).
         /// The first parameter is the note to stop. It can be a single value or an array of the following
@@ -6069,7 +6069,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOff: note: float * ?options: Output.sendNoteOff.options -> Webmidi.Output
+        abstract member sendNoteOff: note: float * ?options: Output.SendNoteOff.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number on the specified channel(s).
         /// The first parameter is the note to stop. It can be a single value or an array of the following
@@ -6095,7 +6095,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOff: note: Webmidi.Note * ?options: Output.sendNoteOff.options -> Webmidi.Output
+        abstract member sendNoteOff: note: Webmidi.Note * ?options: Output.SendNoteOff.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number on the specified channel(s).
         /// The first parameter is the note to stop. It can be a single value or an array of the following
@@ -6121,7 +6121,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOff: note: string * ?options: Output.sendNoteOff.options -> Webmidi.Output
+        abstract member sendNoteOff: note: string * ?options: Output.SendNoteOff.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number on the specified channel(s).
         /// The first parameter is the note to stop. It can be a single value or an array of the following
@@ -6147,7 +6147,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOff: note: ResizeArray<float> * ?options: Output.sendNoteOff.options -> Webmidi.Output
+        abstract member sendNoteOff: note: ResizeArray<float> * ?options: Output.SendNoteOff.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number on the specified channel(s).
         /// The first parameter is the note to stop. It can be a single value or an array of the following
@@ -6173,7 +6173,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOff: note: ResizeArray<Webmidi.Note> * ?options: Output.sendNoteOff.options -> Webmidi.Output
+        abstract member sendNoteOff: note: ResizeArray<Webmidi.Note> * ?options: Output.SendNoteOff.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number on the specified channel(s).
         /// The first parameter is the note to stop. It can be a single value or an array of the following
@@ -6199,7 +6199,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOff: note: ResizeArray<string> * ?options: Output.sendNoteOff.options -> Webmidi.Output
+        abstract member sendNoteOff: note: ResizeArray<string> * ?options: Output.SendNoteOff.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number on the specified channel(s).
         /// The first parameter is the note to stop. It can be a single value or an array of the following
@@ -6225,7 +6225,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member stopNote: note: float * ?options: Output.stopNote.options -> Webmidi.Output
+        abstract member stopNote: note: float * ?options: Output.StopNote.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number on the specified channel(s).
         /// The first parameter is the note to stop. It can be a single value or an array of the following
@@ -6251,7 +6251,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member stopNote: note: Webmidi.Note * ?options: Output.stopNote.options -> Webmidi.Output
+        abstract member stopNote: note: Webmidi.Note * ?options: Output.StopNote.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number on the specified channel(s).
         /// The first parameter is the note to stop. It can be a single value or an array of the following
@@ -6277,7 +6277,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member stopNote: note: string * ?options: Output.stopNote.options -> Webmidi.Output
+        abstract member stopNote: note: string * ?options: Output.StopNote.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number on the specified channel(s).
         /// The first parameter is the note to stop. It can be a single value or an array of the following
@@ -6303,7 +6303,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member stopNote: note: ResizeArray<float> * ?options: Output.stopNote.options -> Webmidi.Output
+        abstract member stopNote: note: ResizeArray<float> * ?options: Output.StopNote.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number on the specified channel(s).
         /// The first parameter is the note to stop. It can be a single value or an array of the following
@@ -6329,7 +6329,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member stopNote: note: ResizeArray<Webmidi.Note> * ?options: Output.stopNote.options -> Webmidi.Output
+        abstract member stopNote: note: ResizeArray<Webmidi.Note> * ?options: Output.StopNote.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number on the specified channel(s).
         /// The first parameter is the note to stop. It can be a single value or an array of the following
@@ -6355,7 +6355,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member stopNote: note: ResizeArray<string> * ?options: Output.stopNote.options -> Webmidi.Output
+        abstract member stopNote: note: ResizeArray<string> * ?options: Output.StopNote.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note on** message for the specified MIDI note number on the specified channel(s). The
         /// first parameter is the number. It can be a single value or an array of the following valid
@@ -6384,7 +6384,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOn: note: float * ?options: Output.sendNoteOn.options -> Webmidi.Output
+        abstract member sendNoteOn: note: float * ?options: Output.SendNoteOn.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note on** message for the specified MIDI note number on the specified channel(s). The
         /// first parameter is the number. It can be a single value or an array of the following valid
@@ -6413,7 +6413,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOn: note: Webmidi.Note * ?options: Output.sendNoteOn.options -> Webmidi.Output
+        abstract member sendNoteOn: note: Webmidi.Note * ?options: Output.SendNoteOn.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note on** message for the specified MIDI note number on the specified channel(s). The
         /// first parameter is the number. It can be a single value or an array of the following valid
@@ -6442,7 +6442,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOn: note: string * ?options: Output.sendNoteOn.options -> Webmidi.Output
+        abstract member sendNoteOn: note: string * ?options: Output.SendNoteOn.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note on** message for the specified MIDI note number on the specified channel(s). The
         /// first parameter is the number. It can be a single value or an array of the following valid
@@ -6471,7 +6471,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOn: note: ResizeArray<float> * ?options: Output.sendNoteOn.options -> Webmidi.Output
+        abstract member sendNoteOn: note: ResizeArray<float> * ?options: Output.SendNoteOn.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note on** message for the specified MIDI note number on the specified channel(s). The
         /// first parameter is the number. It can be a single value or an array of the following valid
@@ -6500,7 +6500,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOn: note: ResizeArray<Webmidi.Note> * ?options: Output.sendNoteOn.options -> Webmidi.Output
+        abstract member sendNoteOn: note: ResizeArray<Webmidi.Note> * ?options: Output.SendNoteOn.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note on** message for the specified MIDI note number on the specified channel(s). The
         /// first parameter is the number. It can be a single value or an array of the following valid
@@ -6529,7 +6529,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOn: note: ResizeArray<string> * ?options: Output.sendNoteOn.options -> Webmidi.Output
+        abstract member sendNoteOn: note: ResizeArray<string> * ?options: Output.SendNoteOn.Options -> Webmidi.Output
         /// <summary>
         /// Output port's connection state: <c>pending</c>, <c>open</c> or <c>closed</c>.
         /// </summary>
@@ -6771,7 +6771,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member waitFor: event: string * ?options: EventEmitter.waitFor.options -> JS.Promise<obj>
+        abstract member waitFor: event: string * ?options: EventEmitter.WaitFor.Options -> JS.Promise<obj>
         /// <summary>
         /// The <c>waitFor()</c> method is an async function which returns a promise. The promise is fulfilled
         /// when the specified event occurs. The event can be a regular event or
@@ -6789,7 +6789,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member waitFor: event: obj * ?options: EventEmitter.waitFor.options -> JS.Promise<obj>
+        abstract member waitFor: event: obj * ?options: EventEmitter.WaitFor.Options -> JS.Promise<obj>
         /// <summary>
         /// The number of unique events that have registered listeners.
         ///
@@ -6852,7 +6852,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member send: message: ResizeArray<float> * ?options: OutputChannel.send.options -> Webmidi.OutputChannel
+        abstract member send: message: ResizeArray<float> * ?options: OutputChannel.Send.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI message on the MIDI output port. If no time is specified, the message will be
         /// sent immediately. The message should be an array of 8-bit unsigned integers (<c>0</c> - <c>225</c>),
@@ -6886,7 +6886,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member send: message: JS.Uint8Array * ?options: OutputChannel.send.options -> Webmidi.OutputChannel
+        abstract member send: message: JS.Uint8Array * ?options: OutputChannel.Send.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI message on the MIDI output port. If no time is specified, the message will be
         /// sent immediately. The message should be an array of 8-bit unsigned integers (<c>0</c> - <c>225</c>),
@@ -6920,7 +6920,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member send: message: Webmidi.Message * ?options: OutputChannel.send.options -> Webmidi.OutputChannel
+        abstract member send: message: Webmidi.Message * ?options: OutputChannel.Send.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **key aftertouch** message at the scheduled time. This is a key-specific
         /// aftertouch. For a channel-wide aftertouch message, use
@@ -6956,7 +6956,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendKeyAftertouch: target: float * ?pressure: float * ?options: OutputChannel.sendKeyAftertouch.options -> Webmidi.OutputChannel
+        abstract member sendKeyAftertouch: target: float * ?pressure: float * ?options: OutputChannel.SendKeyAftertouch.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **key aftertouch** message at the scheduled time. This is a key-specific
         /// aftertouch. For a channel-wide aftertouch message, use
@@ -6992,7 +6992,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendKeyAftertouch: target: Webmidi.Note * ?pressure: float * ?options: OutputChannel.sendKeyAftertouch.options -> Webmidi.OutputChannel
+        abstract member sendKeyAftertouch: target: Webmidi.Note * ?pressure: float * ?options: OutputChannel.SendKeyAftertouch.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **key aftertouch** message at the scheduled time. This is a key-specific
         /// aftertouch. For a channel-wide aftertouch message, use
@@ -7028,7 +7028,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendKeyAftertouch: target: string * ?pressure: float * ?options: OutputChannel.sendKeyAftertouch.options -> Webmidi.OutputChannel
+        abstract member sendKeyAftertouch: target: string * ?pressure: float * ?options: OutputChannel.SendKeyAftertouch.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **key aftertouch** message at the scheduled time. This is a key-specific
         /// aftertouch. For a channel-wide aftertouch message, use
@@ -7064,7 +7064,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendKeyAftertouch: target: ResizeArray<float> * ?pressure: float * ?options: OutputChannel.sendKeyAftertouch.options -> Webmidi.OutputChannel
+        abstract member sendKeyAftertouch: target: ResizeArray<float> * ?pressure: float * ?options: OutputChannel.SendKeyAftertouch.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **key aftertouch** message at the scheduled time. This is a key-specific
         /// aftertouch. For a channel-wide aftertouch message, use
@@ -7100,7 +7100,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendKeyAftertouch: target: ResizeArray<Webmidi.Note> * ?pressure: float * ?options: OutputChannel.sendKeyAftertouch.options -> Webmidi.OutputChannel
+        abstract member sendKeyAftertouch: target: ResizeArray<Webmidi.Note> * ?pressure: float * ?options: OutputChannel.SendKeyAftertouch.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **key aftertouch** message at the scheduled time. This is a key-specific
         /// aftertouch. For a channel-wide aftertouch message, use
@@ -7136,7 +7136,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendKeyAftertouch: target: ResizeArray<string> * ?pressure: float * ?options: OutputChannel.sendKeyAftertouch.options -> Webmidi.OutputChannel
+        abstract member sendKeyAftertouch: target: ResizeArray<string> * ?pressure: float * ?options: OutputChannel.SendKeyAftertouch.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **control change** message to the channel at the scheduled time. The control
         /// change message to send can be specified numerically (<c>0</c> to <c>127</c>) or by using one of the
@@ -7252,7 +7252,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendControlChange: controller: float * value: float * ?options: OutputChannel.sendControlChange.options -> Webmidi.OutputChannel
+        abstract member sendControlChange: controller: float * value: float * ?options: OutputChannel.SendControlChange.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **control change** message to the channel at the scheduled time. The control
         /// change message to send can be specified numerically (<c>0</c> to <c>127</c>) or by using one of the
@@ -7368,7 +7368,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendControlChange: controller: float * value: ResizeArray<float> * ?options: OutputChannel.sendControlChange.options -> Webmidi.OutputChannel
+        abstract member sendControlChange: controller: float * value: ResizeArray<float> * ?options: OutputChannel.SendControlChange.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **control change** message to the channel at the scheduled time. The control
         /// change message to send can be specified numerically (<c>0</c> to <c>127</c>) or by using one of the
@@ -7484,7 +7484,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendControlChange: controller: string * value: float * ?options: OutputChannel.sendControlChange.options -> Webmidi.OutputChannel
+        abstract member sendControlChange: controller: string * value: float * ?options: OutputChannel.SendControlChange.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **control change** message to the channel at the scheduled time. The control
         /// change message to send can be specified numerically (<c>0</c> to <c>127</c>) or by using one of the
@@ -7600,7 +7600,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendControlChange: controller: string * value: ResizeArray<float> * ?options: OutputChannel.sendControlChange.options -> Webmidi.OutputChannel
+        abstract member sendControlChange: controller: string * value: ResizeArray<float> * ?options: OutputChannel.SendControlChange.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Decrements the specified MIDI registered parameter by 1. Here is the full list of parameter
         /// names that can be used with this function:
@@ -7638,7 +7638,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnDecrement: parameter: string * ?options: OutputChannel.sendRpnDecrement.options -> Webmidi.OutputChannel
+        abstract member sendRpnDecrement: parameter: string * ?options: OutputChannel.SendRpnDecrement.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Decrements the specified MIDI registered parameter by 1. Here is the full list of parameter
         /// names that can be used with this function:
@@ -7676,7 +7676,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnDecrement: parameter: ResizeArray<float> * ?options: OutputChannel.sendRpnDecrement.options -> Webmidi.OutputChannel
+        abstract member sendRpnDecrement: parameter: ResizeArray<float> * ?options: OutputChannel.SendRpnDecrement.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Increments the specified MIDI registered parameter by 1. Here is the full list of parameter
         /// names that can be used with this function:
@@ -7714,7 +7714,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnIncrement: parameter: string * ?options: OutputChannel.sendRpnIncrement.options -> Webmidi.OutputChannel
+        abstract member sendRpnIncrement: parameter: string * ?options: OutputChannel.SendRpnIncrement.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Increments the specified MIDI registered parameter by 1. Here is the full list of parameter
         /// names that can be used with this function:
@@ -7752,7 +7752,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnIncrement: parameter: ResizeArray<float> * ?options: OutputChannel.sendRpnIncrement.options -> Webmidi.OutputChannel
+        abstract member sendRpnIncrement: parameter: ResizeArray<float> * ?options: OutputChannel.SendRpnIncrement.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Plays a note or an array of notes on the channel. The first parameter is the note to play. It
         /// can be a single value or an array of the following valid values:
@@ -7791,7 +7791,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member playNote: note: float * ?options: OutputChannel.playNote.options -> Webmidi.OutputChannel
+        abstract member playNote: note: float * ?options: OutputChannel.PlayNote.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Plays a note or an array of notes on the channel. The first parameter is the note to play. It
         /// can be a single value or an array of the following valid values:
@@ -7830,7 +7830,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member playNote: note: string * ?options: OutputChannel.playNote.options -> Webmidi.OutputChannel
+        abstract member playNote: note: string * ?options: OutputChannel.PlayNote.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Plays a note or an array of notes on the channel. The first parameter is the note to play. It
         /// can be a single value or an array of the following valid values:
@@ -7869,7 +7869,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member playNote: note: Webmidi.Note * ?options: OutputChannel.playNote.options -> Webmidi.OutputChannel
+        abstract member playNote: note: Webmidi.Note * ?options: OutputChannel.PlayNote.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Plays a note or an array of notes on the channel. The first parameter is the note to play. It
         /// can be a single value or an array of the following valid values:
@@ -7908,7 +7908,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member playNote: note: ResizeArray<float> * ?options: OutputChannel.playNote.options -> Webmidi.OutputChannel
+        abstract member playNote: note: ResizeArray<float> * ?options: OutputChannel.PlayNote.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Plays a note or an array of notes on the channel. The first parameter is the note to play. It
         /// can be a single value or an array of the following valid values:
@@ -7947,7 +7947,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member playNote: note: ResizeArray<string> * ?options: OutputChannel.playNote.options -> Webmidi.OutputChannel
+        abstract member playNote: note: ResizeArray<string> * ?options: OutputChannel.PlayNote.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Plays a note or an array of notes on the channel. The first parameter is the note to play. It
         /// can be a single value or an array of the following valid values:
@@ -7986,7 +7986,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member playNote: note: ResizeArray<Webmidi.Note> * ?options: OutputChannel.playNote.options -> Webmidi.OutputChannel
+        abstract member playNote: note: ResizeArray<Webmidi.Note> * ?options: OutputChannel.PlayNote.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **note off** message for the specified notes on the channel. The first parameter is the
         /// note. It can be a single value or an array of the following valid values:
@@ -8015,7 +8015,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOff: note: float * ?options: OutputChannel.sendNoteOff.options -> Webmidi.OutputChannel
+        abstract member sendNoteOff: note: float * ?options: OutputChannel.SendNoteOff.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **note off** message for the specified notes on the channel. The first parameter is the
         /// note. It can be a single value or an array of the following valid values:
@@ -8044,7 +8044,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOff: note: string * ?options: OutputChannel.sendNoteOff.options -> Webmidi.OutputChannel
+        abstract member sendNoteOff: note: string * ?options: OutputChannel.SendNoteOff.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **note off** message for the specified notes on the channel. The first parameter is the
         /// note. It can be a single value or an array of the following valid values:
@@ -8073,7 +8073,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOff: note: Webmidi.Note * ?options: OutputChannel.sendNoteOff.options -> Webmidi.OutputChannel
+        abstract member sendNoteOff: note: Webmidi.Note * ?options: OutputChannel.SendNoteOff.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **note off** message for the specified notes on the channel. The first parameter is the
         /// note. It can be a single value or an array of the following valid values:
@@ -8102,7 +8102,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOff: note: ResizeArray<float> * ?options: OutputChannel.sendNoteOff.options -> Webmidi.OutputChannel
+        abstract member sendNoteOff: note: ResizeArray<float> * ?options: OutputChannel.SendNoteOff.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **note off** message for the specified notes on the channel. The first parameter is the
         /// note. It can be a single value or an array of the following valid values:
@@ -8131,7 +8131,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOff: note: ResizeArray<string> * ?options: OutputChannel.sendNoteOff.options -> Webmidi.OutputChannel
+        abstract member sendNoteOff: note: ResizeArray<string> * ?options: OutputChannel.SendNoteOff.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **note off** message for the specified notes on the channel. The first parameter is the
         /// note. It can be a single value or an array of the following valid values:
@@ -8160,7 +8160,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOff: note: ResizeArray<Webmidi.Note> * ?options: OutputChannel.sendNoteOff.options -> Webmidi.OutputChannel
+        abstract member sendNoteOff: note: ResizeArray<Webmidi.Note> * ?options: OutputChannel.SendNoteOff.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number. The first parameter is the
         /// note to stop. It can be a single value or an array of the following valid values:
@@ -8185,7 +8185,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member stopNote: note: float * ?options: OutputChannel.stopNote.options -> Webmidi.Output
+        abstract member stopNote: note: float * ?options: OutputChannel.StopNote.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number. The first parameter is the
         /// note to stop. It can be a single value or an array of the following valid values:
@@ -8210,7 +8210,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member stopNote: note: Webmidi.Note * ?options: OutputChannel.stopNote.options -> Webmidi.Output
+        abstract member stopNote: note: Webmidi.Note * ?options: OutputChannel.StopNote.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number. The first parameter is the
         /// note to stop. It can be a single value or an array of the following valid values:
@@ -8235,7 +8235,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member stopNote: note: string * ?options: OutputChannel.stopNote.options -> Webmidi.Output
+        abstract member stopNote: note: string * ?options: OutputChannel.StopNote.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number. The first parameter is the
         /// note to stop. It can be a single value or an array of the following valid values:
@@ -8260,7 +8260,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member stopNote: note: ResizeArray<float> * ?options: OutputChannel.stopNote.options -> Webmidi.Output
+        abstract member stopNote: note: ResizeArray<float> * ?options: OutputChannel.StopNote.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number. The first parameter is the
         /// note to stop. It can be a single value or an array of the following valid values:
@@ -8285,7 +8285,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member stopNote: note: ResizeArray<Webmidi.Note> * ?options: OutputChannel.stopNote.options -> Webmidi.Output
+        abstract member stopNote: note: ResizeArray<Webmidi.Note> * ?options: OutputChannel.StopNote.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note off** message for the specified MIDI note number. The first parameter is the
         /// note to stop. It can be a single value or an array of the following valid values:
@@ -8310,7 +8310,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>Output</c> object so methods can be chained.
         /// </returns>
-        abstract member stopNote: note: ResizeArray<string> * ?options: OutputChannel.stopNote.options -> Webmidi.Output
+        abstract member stopNote: note: ResizeArray<string> * ?options: OutputChannel.StopNote.Options -> Webmidi.Output
         /// <summary>
         /// Sends a **note on** message for the specified note(s) on the channel. The first parameter is
         /// the note. It can be a single value or an array of the following valid values:
@@ -8345,7 +8345,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOn: note: float * ?options: OutputChannel.sendNoteOn.options -> Webmidi.OutputChannel
+        abstract member sendNoteOn: note: float * ?options: OutputChannel.SendNoteOn.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **note on** message for the specified note(s) on the channel. The first parameter is
         /// the note. It can be a single value or an array of the following valid values:
@@ -8380,7 +8380,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOn: note: string * ?options: OutputChannel.sendNoteOn.options -> Webmidi.OutputChannel
+        abstract member sendNoteOn: note: string * ?options: OutputChannel.SendNoteOn.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **note on** message for the specified note(s) on the channel. The first parameter is
         /// the note. It can be a single value or an array of the following valid values:
@@ -8415,7 +8415,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOn: note: Webmidi.Note * ?options: OutputChannel.sendNoteOn.options -> Webmidi.OutputChannel
+        abstract member sendNoteOn: note: Webmidi.Note * ?options: OutputChannel.SendNoteOn.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **note on** message for the specified note(s) on the channel. The first parameter is
         /// the note. It can be a single value or an array of the following valid values:
@@ -8450,7 +8450,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOn: note: ResizeArray<float> * ?options: OutputChannel.sendNoteOn.options -> Webmidi.OutputChannel
+        abstract member sendNoteOn: note: ResizeArray<float> * ?options: OutputChannel.SendNoteOn.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **note on** message for the specified note(s) on the channel. The first parameter is
         /// the note. It can be a single value or an array of the following valid values:
@@ -8485,7 +8485,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOn: note: ResizeArray<string> * ?options: OutputChannel.sendNoteOn.options -> Webmidi.OutputChannel
+        abstract member sendNoteOn: note: ResizeArray<string> * ?options: OutputChannel.SendNoteOn.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **note on** message for the specified note(s) on the channel. The first parameter is
         /// the note. It can be a single value or an array of the following valid values:
@@ -8520,7 +8520,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNoteOn: note: ResizeArray<Webmidi.Note> * ?options: OutputChannel.sendNoteOn.options -> Webmidi.OutputChannel
+        abstract member sendNoteOn: note: ResizeArray<Webmidi.Note> * ?options: OutputChannel.SendNoteOn.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **channel mode** message. The channel mode message to send can be specified
         /// numerically or by using one of the following common names:
@@ -8556,7 +8556,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendChannelMode: command: float * ?value: float * ?options: OutputChannel.sendChannelMode.options -> Webmidi.OutputChannel
+        abstract member sendChannelMode: command: float * ?value: float * ?options: OutputChannel.SendChannelMode.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **channel mode** message. The channel mode message to send can be specified
         /// numerically or by using one of the following common names:
@@ -8592,7 +8592,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendChannelMode: command: string * ?value: float * ?options: OutputChannel.sendChannelMode.options -> Webmidi.OutputChannel
+        abstract member sendChannelMode: command: string * ?value: float * ?options: OutputChannel.SendChannelMode.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sets OMNI mode to <c>"on"</c> or <c>"off"</c>. MIDI's OMNI mode causes the instrument to respond to
         /// messages from all channels.
@@ -8618,7 +8618,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendOmniMode: ?state: bool * ?options: OutputChannel.sendOmniMode.options -> Webmidi.OutputChannel
+        abstract member sendOmniMode: ?state: bool * ?options: OutputChannel.SendOmniMode.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **channel aftertouch** message. For key-specific aftertouch, you should instead
         /// use [<c>sendKeyAftertouch()</c>]<see href="#sendKeyAftertouch">#sendKeyAftertouch</see>.
@@ -8639,7 +8639,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendChannelAftertouch: ?pressure: float * ?options: OutputChannel.sendChannelAftertouch.options -> Webmidi.OutputChannel
+        abstract member sendChannelAftertouch: ?pressure: float * ?options: OutputChannel.SendChannelAftertouch.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **master tuning** message. The value is decimal and must be larger than -65 semitones
         /// and smaller than 64 semitones.
@@ -8665,7 +8665,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendMasterTuning: ?value: float * ?options: OutputChannel.sendMasterTuning.options -> Webmidi.OutputChannel
+        abstract member sendMasterTuning: ?value: float * ?options: OutputChannel.SendMasterTuning.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **modulation depth range** message to adjust the depth of the modulation wheel's range.
         /// The range can be specified with the <c>semitones</c> parameter, the <c>cents</c> parameter or by
@@ -8684,7 +8684,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendModulationRange: semitones: float * ?cents: float * ?options: OutputChannel.sendModulationRange.options -> Webmidi.OutputChannel
+        abstract member sendModulationRange: semitones: float * ?cents: float * ?options: OutputChannel.SendModulationRange.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sets a non-registered parameter (NRPN) to the specified value. The NRPN is selected by passing
         /// in a two-position array specifying the values of the two control bytes. The value is specified
@@ -8780,7 +8780,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNrpnValue: nrpn: ResizeArray<float> * data: float * ?options: OutputChannel.sendNrpnValue.options -> Webmidi.OutputChannel
+        abstract member sendNrpnValue: nrpn: ResizeArray<float> * data: float * ?options: OutputChannel.SendNrpnValue.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sets a non-registered parameter (NRPN) to the specified value. The NRPN is selected by passing
         /// in a two-position array specifying the values of the two control bytes. The value is specified
@@ -8828,7 +8828,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendNrpnValue: nrpn: ResizeArray<float> * data: ResizeArray<float> * ?options: OutputChannel.sendNrpnValue.options -> Webmidi.OutputChannel
+        abstract member sendNrpnValue: nrpn: ResizeArray<float> * data: ResizeArray<float> * ?options: OutputChannel.SendNrpnValue.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **pitch bend** message at the scheduled time. The resulting bend is relative to
         /// the pitch bend range that has been defined. The range can be set with
@@ -8874,7 +8874,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendPitchBend: value: float * ?options: OutputChannel.sendPitchBend.options -> Webmidi.OutputChannel
+        abstract member sendPitchBend: value: float * ?options: OutputChannel.SendPitchBend.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **pitch bend** message at the scheduled time. The resulting bend is relative to
         /// the pitch bend range that has been defined. The range can be set with
@@ -8897,7 +8897,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendPitchBend: value: ResizeArray<float> * ?options: OutputChannel.sendPitchBend.options -> Webmidi.OutputChannel
+        abstract member sendPitchBend: value: ResizeArray<float> * ?options: OutputChannel.SendPitchBend.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **pitch bend range** message at the scheduled time to adjust the range used by the
         /// pitch bend lever. The range is specified by using the <c>semitones</c> and <c>cents</c> parameters. For
@@ -8926,7 +8926,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendPitchBendRange: semitones: float * ?cents: float * ?options: OutputChannel.sendPitchBendRange.options -> Webmidi.OutputChannel
+        abstract member sendPitchBendRange: semitones: float * ?cents: float * ?options: OutputChannel.SendPitchBendRange.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a MIDI **program change** message at the scheduled time.
         /// </summary>
@@ -8946,7 +8946,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendProgramChange: ?program: float * ?options: OutputChannel.sendProgramChange.options -> Webmidi.OutputChannel
+        abstract member sendProgramChange: ?program: float * ?options: OutputChannel.SendProgramChange.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sets the specified MIDI registered parameter to the desired value. The value is defined with
         /// up to two bytes of data (msb, lsb) that each can go from 0 to 127.
@@ -9038,7 +9038,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnValue: rpn: string * data: float * ?options: OutputChannel.sendRpnValue.options -> Webmidi.OutputChannel
+        abstract member sendRpnValue: rpn: string * data: float * ?options: OutputChannel.SendRpnValue.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sets the specified MIDI registered parameter to the desired value. The value is defined with
         /// up to two bytes of data (msb, lsb) that each can go from 0 to 127.
@@ -9084,7 +9084,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnValue: rpn: string * data: ResizeArray<float> * ?options: OutputChannel.sendRpnValue.options -> Webmidi.OutputChannel
+        abstract member sendRpnValue: rpn: string * data: ResizeArray<float> * ?options: OutputChannel.SendRpnValue.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sets the specified MIDI registered parameter to the desired value. The value is defined with
         /// up to two bytes of data (msb, lsb) that each can go from 0 to 127.
@@ -9176,7 +9176,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnValue: rpn: ResizeArray<float> * data: float * ?options: OutputChannel.sendRpnValue.options -> Webmidi.OutputChannel
+        abstract member sendRpnValue: rpn: ResizeArray<float> * data: float * ?options: OutputChannel.SendRpnValue.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sets the specified MIDI registered parameter to the desired value. The value is defined with
         /// up to two bytes of data (msb, lsb) that each can go from 0 to 127.
@@ -9222,7 +9222,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendRpnValue: rpn: ResizeArray<float> * data: ResizeArray<float> * ?options: OutputChannel.sendRpnValue.options -> Webmidi.OutputChannel
+        abstract member sendRpnValue: rpn: ResizeArray<float> * data: ResizeArray<float> * ?options: OutputChannel.SendRpnValue.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sets the MIDI tuning bank to use. Note that the **Tuning Bank** parameter is part of the
         /// *MIDI Tuning Standard*, which is not widely implemented.
@@ -9242,7 +9242,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendTuningBank: value: float * ?options: OutputChannel.sendTuningBank.options -> Webmidi.OutputChannel
+        abstract member sendTuningBank: value: float * ?options: OutputChannel.SendTuningBank.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sets the MIDI tuning program to use. Note that the **Tuning Program** parameter is part of the
         /// *MIDI Tuning Standard*, which is not widely implemented.
@@ -9262,7 +9262,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendTuningProgram: value: float * ?options: OutputChannel.sendTuningProgram.options -> Webmidi.OutputChannel
+        abstract member sendTuningProgram: value: float * ?options: OutputChannel.SendTuningProgram.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Turns local control on or off. Local control is usually enabled by default. If you disable it,
         /// the instrument will no longer trigger its own sounds. It will only send the MIDI messages to
@@ -9278,7 +9278,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendLocalControl: ?state: bool * ?options: OutputChannel.sendLocalControl.options -> Webmidi.OutputChannel
+        abstract member sendLocalControl: ?state: bool * ?options: OutputChannel.SendLocalControl.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends an **all notes off** channel mode message. This will make all currently playing notes
         /// fade out just as if their key had been released. This is different from the
@@ -9290,7 +9290,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendAllNotesOff: ?options: OutputChannel.sendAllNotesOff.options -> Webmidi.OutputChannel
+        abstract member sendAllNotesOff: ?options: OutputChannel.SendAllNotesOff.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends an **all sound off** channel mode message. This will silence all sounds playing on that
         /// channel but will not prevent new sounds from being triggered.
@@ -9301,7 +9301,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendAllSoundOff: ?options: OutputChannel.sendAllSoundOff.options -> Webmidi.OutputChannel
+        abstract member sendAllSoundOff: ?options: OutputChannel.SendAllSoundOff.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sends a **reset all controllers** channel mode message. This resets all controllers, such as
         /// the pitch bend, to their default value.
@@ -9312,7 +9312,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendResetAllControllers: ?options: OutputChannel.sendResetAllControllers.options -> Webmidi.OutputChannel
+        abstract member sendResetAllControllers: ?options: OutputChannel.SendResetAllControllers.Options -> Webmidi.OutputChannel
         /// <summary>
         /// Sets the polyphonic mode. In <c>"poly"</c> mode (usually the default), multiple notes can be played
         /// and heard at the same time. In <c>"mono"</c> mode, only one note will be heard at once even if
@@ -9327,7 +9327,7 @@ module Webmidi =
         /// <returns>
         /// Returns the <c>OutputChannel</c> object so methods can be chained.
         /// </returns>
-        abstract member sendPolyphonicMode: ?mode: string * ?options: OutputChannel.sendPolyphonicMode.options -> Webmidi.OutputChannel
+        abstract member sendPolyphonicMode: ?mode: string * ?options: OutputChannel.SendPolyphonicMode.Options -> Webmidi.OutputChannel
         /// <summary>
         /// An integer to offset the reported octave of outgoing note-specific messages (<c>noteon</c>,
         /// <c>noteoff</c> and <c>keyaftertouch</c>). By default, middle C (MIDI note number 60) is placed on the 4th
@@ -9398,7 +9398,7 @@ module Webmidi =
         ///
         /// </param>
         [<Emit("import { Utilities } from \"webmidi\";\nUtilities.buildNote($0, $1)")>]
-        static member inline buildNote (input: float, ?options: Utilities.buildNote__.options): Webmidi.Note = nativeOnly
+        static member inline buildNote (input: float, ?options: Utilities.BuildNote.Options): Webmidi.Note = nativeOnly
         /// <summary>
         /// Converts the <c>input</c> parameter to a valid [<c>Note</c>]<see href="Note">Note</see> object. The input usually is an
         /// unsigned integer (0-127) or a note identifier (<c>"C4"</c>, <c>"G#5"</c>, etc.). If the input is a
@@ -9420,7 +9420,7 @@ module Webmidi =
         ///
         /// </param>
         [<Emit("import { Utilities } from \"webmidi\";\nUtilities.buildNote($0, $1)")>]
-        static member inline buildNote (input: string, ?options: Utilities.buildNote__.options): Webmidi.Note = nativeOnly
+        static member inline buildNote (input: string, ?options: Utilities.BuildNote.Options): Webmidi.Note = nativeOnly
         /// <summary>
         /// Converts the <c>input</c> parameter to a valid [<c>Note</c>]<see href="Note">Note</see> object. The input usually is an
         /// unsigned integer (0-127) or a note identifier (<c>"C4"</c>, <c>"G#5"</c>, etc.). If the input is a
@@ -9442,7 +9442,7 @@ module Webmidi =
         ///
         /// </param>
         [<Emit("import { Utilities } from \"webmidi\";\nUtilities.buildNote($0, $1)")>]
-        static member inline buildNote (input: Webmidi.Note, ?options: Utilities.buildNote__.options): Webmidi.Note = nativeOnly
+        static member inline buildNote (input: Webmidi.Note, ?options: Utilities.BuildNote.Options): Webmidi.Note = nativeOnly
         /// <summary>
         /// Converts an input value, which can be an unsigned integer (0-127), a note identifier, a
         /// [<c>Note</c>]<see href="Note">Note</see>  object or an array of the previous types, to an array of
@@ -9494,7 +9494,7 @@ module Webmidi =
         ///
         /// </param>
         [<Emit("import { Utilities } from \"webmidi\";\nUtilities.buildNoteArray($0, $1)")>]
-        static member inline buildNoteArray (notes: float, ?options: Utilities.buildNoteArray__.options): ResizeArray<Webmidi.Note> = nativeOnly
+        static member inline buildNoteArray (notes: float, ?options: Utilities.BuildNoteArray.Options): ResizeArray<Webmidi.Note> = nativeOnly
         /// <summary>
         /// Converts an input value, which can be an unsigned integer (0-127), a note identifier, a
         /// [<c>Note</c>]<see href="Note">Note</see>  object or an array of the previous types, to an array of
@@ -9520,7 +9520,7 @@ module Webmidi =
         ///
         /// </param>
         [<Emit("import { Utilities } from \"webmidi\";\nUtilities.buildNoteArray($0, $1)")>]
-        static member inline buildNoteArray (notes: string, ?options: Utilities.buildNoteArray__.options): ResizeArray<Webmidi.Note> = nativeOnly
+        static member inline buildNoteArray (notes: string, ?options: Utilities.BuildNoteArray.Options): ResizeArray<Webmidi.Note> = nativeOnly
         /// <summary>
         /// Converts an input value, which can be an unsigned integer (0-127), a note identifier, a
         /// [<c>Note</c>]<see href="Note">Note</see>  object or an array of the previous types, to an array of
@@ -9546,7 +9546,7 @@ module Webmidi =
         ///
         /// </param>
         [<Emit("import { Utilities } from \"webmidi\";\nUtilities.buildNoteArray($0, $1)")>]
-        static member inline buildNoteArray (notes: Webmidi.Note, ?options: Utilities.buildNoteArray__.options): ResizeArray<Webmidi.Note> = nativeOnly
+        static member inline buildNoteArray (notes: Webmidi.Note, ?options: Utilities.BuildNoteArray.Options): ResizeArray<Webmidi.Note> = nativeOnly
         /// <summary>
         /// Converts an input value, which can be an unsigned integer (0-127), a note identifier, a
         /// [<c>Note</c>]<see href="Note">Note</see>  object or an array of the previous types, to an array of
@@ -9572,7 +9572,7 @@ module Webmidi =
         ///
         /// </param>
         [<Emit("import { Utilities } from \"webmidi\";\nUtilities.buildNoteArray($0, $1)")>]
-        static member inline buildNoteArray (notes: ResizeArray<float>, ?options: Utilities.buildNoteArray__.options): ResizeArray<Webmidi.Note> = nativeOnly
+        static member inline buildNoteArray (notes: ResizeArray<float>, ?options: Utilities.BuildNoteArray.Options): ResizeArray<Webmidi.Note> = nativeOnly
         /// <summary>
         /// Converts an input value, which can be an unsigned integer (0-127), a note identifier, a
         /// [<c>Note</c>]<see href="Note">Note</see>  object or an array of the previous types, to an array of
@@ -9598,7 +9598,7 @@ module Webmidi =
         ///
         /// </param>
         [<Emit("import { Utilities } from \"webmidi\";\nUtilities.buildNoteArray($0, $1)")>]
-        static member inline buildNoteArray (notes: ResizeArray<string>, ?options: Utilities.buildNoteArray__.options): ResizeArray<Webmidi.Note> = nativeOnly
+        static member inline buildNoteArray (notes: ResizeArray<string>, ?options: Utilities.BuildNoteArray.Options): ResizeArray<Webmidi.Note> = nativeOnly
         /// <summary>
         /// Converts an input value, which can be an unsigned integer (0-127), a note identifier, a
         /// [<c>Note</c>]<see href="Note">Note</see>  object or an array of the previous types, to an array of
@@ -9624,7 +9624,7 @@ module Webmidi =
         ///
         /// </param>
         [<Emit("import { Utilities } from \"webmidi\";\nUtilities.buildNoteArray($0, $1)")>]
-        static member inline buildNoteArray (notes: ResizeArray<Webmidi.Note>, ?options: Utilities.buildNoteArray__.options): ResizeArray<Webmidi.Note> = nativeOnly
+        static member inline buildNoteArray (notes: ResizeArray<Webmidi.Note>, ?options: Utilities.BuildNoteArray.Options): ResizeArray<Webmidi.Note> = nativeOnly
         /// <summary>
         /// Returns a number between 0 and 1 representing the ratio of the input value divided by 127 (7
         /// bit). The returned value is restricted between 0 and 1 even if the input is greater than 127 or
@@ -9664,7 +9664,7 @@ module Webmidi =
         /// A float between 0 and 1
         /// </param>
         [<Emit("import { Utilities } from \"webmidi\";\nUtilities.fromFloatToMsbLsb($0)")>]
-        static member inline fromFloatToMsbLsb (value: float): Utilities.fromFloatToMsbLsb__ = nativeOnly
+        static member inline fromFloatToMsbLsb (value: float): Utilities.FromFloatToMsbLsb = nativeOnly
         /// <summary>
         /// Combines and converts MSB and LSB values (0-127) to a float between 0 and 1. The returned value
         /// is within between 0 and 1 even if the result is greater than 1 or smaller than 0.
@@ -9739,7 +9739,7 @@ module Webmidi =
         /// number (0-127).
         /// </param>
         [<Emit("import { Utilities } from \"webmidi\";\nUtilities.getNoteDetails($0)")>]
-        static member inline getNoteDetails (value: string): Utilities.getNoteDetails__ = nativeOnly
+        static member inline getNoteDetails (value: string): Utilities.GetNoteDetails = nativeOnly
         /// <summary>
         /// Given a proper note identifier (<c>C#4</c>, <c>Gb-1</c>, etc.) or a valid MIDI note number (0-127), this
         /// method returns an object containing broken down details about the specified note (uppercase
@@ -9759,7 +9759,7 @@ module Webmidi =
         /// number (0-127).
         /// </param>
         [<Emit("import { Utilities } from \"webmidi\";\nUtilities.getNoteDetails($0)")>]
-        static member inline getNoteDetails (value: float): Utilities.getNoteDetails__ = nativeOnly
+        static member inline getNoteDetails (value: float): Utilities.GetNoteDetails = nativeOnly
         /// <summary>
         /// Returns the name of the first property of the supplied object whose value is equal to the one
         /// supplied. If nothing is found, <c>undefined</c> is returned.
@@ -10059,7 +10059,7 @@ module Webmidi =
         /// <returns>
         /// The listener object that was created
         /// </returns>
-        abstract member addListener<'T>: e: obj * listener: 'T * ?options: WebMidi.addListener.options -> Webmidi.Listener
+        abstract member addListener<'T>: e: obj * listener: 'T * ?options: WebMidi.AddListener.Options -> Webmidi.Listener
         /// <summary>
         /// Adds an event listener that will trigger a function callback when the specified event is
         /// dispatched.
@@ -10081,7 +10081,7 @@ module Webmidi =
         /// <returns>
         /// The listener object that was created
         /// </returns>
-        abstract member addListener<'T>: e: Webmidi.WebMidiEventMap.Key<'T> * listener: 'T * ?options: WebMidi.addListener.options -> Webmidi.Listener
+        abstract member addListener<'T>: e: Webmidi.WebMidiEventMap.Key<'T> * listener: 'T * ?options: WebMidi.AddListener.Options -> Webmidi.Listener
         /// <summary>
         /// Adds a one-time event listener that will trigger a function callback when the specified event
         /// is dispatched.
@@ -10103,7 +10103,7 @@ module Webmidi =
         /// <returns>
         /// The listener object that was created
         /// </returns>
-        abstract member addOneTimeListener<'T>: e: obj * listener: 'T * ?options: WebMidi.addOneTimeListener.options -> Webmidi.Listener
+        abstract member addOneTimeListener<'T>: e: obj * listener: 'T * ?options: WebMidi.AddOneTimeListener.Options -> Webmidi.Listener
         /// <summary>
         /// Adds a one-time event listener that will trigger a function callback when the specified event
         /// is dispatched.
@@ -10125,7 +10125,7 @@ module Webmidi =
         /// <returns>
         /// The listener object that was created
         /// </returns>
-        abstract member addOneTimeListener<'T>: e: Webmidi.WebMidiEventMap.Key<'T> * listener: 'T * ?options: WebMidi.addOneTimeListener.options -> Webmidi.Listener
+        abstract member addOneTimeListener<'T>: e: Webmidi.WebMidiEventMap.Key<'T> * listener: 'T * ?options: WebMidi.AddOneTimeListener.Options -> Webmidi.Listener
         /// <summary>
         /// Completely disables **WebMidi.js** by unlinking the MIDI subsystem's interface and closing all
         /// [<c>Input</c>](Input) and [<c>Output</c>](Output) objects that may have been opened. This also means that
@@ -10200,7 +10200,7 @@ module Webmidi =
         /// The promise is fulfilled with the <c>WebMidi</c> object for
         /// chainability
         /// </returns>
-        abstract member enable: ?options: WebMidi.enable.options -> JS.Promise<Webmidi.WebMidi>
+        abstract member enable: ?options: WebMidi.Enable.Options -> JS.Promise<Webmidi.WebMidi>
         /// <summary>
         /// Returns the [<c>Input</c>](Input) object that matches the specified ID string or <c>false</c> if no
         /// matching input is found. As per the Web MIDI API specification, IDs are strings (not integers).
@@ -10226,7 +10226,7 @@ module Webmidi =
         /// An [<c>Input</c>](Input) object matching the specified ID string or <c>undefined</c>
         /// if no matching input can be found.
         /// </returns>
-        abstract member getInputById: id: string * ?options: WebMidi.getInputById.options -> Webmidi.Input
+        abstract member getInputById: id: string * ?options: WebMidi.GetInputById.Options -> Webmidi.Input
         /// <summary>
         /// Returns the first [<c>Input</c>](Input) object whose name **contains** the specified string. Note
         /// that the port names change from one environment to another. For example, Chrome does not report
@@ -10249,7 +10249,7 @@ module Webmidi =
         /// The [<c>Input</c>](Input) that was found or <c>undefined</c> if no input contained the
         /// specified name.
         /// </returns>
-        abstract member getInputByName: name: string * ?options: WebMidi.getInputByName.options -> Webmidi.Input option
+        abstract member getInputByName: name: string * ?options: WebMidi.GetInputByName.Options -> Webmidi.Input option
         /// <summary>
         /// Returns the [<c>Output</c>](Output) object that matches the specified ID string or <c>false</c> if no
         /// matching output is found. As per the Web MIDI API specification, IDs are strings (not
@@ -10275,7 +10275,7 @@ module Webmidi =
         /// An [<c>Output</c>](Output) object matching the specified ID string. If no
         /// matching output can be found, the method returns <c>undefined</c>.
         /// </returns>
-        abstract member getOutputById: id: string * ?options: WebMidi.getOutputById.options -> Webmidi.Output option
+        abstract member getOutputById: id: string * ?options: WebMidi.GetOutputById.Options -> Webmidi.Output option
         /// <summary>
         /// Returns the first [<c>Output</c>](Output) object whose name **contains** the specified string. Note
         /// that the port names change from one environment to another. For example, Chrome does not report
@@ -10298,7 +10298,7 @@ module Webmidi =
         /// The [<c>Output</c>](Output) that was found or <c>undefined</c> if no output matched
         /// the specified name.
         /// </returns>
-        abstract member getOutputByName: name: string * ?options: WebMidi.getOutputByName.options -> Webmidi.Output
+        abstract member getOutputByName: name: string * ?options: WebMidi.GetOutputByName.Options -> Webmidi.Output
         /// <summary>
         /// Checks if the specified event type is already defined to trigger the specified callback
         /// function.
@@ -10362,7 +10362,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member removeListener<'T>: ``type``: obj * ?listener: 'T * ?options: WebMidi.removeListener.options -> unit
+        abstract member removeListener<'T>: ``type``: obj * ?listener: 'T * ?options: WebMidi.RemoveListener.Options -> unit
         /// <summary>
         /// Removes the specified listener for the specified event. If no listener is specified, all
         /// listeners for the specified event will be removed.
@@ -10376,7 +10376,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member removeListener<'T>: ``type``: Webmidi.WebMidiEventMap.Key<'T> * ?listener: 'T * ?options: WebMidi.removeListener.options -> unit
+        abstract member removeListener<'T>: ``type``: Webmidi.WebMidiEventMap.Key<'T> * ?listener: 'T * ?options: WebMidi.RemoveListener.Options -> unit
         /// <summary>
         /// Indicates whether access to the host's MIDI subsystem is active or not.
         /// </summary>
@@ -10648,7 +10648,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member waitFor: event: string * ?options: EventEmitter.waitFor.options -> JS.Promise<obj>
+        abstract member waitFor: event: string * ?options: EventEmitter.WaitFor.Options -> JS.Promise<obj>
         /// <summary>
         /// The <c>waitFor()</c> method is an async function which returns a promise. The promise is fulfilled
         /// when the specified event occurs. The event can be a regular event or
@@ -10666,7 +10666,7 @@ module Webmidi =
         /// <param name="options">
         ///
         /// </param>
-        abstract member waitFor: event: obj * ?options: EventEmitter.waitFor.options -> JS.Promise<obj>
+        abstract member waitFor: event: obj * ?options: EventEmitter.WaitFor.Options -> JS.Promise<obj>
         /// <summary>
         /// The number of unique events that have registered listeners.
         ///
@@ -10792,22 +10792,22 @@ module Webmidi =
     [<Interface>]
     type ControlChangeMessageEvent =
         inherit Webmidi.MessageEvent
-        abstract member controller: ControlChangeMessageEvent.controller with get, set
+        abstract member controller: ControlChangeMessageEvent.Controller with get, set
         abstract member port: Webmidi.Input with get, set
         abstract member subtype: string option with get, set
         abstract member target: U2<Webmidi.Input, Webmidi.InputChannel> with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (timestamp: Glutinum.Web.DOMHighResTimeStamp, ``type``: string, message: Webmidi.Message, data: JS.Uint8Array, rawData: JS.Uint8Array, statusByte: float, dataBytes: JS.Uint8Array, controller: ControlChangeMessageEvent.controller, port: Webmidi.Input, target: Webmidi.Input, ?rawValue: float, ?subtype: string) : ControlChangeMessageEvent = nativeOnly
+        static member Create (timestamp: Glutinum.Web.DOMHighResTimeStamp, ``type``: string, message: Webmidi.Message, data: JS.Uint8Array, rawData: JS.Uint8Array, statusByte: float, dataBytes: JS.Uint8Array, controller: ControlChangeMessageEvent.Controller, port: Webmidi.Input, target: Webmidi.Input, ?rawValue: float, ?subtype: string) : ControlChangeMessageEvent = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (timestamp: Glutinum.Web.DOMHighResTimeStamp, ``type``: string, message: Webmidi.Message, data: JS.Uint8Array, rawData: JS.Uint8Array, statusByte: float, dataBytes: JS.Uint8Array, controller: ControlChangeMessageEvent.controller, port: Webmidi.Input, target: Webmidi.Input, value: float, ?rawValue: float, ?subtype: string) : ControlChangeMessageEvent = nativeOnly
+        static member Create (timestamp: Glutinum.Web.DOMHighResTimeStamp, ``type``: string, message: Webmidi.Message, data: JS.Uint8Array, rawData: JS.Uint8Array, statusByte: float, dataBytes: JS.Uint8Array, controller: ControlChangeMessageEvent.Controller, port: Webmidi.Input, target: Webmidi.Input, value: float, ?rawValue: float, ?subtype: string) : ControlChangeMessageEvent = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (timestamp: Glutinum.Web.DOMHighResTimeStamp, ``type``: string, message: Webmidi.Message, data: JS.Uint8Array, rawData: JS.Uint8Array, statusByte: float, dataBytes: JS.Uint8Array, controller: ControlChangeMessageEvent.controller, port: Webmidi.Input, target: Webmidi.Input, value: bool, ?rawValue: float, ?subtype: string) : ControlChangeMessageEvent = nativeOnly
+        static member Create (timestamp: Glutinum.Web.DOMHighResTimeStamp, ``type``: string, message: Webmidi.Message, data: JS.Uint8Array, rawData: JS.Uint8Array, statusByte: float, dataBytes: JS.Uint8Array, controller: ControlChangeMessageEvent.Controller, port: Webmidi.Input, target: Webmidi.Input, value: bool, ?rawValue: float, ?subtype: string) : ControlChangeMessageEvent = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (timestamp: Glutinum.Web.DOMHighResTimeStamp, ``type``: string, message: Webmidi.Message, data: JS.Uint8Array, rawData: JS.Uint8Array, statusByte: float, dataBytes: JS.Uint8Array, controller: ControlChangeMessageEvent.controller, port: Webmidi.Input, target: Webmidi.InputChannel, ?rawValue: float, ?subtype: string) : ControlChangeMessageEvent = nativeOnly
+        static member Create (timestamp: Glutinum.Web.DOMHighResTimeStamp, ``type``: string, message: Webmidi.Message, data: JS.Uint8Array, rawData: JS.Uint8Array, statusByte: float, dataBytes: JS.Uint8Array, controller: ControlChangeMessageEvent.Controller, port: Webmidi.Input, target: Webmidi.InputChannel, ?rawValue: float, ?subtype: string) : ControlChangeMessageEvent = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (timestamp: Glutinum.Web.DOMHighResTimeStamp, ``type``: string, message: Webmidi.Message, data: JS.Uint8Array, rawData: JS.Uint8Array, statusByte: float, dataBytes: JS.Uint8Array, controller: ControlChangeMessageEvent.controller, port: Webmidi.Input, target: Webmidi.InputChannel, value: float, ?rawValue: float, ?subtype: string) : ControlChangeMessageEvent = nativeOnly
+        static member Create (timestamp: Glutinum.Web.DOMHighResTimeStamp, ``type``: string, message: Webmidi.Message, data: JS.Uint8Array, rawData: JS.Uint8Array, statusByte: float, dataBytes: JS.Uint8Array, controller: ControlChangeMessageEvent.Controller, port: Webmidi.Input, target: Webmidi.InputChannel, value: float, ?rawValue: float, ?subtype: string) : ControlChangeMessageEvent = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (timestamp: Glutinum.Web.DOMHighResTimeStamp, ``type``: string, message: Webmidi.Message, data: JS.Uint8Array, rawData: JS.Uint8Array, statusByte: float, dataBytes: JS.Uint8Array, controller: ControlChangeMessageEvent.controller, port: Webmidi.Input, target: Webmidi.InputChannel, value: bool, ?rawValue: float, ?subtype: string) : ControlChangeMessageEvent = nativeOnly
+        static member Create (timestamp: Glutinum.Web.DOMHighResTimeStamp, ``type``: string, message: Webmidi.Message, data: JS.Uint8Array, rawData: JS.Uint8Array, statusByte: float, dataBytes: JS.Uint8Array, controller: ControlChangeMessageEvent.Controller, port: Webmidi.Input, target: Webmidi.InputChannel, value: bool, ?rawValue: float, ?subtype: string) : ControlChangeMessageEvent = nativeOnly
 
     /// <summary>
     /// The <c>NoteMessageEvent</c> object is transmitted when a note-related MIDI message (<c>noteoff</c>,
@@ -11938,49 +11938,49 @@ module Webmidi =
 
     module EventEmitter =
 
-        module addListener =
+        module AddListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member context: obj option with get, set
                 abstract member prepend: bool option with get, set
                 abstract member duration: float option with get, set
                 abstract member remaining: float option with get, set
                 abstract member arguments: ResizeArray<obj> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?context: obj, ?prepend: bool, ?duration: float, ?remaining: float, ?arguments: ResizeArray<obj>) : options = nativeOnly
+                static member Create (?context: obj, ?prepend: bool, ?duration: float, ?remaining: float, ?arguments: ResizeArray<obj>) : Options = nativeOnly
 
-        module addOneTimeListener =
+        module AddOneTimeListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member context: obj option with get, set
                 abstract member prepend: bool option with get, set
                 abstract member duration: float option with get, set
                 abstract member arguments: ResizeArray<obj> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?context: obj, ?prepend: bool, ?duration: float, ?arguments: ResizeArray<obj>) : options = nativeOnly
+                static member Create (?context: obj, ?prepend: bool, ?duration: float, ?arguments: ResizeArray<obj>) : Options = nativeOnly
 
-        module removeListener =
+        module RemoveListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member context: obj option with get, set
                 abstract member remaining: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?context: obj, ?remaining: float) : options = nativeOnly
+                static member Create (?context: obj, ?remaining: float) : Options = nativeOnly
 
-        module waitFor =
+        module WaitFor =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member duration: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?duration: float) : options = nativeOnly
+                static member Create (?duration: float) : Options = nativeOnly
 
     module Enumerations =
 
@@ -12055,37 +12055,37 @@ module Webmidi =
 
     module Input =
 
-        module addForwarder =
+        module AddForwarder =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member types: U2<string, ResizeArray<string>> option with get, set
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: float) : options = nativeOnly
+                static member Create (channels: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: ResizeArray<float>) : options = nativeOnly
+                static member Create (channels: ResizeArray<float>) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (types: string) : options = nativeOnly
+                static member Create (types: string) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (types: string, channels: float) : options = nativeOnly
+                static member Create (types: string, channels: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (types: string, channels: ResizeArray<float>) : options = nativeOnly
+                static member Create (types: string, channels: ResizeArray<float>) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (types: ResizeArray<string>) : options = nativeOnly
+                static member Create (types: ResizeArray<string>) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (types: ResizeArray<string>, channels: float) : options = nativeOnly
+                static member Create (types: ResizeArray<string>, channels: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (types: ResizeArray<string>, channels: ResizeArray<float>) : options = nativeOnly
+                static member Create (types: ResizeArray<string>, channels: ResizeArray<float>) : Options = nativeOnly
 
-        module addListener =
+        module AddListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member arguments: ResizeArray<obj> option with get, set
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member context: obj option with get, set
@@ -12093,131 +12093,131 @@ module Webmidi =
                 abstract member prepend: bool option with get, set
                 abstract member remaining: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool, ?remaining: float) : options = nativeOnly
+                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool, ?remaining: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: float, ?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool, ?remaining: float) : options = nativeOnly
+                static member Create (channels: float, ?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool, ?remaining: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: ResizeArray<float>, ?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool, ?remaining: float) : options = nativeOnly
+                static member Create (channels: ResizeArray<float>, ?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool, ?remaining: float) : Options = nativeOnly
 
-        module addOneTimeListener =
+        module AddOneTimeListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member arguments: ResizeArray<obj> option with get, set
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member context: obj option with get, set
                 abstract member duration: float option with get, set
                 abstract member prepend: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool) : options = nativeOnly
+                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: float, ?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool) : options = nativeOnly
+                static member Create (channels: float, ?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: ResizeArray<float>, ?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool) : options = nativeOnly
+                static member Create (channels: ResizeArray<float>, ?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool) : Options = nativeOnly
 
-        module hasListener =
+        module HasListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: float) : options = nativeOnly
+                static member Create (channels: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: ResizeArray<float>) : options = nativeOnly
+                static member Create (channels: ResizeArray<float>) : Options = nativeOnly
 
-        module removeListener =
+        module RemoveListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member context: obj option with get, set
                 abstract member remaining: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?context: obj, ?remaining: float) : options = nativeOnly
+                static member Create (?context: obj, ?remaining: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: float, ?context: obj, ?remaining: float) : options = nativeOnly
+                static member Create (channels: float, ?context: obj, ?remaining: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: ResizeArray<float>, ?context: obj, ?remaining: float) : options = nativeOnly
+                static member Create (channels: ResizeArray<float>, ?context: obj, ?remaining: float) : Options = nativeOnly
 
     module InputChannel =
 
-        module addListener =
+        module AddListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member arguments: ResizeArray<obj> option with get, set
                 abstract member context: obj option with get, set
                 abstract member duration: float option with get, set
                 abstract member prepend: bool option with get, set
                 abstract member remaining: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool, ?remaining: float) : options = nativeOnly
+                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool, ?remaining: float) : Options = nativeOnly
 
-        module addOneTimeListener =
+        module AddOneTimeListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member arguments: ResizeArray<obj> option with get, set
                 abstract member context: obj option with get, set
                 abstract member duration: float option with get, set
                 abstract member prepend: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool) : options = nativeOnly
+                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool) : Options = nativeOnly
 
-        module removeListener =
+        module RemoveListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member context: obj option with get, set
                 abstract member remaining: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?context: obj, ?remaining: float) : options = nativeOnly
+                static member Create (?context: obj, ?remaining: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: float, ?context: obj, ?remaining: float) : options = nativeOnly
+                static member Create (channels: float, ?context: obj, ?remaining: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: ResizeArray<float>, ?context: obj, ?remaining: float) : options = nativeOnly
+                static member Create (channels: ResizeArray<float>, ?context: obj, ?remaining: float) : Options = nativeOnly
 
     module Output =
 
-        module addListener =
+        module AddListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member arguments: ResizeArray<obj> option with get, set
                 abstract member context: obj option with get, set
                 abstract member duration: float option with get, set
                 abstract member prepend: bool option with get, set
                 abstract member remaining: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool, ?remaining: float) : options = nativeOnly
+                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool, ?remaining: float) : Options = nativeOnly
 
-        module addOneTimeListener =
+        module AddOneTimeListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member arguments: ResizeArray<obj> option with get, set
                 abstract member context: obj option with get, set
                 abstract member duration: float option with get, set
                 abstract member prepend: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool) : options = nativeOnly
+                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool) : Options = nativeOnly
 
-        module playNote =
+        module PlayNote =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member duration: float option with get, set
                 abstract member attack: float option with get, set
@@ -12226,496 +12226,496 @@ module Webmidi =
                 abstract member rawRelease: float option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?duration: float, ?attack: float, ?rawAttack: float, ?release: float, ?rawRelease: float, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?duration: float, ?attack: float, ?rawAttack: float, ?release: float, ?rawRelease: float, ?time: U2<float, string>) : Options = nativeOnly
 
-        module removeListener =
+        module RemoveListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member context: obj option with get, set
                 abstract member remaining: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?context: obj, ?remaining: float) : options = nativeOnly
+                static member Create (?context: obj, ?remaining: float) : Options = nativeOnly
 
-        module send =
+        module Send =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendSysex =
+        module SendSysex =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendTimecodeQuarterFrame =
+        module SendTimecodeQuarterFrame =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendSongPosition =
+        module SendSongPosition =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendSongSelect =
+        module SendSongSelect =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendTuneRequest =
+        module SendTuneRequest =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendClock =
+        module SendClock =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendStart =
+        module SendStart =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendContinue =
+        module SendContinue =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendStop =
+        module SendStop =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendActiveSensing =
+        module SendActiveSensing =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendReset =
+        module SendReset =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendKeyAftertouch =
+        module SendKeyAftertouch =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member rawValue: bool option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?rawValue: bool, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?rawValue: bool, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendControlChange =
+        module SendControlChange =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendPitchBendRange =
+        module SendPitchBendRange =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendRpnValue =
+        module SendRpnValue =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendChannelAftertouch =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type options =
-                abstract member channels: U2<float, ResizeArray<float>> option with get, set
-                abstract member rawValue: bool option with get, set
-                abstract member time: U2<float, string> option with get, set
-                [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?rawValue: bool, ?time: U2<float, string>) : options = nativeOnly
-
-        module sendPitchBend =
+        module SendChannelAftertouch =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member rawValue: bool option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?rawValue: bool, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?rawValue: bool, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendProgramChange =
+        module SendPitchBend =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
+                abstract member channels: U2<float, ResizeArray<float>> option with get, set
+                abstract member rawValue: bool option with get, set
+                abstract member time: U2<float, string> option with get, set
+                [<ParamObject; Emit("$0")>]
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?rawValue: bool, ?time: U2<float, string>) : Options = nativeOnly
+
+        module SendProgramChange =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendModulationRange =
+        module SendModulationRange =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendMasterTuning =
+        module SendMasterTuning =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendTuningProgram =
+        module SendTuningProgram =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendTuningBank =
+        module SendTuningBank =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendChannelMode =
+        module SendChannelMode =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendAllSoundOff =
+        module SendAllSoundOff =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendAllNotesOff =
+        module SendAllNotesOff =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendResetAllControllers =
+        module SendResetAllControllers =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendPolyphonicMode =
+        module SendPolyphonicMode =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendLocalControl =
+        module SendLocalControl =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendOmniMode =
+        module SendOmniMode =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendNrpnValue =
+        module SendNrpnValue =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendRpnIncrement =
+        module SendRpnIncrement =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendRpnDecrement =
+        module SendRpnDecrement =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendNoteOff =
+        module SendNoteOff =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member release: float option with get, set
                 abstract member rawRelease: float option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?release: float, ?rawRelease: float, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?release: float, ?rawRelease: float, ?time: U2<float, string>) : Options = nativeOnly
 
-        module stopNote =
+        module StopNote =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member release: float option with get, set
                 abstract member rawRelease: float option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?release: float, ?rawRelease: float, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?release: float, ?rawRelease: float, ?time: U2<float, string>) : Options = nativeOnly
 
-        module sendNoteOn =
+        module SendNoteOn =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 abstract member attack: float option with get, set
                 abstract member rawAttack: float option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?channels: U2<float, ResizeArray<float>>, ?attack: float, ?rawAttack: float, ?time: U2<float, string>) : options = nativeOnly
+                static member Create (?channels: U2<float, ResizeArray<float>>, ?attack: float, ?rawAttack: float, ?time: U2<float, string>) : Options = nativeOnly
 
     module OutputChannel =
 
-        module send =
+        module Send =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendKeyAftertouch =
+        module SendKeyAftertouch =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member rawValue: bool option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?rawValue: bool) : options = nativeOnly
+                static member Create (?rawValue: bool) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float, ?rawValue: bool) : options = nativeOnly
+                static member Create (time: float, ?rawValue: bool) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string, ?rawValue: bool) : options = nativeOnly
+                static member Create (time: string, ?rawValue: bool) : Options = nativeOnly
 
-        module sendControlChange =
+        module SendControlChange =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendRpnDecrement =
+        module SendRpnDecrement =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendRpnIncrement =
+        module SendRpnIncrement =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module playNote =
+        module PlayNote =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member duration: float option with get, set
                 abstract member attack: float option with get, set
                 abstract member rawAttack: float option with get, set
@@ -12723,305 +12723,305 @@ module Webmidi =
                 abstract member rawRelease: float option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?duration: float, ?attack: float, ?rawAttack: float, ?release: float, ?rawRelease: float) : options = nativeOnly
+                static member Create (?duration: float, ?attack: float, ?rawAttack: float, ?release: float, ?rawRelease: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float, ?duration: float, ?attack: float, ?rawAttack: float, ?release: float, ?rawRelease: float) : options = nativeOnly
+                static member Create (time: float, ?duration: float, ?attack: float, ?rawAttack: float, ?release: float, ?rawRelease: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string, ?duration: float, ?attack: float, ?rawAttack: float, ?release: float, ?rawRelease: float) : options = nativeOnly
+                static member Create (time: string, ?duration: float, ?attack: float, ?rawAttack: float, ?release: float, ?rawRelease: float) : Options = nativeOnly
 
-        module sendNoteOff =
+        module SendNoteOff =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 abstract member release: float option with get, set
                 abstract member rawRelease: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?release: float, ?rawRelease: float) : options = nativeOnly
+                static member Create (?release: float, ?rawRelease: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float, ?release: float, ?rawRelease: float) : options = nativeOnly
+                static member Create (time: float, ?release: float, ?rawRelease: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string, ?release: float, ?rawRelease: float) : options = nativeOnly
+                static member Create (time: string, ?release: float, ?rawRelease: float) : Options = nativeOnly
 
-        module stopNote =
+        module StopNote =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member release: float option with get, set
                 abstract member rawRelease: float option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?release: float, ?rawRelease: float) : options = nativeOnly
+                static member Create (?release: float, ?rawRelease: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float, ?release: float, ?rawRelease: float) : options = nativeOnly
+                static member Create (time: float, ?release: float, ?rawRelease: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string, ?release: float, ?rawRelease: float) : options = nativeOnly
+                static member Create (time: string, ?release: float, ?rawRelease: float) : Options = nativeOnly
 
-        module sendNoteOn =
+        module SendNoteOn =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 abstract member attack: float option with get, set
                 abstract member rawAttack: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?attack: float, ?rawAttack: float) : options = nativeOnly
+                static member Create (?attack: float, ?rawAttack: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float, ?attack: float, ?rawAttack: float) : options = nativeOnly
+                static member Create (time: float, ?attack: float, ?rawAttack: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string, ?attack: float, ?rawAttack: float) : options = nativeOnly
+                static member Create (time: string, ?attack: float, ?rawAttack: float) : Options = nativeOnly
 
-        module sendChannelMode =
+        module SendChannelMode =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendOmniMode =
+        module SendOmniMode =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendChannelAftertouch =
+        module SendChannelAftertouch =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member rawValue: bool option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?rawValue: bool) : options = nativeOnly
+                static member Create (?rawValue: bool) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float, ?rawValue: bool) : options = nativeOnly
+                static member Create (time: float, ?rawValue: bool) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string, ?rawValue: bool) : options = nativeOnly
+                static member Create (time: string, ?rawValue: bool) : Options = nativeOnly
 
-        module sendMasterTuning =
+        module SendMasterTuning =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendModulationRange =
+        module SendModulationRange =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendNrpnValue =
+        module SendNrpnValue =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendPitchBend =
+        module SendPitchBend =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member rawValue: bool option with get, set
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?rawValue: bool) : options = nativeOnly
+                static member Create (?rawValue: bool) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float, ?rawValue: bool) : options = nativeOnly
+                static member Create (time: float, ?rawValue: bool) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string, ?rawValue: bool) : options = nativeOnly
+                static member Create (time: string, ?rawValue: bool) : Options = nativeOnly
 
-        module sendPitchBendRange =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type options =
-                abstract member time: U2<float, string> option with get, set
-                [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
-                [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
-
-        module sendProgramChange =
+        module SendPitchBendRange =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendRpnValue =
+        module SendProgramChange =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendTuningBank =
+        module SendRpnValue =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendTuningProgram =
+        module SendTuningBank =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendLocalControl =
+        module SendTuningProgram =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendAllNotesOff =
+        module SendLocalControl =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendAllSoundOff =
+        module SendAllNotesOff =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendResetAllControllers =
+        module SendAllSoundOff =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
 
-        module sendPolyphonicMode =
+        module SendResetAllControllers =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member time: U2<float, string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: float) : options = nativeOnly
+                static member Create (time: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (time: string) : options = nativeOnly
+                static member Create (time: string) : Options = nativeOnly
+
+        module SendPolyphonicMode =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Options =
+                abstract member time: U2<float, string> option with get, set
+                [<ParamObject; Emit("$0")>]
+                static member Create () : Options = nativeOnly
+                [<ParamObject; Emit("$0")>]
+                static member Create (time: float) : Options = nativeOnly
+                [<ParamObject; Emit("$0")>]
+                static member Create (time: string) : Options = nativeOnly
 
     module Utilities =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type fromFloatToMsbLsb__ =
+        type FromFloatToMsbLsb =
             abstract member lsb: float with get, set
             abstract member msb: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (lsb: float, msb: float) : fromFloatToMsbLsb__ = nativeOnly
+            static member Create (lsb: float, msb: float) : FromFloatToMsbLsb = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getNoteDetails__ =
+        type GetNoteDetails =
             abstract member accidental: string with get, set
             abstract member identifier: string with get, set
             abstract member name: string with get, set
             abstract member octave: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (accidental: string, identifier: string, name: string, octave: float) : getNoteDetails__ = nativeOnly
+            static member Create (accidental: string, identifier: string, name: string, octave: float) : GetNoteDetails = nativeOnly
 
-        module buildNote__ =
+        module BuildNote =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member duration: float option with get, set
                 abstract member attack: float option with get, set
                 abstract member release: float option with get, set
@@ -13029,13 +13029,13 @@ module Webmidi =
                 abstract member rawRelease: float option with get, set
                 abstract member octaveOffset: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?duration: float, ?attack: float, ?release: float, ?rawAttack: float, ?rawRelease: float, ?octaveOffset: float) : options = nativeOnly
+                static member Create (?duration: float, ?attack: float, ?release: float, ?rawAttack: float, ?rawRelease: float, ?octaveOffset: float) : Options = nativeOnly
 
-        module buildNoteArray__ =
+        module BuildNoteArray =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member duration: float option with get, set
                 abstract member attack: float option with get, set
                 abstract member release: float option with get, set
@@ -13043,105 +13043,105 @@ module Webmidi =
                 abstract member rawRelease: float option with get, set
                 abstract member octaveOffset: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?duration: float, ?attack: float, ?release: float, ?rawAttack: float, ?rawRelease: float, ?octaveOffset: float) : options = nativeOnly
+                static member Create (?duration: float, ?attack: float, ?release: float, ?rawAttack: float, ?rawRelease: float, ?octaveOffset: float) : Options = nativeOnly
 
     module WebMidi =
 
-        module addListener =
+        module AddListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member arguments: ResizeArray<obj> option with get, set
                 abstract member context: obj option with get, set
                 abstract member duration: float option with get, set
                 abstract member prepend: bool option with get, set
                 abstract member remaining: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool, ?remaining: float) : options = nativeOnly
+                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool, ?remaining: float) : Options = nativeOnly
 
-        module addOneTimeListener =
+        module AddOneTimeListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member arguments: ResizeArray<obj> option with get, set
                 abstract member context: obj option with get, set
                 abstract member duration: float option with get, set
                 abstract member prepend: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool) : options = nativeOnly
+                static member Create (?arguments: ResizeArray<obj>, ?context: obj, ?duration: float, ?prepend: bool) : Options = nativeOnly
 
-        module enable =
+        module Enable =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member callback: Action option with get, set
                 abstract member sysex: bool option with get, set
                 abstract member validation: bool option with get, set
                 abstract member software: bool option with get, set
                 abstract member requestMIDIAccessFunction: Action option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?callback: Action, ?sysex: bool, ?validation: bool, ?software: bool, ?requestMIDIAccessFunction: Action) : options = nativeOnly
+                static member Create (?callback: Action, ?sysex: bool, ?validation: bool, ?software: bool, ?requestMIDIAccessFunction: Action) : Options = nativeOnly
 
-        module getInputById =
+        module GetInputById =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member disconnected: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?disconnected: bool) : options = nativeOnly
+                static member Create (?disconnected: bool) : Options = nativeOnly
 
-        module getInputByName =
+        module GetInputByName =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member disconnected: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?disconnected: bool) : options = nativeOnly
+                static member Create (?disconnected: bool) : Options = nativeOnly
 
-        module getOutputById =
+        module GetOutputById =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member disconnected: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?disconnected: bool) : options = nativeOnly
+                static member Create (?disconnected: bool) : Options = nativeOnly
 
-        module getOutputByName =
+        module GetOutputByName =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member disconnected: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?disconnected: bool) : options = nativeOnly
+                static member Create (?disconnected: bool) : Options = nativeOnly
 
-        module removeListener =
+        module RemoveListener =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member context: obj option with get, set
                 abstract member remaining: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?context: obj, ?remaining: float) : options = nativeOnly
+                static member Create (?context: obj, ?remaining: float) : Options = nativeOnly
 
     module ControlChangeMessageEvent =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type controller =
+        type Controller =
             abstract member name: string with get, set
             abstract member number: float with get, set
             abstract member description: string with get, set
             abstract member position: string with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (name: string, number: float, description: string, position: string) : controller = nativeOnly
+            static member Create (name: string, number: float, description: string, position: string) : Controller = nativeOnly
 
     module Exports =
 
@@ -13149,48 +13149,48 @@ module Webmidi =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member context: obj option with get, set
                 abstract member remaining: float option with get, set
                 abstract member arguments: ResizeArray<obj> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?context: obj, ?remaining: float, ?arguments: ResizeArray<obj>) : options = nativeOnly
+                static member Create (?context: obj, ?remaining: float, ?arguments: ResizeArray<obj>) : Options = nativeOnly
 
         module Forwarder =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member types: U2<string, ResizeArray<string>> option with get, set
                 abstract member channels: U2<float, ResizeArray<float>> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create () : options = nativeOnly
+                static member Create () : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: float) : options = nativeOnly
+                static member Create (channels: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (channels: ResizeArray<float>) : options = nativeOnly
+                static member Create (channels: ResizeArray<float>) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (types: string) : options = nativeOnly
+                static member Create (types: string) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (types: string, channels: float) : options = nativeOnly
+                static member Create (types: string, channels: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (types: string, channels: ResizeArray<float>) : options = nativeOnly
+                static member Create (types: string, channels: ResizeArray<float>) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (types: ResizeArray<string>) : options = nativeOnly
+                static member Create (types: ResizeArray<string>) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (types: ResizeArray<string>, channels: float) : options = nativeOnly
+                static member Create (types: ResizeArray<string>, channels: float) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (types: ResizeArray<string>, channels: ResizeArray<float>) : options = nativeOnly
+                static member Create (types: ResizeArray<string>, channels: ResizeArray<float>) : Options = nativeOnly
 
         module Note =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member duration: float option with get, set
                 abstract member attack: float option with get, set
                 abstract member release: float option with get, set
                 abstract member rawAttack: float option with get, set
                 abstract member rawRelease: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?duration: float, ?attack: float, ?release: float, ?rawAttack: float, ?rawRelease: float) : options = nativeOnly
+                static member Create (?duration: float, ?attack: float, ?release: float, ?rawAttack: float, ?rawRelease: float) : Options = nativeOnly

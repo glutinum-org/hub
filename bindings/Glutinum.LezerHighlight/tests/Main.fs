@@ -16,14 +16,14 @@ type Lezer = LezerCommon.Exports
 let private tags = Highlight.tags
 
 let private styles =
-    let spec = createEmpty<Exports.styleTags__.spec>
+    let spec = createEmpty<Exports.StyleTags.Spec>
     spec.["Keyword"] <- tags.keyword
     spec.["Name"] <- tags.standard tags.variableName
     Highlight.styleTags spec
 
 let private nodeType (id: float) (name: string) =
     NodeType.define (
-        NodeType.define__.spec.Create(
+        NodeType.Define.Spec.Create(
             id = id,
             name = name,
             top = (id = 0.),
@@ -93,11 +93,11 @@ let main _ =
                                 Highlight.tagHighlighter (
                                     ResizeArray
                                         [
-                                            Exports.tagHighlighter__.tags.Item.Create(
+                                            Exports.TagHighlighter.Tags.Item.Create(
                                                 tag = tags.keyword,
                                                 ``class`` = "kw"
                                             )
-                                            Exports.tagHighlighter__.tags.Item.Create(
+                                            Exports.TagHighlighter.Tags.Item.Create(
                                                 tag = tags.variableName,
                                                 ``class`` = "var"
                                             )

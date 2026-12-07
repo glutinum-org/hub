@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@glutinum/cli':
-        specifier: 1.0.0-beta.16
-        version: 1.0.0-beta.16
+        specifier: 1.0.0-beta.17
+        version: 1.0.0-beta.17
       playwright:
         specifier: ^1.63.0
         version: 1.63.0
@@ -429,8 +429,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@glutinum/cli@1.0.0-beta.16':
-    resolution: {integrity: sha512-JKPUZkEjh+57hyKv49oUBPZ93+tiQaU/le2ocbsn8OtpxK7zAilBZMnOvMrxAXkBpwRga16qbi1zE9vPi274cw==}
+  '@glutinum/cli@1.0.0-beta.17':
+    resolution: {integrity: sha512-oE13oQRB/4CfNedc4mNOIFddy2qFN/o0H6YgGlCpldsMR/YAxQKTpyy8EcAKhFafSeG8Cd3BcZyCxneTqGUCEA==}
     engines: {node: '>=16', pnpm: '11'}
     hasBin: true
 
@@ -1328,7 +1328,7 @@ snapshots:
   '@esbuild/win32-x64@0.21.5':
     optional: true
 
-  '@glutinum/cli@1.0.0-beta.16':
+  '@glutinum/cli@1.0.0-beta.17':
     dependencies:
       '@ts-morph/bootstrap': 0.29.0
       chalk: 5.6.2

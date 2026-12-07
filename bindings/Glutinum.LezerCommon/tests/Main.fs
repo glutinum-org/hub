@@ -11,10 +11,10 @@ open type Scriptorium.Quill.Test
 type Lezer = LezerCommon.Exports
 
 let private document =
-    NodeType.define (NodeType.define__.spec.Create(id = 0., name = "Document", top = true))
+    NodeType.define (NodeType.Define.Spec.Create(id = 0., name = "Document", top = true))
 
 let private word =
-    NodeType.define (NodeType.define__.spec.Create(id = 1., name = "Word"))
+    NodeType.define (NodeType.Define.Spec.Create(id = 1., name = "Word"))
 
 let private nodeSet = Lezer.NodeSet(ResizeArray [ document; word ])
 
@@ -61,7 +61,7 @@ let main _ =
                     test (
                         "resolve finds the innermost node at a position",
                         fun _ ->
-                            let node = tree.resolve (5., Tree.resolve.side.``1``)
+                            let node = tree.resolve (5., Tree.Resolve.Side.``1``)
 
                             assertThat node.name (isEqualTo "Word")
                             assertThat node.from (isEqualTo 4.)
@@ -73,7 +73,7 @@ let main _ =
                             let names = ResizeArray()
 
                             tree.iterate (
-                                Tree.iterate.spec.Create(
+                                Tree.Iterate.Spec.Create(
                                     enter =
                                         fun node ->
                                             names.Add $"{node.name}@{node.from}"

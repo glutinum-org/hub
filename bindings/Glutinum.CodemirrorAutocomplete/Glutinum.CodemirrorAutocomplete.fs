@@ -85,7 +85,7 @@ module CodemirrorAutocomplete =
         /// interpreted as indicating a placeholder.
         /// </summary>
         [<Import("snippet", "@codemirror/autocomplete")>]
-        static member snippet (template: string) : Exports.snippet__ = nativeOnly
+        static member snippet (template: string) : Exports.Snippet = nativeOnly
         /// <summary>
         /// A command that clears the active snippet, if any.
         /// </summary>
@@ -134,7 +134,7 @@ module CodemirrorAutocomplete =
         /// backward by the given amount.
         /// </summary>
         [<Import("moveCompletionSelection", "@codemirror/autocomplete")>]
-        static member moveCompletionSelection (forward: bool, ?by: Exports.moveCompletionSelection__.by) : Glutinum.CodemirrorView.Command = nativeOnly
+        static member moveCompletionSelection (forward: bool, ?by: Exports.MoveCompletionSelection.By) : Glutinum.CodemirrorView.Command = nativeOnly
         /// <summary>
         /// Accept the current completion.
         /// </summary>
@@ -216,7 +216,7 @@ module CodemirrorAutocomplete =
         /// returns <c>null</c>.
         /// </summary>
         [<Import("completionStatus", "@codemirror/autocomplete")>]
-        static member completionStatus (state: Glutinum.CodemirrorState.EditorState) : Exports.completionStatus__ = nativeOnly
+        static member completionStatus (state: Glutinum.CodemirrorState.EditorState) : Exports.CompletionStatus = nativeOnly
         /// <summary>
         /// Returns the available completions as an array.
         /// </summary>
@@ -291,7 +291,7 @@ module CodemirrorAutocomplete =
         /// adding the [<c>pickedCompletion</c>](https://codemirror.net/6/docs/ref/#autocomplete.pickedCompletion)
         /// annotation to it.
         /// </summary>
-        abstract member apply: U2<string, Completion.apply.U2.Case2> option with get, set
+        abstract member apply: U2<string, Completion.Apply.U2.Case2> option with get, set
         /// <summary>
         /// The type of the completion. This is used to pick an icon to show
         /// for the completion. Icons are styled with a CSS class created by
@@ -325,7 +325,7 @@ module CodemirrorAutocomplete =
         /// </summary>
         abstract member section: U2<string, CodemirrorAutocomplete.CompletionSection> option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (label: string, ?displayLabel: string, ?sortText: string, ?detail: string, ?info: U2<string, (CodemirrorAutocomplete.Completion -> U2<CodemirrorAutocomplete.CompletionInfo, JS.Promise<CodemirrorAutocomplete.CompletionInfo>>)>, ?apply: U2<string, Completion.apply.U2.Case2>, ?``type``: string, ?commitCharacters: ResizeArray<string>, ?boost: float, ?section: U2<string, CodemirrorAutocomplete.CompletionSection>) : Completion = nativeOnly
+        static member Create (label: string, ?displayLabel: string, ?sortText: string, ?detail: string, ?info: U2<string, (CodemirrorAutocomplete.Completion -> U2<CodemirrorAutocomplete.CompletionInfo, JS.Promise<CodemirrorAutocomplete.CompletionInfo>>)>, ?apply: U2<string, Completion.Apply.U2.Case2>, ?``type``: string, ?commitCharacters: ResizeArray<string>, ?boost: float, ?section: U2<string, CodemirrorAutocomplete.CompletionSection>) : Completion = nativeOnly
 
     /// <summary>
     /// The type returned from
@@ -365,9 +365,9 @@ module CodemirrorAutocomplete =
         /// other dynamic sections depends on the matching score of the
         /// best-matching option in the sections.
         /// </summary>
-        abstract member rank: CompletionSection.rank option with get, set
+        abstract member rank: CompletionSection.Rank option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (name: string, ?header: (CodemirrorAutocomplete.CompletionSection -> Glutinum.Web.HTMLElement), ?rank: CompletionSection.rank) : CompletionSection = nativeOnly
+        static member Create (name: string, ?header: (CodemirrorAutocomplete.CompletionSection -> Glutinum.Web.HTMLElement), ?rank: CompletionSection.Rank) : CompletionSection = nativeOnly
 
     /// <summary>
     /// An instance of this is passed to completion source functions.
@@ -403,12 +403,12 @@ module CodemirrorAutocomplete =
         /// Get the extent, content, and (if there is a token) type of the
         /// token before <c>this.pos</c>.
         /// </summary>
-        abstract member tokenBefore: types: ResizeArray<string> -> CompletionContext.tokenBefore option
+        abstract member tokenBefore: types: ResizeArray<string> -> CompletionContext.TokenBefore option
         /// <summary>
         /// Get the match of the given expression directly before the
         /// cursor.
         /// </summary>
-        abstract member matchBefore: expr: RegExp -> CompletionContext.matchBefore option
+        abstract member matchBefore: expr: RegExp -> CompletionContext.MatchBefore option
         /// <summary>
         /// Yields true when the query has been aborted. Can be useful in
         /// asynchronous queries to avoid doing work that will be ignored.
@@ -428,7 +428,7 @@ module CodemirrorAutocomplete =
         /// change.
         /// </summary>
         [<Emit("$0.addEventListener('abort',$1...)")>]
-        abstract member addEventListener_abort: listener: (unit -> unit) * ?options: CompletionContext.addEventListener_abort.options -> unit
+        abstract member addEventListener_abort: listener: (unit -> unit) * ?options: CompletionContext.AddEventListener_abort.Options -> unit
 
     /// <summary>
     /// The function signature for a completion source. Such a function
@@ -469,7 +469,7 @@ module CodemirrorAutocomplete =
         /// this list of options. This can help a lot with responsiveness,
         /// since it allows the completion list to be updated synchronously.
         /// </summary>
-        abstract member validFor: U2<RegExp, CompletionResult.validFor.U2.Case2> option with get, set
+        abstract member validFor: U2<RegExp, CompletionResult.ValidFor.U2.Case2> option with get, set
         /// <summary>
         /// By default, the library filters and scores completions. Set
         /// <c>filter</c> to <c>false</c> to disable this, and cause your completions
@@ -489,7 +489,7 @@ module CodemirrorAutocomplete =
         /// second argument, the match found by the library, is only passed
         /// when <c>filter</c> isn't <c>false</c>.
         /// </summary>
-        abstract member getMatch: CompletionResult.getMatch option with get, set
+        abstract member getMatch: CompletionResult.GetMatch option with get, set
         /// <summary>
         /// Synchronously update the completion result after typing or
         /// deletion. If given, this should not do any expensive work, since
@@ -498,7 +498,7 @@ module CodemirrorAutocomplete =
         /// [<c>validFor</c>](https://codemirror.net/6/docs/ref/#autocomplete.CompletionResult.validFor)) that the
         /// completion still applies in the new state.
         /// </summary>
-        abstract member update: CompletionResult.update option with get, set
+        abstract member update: CompletionResult.Update option with get, set
         /// <summary>
         /// When results contain position-dependent information in, for
         /// example, <c>apply</c> methods, you can provide this method to update
@@ -506,7 +506,7 @@ module CodemirrorAutocomplete =
         /// not necessary to update <c>from</c> and <c>to</c>—those are tracked
         /// automatically.
         /// </summary>
-        abstract member map: CompletionResult.map option with get, set
+        abstract member map: CompletionResult.Map option with get, set
         /// <summary>
         /// Set a default set of [commit
         /// characters](https://codemirror.net/6/docs/ref/#autocomplete.Completion.commitCharacters) for all
@@ -514,11 +514,11 @@ module CodemirrorAutocomplete =
         /// </summary>
         abstract member commitCharacters: ReadonlyArray<string> option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (from: float, options: ResizeArray<CodemirrorAutocomplete.Completion>, ?``to``: float, ?filter: bool, ?getMatch: CompletionResult.getMatch, ?update: CompletionResult.update, ?map: CompletionResult.map, ?commitCharacters: ResizeArray<string>) : CompletionResult = nativeOnly
+        static member Create (from: float, options: ResizeArray<CodemirrorAutocomplete.Completion>, ?``to``: float, ?filter: bool, ?getMatch: CompletionResult.GetMatch, ?update: CompletionResult.Update, ?map: CompletionResult.Map, ?commitCharacters: ResizeArray<string>) : CompletionResult = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (from: float, options: ResizeArray<CodemirrorAutocomplete.Completion>, validFor: RegExp, ?``to``: float, ?filter: bool, ?getMatch: CompletionResult.getMatch, ?update: CompletionResult.update, ?map: CompletionResult.map, ?commitCharacters: ResizeArray<string>) : CompletionResult = nativeOnly
+        static member Create (from: float, options: ResizeArray<CodemirrorAutocomplete.Completion>, validFor: RegExp, ?``to``: float, ?filter: bool, ?getMatch: CompletionResult.GetMatch, ?update: CompletionResult.Update, ?map: CompletionResult.Map, ?commitCharacters: ResizeArray<string>) : CompletionResult = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (from: float, options: ResizeArray<CodemirrorAutocomplete.Completion>, validFor: CompletionResult.validFor.U2.Case2, ?``to``: float, ?filter: bool, ?getMatch: CompletionResult.getMatch, ?update: CompletionResult.update, ?map: CompletionResult.map, ?commitCharacters: ResizeArray<string>) : CompletionResult = nativeOnly
+        static member Create (from: float, options: ResizeArray<CodemirrorAutocomplete.Completion>, validFor: CompletionResult.ValidFor.U2.Case2, ?``to``: float, ?filter: bool, ?getMatch: CompletionResult.GetMatch, ?update: CompletionResult.Update, ?map: CompletionResult.Map, ?commitCharacters: ResizeArray<string>) : CompletionResult = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -606,7 +606,7 @@ module CodemirrorAutocomplete =
         /// have position 20, the label position 50, and the detail position
         /// 80.
         /// </summary>
-        abstract member addToOptions: ResizeArray<CompletionConfig.addToOptions.Item> option with get, set
+        abstract member addToOptions: ResizeArray<CompletionConfig.AddToOptions.Item> option with get, set
         /// <summary>
         /// By default, [info](https://codemirror.net/6/docs/ref/#autocomplete.Completion.info) tooltips are
         /// placed to the side of the selected completion. This option can
@@ -616,13 +616,13 @@ module CodemirrorAutocomplete =
         /// space](https://codemirror.net/6/docs/ref/#view.tooltips^config.tooltipSpace), and should return
         /// style and/or class strings for the info element.
         /// </summary>
-        abstract member positionInfo: CompletionConfig.positionInfo option with get, set
+        abstract member positionInfo: CompletionConfig.PositionInfo option with get, set
         /// <summary>
         /// The comparison function to use when sorting completions with the same
         /// match score. Defaults to using
         /// [<c>localeCompare</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare).
         /// </summary>
-        abstract member compareCompletions: CompletionConfig.compareCompletions option with get, set
+        abstract member compareCompletions: CompletionConfig.CompareCompletions option with get, set
         /// <summary>
         /// When set to true (the default is false), turn off fuzzy matching
         /// of completions and only show those that start with the text the
@@ -645,7 +645,7 @@ module CodemirrorAutocomplete =
         /// </summary>
         abstract member updateSyncTime: float option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?activateOnTyping: bool, ?activateOnCompletion: (CodemirrorAutocomplete.Completion -> bool), ?activateOnTypingDelay: float, ?selectOnOpen: bool, ?``override``: ResizeArray<CodemirrorAutocomplete.CompletionSource>, ?closeOnBlur: bool, ?maxRenderedOptions: float, ?defaultKeymap: bool, ?aboveCursor: bool, ?tooltipClass: (Glutinum.CodemirrorState.EditorState -> string), ?optionClass: (CodemirrorAutocomplete.Completion -> string), ?icons: bool, ?addToOptions: ResizeArray<CompletionConfig.addToOptions.Item>, ?positionInfo: CompletionConfig.positionInfo, ?compareCompletions: CompletionConfig.compareCompletions, ?filterStrict: bool, ?interactionDelay: float, ?updateSyncTime: float) : CompletionConfig = nativeOnly
+        static member Create (?activateOnTyping: bool, ?activateOnCompletion: (CodemirrorAutocomplete.Completion -> bool), ?activateOnTypingDelay: float, ?selectOnOpen: bool, ?``override``: ResizeArray<CodemirrorAutocomplete.CompletionSource>, ?closeOnBlur: bool, ?maxRenderedOptions: float, ?defaultKeymap: bool, ?aboveCursor: bool, ?tooltipClass: (Glutinum.CodemirrorState.EditorState -> string), ?optionClass: (CodemirrorAutocomplete.Completion -> string), ?icons: bool, ?addToOptions: ResizeArray<CompletionConfig.AddToOptions.Item>, ?positionInfo: CompletionConfig.PositionInfo, ?compareCompletions: CompletionConfig.CompareCompletions, ?filterStrict: bool, ?interactionDelay: float, ?updateSyncTime: float) : CompletionConfig = nativeOnly
 
     /// <summary>
     /// Configures bracket closing behavior for a syntax (via
@@ -677,7 +677,7 @@ module CodemirrorAutocomplete =
 
     module Completion =
 
-        module apply =
+        module Apply =
 
             module U2 =
 
@@ -700,15 +700,15 @@ module CodemirrorAutocomplete =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type rank =
+        type Rank =
             | dynamic
             | Case1 of float
 
             [<Emit("$0")>]
-            static member op_Implicit(value: float) : rank = nativeOnly
+            static member op_Implicit(value: float) : Rank = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: float) : rank = nativeOnly
+            static member op_ErasedCast(value: float) : Rank = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
@@ -718,44 +718,44 @@ module CodemirrorAutocomplete =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type tokenBefore =
+        type TokenBefore =
             abstract member from: float with get, set
             abstract member ``to``: float with get, set
             abstract member text: string with get, set
             abstract member ``type``: Glutinum.LezerCommon.NodeType with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (from: float, ``to``: float, text: string, ``type``: Glutinum.LezerCommon.NodeType) : tokenBefore = nativeOnly
+            static member Create (from: float, ``to``: float, text: string, ``type``: Glutinum.LezerCommon.NodeType) : TokenBefore = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type matchBefore =
+        type MatchBefore =
             abstract member from: float with get, set
             abstract member ``to``: float with get, set
             abstract member text: string with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (from: float, ``to``: float, text: string) : matchBefore = nativeOnly
+            static member Create (from: float, ``to``: float, text: string) : MatchBefore = nativeOnly
 
-        module addEventListener_abort =
+        module AddEventListener_abort =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member onDocChange: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (onDocChange: bool) : options = nativeOnly
+                static member Create (onDocChange: bool) : Options = nativeOnly
 
     module CompletionResult =
 
-        type getMatch =
+        type GetMatch =
             delegate of completion: CodemirrorAutocomplete.Completion * ?matched: ResizeArray<float> -> ResizeArray<float>
 
-        type update =
+        type Update =
             delegate of current: CodemirrorAutocomplete.CompletionResult * from: float * ``to``: float * context: CodemirrorAutocomplete.CompletionContext -> CodemirrorAutocomplete.CompletionResult option
 
-        type map =
+        type Map =
             delegate of current: CodemirrorAutocomplete.CompletionResult * changes: Glutinum.CodemirrorState.ChangeDesc -> CodemirrorAutocomplete.CompletionResult option
 
-        module validFor =
+        module ValidFor =
 
             module U2 =
 
@@ -764,28 +764,28 @@ module CodemirrorAutocomplete =
 
     module CompletionConfig =
 
-        type positionInfo =
-            delegate of view: Glutinum.CodemirrorView.EditorView * list: Glutinum.CodemirrorView.Rect * option: Glutinum.CodemirrorView.Rect * info: Glutinum.CodemirrorView.Rect * space: Glutinum.CodemirrorView.Rect -> CompletionConfig.positionInfo.ReturnType
+        type PositionInfo =
+            delegate of view: Glutinum.CodemirrorView.EditorView * list: Glutinum.CodemirrorView.Rect * option: Glutinum.CodemirrorView.Rect * info: Glutinum.CodemirrorView.Rect * space: Glutinum.CodemirrorView.Rect -> CompletionConfig.PositionInfo.ReturnType
 
-        type compareCompletions =
+        type CompareCompletions =
             delegate of a: CodemirrorAutocomplete.Completion * b: CodemirrorAutocomplete.Completion -> float
 
-        module addToOptions =
+        module AddToOptions =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Item =
-                abstract member render: CompletionConfig.addToOptions.Item.render with get, set
+                abstract member render: CompletionConfig.AddToOptions.Item.Render with get, set
                 abstract member position: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (render: CompletionConfig.addToOptions.Item.render, position: float) : Item = nativeOnly
+                static member Create (render: CompletionConfig.AddToOptions.Item.Render, position: float) : Item = nativeOnly
 
             module Item =
 
-                type render =
+                type Render =
                     delegate of completion: CodemirrorAutocomplete.Completion * state: Glutinum.CodemirrorState.EditorState * view: Glutinum.CodemirrorView.EditorView -> Glutinum.Web.Node option
 
-        module positionInfo =
+        module PositionInfo =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -797,29 +797,29 @@ module CodemirrorAutocomplete =
 
     module Exports =
 
-        type snippet__ =
-            delegate of editor: Exports.snippet__.editor * completion: CodemirrorAutocomplete.Completion option * from: float * ``to``: float -> unit
+        type Snippet =
+            delegate of editor: Exports.Snippet.Editor * completion: CodemirrorAutocomplete.Completion option * from: float * ``to``: float -> unit
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type completionStatus__ =
+        type CompletionStatus =
             | active
             | pending
 
-        module snippet__ =
+        module Snippet =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type editor =
+            type Editor =
                 abstract member state: Glutinum.CodemirrorState.EditorState with get, set
                 abstract member dispatch: (Glutinum.CodemirrorState.Transaction -> unit) with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (state: Glutinum.CodemirrorState.EditorState, dispatch: (Glutinum.CodemirrorState.Transaction -> unit)) : editor = nativeOnly
+                static member Create (state: Glutinum.CodemirrorState.EditorState, dispatch: (Glutinum.CodemirrorState.Transaction -> unit)) : Editor = nativeOnly
 
-        module moveCompletionSelection__ =
+        module MoveCompletionSelection =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type by =
+            type By =
                 | option
                 | page

@@ -111,7 +111,7 @@ let main _ =
                             let mutable state = stateOf "" (ResizeArray [])
 
                             let editor =
-                                Exports.snippet__.editor.Create(
+                                Exports.Snippet.Editor.Create(
                                     state = state,
                                     dispatch = fun transaction -> state <- transaction.state
                                 )

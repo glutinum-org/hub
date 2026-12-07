@@ -66,14 +66,14 @@ module LezerHighlight =
         /// </c><c></c>
         /// </summary>
         [<Import("styleTags", "@lezer/highlight")>]
-        static member styleTags (spec: Exports.styleTags__.spec) : Glutinum.LezerCommon.NodePropSource = nativeOnly
+        static member styleTags (spec: Exports.StyleTags.Spec) : Glutinum.LezerCommon.NodePropSource = nativeOnly
         /// <summary>
         /// Define a [highlighter](#highlight.Highlighter) from an array of
         /// tag/class pairs. Classes associated with more specific tags will
         /// take precedence.
         /// </summary>
         [<Import("tagHighlighter", "@lezer/highlight")>]
-        static member tagHighlighter (tags: ResizeArray<Exports.tagHighlighter__.tags.Item>, ?options: Exports.tagHighlighter__.options) : LezerHighlight.Highlighter = nativeOnly
+        static member tagHighlighter (tags: ResizeArray<Exports.TagHighlighter.Tags.Item>, ?options: Exports.TagHighlighter.Options) : LezerHighlight.Highlighter = nativeOnly
         /// <summary>
         /// Highlight the given [tree](#common.Tree) with the given
         /// [highlighter](#highlight.Highlighter). Often, the higher-level
@@ -81,7 +81,7 @@ module LezerHighlight =
         /// use.
         /// </summary>
         [<Import("highlightTree", "@lezer/highlight")>]
-        static member highlightTree (tree: Glutinum.LezerCommon.Tree, highlighter: LezerHighlight.Highlighter, putStyle: Exports.highlightTree__.putStyle, ?from: float, ?``to``: float) : unit = nativeOnly
+        static member highlightTree (tree: Glutinum.LezerCommon.Tree, highlighter: LezerHighlight.Highlighter, putStyle: Exports.HighlightTree.PutStyle, ?from: float, ?``to``: float) : unit = nativeOnly
         /// <summary>
         /// Highlight the given [tree](#common.Tree) with the given
         /// [highlighter](#highlight.Highlighter). Often, the higher-level
@@ -89,7 +89,7 @@ module LezerHighlight =
         /// use.
         /// </summary>
         [<Import("highlightTree", "@lezer/highlight")>]
-        static member highlightTree (tree: Glutinum.LezerCommon.Tree, highlighter: ResizeArray<LezerHighlight.Highlighter>, putStyle: Exports.highlightTree__.putStyle, ?from: float, ?``to``: float) : unit = nativeOnly
+        static member highlightTree (tree: Glutinum.LezerCommon.Tree, highlighter: ResizeArray<LezerHighlight.Highlighter>, putStyle: Exports.HighlightTree.PutStyle, ?from: float, ?``to``: float) : unit = nativeOnly
         /// <summary>
         /// Highlight the given tree with the given highlighter, calling
         /// <c>putText</c> for every piece of text, either with a set of classes or
@@ -97,7 +97,7 @@ module LezerHighlight =
         /// break.
         /// </summary>
         [<Import("highlightCode", "@lezer/highlight")>]
-        static member highlightCode (code: string, tree: Glutinum.LezerCommon.Tree, highlighter: LezerHighlight.Highlighter, putText: Exports.highlightCode__.putText, putBreak: (unit -> unit), ?from: float, ?``to``: float) : unit = nativeOnly
+        static member highlightCode (code: string, tree: Glutinum.LezerCommon.Tree, highlighter: LezerHighlight.Highlighter, putText: Exports.HighlightCode.PutText, putBreak: (unit -> unit), ?from: float, ?``to``: float) : unit = nativeOnly
         /// <summary>
         /// Highlight the given tree with the given highlighter, calling
         /// <c>putText</c> for every piece of text, either with a set of classes or
@@ -105,14 +105,14 @@ module LezerHighlight =
         /// break.
         /// </summary>
         [<Import("highlightCode", "@lezer/highlight")>]
-        static member highlightCode (code: string, tree: Glutinum.LezerCommon.Tree, highlighter: ResizeArray<LezerHighlight.Highlighter>, putText: Exports.highlightCode__.putText, putBreak: (unit -> unit), ?from: float, ?``to``: float) : unit = nativeOnly
+        static member highlightCode (code: string, tree: Glutinum.LezerCommon.Tree, highlighter: ResizeArray<LezerHighlight.Highlighter>, putText: Exports.HighlightCode.PutText, putBreak: (unit -> unit), ?from: float, ?``to``: float) : unit = nativeOnly
         /// <summary>
         /// Match a syntax node's [highlight rules](#highlight.styleTags). If
         /// there's a match, return its set of tags, and whether it is
         /// opaque (uses a <c>!</c>) or applies to all child nodes (<c>/...</c>).
         /// </summary>
         [<Import("getStyleTags", "@lezer/highlight")>]
-        static member getStyleTags (node: Glutinum.LezerCommon.SyntaxNodeRef) : Exports.getStyleTags__ option = nativeOnly
+        static member getStyleTags (node: Glutinum.LezerCommon.SyntaxNodeRef) : Exports.GetStyleTags option = nativeOnly
         /// <summary>
         /// The default set of highlighting [tags](#highlight.Tag).
         ///
@@ -134,7 +134,7 @@ module LezerHighlight =
         /// the parent.
         /// </summary>
         [<Import("tags", "@lezer/highlight")>]
-        static member inline tags: Exports.tags__.Type = nativeOnly
+        static member inline tags: Exports.Tags.Type = nativeOnly
         /// <summary>
         /// This is a highlighter that adds stable, predictable classes to
         /// tokens, for styling with external CSS.
@@ -286,28 +286,28 @@ module LezerHighlight =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getStyleTags__ =
+        type GetStyleTags =
             abstract member tags: ReadonlyArray<LezerHighlight.Tag> with get, set
             abstract member opaque: bool with get, set
             abstract member ``inherit``: bool with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (tags: ResizeArray<LezerHighlight.Tag>, opaque: bool, ``inherit``: bool) : getStyleTags__ = nativeOnly
+            static member Create (tags: ResizeArray<LezerHighlight.Tag>, opaque: bool, ``inherit``: bool) : GetStyleTags = nativeOnly
 
-        module styleTags__ =
+        module StyleTags =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type spec =
+            type Spec =
                 [<EmitIndexer>]
                 abstract member Item: selector: string -> U2<LezerHighlight.Tag, ResizeArray<LezerHighlight.Tag>> with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * U2<LezerHighlight.Tag, ResizeArray<LezerHighlight.Tag>>>) : spec = nativeOnly
+                static member Create (entries: seq<string * U2<LezerHighlight.Tag, ResizeArray<LezerHighlight.Tag>>>) : Spec = nativeOnly
 
-        module tagHighlighter__ =
+        module TagHighlighter =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// By default, highlighters apply to the entire document. You can
                 /// scope them to a single language by providing the tree's
@@ -320,9 +320,9 @@ module LezerHighlight =
                 /// </summary>
                 abstract member all: string option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?scope: (Glutinum.LezerCommon.NodeType -> bool), ?all: string) : options = nativeOnly
+                static member Create (?scope: (Glutinum.LezerCommon.NodeType -> bool), ?all: string) : Options = nativeOnly
 
-            module tags =
+            module Tags =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -334,17 +334,17 @@ module LezerHighlight =
                     [<ParamObject; Emit("$0")>]
                     static member Create (tag: ResizeArray<LezerHighlight.Tag>, ``class``: string) : Item = nativeOnly
 
-        module highlightTree__ =
+        module HighlightTree =
 
-            type putStyle =
+            type PutStyle =
                 delegate of from: float * ``to``: float * classes: string -> unit
 
-        module highlightCode__ =
+        module HighlightCode =
 
-            type putText =
+            type PutText =
                 delegate of code: string * classes: string -> unit
 
-        module tags__ =
+        module Tags =
 
             [<AllowNullLiteral>]
             [<Interface>]

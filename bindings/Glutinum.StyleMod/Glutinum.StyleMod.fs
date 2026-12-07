@@ -12,7 +12,7 @@ module StyleMod =
     [<Erase>]
     type Exports =
         [<Import("StyleModule", "style-mod"); EmitConstructor>]
-        static member StyleModule (spec: Exports.StyleModule.spec, ?options: Exports.StyleModule.options) : StyleModule = nativeOnly
+        static member StyleModule (spec: Exports.StyleModule.Spec, ?options: Exports.StyleModule.Options) : StyleModule = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -20,17 +20,17 @@ module StyleMod =
     type StyleModule =
         abstract member getRules: unit -> string
         [<Emit("import { StyleModule } from \"style-mod\";\nStyleModule.mount($0, $1, $2)")>]
-        static member inline mount (root: Glutinum.Web.Document, ``module``: StyleMod.StyleModule, ?options: StyleModule.mount__.options): unit = nativeOnly
+        static member inline mount (root: Glutinum.Web.Document, ``module``: StyleMod.StyleModule, ?options: StyleModule.Mount.Options): unit = nativeOnly
         [<Emit("import { StyleModule } from \"style-mod\";\nStyleModule.mount($0, $1, $2)")>]
-        static member inline mount (root: Glutinum.Web.Document, ``module``: ResizeArray<StyleMod.StyleModule>, ?options: StyleModule.mount__.options): unit = nativeOnly
+        static member inline mount (root: Glutinum.Web.Document, ``module``: ResizeArray<StyleMod.StyleModule>, ?options: StyleModule.Mount.Options): unit = nativeOnly
         [<Emit("import { StyleModule } from \"style-mod\";\nStyleModule.mount($0, $1, $2)")>]
-        static member inline mount (root: Glutinum.Web.ShadowRoot, ``module``: StyleMod.StyleModule, ?options: StyleModule.mount__.options): unit = nativeOnly
+        static member inline mount (root: Glutinum.Web.ShadowRoot, ``module``: StyleMod.StyleModule, ?options: StyleModule.Mount.Options): unit = nativeOnly
         [<Emit("import { StyleModule } from \"style-mod\";\nStyleModule.mount($0, $1, $2)")>]
-        static member inline mount (root: Glutinum.Web.ShadowRoot, ``module``: ResizeArray<StyleMod.StyleModule>, ?options: StyleModule.mount__.options): unit = nativeOnly
+        static member inline mount (root: Glutinum.Web.ShadowRoot, ``module``: ResizeArray<StyleMod.StyleModule>, ?options: StyleModule.Mount.Options): unit = nativeOnly
         [<Emit("import { StyleModule } from \"style-mod\";\nStyleModule.mount($0, $1, $2)")>]
-        static member inline mount (root: Glutinum.Web.DocumentOrShadowRoot, ``module``: StyleMod.StyleModule, ?options: StyleModule.mount__.options): unit = nativeOnly
+        static member inline mount (root: Glutinum.Web.DocumentOrShadowRoot, ``module``: StyleMod.StyleModule, ?options: StyleModule.Mount.Options): unit = nativeOnly
         [<Emit("import { StyleModule } from \"style-mod\";\nStyleModule.mount($0, $1, $2)")>]
-        static member inline mount (root: Glutinum.Web.DocumentOrShadowRoot, ``module``: ResizeArray<StyleMod.StyleModule>, ?options: StyleModule.mount__.options): unit = nativeOnly
+        static member inline mount (root: Glutinum.Web.DocumentOrShadowRoot, ``module``: ResizeArray<StyleMod.StyleModule>, ?options: StyleModule.Mount.Options): unit = nativeOnly
         [<Emit("import { StyleModule } from \"style-mod\";\nStyleModule.newName()")>]
         static member inline newName () : string = nativeOnly
 
@@ -44,14 +44,14 @@ module StyleMod =
 
     module StyleModule =
 
-        module mount__ =
+        module Mount =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member nonce: string option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?nonce: string) : options = nativeOnly
+                static member Create (?nonce: string) : Options = nativeOnly
 
     module Exports =
 
@@ -59,15 +59,15 @@ module StyleMod =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type spec =
+            type Spec =
                 [<EmitIndexer>]
                 abstract member Item: selector: string -> StyleMod.StyleSpec with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * StyleMod.StyleSpec>) : spec = nativeOnly
+                static member Create (entries: seq<string * StyleMod.StyleSpec>) : Spec = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member finish: (string -> string) option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?finish: (string -> string)) : options = nativeOnly
+                static member Create (?finish: (string -> string)) : Options = nativeOnly

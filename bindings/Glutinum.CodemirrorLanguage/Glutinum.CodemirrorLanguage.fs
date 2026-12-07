@@ -31,7 +31,7 @@ module CodemirrorLanguage =
         /// facet that stores language-specific data for that language.
         /// </summary>
         [<Import("languageDataProp", "@codemirror/language")>]
-        static member inline languageDataProp: Glutinum.LezerCommon.NodeProp<Glutinum.CodemirrorState.Facet<Exports.languageDataProp__.Type, ReadonlyArray<Exports.languageDataProp__.Type.Item>>> = nativeOnly
+        static member inline languageDataProp: Glutinum.LezerCommon.NodeProp<Glutinum.CodemirrorState.Facet<Exports.LanguageDataProp.Type, ReadonlyArray<Exports.LanguageDataProp.Type.Item>>> = nativeOnly
         /// <summary>
         /// Helper function to define a facet (to be added to the top syntax
         /// node(s) for a language via
@@ -41,7 +41,7 @@ module CodemirrorLanguage =
         /// [<c>Language</c>](https://codemirror.net/6/docs/ref/#language.Language).
         /// </summary>
         [<Import("defineLanguageFacet", "@codemirror/language")>]
-        static member defineLanguageFacet (?baseData: Exports.defineLanguageFacet__.baseData) : Glutinum.CodemirrorState.Facet<Exports.defineLanguageFacet__, ReadonlyArray<Exports.defineLanguageFacet__.Item>> = nativeOnly
+        static member defineLanguageFacet (?baseData: Exports.DefineLanguageFacet.BaseData) : Glutinum.CodemirrorState.Facet<Exports.DefineLanguageFacet, ReadonlyArray<Exports.DefineLanguageFacet.Item>> = nativeOnly
         /// <summary>
         /// Helper function to define a facet (to be added to the top syntax
         /// node(s) for a language via
@@ -51,7 +51,7 @@ module CodemirrorLanguage =
         /// [<c>Language</c>](https://codemirror.net/6/docs/ref/#language.Language).
         /// </summary>
         [<Import("defineLanguageFacet", "@codemirror/language")>]
-        static member defineLanguageFacet () : Glutinum.CodemirrorState.Facet<Exports.defineLanguageFacet__, ReadonlyArray<Exports.defineLanguageFacet__.Item>> = nativeOnly
+        static member defineLanguageFacet () : Glutinum.CodemirrorState.Facet<Exports.DefineLanguageFacet, ReadonlyArray<Exports.DefineLanguageFacet.Item>> = nativeOnly
         /// <summary>
         /// Helper function to define a facet (to be added to the top syntax
         /// node(s) for a language via
@@ -61,7 +61,7 @@ module CodemirrorLanguage =
         /// [<c>Language</c>](https://codemirror.net/6/docs/ref/#language.Language).
         /// </summary>
         [<Import("defineLanguageFacet", "@codemirror/language")>]
-        static member defineLanguageFacet<'BaseData> (?baseData: 'BaseData) : Glutinum.CodemirrorState.Facet<Exports.defineLanguageFacet__, ReadonlyArray<Exports.defineLanguageFacet__.Item>> = nativeOnly
+        static member defineLanguageFacet<'BaseData> (?baseData: 'BaseData) : Glutinum.CodemirrorState.Facet<Exports.DefineLanguageFacet, ReadonlyArray<Exports.DefineLanguageFacet.Item>> = nativeOnly
         /// <summary>
         /// Syntax node prop used to register sublanguages. Should be added to
         /// the top level node type for the language.
@@ -129,7 +129,7 @@ module CodemirrorLanguage =
         /// service.
         /// </summary>
         [<Import("indentService", "@codemirror/language")>]
-        static member inline indentService: Glutinum.CodemirrorState.Facet<Exports.indentService__.Type, ReadonlyArray<Exports.indentService__.Type.Item>> = nativeOnly
+        static member inline indentService: Glutinum.CodemirrorState.Facet<Exports.IndentService.Type, ReadonlyArray<Exports.IndentService.Type.Item>> = nativeOnly
         /// <summary>
         /// Facet for overriding the unit by which indentation happens. Should
         /// be a string consisting entirely of the same whitespace character.
@@ -202,7 +202,7 @@ module CodemirrorLanguage =
         ///       baz)
         /// </summary>
         [<Import("delimitedIndent", "@codemirror/language")>]
-        static member delimitedIndent (arg0: Exports.delimitedIndent__.arg0) : (CodemirrorLanguage.TreeIndentContext -> float) = nativeOnly
+        static member delimitedIndent (arg0: Exports.DelimitedIndent.Arg0) : (CodemirrorLanguage.TreeIndentContext -> float) = nativeOnly
         /// <summary>
         /// An indentation strategy that aligns a node's content to its base
         /// indentation.
@@ -218,7 +218,7 @@ module CodemirrorLanguage =
         /// <c>units</c> option.
         /// </summary>
         [<Import("continuedIndent", "@codemirror/language")>]
-        static member continuedIndent (?arg0: Exports.continuedIndent__.arg0) : (CodemirrorLanguage.TreeIndentContext -> float) = nativeOnly
+        static member continuedIndent (?arg0: Exports.ContinuedIndent.Arg0) : (CodemirrorLanguage.TreeIndentContext -> float) = nativeOnly
         /// <summary>
         /// Enables reindentation on input. When a language defines an
         /// <c>indentOnInput</c> field in its [language
@@ -241,7 +241,7 @@ module CodemirrorLanguage =
         /// can be found.
         /// </summary>
         [<Import("foldService", "@codemirror/language")>]
-        static member inline foldService: Glutinum.CodemirrorState.Facet<Exports.foldService__.Type, ReadonlyArray<Exports.foldService__.Type.Item>> = nativeOnly
+        static member inline foldService: Glutinum.CodemirrorState.Facet<Exports.FoldService.Type, ReadonlyArray<Exports.FoldService.Type.Item>> = nativeOnly
         /// <summary>
         /// This node prop is used to associate folding information with
         /// syntax node types. Given a syntax node, it should check whether
@@ -249,14 +249,14 @@ module CodemirrorLanguage =
         /// when it is.
         /// </summary>
         [<Import("foldNodeProp", "@codemirror/language")>]
-        static member inline foldNodeProp: Glutinum.LezerCommon.NodeProp<Exports.foldNodeProp__.Type> = nativeOnly
+        static member inline foldNodeProp: Glutinum.LezerCommon.NodeProp<Exports.FoldNodeProp.Type> = nativeOnly
         /// <summary>
         /// [Fold](https://codemirror.net/6/docs/ref/#language.foldNodeProp) function that folds everything but
         /// the first and the last child of a syntax node. Useful for nodes
         /// that start and end with delimiters.
         /// </summary>
         [<Import("foldInside", "@codemirror/language")>]
-        static member foldInside (node: Glutinum.LezerCommon.SyntaxNode) : Exports.foldInside__ option = nativeOnly
+        static member foldInside (node: Glutinum.LezerCommon.SyntaxNode) : Exports.FoldInside option = nativeOnly
         /// <summary>
         /// Check whether the given line is foldable. First asks any fold
         /// services registered through
@@ -266,7 +266,7 @@ module CodemirrorLanguage =
         /// of the line.
         /// </summary>
         [<Import("foldable", "@codemirror/language")>]
-        static member foldable (state: Glutinum.CodemirrorState.EditorState, lineStart: float, lineEnd: float) : Exports.foldable__ option = nativeOnly
+        static member foldable (state: Glutinum.CodemirrorState.EditorState, lineStart: float, lineEnd: float) : Exports.Foldable option = nativeOnly
         /// <summary>
         /// State effect that can be attached to a transaction to fold the
         /// given range. (You probably only need this in exceptional
@@ -359,7 +359,7 @@ module CodemirrorLanguage =
         /// applied is the union of the classes they emit.
         /// </summary>
         [<Import("syntaxHighlighting", "@codemirror/language")>]
-        static member syntaxHighlighting (highlighter: Glutinum.LezerHighlight.Highlighter, ?options: Exports.syntaxHighlighting__.options) : Glutinum.CodemirrorState.Extension = nativeOnly
+        static member syntaxHighlighting (highlighter: Glutinum.LezerHighlight.Highlighter, ?options: Exports.SyntaxHighlighting.Options) : Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// Returns the CSS classes (if any) that the highlighters active in
         /// the state would assign to the given style
@@ -399,7 +399,7 @@ module CodemirrorLanguage =
         /// bracket was found at <c>pos</c>, or a match result otherwise.
         /// </summary>
         [<Import("matchBrackets", "@codemirror/language")>]
-        static member matchBrackets (state: Glutinum.CodemirrorState.EditorState, pos: float, dir: Exports.matchBrackets__.dir, ?config: CodemirrorLanguage.Config) : CodemirrorLanguage.MatchResult option = nativeOnly
+        static member matchBrackets (state: Glutinum.CodemirrorState.EditorState, pos: float, dir: Exports.MatchBrackets.Dir, ?config: CodemirrorLanguage.Config) : CodemirrorLanguage.MatchResult option = nativeOnly
         /// <summary>
         /// Make sure nodes
         /// [marked](https://lezer.codemirror.net/docs/ref/#common.NodeProp^isolate)
@@ -407,7 +407,7 @@ module CodemirrorLanguage =
         /// isolates them from the surrounding text.
         /// </summary>
         [<Import("bidiIsolates", "@codemirror/language")>]
-        static member bidiIsolates (?options: Exports.bidiIsolates__.options) : Glutinum.CodemirrorState.Extension = nativeOnly
+        static member bidiIsolates (?options: Exports.BidiIsolates.Options) : Glutinum.CodemirrorState.Extension = nativeOnly
         /// <summary>
         /// Construct a language object. If you need to invoke this
         /// directly, first define a data facet with
@@ -416,7 +416,7 @@ module CodemirrorLanguage =
         /// to the language's outer syntax node.
         /// </summary>
         [<Import("Language", "@codemirror/language"); EmitConstructor>]
-        static member Language (data: Glutinum.CodemirrorState.Facet<Exports.Language.data>, parser: Glutinum.LezerCommon.Parser, ?extraExtensions: ResizeArray<Glutinum.CodemirrorState.Extension>, ?name: string) : Language = nativeOnly
+        static member Language (data: Glutinum.CodemirrorState.Facet<Exports.Language.Data>, parser: Glutinum.LezerCommon.Parser, ?extraExtensions: ResizeArray<Glutinum.CodemirrorState.Extension>, ?name: string) : Language = nativeOnly
         [<Import("LRLanguage", "@codemirror/language"); EmitConstructor>]
         static member LRLanguage () : LRLanguage = nativeOnly
         /// <summary>
@@ -437,7 +437,7 @@ module CodemirrorLanguage =
         /// Create an indent context.
         /// </summary>
         [<Import("IndentContext", "@codemirror/language"); EmitConstructor>]
-        static member IndentContext (state: Glutinum.CodemirrorState.EditorState, ?options: Exports.IndentContext.options) : IndentContext = nativeOnly
+        static member IndentContext (state: Glutinum.CodemirrorState.EditorState, ?options: Exports.IndentContext.Options) : IndentContext = nativeOnly
         [<Import("TreeIndentContext", "@codemirror/language"); EmitConstructor>]
         static member TreeIndentContext () : TreeIndentContext = nativeOnly
         [<Import("HighlightStyle", "@codemirror/language"); EmitConstructor>]
@@ -472,21 +472,21 @@ module CodemirrorLanguage =
         /// completely replace the regular data or be added to it (with
         /// higher-precedence). The default is <c>"extend"</c>.
         /// </summary>
-        abstract member ``type``: Sublanguage.``type`` option with get, set
+        abstract member ``type``: Sublanguage.Type option with get, set
         /// <summary>
         /// A predicate that returns whether the node at the queried
         /// position is part of the sublanguage.
         /// </summary>
-        abstract member test: Sublanguage.test with get, set
+        abstract member test: Sublanguage.Test with get, set
         /// <summary>
         /// The language data facet that holds the sublanguage's data.
         /// You'll want to use
         /// [<c>defineLanguageFacet</c>](https://codemirror.net/6/docs/ref/#language.defineLanguageFacet) to create
         /// this.
         /// </summary>
-        abstract member facet: Glutinum.CodemirrorState.Facet<Sublanguage.facet> with get, set
+        abstract member facet: Glutinum.CodemirrorState.Facet<Sublanguage.Facet> with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (test: Sublanguage.test, facet: Glutinum.CodemirrorState.Facet<Sublanguage.facet>, ?``type``: Sublanguage.``type``) : Sublanguage = nativeOnly
+        static member Create (test: Sublanguage.Test, facet: Glutinum.CodemirrorState.Facet<Sublanguage.Facet>, ?``type``: Sublanguage.Type) : Sublanguage = nativeOnly
 
     /// <summary>
     /// A language object manages parsing and per-language
@@ -505,7 +505,7 @@ module CodemirrorLanguage =
         /// The [language data](https://codemirror.net/6/docs/ref/#state.EditorState.languageDataAt) facet
         /// used for this language.
         /// </summary>
-        abstract member data: Glutinum.CodemirrorState.Facet<Language.data> with get
+        abstract member data: Glutinum.CodemirrorState.Facet<Language.Data> with get
         /// <summary>
         /// A language name.
         /// </summary>
@@ -522,13 +522,13 @@ module CodemirrorLanguage =
         /// <summary>
         /// Query whether this language is active at the given position.
         /// </summary>
-        abstract member isActiveAt: state: Glutinum.CodemirrorState.EditorState * pos: float * ?side: Language.isActiveAt.side -> bool
+        abstract member isActiveAt: state: Glutinum.CodemirrorState.EditorState * pos: float * ?side: Language.IsActiveAt.Side -> bool
         /// <summary>
         /// Find the document regions that were parsed using this language.
         /// The returned regions will _include_ any nested languages rooted
         /// in this language, when those exist.
         /// </summary>
-        abstract member findRegions: state: Glutinum.CodemirrorState.EditorState -> ResizeArray<Language.findRegions.Item>
+        abstract member findRegions: state: Glutinum.CodemirrorState.EditorState -> ResizeArray<Language.FindRegions.Item>
         /// <summary>
         /// Indicates whether this language allows nested languages. The
         /// default implementation returns true.
@@ -548,7 +548,7 @@ module CodemirrorLanguage =
         /// Define a language from a parser.
         /// </summary>
         [<Emit("import { LRLanguage } from \"@codemirror/language\";\nLRLanguage.define($0)")>]
-        static member inline define (spec: LRLanguage.define__.spec): CodemirrorLanguage.LRLanguage = nativeOnly
+        static member inline define (spec: LRLanguage.Define.Spec): CodemirrorLanguage.LRLanguage = nativeOnly
         /// <summary>
         /// Create a new instance of this language with a reconfigured
         /// version of its parser and optionally a new name.
@@ -617,7 +617,7 @@ module CodemirrorLanguage =
         /// should be called to make sure the parser is restarted when the
         /// skipped region becomes visible).
         /// </summary>
-        abstract member viewport: ParseContext.viewport with get, set
+        abstract member viewport: ParseContext.Viewport with get, set
         /// <summary>
         /// Notify the parse scheduler that the given region was skipped
         /// because it wasn't in view, and the parse should be restarted
@@ -712,7 +712,7 @@ module CodemirrorLanguage =
         /// Create a language description.
         /// </summary>
         [<Emit("import { LanguageDescription } from \"@codemirror/language\";\nLanguageDescription.of($0)")>]
-        static member inline ``of`` (spec: LanguageDescription.of__.spec): CodemirrorLanguage.LanguageDescription = nativeOnly
+        static member inline ``of`` (spec: LanguageDescription.Of.Spec): CodemirrorLanguage.LanguageDescription = nativeOnly
         /// <summary>
         /// Look for a language in the given array of descriptions that
         /// matches the filename. Will first match
@@ -758,16 +758,16 @@ module CodemirrorLanguage =
         /// argument determines whether the part of the line line before or
         /// after the break is used.
         /// </summary>
-        abstract member lineAt: pos: float * ?bias: IndentContext.lineAt.bias -> IndentContext.lineAt
+        abstract member lineAt: pos: float * ?bias: IndentContext.LineAt.Bias -> IndentContext.LineAt
         /// <summary>
         /// Get the text directly after <c>pos</c>, either the entire line
         /// or the next 100 characters, whichever is shorter.
         /// </summary>
-        abstract member textAfterPos: pos: float * ?bias: IndentContext.textAfterPos.bias -> string
+        abstract member textAfterPos: pos: float * ?bias: IndentContext.TextAfterPos.Bias -> string
         /// <summary>
         /// Find the column for the given position.
         /// </summary>
-        abstract member column: pos: float * ?bias: IndentContext.column.bias -> float
+        abstract member column: pos: float * ?bias: IndentContext.Column.Bias -> float
         /// <summary>
         /// Find the column position (taking tabs into account) of the given
         /// position in the given string.
@@ -776,7 +776,7 @@ module CodemirrorLanguage =
         /// <summary>
         /// Find the indentation column of the line at the given point.
         /// </summary>
-        abstract member lineIndent: pos: float * ?bias: IndentContext.lineIndent.bias -> float
+        abstract member lineIndent: pos: float * ?bias: IndentContext.LineIndent.Bias -> float
         /// <summary>
         /// Returns the [simulated line
         /// break](https://codemirror.net/6/docs/ref/#language.IndentContext.constructor^options.simulateBreak)
@@ -850,7 +850,7 @@ module CodemirrorLanguage =
         /// When this option isn't given, the <c>placeholderText</c> option will
         /// be used to create the placeholder element.
         /// </summary>
-        abstract member placeholderDOM: FoldConfig.placeholderDOM option with get, set
+        abstract member placeholderDOM: FoldConfig.PlaceholderDOM option with get, set
         /// <summary>
         /// Text to use as placeholder for folded text. Defaults to <c>"…"</c>.
         /// Will be styled with the <c>"cm-foldPlaceholder"</c> class.
@@ -862,9 +862,9 @@ module CodemirrorLanguage =
         /// widget that, for example, indicates something about the folded
         /// range's size or type.
         /// </summary>
-        abstract member preparePlaceholder: FoldConfig.preparePlaceholder option with get, set
+        abstract member preparePlaceholder: FoldConfig.PreparePlaceholder option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?placeholderDOM: FoldConfig.placeholderDOM, ?placeholderText: string, ?preparePlaceholder: FoldConfig.preparePlaceholder) : FoldConfig = nativeOnly
+        static member Create (?placeholderDOM: FoldConfig.PlaceholderDOM, ?placeholderText: string, ?preparePlaceholder: FoldConfig.PreparePlaceholder) : FoldConfig = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -954,7 +954,7 @@ module CodemirrorLanguage =
         /// defined earlier.
         /// </summary>
         [<Emit("import { HighlightStyle } from \"@codemirror/language\";\nHighlightStyle.define($0, $1)")>]
-        static member inline define (specs: ResizeArray<CodemirrorLanguage.TagStyle>, ?options: HighlightStyle.define__.options): CodemirrorLanguage.HighlightStyle = nativeOnly
+        static member inline define (specs: ResizeArray<CodemirrorLanguage.TagStyle>, ?options: HighlightStyle.Define.Options): CodemirrorLanguage.HighlightStyle = nativeOnly
 
     /// <summary>
     /// The type of object used in
@@ -1011,9 +1011,9 @@ module CodemirrorLanguage =
         /// <c>cm-matchingBracket</c> class for matching pairs, and
         /// <c>cm-nonmatchingBracket</c> for mismatched pairs or single brackets.
         /// </summary>
-        abstract member renderMatch: Config.renderMatch option with get, set
+        abstract member renderMatch: Config.RenderMatch option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?afterCursor: bool, ?brackets: string, ?maxScanDistance: float, ?renderMatch: Config.renderMatch) : Config = nativeOnly
+        static member Create (?afterCursor: bool, ?brackets: string, ?maxScanDistance: float, ?renderMatch: Config.RenderMatch) : Config = nativeOnly
 
     /// <summary>
     /// The result returned from <c>matchBrackets</c>.
@@ -1024,18 +1024,18 @@ module CodemirrorLanguage =
         /// <summary>
         /// The extent of the bracket token found.
         /// </summary>
-        abstract member start: MatchResult.start with get, set
+        abstract member start: MatchResult.Start with get, set
         /// <summary>
         /// The extent of the matched token, if any was found.
         /// </summary>
-        abstract member ``end``: MatchResult.``end`` option with get, set
+        abstract member ``end``: MatchResult.End option with get, set
         /// <summary>
         /// Whether the tokens match. This can be false even when <c>end</c> has
         /// a value, if that token doesn't match the opening token.
         /// </summary>
         abstract member matched: bool with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (start: MatchResult.start, matched: bool, ?``end``: MatchResult.``end``) : MatchResult = nativeOnly
+        static member Create (start: MatchResult.Start, matched: bool, ?``end``: MatchResult.End) : MatchResult = nativeOnly
 
     /// <summary>
     /// An extended form of [<c>StreamParser</c>](https://codemirror.net/6/docs/ref/#streamparser.StreamParser)
@@ -1050,7 +1050,7 @@ module CodemirrorLanguage =
         /// token name that exists as a property in this object, the
         /// corresponding tags will be assigned to the token.
         /// </summary>
-        abstract member tokenTable: StreamParser.tokenTable option with get, set
+        abstract member tokenTable: StreamParser.TokenTable option with get, set
 
     /// <summary>
     /// A [language](https://codemirror.net/6/docs/ref/#language.Language) class based on a CodeMirror
@@ -1076,40 +1076,40 @@ module CodemirrorLanguage =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type ``type`` =
+        type Type =
             | replace
             | extend
 
-        type test =
+        type Test =
             delegate of node: Glutinum.LezerCommon.SyntaxNode * state: Glutinum.CodemirrorState.EditorState -> bool
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type facet =
+        type Facet =
             [<EmitIndexer>]
             abstract member Item: name: string -> obj with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * obj>) : facet = nativeOnly
+            static member Create (entries: seq<string * obj>) : Facet = nativeOnly
 
     module Language =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type data =
+        type Data =
             [<EmitIndexer>]
             abstract member Item: name: string -> obj with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * obj>) : data = nativeOnly
+            static member Create (entries: seq<string * obj>) : Data = nativeOnly
 
-        module isActiveAt =
+        module IsActiveAt =
 
             [<RequireQualifiedAccess>]
-            type side =
+            type Side =
                 | _MINUS_1 = -1
                 | ``0`` = 0
                 | ``1`` = 1
 
-        module findRegions =
+        module FindRegions =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -1121,11 +1121,11 @@ module CodemirrorLanguage =
 
     module LRLanguage =
 
-        module define__ =
+        module Define =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type spec =
+            type Spec =
                 /// <summary>
                 /// The [name](https://codemirror.net/6/docs/ref/#Language.name) of the language.
                 /// </summary>
@@ -1140,37 +1140,37 @@ module CodemirrorLanguage =
                 /// [Language data](https://codemirror.net/6/docs/ref/#state.EditorState.languageDataAt)
                 /// to register for this language.
                 /// </summary>
-                abstract member languageData: LRLanguage.define__.spec.languageData option with get, set
+                abstract member languageData: LRLanguage.Define.Spec.LanguageData option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (parser: LezerLr.LRParser, ?name: string, ?languageData: LRLanguage.define__.spec.languageData) : spec = nativeOnly
+                static member Create (parser: LezerLr.LRParser, ?name: string, ?languageData: LRLanguage.Define.Spec.LanguageData) : Spec = nativeOnly
 
-            module spec =
+            module Spec =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type languageData =
+                type LanguageData =
                     [<EmitIndexer>]
                     abstract member Item: name: string -> obj with get, set
                     [<Emit("Object.fromEntries($0)")>]
-                    static member Create (entries: seq<string * obj>) : languageData = nativeOnly
+                    static member Create (entries: seq<string * obj>) : LanguageData = nativeOnly
 
     module ParseContext =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type viewport =
+        type Viewport =
             abstract member from: float with get, set
             abstract member ``to``: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (from: float, ``to``: float) : viewport = nativeOnly
+            static member Create (from: float, ``to``: float) : Viewport = nativeOnly
 
     module LanguageDescription =
 
-        module of__ =
+        module Of =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type spec =
+            type Spec =
                 /// <summary>
                 /// The language's name.
                 /// </summary>
@@ -1198,63 +1198,63 @@ module CodemirrorLanguage =
                 /// </summary>
                 abstract member support: CodemirrorLanguage.LanguageSupport option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (name: string, ?alias: ResizeArray<string>, ?extensions: ResizeArray<string>, ?filename: RegExp, ?load: (unit -> JS.Promise<CodemirrorLanguage.LanguageSupport>), ?support: CodemirrorLanguage.LanguageSupport) : spec = nativeOnly
+                static member Create (name: string, ?alias: ResizeArray<string>, ?extensions: ResizeArray<string>, ?filename: RegExp, ?load: (unit -> JS.Promise<CodemirrorLanguage.LanguageSupport>), ?support: CodemirrorLanguage.LanguageSupport) : Spec = nativeOnly
 
     module IndentContext =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type lineAt =
+        type LineAt =
             abstract member text: string with get, set
             abstract member from: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (text: string, from: float) : lineAt = nativeOnly
+            static member Create (text: string, from: float) : LineAt = nativeOnly
 
-        module lineAt =
+        module LineAt =
 
             [<RequireQualifiedAccess>]
-            type bias =
+            type Bias =
                 | _MINUS_1 = -1
                 | ``1`` = 1
 
-        module textAfterPos =
+        module TextAfterPos =
 
             [<RequireQualifiedAccess>]
-            type bias =
+            type Bias =
                 | _MINUS_1 = -1
                 | ``1`` = 1
 
-        module column =
+        module Column =
 
             [<RequireQualifiedAccess>]
-            type bias =
+            type Bias =
                 | _MINUS_1 = -1
                 | ``1`` = 1
 
-        module lineIndent =
+        module LineIndent =
 
             [<RequireQualifiedAccess>]
-            type bias =
+            type Bias =
                 | _MINUS_1 = -1
                 | ``1`` = 1
 
     module FoldConfig =
 
-        type placeholderDOM =
+        type PlaceholderDOM =
             delegate of view: Glutinum.CodemirrorView.EditorView * onclick: (Glutinum.Web.Event -> unit) * prepared: obj -> Glutinum.Web.HTMLElement
 
-        type preparePlaceholder =
-            delegate of state: Glutinum.CodemirrorState.EditorState * range: FoldConfig.preparePlaceholder.range -> unit
+        type PreparePlaceholder =
+            delegate of state: Glutinum.CodemirrorState.EditorState * range: FoldConfig.PreparePlaceholder.Range -> unit
 
-        module preparePlaceholder =
+        module PreparePlaceholder =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type range =
+            type Range =
                 abstract member from: float with get, set
                 abstract member ``to``: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (from: float, ``to``: float) : range = nativeOnly
+                static member Create (from: float, ``to``: float) : Range = nativeOnly
 
     module Handlers =
 
@@ -1263,11 +1263,11 @@ module CodemirrorLanguage =
 
     module HighlightStyle =
 
-        module define__ =
+        module Define =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// By default, highlighters apply to the entire document. You can
                 /// scope them to a single language by providing the language
@@ -1284,94 +1284,94 @@ module CodemirrorLanguage =
                 /// the theme is dark or light. By default, it is active
                 /// regardless of theme.
                 /// </summary>
-                abstract member themeType: HighlightStyle.define__.options.themeType option with get, set
+                abstract member themeType: HighlightStyle.Define.Options.ThemeType option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?themeType: HighlightStyle.define__.options.themeType) : options = nativeOnly
+                static member Create (?themeType: HighlightStyle.Define.Options.ThemeType) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (all: string, ?themeType: HighlightStyle.define__.options.themeType) : options = nativeOnly
+                static member Create (all: string, ?themeType: HighlightStyle.Define.Options.ThemeType) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (all: Glutinum.StyleMod.StyleSpec, ?themeType: HighlightStyle.define__.options.themeType) : options = nativeOnly
+                static member Create (all: Glutinum.StyleMod.StyleSpec, ?themeType: HighlightStyle.Define.Options.ThemeType) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (scope: CodemirrorLanguage.Language, ?themeType: HighlightStyle.define__.options.themeType) : options = nativeOnly
+                static member Create (scope: CodemirrorLanguage.Language, ?themeType: HighlightStyle.Define.Options.ThemeType) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (scope: CodemirrorLanguage.Language, all: string, ?themeType: HighlightStyle.define__.options.themeType) : options = nativeOnly
+                static member Create (scope: CodemirrorLanguage.Language, all: string, ?themeType: HighlightStyle.Define.Options.ThemeType) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (scope: CodemirrorLanguage.Language, all: Glutinum.StyleMod.StyleSpec, ?themeType: HighlightStyle.define__.options.themeType) : options = nativeOnly
+                static member Create (scope: CodemirrorLanguage.Language, all: Glutinum.StyleMod.StyleSpec, ?themeType: HighlightStyle.Define.Options.ThemeType) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (scope: Glutinum.LezerCommon.NodeType, ?themeType: HighlightStyle.define__.options.themeType) : options = nativeOnly
+                static member Create (scope: Glutinum.LezerCommon.NodeType, ?themeType: HighlightStyle.Define.Options.ThemeType) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (scope: Glutinum.LezerCommon.NodeType, all: string, ?themeType: HighlightStyle.define__.options.themeType) : options = nativeOnly
+                static member Create (scope: Glutinum.LezerCommon.NodeType, all: string, ?themeType: HighlightStyle.Define.Options.ThemeType) : Options = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (scope: Glutinum.LezerCommon.NodeType, all: Glutinum.StyleMod.StyleSpec, ?themeType: HighlightStyle.define__.options.themeType) : options = nativeOnly
+                static member Create (scope: Glutinum.LezerCommon.NodeType, all: Glutinum.StyleMod.StyleSpec, ?themeType: HighlightStyle.Define.Options.ThemeType) : Options = nativeOnly
 
-            module options =
+            module Options =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type themeType =
+                type ThemeType =
                     | dark
                     | light
 
     module Config =
 
-        type renderMatch =
+        type RenderMatch =
             delegate of ``match``: CodemirrorLanguage.MatchResult * state: Glutinum.CodemirrorState.EditorState -> ResizeArray<Glutinum.CodemirrorState.Range<Glutinum.CodemirrorView.Decoration>>
 
     module MatchResult =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type start =
+        type Start =
             abstract member from: float with get, set
             abstract member ``to``: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (from: float, ``to``: float) : start = nativeOnly
+            static member Create (from: float, ``to``: float) : Start = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type ``end`` =
+        type End =
             abstract member from: float with get, set
             abstract member ``to``: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (from: float, ``to``: float) : ``end`` = nativeOnly
+            static member Create (from: float, ``to``: float) : End = nativeOnly
 
     module StreamParser =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type tokenTable =
+        type TokenTable =
             [<EmitIndexer>]
             abstract member Item: name: string -> U2<Glutinum.LezerHighlight.Tag, ResizeArray<Glutinum.LezerHighlight.Tag>> with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * U2<Glutinum.LezerHighlight.Tag, ResizeArray<Glutinum.LezerHighlight.Tag>>>) : tokenTable = nativeOnly
+            static member Create (entries: seq<string * U2<Glutinum.LezerHighlight.Tag, ResizeArray<Glutinum.LezerHighlight.Tag>>>) : TokenTable = nativeOnly
 
     module Exports =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type defineLanguageFacet__ =
+        type DefineLanguageFacet =
             [<EmitIndexer>]
             abstract member Item: name: string -> obj with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * obj>) : defineLanguageFacet__ = nativeOnly
+            static member Create (entries: seq<string * obj>) : DefineLanguageFacet = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type foldInside__ =
+        type FoldInside =
             abstract member from: float with get, set
             abstract member ``to``: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (from: float, ``to``: float) : foldInside__ = nativeOnly
+            static member Create (from: float, ``to``: float) : FoldInside = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type foldable__ =
+        type Foldable =
             abstract member from: float with get, set
             abstract member ``to``: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (from: float, ``to``: float) : foldable__ = nativeOnly
+            static member Create (from: float, ``to``: float) : Foldable = nativeOnly
 
-        module languageDataProp__ =
+        module LanguageDataProp =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -1391,15 +1391,15 @@ module CodemirrorLanguage =
                     [<Emit("Object.fromEntries($0)")>]
                     static member Create (entries: seq<string * obj>) : Item = nativeOnly
 
-        module defineLanguageFacet__ =
+        module DefineLanguageFacet =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type baseData =
+            type BaseData =
                 [<EmitIndexer>]
                 abstract member Item: name: string -> obj with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * obj>) : baseData = nativeOnly
+                static member Create (entries: seq<string * obj>) : BaseData = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -1409,7 +1409,7 @@ module CodemirrorLanguage =
                 [<Emit("Object.fromEntries($0)")>]
                 static member Create (entries: seq<string * obj>) : Item = nativeOnly
 
-        module indentService__ =
+        module IndentService =
 
             type Type =
                 delegate of context: CodemirrorLanguage.IndentContext * pos: float -> float option
@@ -1419,31 +1419,31 @@ module CodemirrorLanguage =
                 type Item =
                     delegate of context: CodemirrorLanguage.IndentContext * pos: float -> float option
 
-        module delimitedIndent__ =
+        module DelimitedIndent =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type arg0 =
+            type Arg0 =
                 abstract member closing: string with get, set
                 abstract member align: bool option with get, set
                 abstract member units: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (closing: string, ?align: bool, ?units: float) : arg0 = nativeOnly
+                static member Create (closing: string, ?align: bool, ?units: float) : Arg0 = nativeOnly
 
-        module continuedIndent__ =
+        module ContinuedIndent =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type arg0 =
+            type Arg0 =
                 abstract member except: RegExp option with get, set
                 abstract member units: float option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?except: RegExp, ?units: float) : arg0 = nativeOnly
+                static member Create (?except: RegExp, ?units: float) : Arg0 = nativeOnly
 
-        module foldService__ =
+        module FoldService =
 
             type Type =
-                delegate of state: Glutinum.CodemirrorState.EditorState * lineStart: float * lineEnd: float -> Exports.foldService__.Type.ReturnType option
+                delegate of state: Glutinum.CodemirrorState.EditorState * lineStart: float * lineEnd: float -> Exports.FoldService.Type.ReturnType option
 
             module Type =
 
@@ -1456,7 +1456,7 @@ module CodemirrorLanguage =
                     static member Create (from: float, ``to``: float) : ReturnType = nativeOnly
 
                 type Item =
-                    delegate of state: Glutinum.CodemirrorState.EditorState * lineStart: float * lineEnd: float -> Exports.foldService__.Type.Item.ReturnType option
+                    delegate of state: Glutinum.CodemirrorState.EditorState * lineStart: float * lineEnd: float -> Exports.FoldService.Type.Item.ReturnType option
 
                 module Item =
 
@@ -1468,10 +1468,10 @@ module CodemirrorLanguage =
                         [<ParamObject; Emit("$0")>]
                         static member Create (from: float, ``to``: float) : ReturnType = nativeOnly
 
-        module foldNodeProp__ =
+        module FoldNodeProp =
 
             type Type =
-                delegate of node: Glutinum.LezerCommon.SyntaxNode * state: Glutinum.CodemirrorState.EditorState -> Exports.foldNodeProp__.Type.ReturnType option
+                delegate of node: Glutinum.LezerCommon.SyntaxNode * state: Glutinum.CodemirrorState.EditorState -> Exports.FoldNodeProp.Type.ReturnType option
 
             module Type =
 
@@ -1483,31 +1483,31 @@ module CodemirrorLanguage =
                     [<ParamObject; Emit("$0")>]
                     static member Create (from: float, ``to``: float) : ReturnType = nativeOnly
 
-        module syntaxHighlighting__ =
+        module SyntaxHighlighting =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// When enabled, this marks the highlighter as a fallback, which
                 /// only takes effect if no other highlighters are registered.
                 /// </summary>
                 abstract member fallback: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (fallback: bool) : options = nativeOnly
+                static member Create (fallback: bool) : Options = nativeOnly
 
-        module matchBrackets__ =
+        module MatchBrackets =
 
             [<RequireQualifiedAccess>]
-            type dir =
+            type Dir =
                 | _MINUS_1 = -1
                 | ``1`` = 1
 
-        module bidiIsolates__ =
+        module BidiIsolates =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// By default, isolating elements are only added when the editor
                 /// direction isn't uniformly left-to-right, or if it is, on lines
@@ -1516,23 +1516,23 @@ module CodemirrorLanguage =
                 /// </summary>
                 abstract member alwaysIsolate: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?alwaysIsolate: bool) : options = nativeOnly
+                static member Create (?alwaysIsolate: bool) : Options = nativeOnly
 
         module Language =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type data =
+            type Data =
                 [<EmitIndexer>]
                 abstract member Item: name: string -> obj with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * obj>) : data = nativeOnly
+                static member Create (entries: seq<string * obj>) : Data = nativeOnly
 
         module IndentContext =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 /// <summary>
                 /// Override line indentations provided to the indentation
                 /// helper function, which is useful when implementing region
@@ -1556,7 +1556,7 @@ module CodemirrorLanguage =
                 /// </summary>
                 abstract member simulateDoubleBreak: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?overrideIndentation: (float -> float), ?simulateBreak: float, ?simulateDoubleBreak: bool) : options = nativeOnly
+                static member Create (?overrideIndentation: (float -> float), ?simulateBreak: float, ?simulateDoubleBreak: bool) : Options = nativeOnly
 
 module CodemirrorStreamparser =
 
@@ -1736,7 +1736,7 @@ module CodemirrorStreamparser =
         /// This notifies the parser of a blank line in the input. It can
         /// update its state here if it needs to.
         /// </summary>
-        abstract member blankLine: StreamParser.blankLine option with get, set
+        abstract member blankLine: StreamParser.BlankLine option with get, set
         /// <summary>
         /// Copy a given state. By default, a shallow object copy is done
         /// which also copies arrays held at the top level of the object.
@@ -1746,12 +1746,12 @@ module CodemirrorStreamparser =
         /// Compute automatic indentation for the line that starts with the
         /// given state and text.
         /// </summary>
-        abstract member indent: StreamParser.indent option with get, set
+        abstract member indent: StreamParser.Indent option with get, set
         /// <summary>
         /// Default [language data](https://codemirror.net/6/docs/ref/#state.EditorState.languageDataAt) to
         /// attach to this language.
         /// </summary>
-        abstract member languageData: StreamParser.languageData option with get, set
+        abstract member languageData: StreamParser.LanguageData option with get, set
         /// <summary>
         /// By default, adjacent tokens of the same type are merged in the
         /// output tree. Set this to false to disable that.
@@ -1760,28 +1760,28 @@ module CodemirrorStreamparser =
 
     module StreamParser =
 
-        type blankLine =
+        type BlankLine =
             delegate of state: obj * indentUnit: float -> unit
 
-        type indent =
-            delegate of state: obj * textAfter: string * context: StreamParser.indent.context -> float option
+        type Indent =
+            delegate of state: obj * textAfter: string * context: StreamParser.Indent.Context -> float option
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type languageData =
+        type LanguageData =
             [<EmitIndexer>]
             abstract member Item: name: string -> obj with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * obj>) : languageData = nativeOnly
+            static member Create (entries: seq<string * obj>) : LanguageData = nativeOnly
 
-        module indent =
+        module Indent =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type context =
+            type Context =
                 abstract member unit: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (unit: float) : context = nativeOnly
+                static member Create (unit: float) : Context = nativeOnly
 
 module LezerLr =
 
@@ -1804,12 +1804,12 @@ module LezerLr =
         /// one.
         /// </summary>
         [<Import("ExternalTokenizer", "@lezer/lr"); EmitConstructor>]
-        static member ExternalTokenizer (token: Exports.ExternalTokenizer.token, ?options: LezerLr.ExternalOptions) : ExternalTokenizer = nativeOnly
+        static member ExternalTokenizer (token: Exports.ExternalTokenizer.Token, ?options: LezerLr.ExternalOptions) : ExternalTokenizer = nativeOnly
         /// <summary>
         /// Define a context tracker.
         /// </summary>
         [<Import("ContextTracker", "@lezer/lr"); EmitConstructor>]
-        static member ContextTracker<'T> (spec: Exports.ContextTracker.spec<'T>) : ContextTracker<'T> = nativeOnly
+        static member ContextTracker<'T> (spec: Exports.ContextTracker.Spec<'T>) : ContextTracker<'T> = nativeOnly
         [<Import("LRParser", "@lezer/lr"); EmitConstructor>]
         static member LRParser () : LRParser = nativeOnly
 
@@ -1997,11 +1997,11 @@ module LezerLr =
         /// <summary>
         /// Replace the given external tokenizers with new ones.
         /// </summary>
-        abstract member tokenizers: ResizeArray<ParserConfig.tokenizers.Item> option with get, set
+        abstract member tokenizers: ResizeArray<ParserConfig.Tokenizers.Item> option with get, set
         /// <summary>
         /// Replace external specializers with new ones.
         /// </summary>
-        abstract member specializers: ResizeArray<ParserConfig.specializers.Item> option with get, set
+        abstract member specializers: ResizeArray<ParserConfig.Specializers.Item> option with get, set
         /// <summary>
         /// Replace the context tracker with a new one.
         /// </summary>
@@ -2024,7 +2024,7 @@ module LezerLr =
         /// </summary>
         abstract member bufferLength: float option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?props: ResizeArray<Glutinum.LezerCommon.NodePropSource>, ?top: string, ?dialect: string, ?tokenizers: ResizeArray<ParserConfig.tokenizers.Item>, ?specializers: ResizeArray<ParserConfig.specializers.Item>, ?contextTracker: LezerLr.ContextTracker<obj>, ?strict: bool, ?wrap: Glutinum.LezerCommon.ParseWrapper, ?bufferLength: float) : ParserConfig = nativeOnly
+        static member Create (?props: ResizeArray<Glutinum.LezerCommon.NodePropSource>, ?top: string, ?dialect: string, ?tokenizers: ResizeArray<ParserConfig.Tokenizers.Item>, ?specializers: ResizeArray<ParserConfig.Specializers.Item>, ?contextTracker: LezerLr.ContextTracker<obj>, ?strict: bool, ?wrap: Glutinum.LezerCommon.ParseWrapper, ?bufferLength: float) : ParserConfig = nativeOnly
 
     /// <summary>
     /// Holds the parse tables for a given grammar, as generated by
@@ -2045,7 +2045,7 @@ module LezerLr =
         /// parser implementations must implement. Called by <c>startParse</c>,
         /// with the optional arguments resolved.
         /// </summary>
-        abstract member createParse: input: Glutinum.LezerCommon.Input * fragments: ResizeArray<Glutinum.LezerCommon.TreeFragment> * ranges: ResizeArray<LRParser.createParse.ranges.Item> -> Glutinum.LezerCommon.PartialParse
+        abstract member createParse: input: Glutinum.LezerCommon.Input * fragments: ResizeArray<Glutinum.LezerCommon.TreeFragment> * ranges: ResizeArray<LRParser.CreateParse.Ranges.Item> -> Glutinum.LezerCommon.PartialParse
         /// <summary>
         /// Configure the parser. Returns a new parser instance that has the
         /// given settings modified. Settings not provided in <c>config</c> are
@@ -2077,7 +2077,7 @@ module LezerLr =
 
     module ParserConfig =
 
-        module tokenizers =
+        module Tokenizers =
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -2087,29 +2087,29 @@ module LezerLr =
                 [<ParamObject; Emit("$0")>]
                 static member Create (from: LezerLr.ExternalTokenizer, ``to``: LezerLr.ExternalTokenizer) : Item = nativeOnly
 
-        module specializers =
+        module Specializers =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Item =
-                abstract member from: ParserConfig.specializers.Item.from with get, set
-                abstract member ``to``: ParserConfig.specializers.Item.``to`` with get, set
+                abstract member from: ParserConfig.Specializers.Item.From with get, set
+                abstract member ``to``: ParserConfig.Specializers.Item.To with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (from: ParserConfig.specializers.Item.from, ``to``: ParserConfig.specializers.Item.``to``) : Item = nativeOnly
+                static member Create (from: ParserConfig.Specializers.Item.From, ``to``: ParserConfig.Specializers.Item.To) : Item = nativeOnly
 
             module Item =
 
-                type from =
+                type From =
                     delegate of value: string * stack: LezerLr.Stack -> float
 
-                type ``to`` =
+                type To =
                     delegate of value: string * stack: LezerLr.Stack -> float
 
     module LRParser =
 
-        module createParse =
+        module CreateParse =
 
-            module ranges =
+            module Ranges =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -2123,14 +2123,14 @@ module LezerLr =
 
         module ExternalTokenizer =
 
-            type token =
+            type Token =
                 delegate of input: LezerLr.InputStream * stack: LezerLr.Stack -> unit
 
         module ContextTracker =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type spec<'T> =
+            type Spec<'T> =
                 /// <summary>
                 /// The initial value of the context at the start of the parse.
                 /// </summary>
@@ -2140,16 +2140,16 @@ module LezerLr =
                 /// [shift](https://en.wikipedia.org/wiki/LR_parser#Shift_and_reduce_actions)
                 /// action.
                 /// </summary>
-                abstract member shift: Exports.ContextTracker.spec.shift option with get, set
+                abstract member shift: Exports.ContextTracker.Spec.Shift option with get, set
                 /// <summary>
                 /// Update the context when the parser executes a reduce action.
                 /// </summary>
-                abstract member reduce: Exports.ContextTracker.spec.reduce option with get, set
+                abstract member reduce: Exports.ContextTracker.Spec.Reduce option with get, set
                 /// <summary>
                 /// Update the context when the parser reuses a node from a tree
                 /// fragment.
                 /// </summary>
-                abstract member reuse: Exports.ContextTracker.spec.reuse option with get, set
+                abstract member reuse: Exports.ContextTracker.Spec.Reuse option with get, set
                 /// <summary>
                 /// Reduce a context value to a number (for cheap storage and
                 /// comparison). Only needed for strict contexts.
@@ -2163,24 +2163,24 @@ module LezerLr =
                 /// </summary>
                 abstract member strict: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (start: 'T, ?shift: Exports.ContextTracker.spec.shift_1<'T>, ?reduce: Exports.ContextTracker.spec.reduce_1<'T>, ?reuse: Exports.ContextTracker.spec.reuse_1<'T>, ?hash: ('T -> float), ?strict: bool) : spec<'T> = nativeOnly
+                static member Create (start: 'T, ?shift: Exports.ContextTracker.Spec.Shift_1<'T>, ?reduce: Exports.ContextTracker.Spec.Reduce_1<'T>, ?reuse: Exports.ContextTracker.Spec.Reuse_1<'T>, ?hash: ('T -> float), ?strict: bool) : Spec<'T> = nativeOnly
 
-            module spec =
+            module Spec =
 
-                type shift =
+                type Shift =
                     delegate of context: obj * term: float * stack: LezerLr.Stack * input: LezerLr.InputStream -> obj
 
-                type reduce =
+                type Reduce =
                     delegate of context: obj * term: float * stack: LezerLr.Stack * input: LezerLr.InputStream -> obj
 
-                type reuse =
+                type Reuse =
                     delegate of context: obj * node: Glutinum.LezerCommon.Tree * stack: LezerLr.Stack * input: LezerLr.InputStream -> obj
 
-                type shift_1<'T> =
+                type Shift_1<'T> =
                     delegate of context: 'T * term: float * stack: LezerLr.Stack * input: LezerLr.InputStream -> 'T
 
-                type reduce_1<'T> =
+                type Reduce_1<'T> =
                     delegate of context: 'T * term: float * stack: LezerLr.Stack * input: LezerLr.InputStream -> 'T
 
-                type reuse_1<'T> =
+                type Reuse_1<'T> =
                     delegate of context: 'T * node: Glutinum.LezerCommon.Tree * stack: LezerLr.Stack * input: LezerLr.InputStream -> 'T
