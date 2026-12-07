@@ -75,6 +75,46 @@ let main _ =
                                 }
                             )
                     )
+
+                    testAsync (
+                        "expect gives the matchers of the value",
+                        fun _ ->
+                            withPage (fun page ->
+                                async {
+                                    let expect = Playwright.test.Exports.expect
+
+                                    do!
+                                        Async.AwaitPromise(
+                                            expect.Invoke(page.locator "h1").toBeVisible ()
+                                        )
+
+                                    do!
+                                        Async.AwaitPromise(
+                                            expect.Invoke(page.locator "#out").not.toBeVisible ()
+                                        )
+
+                                    do! Async.AwaitPromise(expect.Invoke(page).toHaveTitle "Fable")
+                                    expect.Invoke(42).toBe 42
+                                    expect.Invoke("Fable").not.toBe "Glutinum"
+
+                                    do!
+                                        Async.AwaitPromise(
+                                            expect
+                                                .Invoke(JS.Constructors.Promise.resolve 3)
+                                                .resolves.not.toBe
+                                                0
+                                        )
+
+                                    do!
+                                        Async.AwaitPromise(
+                                            expect
+                                                .Invoke(JS.Constructors.Promise.reject "boom")
+                                                .rejects.not.toBe
+                                                "fine"
+                                        )
+                                }
+                            )
+                    )
                 ]
             )
         ]

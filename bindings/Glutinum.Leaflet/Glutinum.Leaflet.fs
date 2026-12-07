@@ -3205,9 +3205,9 @@ module Leaflet =
         abstract member getTooltip: unit -> Leaflet.Tooltip option
         abstract member onAdd: map: Leaflet.Map -> Layer
         abstract member onRemove: map: Leaflet.Map -> Layer
-        abstract member getEvents: unit -> Layer.GetEvents
-        abstract member getAttribution: unit -> string option
-        abstract member beforeAdd: map: Leaflet.Map -> Layer
+        abstract member getEvents: (unit -> Layer.GetEvents) option with get, set
+        abstract member getAttribution: (unit -> string option) option with get, set
+        abstract member beforeAdd: (Leaflet.Map -> Layer) option with get, set
         abstract member options: Leaflet.LayerOptions with get, set
 
     [<AllowNullLiteral>]
@@ -3915,7 +3915,7 @@ module Leaflet =
         /// A Function that will be used for converting GeoJSON coordinates to LatLngs.
         /// The default is the coordsToLatLng static method.
         /// </summary>
-        abstract member coordsToLatLng: (float * float -> Leaflet.LatLng) option with get, set
+        abstract member coordsToLatLng: (U2<float * float, float * float * float> -> Leaflet.LatLng) option with get, set
         /// <summary>
         /// Whether default Markers for "Point" type Features inherit from group options.
         /// </summary>
@@ -4124,8 +4124,8 @@ module Leaflet =
         abstract member getContainer: unit -> Glutinum.Web.HTMLElement option
         abstract member addTo: map: Leaflet.Map -> Control<'Options>
         abstract member remove: unit -> Control<'Options>
-        abstract member onAdd: map: Leaflet.Map -> Glutinum.Web.HTMLElement
-        abstract member onRemove: map: Leaflet.Map -> unit
+        abstract member onAdd: (Leaflet.Map -> Glutinum.Web.HTMLElement) option with get, set
+        abstract member onRemove: (Leaflet.Map -> unit) option with get, set
         abstract member options: 'Options with get, set
 
     type Control =
@@ -4470,8 +4470,8 @@ module Leaflet =
         abstract member enable: unit -> Handler
         abstract member disable: unit -> Handler
         abstract member enabled: unit -> bool
-        abstract member addHooks: unit -> unit
-        abstract member removeHooks: unit -> unit
+        abstract member addHooks: (unit -> unit) option with get, set
+        abstract member removeHooks: (unit -> unit) option with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]

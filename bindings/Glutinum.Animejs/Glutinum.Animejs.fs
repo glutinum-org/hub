@@ -906,7 +906,7 @@ module Animejs =
     /// /**
     /// </summary>
     type AnimeJSWindow =
-        Glutinum.Web.Window option
+        AnimeJSWindow.Value option
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -3799,8 +3799,13 @@ module Animejs =
         [<ParamObject; Emit("$0")>]
         static member Create (?text: U2<string, ScrambleTextParams.Text.U2.Case2>, ?chars: U2<string, ScrambleTextParams.Chars.U2.Case2>, ?ease: Animejs.EasingParam, ?from: ScrambleTextParams.From, ?reversed: bool, ?cursor: U3<bool, float, string>, ?perturbation: float, ?seed: float, ?``override``: U2<bool, string>, ?revealRate: float, ?settleDuration: float, ?settleRate: float, ?duration: U2<float, ScrambleTextParams.Duration.U2.Case2>, ?revealDelay: U2<float, ScrambleTextParams.RevealDelay.U2.Case2>, ?delay: U2<float, ScrambleTextParams.Delay.U2.Case2>, ?onChange: ScrambleTextParams.OnChange) : ScrambleTextParams = nativeOnly
 
+    [<AllowNullLiteral>]
+    [<Interface>]
     type DrawableSVGGeometry =
-        obj
+        inherit Glutinum.Web.SVGGeometryElement
+        [<Emit("$0.setAttribute('draw',$1...)")>]
+        abstract member setAttribute_draw: value: string -> unit
+        abstract member draw: string with get, set
 
     type UtilityFunction =
         delegate of [<ParamArray>] args: obj [] -> U2<float, string>
@@ -6082,6 +6087,14 @@ module Animejs =
         type Animations =
             [<EmitIndexer>]
             abstract member Item: key: string -> Animejs.JSAnimation with get, set
+
+    module AnimeJSWindow =
+
+        [<AllowNullLiteral>]
+        [<Interface>]
+        type Value =
+            inherit Glutinum.Web.Window
+            abstract member AnimeJS: ResizeArray<obj> with get, set
 
     module Draggable =
 

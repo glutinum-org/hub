@@ -10717,8 +10717,130 @@ module Playwright =
                 [<ParamObject; Emit("$0")>]
                 static member Create (?outputFolder: string, ?``open``: Playwright.types.test.HtmlReporterOptions.Open, ?host: string, ?port: float, ?attachmentsBaseURL: string, ?title: string, ?noSnippets: bool, ?noCopyPrompt: bool, ?doNotInlineAssets: bool, ?mergeFiles: bool) : HtmlReporterOptions = nativeOnly
 
+            [<RequireQualifiedAccess>]
+            [<Erase>]
             type ReporterDescription =
-                obj
+                | Case1 of ResizeArray<string>
+                | Case2 of string * Playwright.types.test.BlobReporterOptions
+                | Case3 of string * Playwright.types.test.DotReporterOptions
+                | Case4 of string * Playwright.types.test.LineReporterOptions
+                | Case5 of string * Playwright.types.test.ListReporterOptions
+                | Case6 of string * Playwright.types.test.GitHubReporterOptions
+                | Case7 of string * Playwright.types.test.JUnitReporterOptions
+                | Case8 of string * Playwright.types.test.JsonReporterOptions
+                | Case9 of string * Playwright.types.test.PerfettoReporterOptions
+                | Case10 of string * Playwright.types.test.HtmlReporterOptions
+                | Case11 of string * obj
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: ResizeArray<string>) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: ResizeArray<string>) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: string * Playwright.types.test.BlobReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: string * Playwright.types.test.BlobReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: string * Playwright.types.test.DotReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: string * Playwright.types.test.DotReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: string * Playwright.types.test.LineReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: string * Playwright.types.test.LineReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: string * Playwright.types.test.ListReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: string * Playwright.types.test.ListReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: string * Playwright.types.test.GitHubReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: string * Playwright.types.test.GitHubReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: string * Playwright.types.test.JUnitReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: string * Playwright.types.test.JUnitReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: string * Playwright.types.test.JsonReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: string * Playwright.types.test.JsonReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: string * Playwright.types.test.PerfettoReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: string * Playwright.types.test.PerfettoReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: string * Playwright.types.test.HtmlReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: string * Playwright.types.test.HtmlReporterOptions) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: string * obj) : ReporterDescription = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: string * obj) : ReporterDescription = nativeOnly
+
+                /// Unchecked, the value as <c>Case1</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase1: ResizeArray<string> = nativeOnly
+
+                /// Unchecked, the value as <c>Case2</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase2: string * Playwright.types.test.BlobReporterOptions = nativeOnly
+
+                /// Unchecked, the value as <c>Case3</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase3: string * Playwright.types.test.DotReporterOptions = nativeOnly
+
+                /// Unchecked, the value as <c>Case4</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase4: string * Playwright.types.test.LineReporterOptions = nativeOnly
+
+                /// Unchecked, the value as <c>Case5</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase5: string * Playwright.types.test.ListReporterOptions = nativeOnly
+
+                /// Unchecked, the value as <c>Case6</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase6: string * Playwright.types.test.GitHubReporterOptions = nativeOnly
+
+                /// Unchecked, the value as <c>Case7</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase7: string * Playwright.types.test.JUnitReporterOptions = nativeOnly
+
+                /// Unchecked, the value as <c>Case8</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase8: string * Playwright.types.test.JsonReporterOptions = nativeOnly
+
+                /// Unchecked, the value as <c>Case9</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase9: string * Playwright.types.test.PerfettoReporterOptions = nativeOnly
+
+                /// Unchecked, the value as <c>Case10</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase10: string * Playwright.types.test.HtmlReporterOptions = nativeOnly
+
+                /// Unchecked, the value as <c>Case11</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase11: string * obj = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -17805,7 +17927,13 @@ module Playwright =
                 /// </param>
                 abstract member stringMatching: sample: RegExp -> Playwright.types.test.AsymmetricMatcher
                 [<Emit("$0($1...)")>]
-                abstract member Invoke<'T>: actual: 'T * ?messageOrOptions: U2<string, Playwright.types.test.Expect.Invoke.MessageOrOptions.U2.Case2> -> Playwright.types.test.MakeMatchers<unit, 'T, 'ExtendedMatchers>
+                abstract member Invoke: actual: PlaywrightCore.Page * ?messageOrOptions: U2<string, Playwright.types.test.Expect.Invoke.MessageOrOptions.U2.Case2> -> Playwright.types.test.MakeMatchers.OfPage
+                [<Emit("$0($1...)")>]
+                abstract member Invoke: actual: PlaywrightCore.Locator * ?messageOrOptions: U2<string, Playwright.types.test.Expect.Invoke.MessageOrOptions.U2.Case2> -> Playwright.types.test.MakeMatchers.OfLocator
+                [<Emit("$0($1...)")>]
+                abstract member Invoke: actual: PlaywrightCore.APIResponse * ?messageOrOptions: U2<string, Playwright.types.test.Expect.Invoke.MessageOrOptions.U2.Case2> -> Playwright.types.test.MakeMatchers.OfAPIResponseAny
+                [<Emit("$0($1...)")>]
+                abstract member Invoke<'T>: actual: 'T * ?messageOrOptions: U2<string, Playwright.types.test.Expect.Invoke.MessageOrOptions.U2.Case2> -> Playwright.types.test.MakeMatchers.OfUnknown
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -33765,6 +33893,166 @@ module Playwright =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> obj with get, set
 
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type PickOfPromise =
+                    /// <summary>
+                    /// Compares value with
+                    /// [<c>expected</c>](https://playwright.dev/docs/api/class-genericassertions#generic-assertions-to-be-option-expected) by
+                    /// calling <c>Object.is</c>. This method compares objects by reference instead of their contents, similarly to the strict
+                    /// equality operator <c>===</c>.
+                    ///
+                    /// **Usage**
+                    ///
+                    /// <code lang="js">
+                    /// const value = { prop: 1 };
+                    /// expect(value).toBe(value);
+                    /// expect(value).not.toBe({});
+                    /// expect(value.prop).toBe(1);
+                    /// </code>
+                    /// </summary>
+                    /// <param name="expected">
+                    /// Expected value.
+                    /// </param>
+                    abstract member toBe: expected: obj -> JS.Promise<unit>
+                    /// <summary>
+                    /// Ensures that value is not <c>undefined</c>.
+                    ///
+                    /// **Usage**
+                    ///
+                    /// <code lang="js">
+                    /// const value = null;
+                    /// expect(value).toBeDefined();
+                    /// </code>
+                    /// </summary>
+                    abstract member toBeDefined: unit -> JS.Promise<unit>
+                    /// <summary>
+                    /// Ensures that value is false in a boolean context, one of <c>false</c>, <c>0</c>, <c>''</c>, <c>null</c>, <c>undefined</c> or <c>NaN</c>. Use this
+                    /// method when you don't care about the specific value.
+                    ///
+                    /// **Usage**
+                    ///
+                    /// <code lang="js">
+                    /// const value = null;
+                    /// expect(value).toBeFalsy();
+                    /// </code>
+                    /// </summary>
+                    abstract member toBeFalsy: unit -> JS.Promise<unit>
+                    /// <summary>
+                    /// Ensures that value is <c>null</c>.
+                    ///
+                    /// **Usage**
+                    ///
+                    /// <code lang="js">
+                    /// const value = null;
+                    /// expect(value).toBeNull();
+                    /// </code>
+                    /// </summary>
+                    abstract member toBeNull: unit -> JS.Promise<unit>
+                    /// <summary>
+                    /// Ensures that value is true in a boolean context, **anything but** <c>false</c>, <c>0</c>, <c>''</c>, <c>null</c>, <c>undefined</c> or <c>NaN</c>.
+                    /// Use this method when you don't care about the specific value.
+                    ///
+                    /// **Usage**
+                    ///
+                    /// <code lang="js">
+                    /// const value = { example: 'value' };
+                    /// expect(value).toBeTruthy();
+                    /// </code>
+                    /// </summary>
+                    abstract member toBeTruthy: unit -> JS.Promise<unit>
+                    /// <summary>
+                    /// Ensures that value is <c>undefined</c>.
+                    ///
+                    /// **Usage**
+                    ///
+                    /// <code lang="js">
+                    /// const value = undefined;
+                    /// expect(value).toBeUndefined();
+                    /// </code>
+                    /// </summary>
+                    abstract member toBeUndefined: unit -> JS.Promise<unit>
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type Pick =
+                    /// <summary>
+                    /// Compares value with
+                    /// [<c>expected</c>](https://playwright.dev/docs/api/class-genericassertions#generic-assertions-to-be-option-expected) by
+                    /// calling <c>Object.is</c>. This method compares objects by reference instead of their contents, similarly to the strict
+                    /// equality operator <c>===</c>.
+                    ///
+                    /// **Usage**
+                    ///
+                    /// <code lang="js">
+                    /// const value = { prop: 1 };
+                    /// expect(value).toBe(value);
+                    /// expect(value).not.toBe({});
+                    /// expect(value.prop).toBe(1);
+                    /// </code>
+                    /// </summary>
+                    /// <param name="expected">
+                    /// Expected value.
+                    /// </param>
+                    abstract member toBe: expected: obj -> unit
+                    /// <summary>
+                    /// Ensures that value is not <c>undefined</c>.
+                    ///
+                    /// **Usage**
+                    ///
+                    /// <code lang="js">
+                    /// const value = null;
+                    /// expect(value).toBeDefined();
+                    /// </code>
+                    /// </summary>
+                    abstract member toBeDefined: unit -> unit
+                    /// <summary>
+                    /// Ensures that value is false in a boolean context, one of <c>false</c>, <c>0</c>, <c>''</c>, <c>null</c>, <c>undefined</c> or <c>NaN</c>. Use this
+                    /// method when you don't care about the specific value.
+                    ///
+                    /// **Usage**
+                    ///
+                    /// <code lang="js">
+                    /// const value = null;
+                    /// expect(value).toBeFalsy();
+                    /// </code>
+                    /// </summary>
+                    abstract member toBeFalsy: unit -> unit
+                    /// <summary>
+                    /// Ensures that value is <c>null</c>.
+                    ///
+                    /// **Usage**
+                    ///
+                    /// <code lang="js">
+                    /// const value = null;
+                    /// expect(value).toBeNull();
+                    /// </code>
+                    /// </summary>
+                    abstract member toBeNull: unit -> unit
+                    /// <summary>
+                    /// Ensures that value is true in a boolean context, **anything but** <c>false</c>, <c>0</c>, <c>''</c>, <c>null</c>, <c>undefined</c> or <c>NaN</c>.
+                    /// Use this method when you don't care about the specific value.
+                    ///
+                    /// **Usage**
+                    ///
+                    /// <code lang="js">
+                    /// const value = { example: 'value' };
+                    /// expect(value).toBeTruthy();
+                    /// </code>
+                    /// </summary>
+                    abstract member toBeTruthy: unit -> unit
+                    /// <summary>
+                    /// Ensures that value is <c>undefined</c>.
+                    ///
+                    /// **Usage**
+                    ///
+                    /// <code lang="js">
+                    /// const value = undefined;
+                    /// expect(value).toBeUndefined();
+                    /// </code>
+                    /// </summary>
+                    abstract member toBeUndefined: unit -> unit
+
             module FunctionAssertions =
 
                 module ToPass =
@@ -34014,6 +34302,192 @@ module Playwright =
                                 abstract member message: string option with get, set
                                 [<ParamObject; Emit("$0")>]
                                 static member Create (?message: string) : Case2 = nativeOnly
+
+            module MakeMatchers =
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type OfPage =
+                    inherit Playwright.types.test.PageAssertions
+                    inherit Playwright.types.test.GenericAssertions.Pick
+                    /// <summary>
+                    /// If you know how to test something, <c>.not</c> lets you test its opposite.
+                    /// </summary>
+                    abstract member not: Playwright.types.test.MakeMatchers.OfPage with get, set
+                    /// <summary>
+                    /// Use resolves to unwrap the value of a fulfilled promise so any other
+                    /// matcher can be chained. If the promise is rejected the assertion fails.
+                    /// </summary>
+                    abstract member resolves: Playwright.types.test.MakeMatchers.OfPromisePage with get, set
+                    /// <summary>
+                    /// Unwraps the reason of a rejected promise so any other matcher can be chained.
+                    /// If the promise is fulfilled the assertion fails.
+                    /// </summary>
+                    abstract member rejects: Playwright.types.test.MakeMatchers.OfPromiseAny with get, set
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type OfPromisePage =
+                    inherit Playwright.types.test.PageAssertions
+                    inherit Playwright.types.test.GenericAssertions.PickOfPromise
+                    /// <summary>
+                    /// If you know how to test something, <c>.not</c> lets you test its opposite.
+                    /// </summary>
+                    abstract member not: Playwright.types.test.MakeMatchers.OfPromisePage with get, set
+                    /// <summary>
+                    /// Use resolves to unwrap the value of a fulfilled promise so any other
+                    /// matcher can be chained. If the promise is rejected the assertion fails.
+                    /// </summary>
+                    abstract member resolves: Playwright.types.test.MakeMatchers<JS.Promise<JS.Promise<unit>>, PlaywrightCore.Page, obj> with get, set
+                    /// <summary>
+                    /// Unwraps the reason of a rejected promise so any other matcher can be chained.
+                    /// If the promise is fulfilled the assertion fails.
+                    /// </summary>
+                    abstract member rejects: Playwright.types.test.MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type OfPromiseAny =
+                    inherit Playwright.types.test.PageAssertions
+                    inherit Playwright.types.test.LocatorAssertions
+                    inherit Playwright.types.test.APIResponseAssertions
+                    inherit Playwright.types.test.FunctionAssertions
+                    inherit Playwright.types.test.GenericAssertions<JS.Promise<unit>>
+                    inherit Playwright.types.test.SnapshotAssertions
+                    /// <summary>
+                    /// If you know how to test something, <c>.not</c> lets you test its opposite.
+                    /// </summary>
+                    abstract member not: Playwright.types.test.MakeMatchers.OfPromiseAny with get, set
+                    /// <summary>
+                    /// Use resolves to unwrap the value of a fulfilled promise so any other
+                    /// matcher can be chained. If the promise is rejected the assertion fails.
+                    /// </summary>
+                    abstract member resolves: Playwright.types.test.MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
+                    /// <summary>
+                    /// Unwraps the reason of a rejected promise so any other matcher can be chained.
+                    /// If the promise is fulfilled the assertion fails.
+                    /// </summary>
+                    abstract member rejects: Playwright.types.test.MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type OfLocator =
+                    inherit Playwright.types.test.LocatorAssertions
+                    inherit Playwright.types.test.GenericAssertions.Pick
+                    /// <summary>
+                    /// If you know how to test something, <c>.not</c> lets you test its opposite.
+                    /// </summary>
+                    abstract member not: Playwright.types.test.MakeMatchers.OfLocator with get, set
+                    /// <summary>
+                    /// Use resolves to unwrap the value of a fulfilled promise so any other
+                    /// matcher can be chained. If the promise is rejected the assertion fails.
+                    /// </summary>
+                    abstract member resolves: Playwright.types.test.MakeMatchers.OfPromiseLocator with get, set
+                    /// <summary>
+                    /// Unwraps the reason of a rejected promise so any other matcher can be chained.
+                    /// If the promise is fulfilled the assertion fails.
+                    /// </summary>
+                    abstract member rejects: Playwright.types.test.MakeMatchers.OfPromiseAny with get, set
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type OfPromiseLocator =
+                    inherit Playwright.types.test.LocatorAssertions
+                    inherit Playwright.types.test.GenericAssertions.PickOfPromise
+                    /// <summary>
+                    /// If you know how to test something, <c>.not</c> lets you test its opposite.
+                    /// </summary>
+                    abstract member not: Playwright.types.test.MakeMatchers.OfPromiseLocator with get, set
+                    /// <summary>
+                    /// Use resolves to unwrap the value of a fulfilled promise so any other
+                    /// matcher can be chained. If the promise is rejected the assertion fails.
+                    /// </summary>
+                    abstract member resolves: Playwright.types.test.MakeMatchers<JS.Promise<JS.Promise<unit>>, PlaywrightCore.Locator, obj> with get, set
+                    /// <summary>
+                    /// Unwraps the reason of a rejected promise so any other matcher can be chained.
+                    /// If the promise is fulfilled the assertion fails.
+                    /// </summary>
+                    abstract member rejects: Playwright.types.test.MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type OfAPIResponseAny =
+                    inherit Playwright.types.test.APIResponseAssertions
+                    inherit Playwright.types.test.GenericAssertions.Pick
+                    /// <summary>
+                    /// If you know how to test something, <c>.not</c> lets you test its opposite.
+                    /// </summary>
+                    abstract member not: Playwright.types.test.MakeMatchers.OfAPIResponseAny with get, set
+                    /// <summary>
+                    /// Use resolves to unwrap the value of a fulfilled promise so any other
+                    /// matcher can be chained. If the promise is rejected the assertion fails.
+                    /// </summary>
+                    abstract member resolves: Playwright.types.test.MakeMatchers.OfPromiseAPIResponseAny with get, set
+                    /// <summary>
+                    /// Unwraps the reason of a rejected promise so any other matcher can be chained.
+                    /// If the promise is fulfilled the assertion fails.
+                    /// </summary>
+                    abstract member rejects: Playwright.types.test.MakeMatchers.OfPromiseAny with get, set
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type OfPromiseAPIResponseAny =
+                    inherit Playwright.types.test.APIResponseAssertions
+                    inherit Playwright.types.test.GenericAssertions.PickOfPromise
+                    /// <summary>
+                    /// If you know how to test something, <c>.not</c> lets you test its opposite.
+                    /// </summary>
+                    abstract member not: Playwright.types.test.MakeMatchers.OfPromiseAPIResponseAny with get, set
+                    /// <summary>
+                    /// Use resolves to unwrap the value of a fulfilled promise so any other
+                    /// matcher can be chained. If the promise is rejected the assertion fails.
+                    /// </summary>
+                    abstract member resolves: Playwright.types.test.MakeMatchers<JS.Promise<JS.Promise<unit>>, PlaywrightCore.APIResponse<obj>, obj> with get, set
+                    /// <summary>
+                    /// Unwraps the reason of a rejected promise so any other matcher can be chained.
+                    /// If the promise is fulfilled the assertion fails.
+                    /// </summary>
+                    abstract member rejects: Playwright.types.test.MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type OfUnknown =
+                    inherit Playwright.types.test.GenericAssertions<unit>
+                    inherit Playwright.types.test.SnapshotAssertions
+                    /// <summary>
+                    /// If you know how to test something, <c>.not</c> lets you test its opposite.
+                    /// </summary>
+                    abstract member not: Playwright.types.test.MakeMatchers.OfUnknown with get, set
+                    /// <summary>
+                    /// Use resolves to unwrap the value of a fulfilled promise so any other
+                    /// matcher can be chained. If the promise is rejected the assertion fails.
+                    /// </summary>
+                    abstract member resolves: Playwright.types.test.MakeMatchers.OfPromiseUnknown with get, set
+                    /// <summary>
+                    /// Unwraps the reason of a rejected promise so any other matcher can be chained.
+                    /// If the promise is fulfilled the assertion fails.
+                    /// </summary>
+                    abstract member rejects: Playwright.types.test.MakeMatchers.OfPromiseAny with get, set
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type OfPromiseUnknown =
+                    inherit Playwright.types.test.GenericAssertions<JS.Promise<unit>>
+                    inherit Playwright.types.test.SnapshotAssertions
+                    /// <summary>
+                    /// If you know how to test something, <c>.not</c> lets you test its opposite.
+                    /// </summary>
+                    abstract member not: Playwright.types.test.MakeMatchers.OfPromiseUnknown with get, set
+                    /// <summary>
+                    /// Use resolves to unwrap the value of a fulfilled promise so any other
+                    /// matcher can be chained. If the promise is rejected the assertion fails.
+                    /// </summary>
+                    abstract member resolves: Playwright.types.test.MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
+                    /// <summary>
+                    /// Unwraps the reason of a rejected promise so any other matcher can be chained.
+                    /// If the promise is fulfilled the assertion fails.
+                    /// </summary>
+                    abstract member rejects: Playwright.types.test.MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
 
             module LocatorAssertions =
 
@@ -40596,52 +41070,10 @@ module Playwright =
                     delegate of error: Playwright.types.testReporter.TestError * ?workerInfo: Playwright.types.test.WorkerInfo -> unit
 
                 type OnStdErr =
-                    delegate of chunk: string * test: unit * result: unit -> unit
-
-                type OnStdErr_1 =
-                    delegate of chunk: string * test: unit * result: Playwright.types.testReporter.TestResult -> unit
-
-                type OnStdErr_2 =
-                    delegate of chunk: string * test: Playwright.types.testReporter.TestCase * result: unit -> unit
-
-                type OnStdErr_3 =
-                    delegate of chunk: string * test: Playwright.types.testReporter.TestCase * result: Playwright.types.testReporter.TestResult -> unit
-
-                type OnStdErr_4 =
-                    delegate of chunk: Glutinum.Node.Buffer * test: unit * result: unit -> unit
-
-                type OnStdErr_5 =
-                    delegate of chunk: Glutinum.Node.Buffer * test: unit * result: Playwright.types.testReporter.TestResult -> unit
-
-                type OnStdErr_6 =
-                    delegate of chunk: Glutinum.Node.Buffer * test: Playwright.types.testReporter.TestCase * result: unit -> unit
-
-                type OnStdErr_7 =
-                    delegate of chunk: Glutinum.Node.Buffer * test: Playwright.types.testReporter.TestCase * result: Playwright.types.testReporter.TestResult -> unit
+                    delegate of chunk: U2<string, Glutinum.Node.Buffer> * test: U2<unit, Playwright.types.testReporter.TestCase> * result: U2<unit, Playwright.types.testReporter.TestResult> -> unit
 
                 type OnStdOut =
-                    delegate of chunk: string * test: unit * result: unit -> unit
-
-                type OnStdOut_1 =
-                    delegate of chunk: string * test: unit * result: Playwright.types.testReporter.TestResult -> unit
-
-                type OnStdOut_2 =
-                    delegate of chunk: string * test: Playwright.types.testReporter.TestCase * result: unit -> unit
-
-                type OnStdOut_3 =
-                    delegate of chunk: string * test: Playwright.types.testReporter.TestCase * result: Playwright.types.testReporter.TestResult -> unit
-
-                type OnStdOut_4 =
-                    delegate of chunk: Glutinum.Node.Buffer * test: unit * result: unit -> unit
-
-                type OnStdOut_5 =
-                    delegate of chunk: Glutinum.Node.Buffer * test: unit * result: Playwright.types.testReporter.TestResult -> unit
-
-                type OnStdOut_6 =
-                    delegate of chunk: Glutinum.Node.Buffer * test: Playwright.types.testReporter.TestCase * result: unit -> unit
-
-                type OnStdOut_7 =
-                    delegate of chunk: Glutinum.Node.Buffer * test: Playwright.types.testReporter.TestCase * result: Playwright.types.testReporter.TestResult -> unit
+                    delegate of chunk: U2<string, Glutinum.Node.Buffer> * test: U2<unit, Playwright.types.testReporter.TestCase> * result: U2<unit, Playwright.types.testReporter.TestResult> -> unit
 
                 type OnStepBegin =
                     delegate of test: Playwright.types.testReporter.TestCase * result: Playwright.types.testReporter.TestResult * step: Playwright.types.testReporter.TestStep -> unit
