@@ -1,5 +1,5 @@
 ---
-last_commit_released: 97b273050c5da29eff0372a98dfa96113968b7f6
+last_commit_released: d113640b38ee75167fb31f2daa856a0b721f0482
 name: Glutinum.Playwright
 exclude:
   - tests/
@@ -10,6 +10,14 @@ exclude:
 All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 0.4.0 - 2026-12-07
+
+### 🚀 Features
+
+* Regenerate the bindings with Glutinum 1.0.0-beta.17 ([da492fb](https://github.com/glutinum-org/hub/commit/da492fb9c49af84eb06edf49e0fe9b4376c0692f))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/hub/compare/97b273050c5da29eff0372a98dfa96113968b7f6..d113640b38ee75167fb31f2daa856a0b721f0482)</small></strong>
 
 ## 0.3.0 - 2026-12-04
 
