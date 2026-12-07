@@ -12,162 +12,6 @@ module DateFns =
     [<AbstractClass>]
     [<Erase>]
     type Exports =
-        /// <remarks>
-        /// Throws:
-        /// -------
-        ///
-        /// <c>date</c> must not be Invalid Date
-        ///
-        /// <c>options.locale</c> must contain <c>localize</c> property
-        ///
-        /// <c>options.locale</c> must contain <c>formatLong</c> property
-        ///
-        /// use <c>yyyy</c> instead of <c>YYYY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
-        ///
-        /// use <c>yy</c> instead of <c>YY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
-        ///
-        /// use <c>d</c> instead of <c>D</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
-        ///
-        /// use <c>dd</c> instead of <c>DD</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
-        ///
-        /// format string contains an unescaped latin alphabet character
-        /// </remarks>
-        /// <example>
-        /// // Represent 11 February 2014 in middle-endian format:
-        /// const result = format(new Date(2014, 1, 11), 'MM/dd/yyyy')
-        /// //=> '02/11/2014'
-        /// </example>
-        /// <example>
-        /// // Represent 2 July 2014 in Esperanto:
-        /// import { eoLocale } from 'date-fns/locale/eo'
-        /// const result = format(new Date(2014, 6, 2), "do 'de' MMMM yyyy", {
-        ///   locale: eoLocale
-        /// })
-        /// //=> '2-a de julio 2014'
-        /// </example>
-        /// <example>
-        /// // Escape string by single quote characters:
-        /// const result = format(new Date(2014, 6, 2, 15), "h 'o''clock'")
-        /// //=> "3 o'clock"
-        /// </example>
-        /// <param name="date">
-        /// The original date
-        /// </param>
-        /// <param name="format">
-        /// The string of tokens
-        /// </param>
-        /// <param name="options">
-        /// An object with options
-        /// </param>
-        /// <returns>
-        /// The formatted date string
-        /// </returns>
-        [<Import("formatDate", "date-fns")>]
-        static member formatDate (date: Date, formatStr: string, ?options: DateFns.FormatOptions) : string = nativeOnly
-        /// <remarks>
-        /// Throws:
-        /// -------
-        ///
-        /// <c>date</c> must not be Invalid Date
-        ///
-        /// <c>options.locale</c> must contain <c>localize</c> property
-        ///
-        /// <c>options.locale</c> must contain <c>formatLong</c> property
-        ///
-        /// use <c>yyyy</c> instead of <c>YYYY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
-        ///
-        /// use <c>yy</c> instead of <c>YY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
-        ///
-        /// use <c>d</c> instead of <c>D</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
-        ///
-        /// use <c>dd</c> instead of <c>DD</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
-        ///
-        /// format string contains an unescaped latin alphabet character
-        /// </remarks>
-        /// <example>
-        /// // Represent 11 February 2014 in middle-endian format:
-        /// const result = format(new Date(2014, 1, 11), 'MM/dd/yyyy')
-        /// //=> '02/11/2014'
-        /// </example>
-        /// <example>
-        /// // Represent 2 July 2014 in Esperanto:
-        /// import { eoLocale } from 'date-fns/locale/eo'
-        /// const result = format(new Date(2014, 6, 2), "do 'de' MMMM yyyy", {
-        ///   locale: eoLocale
-        /// })
-        /// //=> '2-a de julio 2014'
-        /// </example>
-        /// <example>
-        /// // Escape string by single quote characters:
-        /// const result = format(new Date(2014, 6, 2, 15), "h 'o''clock'")
-        /// //=> "3 o'clock"
-        /// </example>
-        /// <param name="date">
-        /// The original date
-        /// </param>
-        /// <param name="format">
-        /// The string of tokens
-        /// </param>
-        /// <param name="options">
-        /// An object with options
-        /// </param>
-        /// <returns>
-        /// The formatted date string
-        /// </returns>
-        [<Import("formatDate", "date-fns")>]
-        static member formatDate (date: float, formatStr: string, ?options: DateFns.FormatOptions) : string = nativeOnly
-        /// <remarks>
-        /// Throws:
-        /// -------
-        ///
-        /// <c>date</c> must not be Invalid Date
-        ///
-        /// <c>options.locale</c> must contain <c>localize</c> property
-        ///
-        /// <c>options.locale</c> must contain <c>formatLong</c> property
-        ///
-        /// use <c>yyyy</c> instead of <c>YYYY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
-        ///
-        /// use <c>yy</c> instead of <c>YY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
-        ///
-        /// use <c>d</c> instead of <c>D</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
-        ///
-        /// use <c>dd</c> instead of <c>DD</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
-        ///
-        /// format string contains an unescaped latin alphabet character
-        /// </remarks>
-        /// <example>
-        /// // Represent 11 February 2014 in middle-endian format:
-        /// const result = format(new Date(2014, 1, 11), 'MM/dd/yyyy')
-        /// //=> '02/11/2014'
-        /// </example>
-        /// <example>
-        /// // Represent 2 July 2014 in Esperanto:
-        /// import { eoLocale } from 'date-fns/locale/eo'
-        /// const result = format(new Date(2014, 6, 2), "do 'de' MMMM yyyy", {
-        ///   locale: eoLocale
-        /// })
-        /// //=> '2-a de julio 2014'
-        /// </example>
-        /// <example>
-        /// // Escape string by single quote characters:
-        /// const result = format(new Date(2014, 6, 2, 15), "h 'o''clock'")
-        /// //=> "3 o'clock"
-        /// </example>
-        /// <param name="date">
-        /// The original date
-        /// </param>
-        /// <param name="format">
-        /// The string of tokens
-        /// </param>
-        /// <param name="options">
-        /// An object with options
-        /// </param>
-        /// <returns>
-        /// The formatted date string
-        /// </returns>
-        [<Import("formatDate", "date-fns")>]
-        static member formatDate (date: string, formatStr: string, ?options: DateFns.FormatOptions) : string = nativeOnly
         [<Import("formatters", "date-fns")>]
         static member inline formatters: DateFns.Exports.Formatters.Type = nativeOnly
         [<Import("lightFormatters", "date-fns")>]
@@ -7803,6 +7647,162 @@ module DateFns =
         /// </returns>
         [<Import("endOfYesterday", "date-fns")>]
         static member endOfYesterday<'DateType, 'ResultDate> (?options: DateFns.EndOfYesterdayOptions<'ResultDate>) : 'ResultDate = nativeOnly
+        /// <remarks>
+        /// Throws:
+        /// -------
+        ///
+        /// <c>date</c> must not be Invalid Date
+        ///
+        /// <c>options.locale</c> must contain <c>localize</c> property
+        ///
+        /// <c>options.locale</c> must contain <c>formatLong</c> property
+        ///
+        /// use <c>yyyy</c> instead of <c>YYYY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+        ///
+        /// use <c>yy</c> instead of <c>YY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+        ///
+        /// use <c>d</c> instead of <c>D</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+        ///
+        /// use <c>dd</c> instead of <c>DD</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+        ///
+        /// format string contains an unescaped latin alphabet character
+        /// </remarks>
+        /// <example>
+        /// // Represent 11 February 2014 in middle-endian format:
+        /// const result = format(new Date(2014, 1, 11), 'MM/dd/yyyy')
+        /// //=> '02/11/2014'
+        /// </example>
+        /// <example>
+        /// // Represent 2 July 2014 in Esperanto:
+        /// import { eoLocale } from 'date-fns/locale/eo'
+        /// const result = format(new Date(2014, 6, 2), "do 'de' MMMM yyyy", {
+        ///   locale: eoLocale
+        /// })
+        /// //=> '2-a de julio 2014'
+        /// </example>
+        /// <example>
+        /// // Escape string by single quote characters:
+        /// const result = format(new Date(2014, 6, 2, 15), "h 'o''clock'")
+        /// //=> "3 o'clock"
+        /// </example>
+        /// <param name="date">
+        /// The original date
+        /// </param>
+        /// <param name="format">
+        /// The string of tokens
+        /// </param>
+        /// <param name="options">
+        /// An object with options
+        /// </param>
+        /// <returns>
+        /// The formatted date string
+        /// </returns>
+        [<Import("formatDate", "date-fns")>]
+        static member formatDate (date: Date, formatStr: string, ?options: DateFns.FormatOptions) : string = nativeOnly
+        /// <remarks>
+        /// Throws:
+        /// -------
+        ///
+        /// <c>date</c> must not be Invalid Date
+        ///
+        /// <c>options.locale</c> must contain <c>localize</c> property
+        ///
+        /// <c>options.locale</c> must contain <c>formatLong</c> property
+        ///
+        /// use <c>yyyy</c> instead of <c>YYYY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+        ///
+        /// use <c>yy</c> instead of <c>YY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+        ///
+        /// use <c>d</c> instead of <c>D</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+        ///
+        /// use <c>dd</c> instead of <c>DD</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+        ///
+        /// format string contains an unescaped latin alphabet character
+        /// </remarks>
+        /// <example>
+        /// // Represent 11 February 2014 in middle-endian format:
+        /// const result = format(new Date(2014, 1, 11), 'MM/dd/yyyy')
+        /// //=> '02/11/2014'
+        /// </example>
+        /// <example>
+        /// // Represent 2 July 2014 in Esperanto:
+        /// import { eoLocale } from 'date-fns/locale/eo'
+        /// const result = format(new Date(2014, 6, 2), "do 'de' MMMM yyyy", {
+        ///   locale: eoLocale
+        /// })
+        /// //=> '2-a de julio 2014'
+        /// </example>
+        /// <example>
+        /// // Escape string by single quote characters:
+        /// const result = format(new Date(2014, 6, 2, 15), "h 'o''clock'")
+        /// //=> "3 o'clock"
+        /// </example>
+        /// <param name="date">
+        /// The original date
+        /// </param>
+        /// <param name="format">
+        /// The string of tokens
+        /// </param>
+        /// <param name="options">
+        /// An object with options
+        /// </param>
+        /// <returns>
+        /// The formatted date string
+        /// </returns>
+        [<Import("formatDate", "date-fns")>]
+        static member formatDate (date: float, formatStr: string, ?options: DateFns.FormatOptions) : string = nativeOnly
+        /// <remarks>
+        /// Throws:
+        /// -------
+        ///
+        /// <c>date</c> must not be Invalid Date
+        ///
+        /// <c>options.locale</c> must contain <c>localize</c> property
+        ///
+        /// <c>options.locale</c> must contain <c>formatLong</c> property
+        ///
+        /// use <c>yyyy</c> instead of <c>YYYY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+        ///
+        /// use <c>yy</c> instead of <c>YY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+        ///
+        /// use <c>d</c> instead of <c>D</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+        ///
+        /// use <c>dd</c> instead of <c>DD</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+        ///
+        /// format string contains an unescaped latin alphabet character
+        /// </remarks>
+        /// <example>
+        /// // Represent 11 February 2014 in middle-endian format:
+        /// const result = format(new Date(2014, 1, 11), 'MM/dd/yyyy')
+        /// //=> '02/11/2014'
+        /// </example>
+        /// <example>
+        /// // Represent 2 July 2014 in Esperanto:
+        /// import { eoLocale } from 'date-fns/locale/eo'
+        /// const result = format(new Date(2014, 6, 2), "do 'de' MMMM yyyy", {
+        ///   locale: eoLocale
+        /// })
+        /// //=> '2-a de julio 2014'
+        /// </example>
+        /// <example>
+        /// // Escape string by single quote characters:
+        /// const result = format(new Date(2014, 6, 2, 15), "h 'o''clock'")
+        /// //=> "3 o'clock"
+        /// </example>
+        /// <param name="date">
+        /// The original date
+        /// </param>
+        /// <param name="format">
+        /// The string of tokens
+        /// </param>
+        /// <param name="options">
+        /// An object with options
+        /// </param>
+        /// <returns>
+        /// The formatted date string
+        /// </returns>
+        [<Import("formatDate", "date-fns")>]
+        static member formatDate (date: string, formatStr: string, ?options: DateFns.FormatOptions) : string = nativeOnly
         /// <remarks>
         /// Throws:
         /// -------
@@ -24847,17 +24847,17 @@ module DateFns =
         /// <summary>
         /// The locale to use in the function.
         /// </summary>
-        abstract member locale: ParserOptions.Locale option with get, set
+        abstract member locale: ParserOptions.Locale with get, set
         /// <summary>
         /// See <see href="FirstWeekContainsDate">FirstWeekContainsDate</see> for more details.
         /// </summary>
-        abstract member firstWeekContainsDate: DateFns.FirstWeekContainsDate option with get, set
+        abstract member firstWeekContainsDate: DateFns.FirstWeekContainsDate with get, set
         /// <summary>
         /// Which day the week starts on.
         /// </summary>
-        abstract member weekStartsOn: DateFns.Day option with get, set
+        abstract member weekStartsOn: DateFns.Day with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?locale: ParserOptions.Locale, ?firstWeekContainsDate: DateFns.FirstWeekContainsDate, ?weekStartsOn: DateFns.Day) : ParserOptions = nativeOnly
+        static member Create (locale: ParserOptions.Locale, firstWeekContainsDate: DateFns.FirstWeekContainsDate, weekStartsOn: DateFns.Day) : ParserOptions = nativeOnly
 
     type ParseResult<'TValue> =
         ParseResult.Value<'TValue> option
@@ -25927,17 +25927,17 @@ module DateFns =
                         /// <summary>
                         /// The locale to use in the function.
                         /// </summary>
-                        abstract member locale: DateFns._lib.format.formatters.Formatter.Options.Locale option with get, set
+                        abstract member locale: DateFns._lib.format.formatters.Formatter.Options.Locale with get, set
                         /// <summary>
                         /// Which day the week starts on.
                         /// </summary>
-                        abstract member weekStartsOn: DateFns.Day option with get, set
+                        abstract member weekStartsOn: DateFns.Day with get, set
                         /// <summary>
                         /// See <see href="FirstWeekContainsDate">FirstWeekContainsDate</see> for more details.
                         /// </summary>
-                        abstract member firstWeekContainsDate: DateFns.FirstWeekContainsDate option with get, set
+                        abstract member firstWeekContainsDate: DateFns.FirstWeekContainsDate with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (?locale: DateFns._lib.format.formatters.Formatter.Options.Locale, ?weekStartsOn: DateFns.Day, ?firstWeekContainsDate: DateFns.FirstWeekContainsDate) : Options = nativeOnly
+                        static member Create (locale: DateFns._lib.format.formatters.Formatter.Options.Locale, weekStartsOn: DateFns.Day, firstWeekContainsDate: DateFns.FirstWeekContainsDate) : Options = nativeOnly
 
                     module Options =
 
@@ -34858,6 +34858,162 @@ module DateFns =
             /// <returns>
             /// The formatted date string
             /// </returns>
+            [<Import("formatDate", "date-fns")>]
+            static member formatDate (date: Date, formatStr: string, ?options: DateFns.format.FormatOptions) : string = nativeOnly
+            /// <remarks>
+            /// Throws:
+            /// -------
+            ///
+            /// <c>date</c> must not be Invalid Date
+            ///
+            /// <c>options.locale</c> must contain <c>localize</c> property
+            ///
+            /// <c>options.locale</c> must contain <c>formatLong</c> property
+            ///
+            /// use <c>yyyy</c> instead of <c>YYYY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+            ///
+            /// use <c>yy</c> instead of <c>YY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+            ///
+            /// use <c>d</c> instead of <c>D</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+            ///
+            /// use <c>dd</c> instead of <c>DD</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+            ///
+            /// format string contains an unescaped latin alphabet character
+            /// </remarks>
+            /// <example>
+            /// // Represent 11 February 2014 in middle-endian format:
+            /// const result = format(new Date(2014, 1, 11), 'MM/dd/yyyy')
+            /// //=> '02/11/2014'
+            /// </example>
+            /// <example>
+            /// // Represent 2 July 2014 in Esperanto:
+            /// import { eoLocale } from 'date-fns/locale/eo'
+            /// const result = format(new Date(2014, 6, 2), "do 'de' MMMM yyyy", {
+            ///   locale: eoLocale
+            /// })
+            /// //=> '2-a de julio 2014'
+            /// </example>
+            /// <example>
+            /// // Escape string by single quote characters:
+            /// const result = format(new Date(2014, 6, 2, 15), "h 'o''clock'")
+            /// //=> "3 o'clock"
+            /// </example>
+            /// <param name="date">
+            /// The original date
+            /// </param>
+            /// <param name="format">
+            /// The string of tokens
+            /// </param>
+            /// <param name="options">
+            /// An object with options
+            /// </param>
+            /// <returns>
+            /// The formatted date string
+            /// </returns>
+            [<Import("formatDate", "date-fns")>]
+            static member formatDate (date: float, formatStr: string, ?options: DateFns.format.FormatOptions) : string = nativeOnly
+            /// <remarks>
+            /// Throws:
+            /// -------
+            ///
+            /// <c>date</c> must not be Invalid Date
+            ///
+            /// <c>options.locale</c> must contain <c>localize</c> property
+            ///
+            /// <c>options.locale</c> must contain <c>formatLong</c> property
+            ///
+            /// use <c>yyyy</c> instead of <c>YYYY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+            ///
+            /// use <c>yy</c> instead of <c>YY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+            ///
+            /// use <c>d</c> instead of <c>D</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+            ///
+            /// use <c>dd</c> instead of <c>DD</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+            ///
+            /// format string contains an unescaped latin alphabet character
+            /// </remarks>
+            /// <example>
+            /// // Represent 11 February 2014 in middle-endian format:
+            /// const result = format(new Date(2014, 1, 11), 'MM/dd/yyyy')
+            /// //=> '02/11/2014'
+            /// </example>
+            /// <example>
+            /// // Represent 2 July 2014 in Esperanto:
+            /// import { eoLocale } from 'date-fns/locale/eo'
+            /// const result = format(new Date(2014, 6, 2), "do 'de' MMMM yyyy", {
+            ///   locale: eoLocale
+            /// })
+            /// //=> '2-a de julio 2014'
+            /// </example>
+            /// <example>
+            /// // Escape string by single quote characters:
+            /// const result = format(new Date(2014, 6, 2, 15), "h 'o''clock'")
+            /// //=> "3 o'clock"
+            /// </example>
+            /// <param name="date">
+            /// The original date
+            /// </param>
+            /// <param name="format">
+            /// The string of tokens
+            /// </param>
+            /// <param name="options">
+            /// An object with options
+            /// </param>
+            /// <returns>
+            /// The formatted date string
+            /// </returns>
+            [<Import("formatDate", "date-fns")>]
+            static member formatDate (date: string, formatStr: string, ?options: DateFns.format.FormatOptions) : string = nativeOnly
+            /// <remarks>
+            /// Throws:
+            /// -------
+            ///
+            /// <c>date</c> must not be Invalid Date
+            ///
+            /// <c>options.locale</c> must contain <c>localize</c> property
+            ///
+            /// <c>options.locale</c> must contain <c>formatLong</c> property
+            ///
+            /// use <c>yyyy</c> instead of <c>YYYY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+            ///
+            /// use <c>yy</c> instead of <c>YY</c> for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+            ///
+            /// use <c>d</c> instead of <c>D</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+            ///
+            /// use <c>dd</c> instead of <c>DD</c> for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+            ///
+            /// format string contains an unescaped latin alphabet character
+            /// </remarks>
+            /// <example>
+            /// // Represent 11 February 2014 in middle-endian format:
+            /// const result = format(new Date(2014, 1, 11), 'MM/dd/yyyy')
+            /// //=> '02/11/2014'
+            /// </example>
+            /// <example>
+            /// // Represent 2 July 2014 in Esperanto:
+            /// import { eoLocale } from 'date-fns/locale/eo'
+            /// const result = format(new Date(2014, 6, 2), "do 'de' MMMM yyyy", {
+            ///   locale: eoLocale
+            /// })
+            /// //=> '2-a de julio 2014'
+            /// </example>
+            /// <example>
+            /// // Escape string by single quote characters:
+            /// const result = format(new Date(2014, 6, 2, 15), "h 'o''clock'")
+            /// //=> "3 o'clock"
+            /// </example>
+            /// <param name="date">
+            /// The original date
+            /// </param>
+            /// <param name="format">
+            /// The string of tokens
+            /// </param>
+            /// <param name="options">
+            /// An object with options
+            /// </param>
+            /// <returns>
+            /// The formatted date string
+            /// </returns>
             [<Import("format", "date-fns")>]
             static member format (date: Date, formatStr: string, ?options: DateFns.format.FormatOptions) : string = nativeOnly
             /// <remarks>
@@ -34978,6 +35134,9 @@ module DateFns =
             inherit DateFns.ContextOptions<Date>
             [<ParamObject; Emit("$0")>]
             static member Create (?locale: obj, ?weekStartsOn: DateFns.Day, ?firstWeekContainsDate: DateFns.FirstWeekContainsDate, ?useAdditionalWeekYearTokens: bool, ?useAdditionalDayOfYearTokens: bool, ?``in``: DateFns.ContextFn<Date>) : FormatOptions = nativeOnly
+
+        type FormatDateOptions =
+            FormatOptions
 
         module FormatOptions =
 

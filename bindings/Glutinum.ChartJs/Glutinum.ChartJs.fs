@@ -12819,6 +12819,14 @@ module ChartJs =
             [<Import("isObject", "chart.js/helpers")>]
             static member isObject (value: obj) : bool = nativeOnly
             /// <summary>
+            /// Returns true if <c>value</c> is a finite number, else returns false
+            /// </summary>
+            /// <param name="value">
+            /// The value to test.
+            /// </param>
+            [<Import("isFinite", "chart.js/helpers")>]
+            static member isFinite (value: obj) : bool = nativeOnly
+            /// <summary>
             /// Returns <c>value</c> if finite, else returns <c>defaultValue</c>.
             /// </summary>
             /// <param name="value">
@@ -13588,14 +13596,6 @@ module ChartJs =
             /// </param>
             [<Import("_computeSegments", "chart.js/helpers")>]
             static member _computeSegments (line: ChartJs.helpers.LineElement, ?segmentOptions: obj) : ResizeArray<ChartJs.helpers.Segment> = nativeOnly
-            /// <summary>
-            /// Returns true if <c>value</c> is a finite number, else returns false
-            /// </summary>
-            /// <param name="value">
-            /// The value to test.
-            /// </param>
-            [<Import("isFinite", "chart.js/helpers")>]
-            static member isFinite (value: obj) : bool = nativeOnly
 
         type Thing =
             string option
@@ -19169,12 +19169,12 @@ module ChartJs =
                             /// <summary>
                             /// Will called with chart options after adapter creation.
                             /// </summary>
-                            abstract member init: chartOptions: ChartJs.ChartOptions -> unit
+                            abstract member init: (ChartJs.ChartOptions -> unit) option with get, set
                             /// <summary>
                             /// Returns a map of time formats for the supported formatting units defined
                             /// in Unit as well as 'datetime' representing a detailed date/time string.
                             /// </summary>
-                            abstract member formats: unit -> ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.Formats
+                            abstract member formats: (unit -> ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.Formats) option with get, set
                             /// <summary>
                             /// Parses the given <c>value</c> and return the associated timestamp.
                             /// </summary>
@@ -19184,7 +19184,7 @@ module ChartJs =
                             /// <param name="format">
                             /// the expected data format
                             /// </param>
-                            abstract member parse: value: obj * ?format: string -> float option
+                            abstract member parse: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.Parse option with get, set
                             /// <summary>
                             /// Returns the formatted date in the specified <c>format</c> for a given <c>timestamp</c>.
                             /// </summary>
@@ -19194,7 +19194,7 @@ module ChartJs =
                             /// <param name="format">
                             /// the date/time token
                             /// </param>
-                            abstract member format: timestamp: float * format: string -> string
+                            abstract member format: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.Format option with get, set
                             /// <summary>
                             /// Adds the specified <c>amount</c> of <c>unit</c> to the given <c>timestamp</c>.
                             /// </summary>
@@ -19207,7 +19207,7 @@ module ChartJs =
                             /// <param name="unit">
                             /// the unit as string
                             /// </param>
-                            abstract member add: timestamp: float * amount: float * unit: ChartJs.TimeUnit -> float
+                            abstract member add: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.Add option with get, set
                             /// <summary>
                             /// Returns the number of <c>unit</c> between the given timestamps.
                             /// </summary>
@@ -19220,7 +19220,7 @@ module ChartJs =
                             /// <param name="unit">
                             /// the unit as string
                             /// </param>
-                            abstract member diff: a: float * b: float * unit: ChartJs.TimeUnit -> float
+                            abstract member diff: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.Diff option with get, set
                             /// <summary>
                             /// Returns start of <c>unit</c> for the given <c>timestamp</c>.
                             /// </summary>
@@ -19234,35 +19234,7 @@ module ChartJs =
                             /// the ISO day of the week with 1 being Monday
                             /// and 7 being Sunday (only needed if param *unit* is <c>isoWeek</c>).
                             /// </param>
-                            abstract member startOf: timestamp: float * unit: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.StartOf.Unit -> float
-                            /// <summary>
-                            /// Returns start of <c>unit</c> for the given <c>timestamp</c>.
-                            /// </summary>
-                            /// <param name="timestamp">
-                            /// the input timestamp
-                            /// </param>
-                            /// <param name="unit">
-                            /// the unit as string
-                            /// </param>
-                            /// <param name="weekday">
-                            /// the ISO day of the week with 1 being Monday
-                            /// and 7 being Sunday (only needed if param *unit* is <c>isoWeek</c>).
-                            /// </param>
-                            abstract member startOf: timestamp: float * unit: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.StartOf.Unit * weekday: float -> float
-                            /// <summary>
-                            /// Returns start of <c>unit</c> for the given <c>timestamp</c>.
-                            /// </summary>
-                            /// <param name="timestamp">
-                            /// the input timestamp
-                            /// </param>
-                            /// <param name="unit">
-                            /// the unit as string
-                            /// </param>
-                            /// <param name="weekday">
-                            /// the ISO day of the week with 1 being Monday
-                            /// and 7 being Sunday (only needed if param *unit* is <c>isoWeek</c>).
-                            /// </param>
-                            abstract member startOf: timestamp: float * unit: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.StartOf.Unit * weekday: bool -> float
+                            abstract member startOf: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.StartOf option with get, set
                             /// <summary>
                             /// Returns end of <c>unit</c> for the given <c>timestamp</c>.
                             /// </summary>
@@ -19272,7 +19244,7 @@ module ChartJs =
                             /// <param name="unit">
                             /// the unit as string
                             /// </param>
-                            abstract member endOf: timestamp: float * unit: ChartJs.TimeUnit -> float
+                            abstract member endOf: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.EndOf option with get, set
 
                         module Members =
 
@@ -19283,6 +19255,24 @@ module ChartJs =
                                 type Formats =
                                     [<EmitIndexer>]
                                     abstract member Item: key: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.Formats.Formats.Key -> string with get, set
+
+                                type Parse =
+                                    delegate of value: obj * ?format: string -> float option
+
+                                type Format =
+                                    delegate of timestamp: float * format: string -> string
+
+                                type Add =
+                                    delegate of timestamp: float * amount: float * unit: ChartJs.TimeUnit -> float
+
+                                type Diff =
+                                    delegate of a: float * b: float * unit: ChartJs.TimeUnit -> float
+
+                                type StartOf =
+                                    delegate of timestamp: float * unit: ChartJs.Exports._adapters__.Type._date.Override.Members.Partial.StartOf.Unit * ?weekday: U2<float, bool> -> float
+
+                                type EndOf =
+                                    delegate of timestamp: float * unit: ChartJs.TimeUnit -> float
 
                                 module Formats =
 

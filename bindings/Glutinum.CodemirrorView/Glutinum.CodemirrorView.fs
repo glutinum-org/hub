@@ -2661,7 +2661,7 @@ module CodemirrorView =
         /// <summary>
         /// Render the DOM node for this marker, if any.
         /// </summary>
-        abstract member toDOM: view: CodemirrorView.EditorView -> Glutinum.Web.Node
+        abstract member toDOM: (CodemirrorView.EditorView -> Glutinum.Web.Node) option with get, set
         /// <summary>
         /// This property can be used to add CSS classes to the gutter
         /// element that contains this marker.
