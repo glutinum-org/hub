@@ -638,8 +638,8 @@ module Chalk =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type ColorName =
-        | Case1 of Chalk.ForegroundColorName
-        | Case2 of Chalk.BackgroundColorName
+        | ForegroundColorNameCase of Chalk.ForegroundColorName
+        | BackgroundColorNameCase of Chalk.BackgroundColorName
 
         [<Emit("$0")>]
         static member op_Implicit(value: Chalk.ForegroundColorName) : ColorName = nativeOnly
@@ -653,13 +653,13 @@ module Chalk =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Chalk.BackgroundColorName) : ColorName = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>ForegroundColorNameCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Chalk.ForegroundColorName = nativeOnly
+        member _.AsForegroundColorNameCase: Chalk.ForegroundColorName = nativeOnly
 
-        /// Unchecked, the value as <c>Case2</c> whatever case it holds
+        /// Unchecked, the value as <c>BackgroundColorNameCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase2: Chalk.BackgroundColorName = nativeOnly
+        member _.AsBackgroundColorNameCase: Chalk.BackgroundColorName = nativeOnly
 
     [<RequireQualifiedAccess>]
     type ColorSupportLevel =

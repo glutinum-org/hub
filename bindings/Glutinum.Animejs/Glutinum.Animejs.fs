@@ -2561,11 +2561,11 @@ module Animejs =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type EasingParam =
-        | Case1 of string
-        | Case2 of Animejs.EaseStringParamNames
-        | Case3 of Animejs.EasingFunction
-        | Case4 of Animejs.easings.spring.Spring
-        | Case5 of Animejs.TweakRegister
+        | String of string
+        | EaseStringParamNamesCase of Animejs.EaseStringParamNames
+        | EasingFunction of Animejs.EasingFunction
+        | Spring of Animejs.easings.spring.Spring
+        | TweakRegister of Animejs.TweakRegister
 
         [<Emit("$0")>]
         static member op_Implicit(value: string) : EasingParam = nativeOnly
@@ -2597,35 +2597,35 @@ module Animejs =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Animejs.TweakRegister) : EasingParam = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>String</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: string = nativeOnly
+        member _.AsString: string = nativeOnly
 
-        /// Unchecked, the value as <c>Case2</c> whatever case it holds
+        /// Unchecked, the value as <c>EaseStringParamNamesCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase2: Animejs.EaseStringParamNames = nativeOnly
+        member _.AsEaseStringParamNamesCase: Animejs.EaseStringParamNames = nativeOnly
 
-        /// Unchecked, the value as <c>Case3</c> whatever case it holds
+        /// Unchecked, the value as <c>EasingFunction</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase3: Animejs.EasingFunction = nativeOnly
+        member _.AsEasingFunction: Animejs.EasingFunction = nativeOnly
 
-        /// Unchecked, the value as <c>Case4</c> whatever case it holds
+        /// Unchecked, the value as <c>Spring</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase4: Animejs.easings.spring.Spring = nativeOnly
+        member _.AsSpring: Animejs.easings.spring.Spring = nativeOnly
 
-        /// Unchecked, the value as <c>Case5</c> whatever case it holds
+        /// Unchecked, the value as <c>TweakRegister</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase5: Animejs.TweakRegister = nativeOnly
+        member _.AsTweakRegister: Animejs.TweakRegister = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type WAAPIEasingParam =
-        | Case1 of string
-        | Case2 of Animejs.EaseStringParamNames
-        | Case3 of Animejs.WAAPIEaseStringParamNames
-        | Case4 of Animejs.EasingFunction
-        | Case5 of Animejs.easings.spring.Spring
-        | Case6 of Animejs.TweakRegister
+        | String of string
+        | EaseStringParamNamesCase of Animejs.EaseStringParamNames
+        | WAAPIEaseStringParamNamesCase of Animejs.WAAPIEaseStringParamNames
+        | EasingFunction of Animejs.EasingFunction
+        | Spring of Animejs.easings.spring.Spring
+        | TweakRegister of Animejs.TweakRegister
 
         [<Emit("$0")>]
         static member op_Implicit(value: string) : WAAPIEasingParam = nativeOnly
@@ -2663,29 +2663,29 @@ module Animejs =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Animejs.TweakRegister) : WAAPIEasingParam = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>String</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: string = nativeOnly
+        member _.AsString: string = nativeOnly
 
-        /// Unchecked, the value as <c>Case2</c> whatever case it holds
+        /// Unchecked, the value as <c>EaseStringParamNamesCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase2: Animejs.EaseStringParamNames = nativeOnly
+        member _.AsEaseStringParamNamesCase: Animejs.EaseStringParamNames = nativeOnly
 
-        /// Unchecked, the value as <c>Case3</c> whatever case it holds
+        /// Unchecked, the value as <c>WAAPIEaseStringParamNamesCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase3: Animejs.WAAPIEaseStringParamNames = nativeOnly
+        member _.AsWAAPIEaseStringParamNamesCase: Animejs.WAAPIEaseStringParamNames = nativeOnly
 
-        /// Unchecked, the value as <c>Case4</c> whatever case it holds
+        /// Unchecked, the value as <c>EasingFunction</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase4: Animejs.EasingFunction = nativeOnly
+        member _.AsEasingFunction: Animejs.EasingFunction = nativeOnly
 
-        /// Unchecked, the value as <c>Case5</c> whatever case it holds
+        /// Unchecked, the value as <c>Spring</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase5: Animejs.easings.spring.Spring = nativeOnly
+        member _.AsSpring: Animejs.easings.spring.Spring = nativeOnly
 
-        /// Unchecked, the value as <c>Case6</c> whatever case it holds
+        /// Unchecked, the value as <c>TweakRegister</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase6: Animejs.TweakRegister = nativeOnly
+        member _.AsTweakRegister: Animejs.TweakRegister = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
