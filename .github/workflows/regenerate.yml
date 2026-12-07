@@ -37,14 +37,16 @@ jobs:
           node-version-file: package.json
       - uses: pnpm/action-setup@v6
 
-      # The registry exposes a version a couple of minutes after `pnpm publish` returns
+      # The registry exposes a version a couple of minutes after `pnpm publish` returns,
+      # and its tarball can still answer 404 after the metadata lists it
       - name: Wait for the release on npm
         if: github.event.client_payload.version != '' || inputs.glutinum-version != ''
         env:
           VERSION: ${{ github.event.client_payload.version || inputs.glutinum-version }}
         run: |
           for attempt in $(seq 1 30); do
-            if [ -n "$(npm view "@glutinum/cli@$VERSION" version 2>/dev/null)" ]; then
+            tarball=$(npm view "@glutinum/cli@$VERSION" dist.tarball 2>/dev/null || true)
+            if [ -n "$tarball" ] && curl -fsIL "$tarball" > /dev/null; then
               exit 0
             fi
             echo "@glutinum/cli@$VERSION is not on npm yet, attempt $attempt"
