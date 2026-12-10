@@ -1,0 +1,6 @@
+<Project>
+    <ItemGroup>
+        <PackageReference Update="EasyBuild.PackageReleaseNotes.Tasks" PrivateAssets="all" />
+        <PackageReference Update="Fable.Package.SDK" PrivateAssets="all" />
+    </ItemGroup>
+</Project>
