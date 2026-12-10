@@ -105,6 +105,10 @@ let changelog (binding: Binding) =
 name: {binding.Name}
 # Learn more about configuration at
 # https://github.com/easybuild-org/EasyBuild.ShipIt#configuration
+include:
+  - ../../Directory.Build.props
+  - ../../Directory.Build.targets
+  - ../../Directory.Packages.props
 exclude:
   - tests/
 ---

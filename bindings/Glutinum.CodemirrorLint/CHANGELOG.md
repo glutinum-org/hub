@@ -1,6 +1,10 @@
 ---
 last_commit_released: d113640b38ee75167fb31f2daa856a0b721f0482
 name: Glutinum.CodemirrorLint
+include:
+  - ../../Directory.Build.props
+  - ../../Directory.Build.targets
+  - ../../Directory.Packages.props
 exclude:
   - tests/
 ---

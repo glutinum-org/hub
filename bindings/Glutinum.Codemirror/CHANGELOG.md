@@ -1,6 +1,10 @@
 ---
 last_commit_released: 97b273050c5da29eff0372a98dfa96113968b7f6
 name: Glutinum.Codemirror
+include:
+  - ../../Directory.Build.props
+  - ../../Directory.Build.targets
+  - ../../Directory.Packages.props
 exclude:
   - tests/
 ---

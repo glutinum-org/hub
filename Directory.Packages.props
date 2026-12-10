@@ -3,15 +3,9 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="EasyBuild.PackageReleaseNotes.Tasks" Version="2.1.0">
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      <PrivateAssets>all</PrivateAssets>
-    </PackageVersion>
+    <PackageVersion Include="EasyBuild.PackageReleaseNotes.Tasks" Version="2.1.0" />
     <PackageVersion Include="Fable.Core" Version="5.4.0" />
-    <PackageVersion Include="Fable.Package.SDK" Version="1.4.1">
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      <PrivateAssets>all</PrivateAssets>
-    </PackageVersion>
+    <PackageVersion Include="Fable.Package.SDK" Version="1.4.1" />
     <PackageVersion Include="Fable.Promise" Version="3.2.1" />
     <PackageVersion Include="FSharp.Core" Version="11.0.101" />
     <PackageVersion Include="Glutinum.Node" Version="1.0.0-beta.13" />

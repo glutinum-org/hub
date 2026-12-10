@@ -1,6 +1,10 @@
 ---
 last_commit_released: eb179d86d3993f4307a0db1b4a5bfea7b1f015ed
 name: Glutinum.Animejs
+include:
+  - ../../Directory.Build.props
+  - ../../Directory.Build.targets
+  - ../../Directory.Packages.props
 exclude:
   - tests/
 ---
