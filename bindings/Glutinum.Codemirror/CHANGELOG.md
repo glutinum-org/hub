@@ -1,5 +1,5 @@
 ---
-last_commit_released: 97b273050c5da29eff0372a98dfa96113968b7f6
+last_commit_released: fb15b397404ae3dfdc572e5f80138045260d23b9
 name: Glutinum.Codemirror
 include:
   - ../../Directory.Build.props
@@ -14,6 +14,14 @@ exclude:
 All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 0.4.2 - 2026-12-11
+
+### 🐞 Bug Fixes
+
+* Keep the build-only packages out of the nuspec dependencies (#14) ([ef3ff8c](https://github.com/glutinum-org/hub/commit/ef3ff8c8412503fd196add3dc4db45ff1f50066a))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/hub/compare/97b273050c5da29eff0372a98dfa96113968b7f6..fb15b397404ae3dfdc572e5f80138045260d23b9)</small></strong>
 
 ## 0.4.1 - 2026-12-04
 
