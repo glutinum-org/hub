@@ -1,5 +1,5 @@
 ---
-last_commit_released: d113640b38ee75167fb31f2daa856a0b721f0482
+last_commit_released: fb15b397404ae3dfdc572e5f80138045260d23b9
 name: Glutinum.LezerCommon
 include:
   - ../../Directory.Build.props
@@ -14,6 +14,14 @@ exclude:
 All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 0.3.1 - 2026-12-11
+
+### 🐞 Bug Fixes
+
+* Keep the build-only packages out of the nuspec dependencies (#14) ([ef3ff8c](https://github.com/glutinum-org/hub/commit/ef3ff8c8412503fd196add3dc4db45ff1f50066a))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/hub/compare/d113640b38ee75167fb31f2daa856a0b721f0482..fb15b397404ae3dfdc572e5f80138045260d23b9)</small></strong>
 
 ## 0.3.0 - 2026-12-07
 
